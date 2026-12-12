@@ -20,3 +20,12 @@ test("city selector retains five-city registry, archive mode, and search navigat
   assert.match(app,/Bildekilde ↗/);
   assert.match(app,/Bildelisens ↗/);
 });
+
+test("restaurant heading and selected tab have independent defined styles",()=>{
+  const app=readFileSync(new URL("../App.tsx",import.meta.url),"utf8");
+  assert.match(app,/styles\.restaurantHeaderText/);
+  assert.match(app,/restaurantHeaderText: \{/);
+  assert.doesNotMatch(app,/styles\.osloTagText/);
+  assert.match(app,/selected&&styles\.tabIconFrameSelected/);
+  assert.match(app,/accessibilityLabel=\{label\}/);
+});

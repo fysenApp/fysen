@@ -400,7 +400,7 @@ function ArchivedRestaurantScreen({restaurant,city,onClose,wide,catalogLocation}
   return <SafeAreaView style={styles.safe} edges={["top","bottom","left","right"]}>
     <View style={[styles.header,{justifyContent:"space-between"}]}>
       <Pill label="‹ Tilbake" onPress={onClose}/>
-      <Text style={styles.osloTagText}>FYSEN · RESTAURANT</Text>
+      <Text style={styles.restaurantHeaderText}>FYSEN · RESTAURANT</Text>
     </View>
     <ScrollView contentContainerStyle={[styles.screenContent,wide&&styles.wideContent]}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={()=>void run()}/>}>
@@ -963,8 +963,10 @@ function TabItem({ label, glyph, selected, onPress }: {
 }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="tab" accessibilityState={{ selected }}
-      style={styles.tabItem}>
-      <Text style={[styles.tabGlyph, selected && styles.selected]}>{glyph}</Text>
+      accessibilityLabel={label} style={styles.tabItem}>
+      <View style={[styles.tabIconFrame,selected&&styles.tabIconFrameSelected]} accessible={false} importantForAccessibility="no-hide-descendants">
+        <Text style={[styles.tabGlyph, selected && styles.selected]}>{glyph}</Text>
+      </View>
       <Text style={[styles.tabLabel, selected && styles.selected]}>{label}</Text>
     </Pressable>
   );
@@ -1164,6 +1166,7 @@ const styles = StyleSheet.create({
   hidden: { display: "none" },
   header: { height: 62, flexDirection: "row", alignItems: "center", paddingHorizontal: 22, borderBottomWidth: 1, borderBottomColor: colors.border },
   brandWordmark: { width: 116, height: 54 },
+  restaurantHeaderText: { color:colors.muted,fontSize:11,letterSpacing:1.5,fontWeight:"700" },
   cityPickerButton: { marginLeft:"auto", borderWidth:1,borderColor:colors.border,borderRadius:20,minHeight:44,justifyContent:"center",paddingHorizontal:16 },
   cityPickerText: { color:colors.green,fontSize:14,fontWeight:"700" },
   cityPickerBackdrop: { flex:1,backgroundColor:"rgba(0,0,0,0.65)",justifyContent:"center",alignItems:"center",padding:20 },
@@ -1228,7 +1231,9 @@ const styles = StyleSheet.create({
   tabs: { height: 68, backgroundColor: colors.paper, borderTopWidth: 1, borderTopColor: colors.border },
   tabsInner: { width: "100%", maxWidth: 1020, alignSelf: "center", flex: 1, flexDirection: "row" },
   tabItem: { flex: 1, alignItems: "center", justifyContent: "center", gap: 3, minHeight: 60 },
-  tabGlyph: { color: colors.soft, fontSize: 24, fontWeight: "700", lineHeight: 27 },
-  tabLabel: { color: colors.soft, fontSize: 11, fontWeight: "700" },
+  tabIconFrame: { minWidth:44,height:32,borderRadius:16,alignItems:"center",justifyContent:"center" },
+  tabIconFrameSelected: { backgroundColor:colors.greenDark },
+  tabGlyph: { color: colors.muted, fontSize: 23, fontWeight: "700", lineHeight: 27 },
+  tabLabel: { color: colors.muted, fontSize: 11, fontWeight: "700" },
   selected: { color: colors.green },
 });
