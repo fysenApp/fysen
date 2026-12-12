@@ -9,6 +9,12 @@ import { ArchivedMenuBrowse, ArchivedMenuResults } from "./verified-menu-archive
 import { SearchResults } from "./search-results";
 import { DishKnowledgeNote } from "./dish-knowledge-note";
 import { SearchState } from "./search-state";
+import { NativeFavoriteButton } from "./native-favorite-button";
+import { RestaurantMap } from "./restaurant-map";
+import { restaurantCoordinateRows } from "../lib/restaurant-coordinate-data";
+import { safeMapMenuUrl,type MapEvidenceBySlug } from "../lib/map-menu-evidence";
+import { formatDishPrice } from "../lib/dish-price";
+import { archivedMenuPriceLabel } from "../lib/archived-menu-price";
 
 export function NativeSearchPilot({ query }: { readonly query:NativeSearchQuery }) {
   const [data,setData]=useState<NativeSearchData|null>(null);
@@ -27,6 +33,11 @@ export function NativeSearchPilot({ query }: { readonly query:NativeSearchQuery 
   },[query,attempt]);
   const primary=data?.searchData?.results.filter(result=>result.match.type!=="fuzzy")??[];
   const near=data?.searchData?.results.filter(result=>result.match.type==="fuzzy")??[];
+  const [showMap,setShowMap]=useState(query.view==="map");
+  const evidence:MapEvidenceBySlug=Object.create(null);
+  for(const result of primary){if(safeMapMenuUrl(result.menu.sourceUrl))(evidence[result.restaurant.slug]??=[]).push({name:result.dish.name,sourceUrl:result.menu.sourceUrl,date:result.menu.lastCheckedAt,origin:"live",price:formatDishPrice(result.dish)});}
+  for(const result of data?.archiveMatches??[]){if(safeMapMenuUrl(result.sourceUrl))(evidence[result.restaurantSlug]??=[]).push({name:result.name,sourceUrl:result.sourceUrl,date:result.observedAt,origin:"archive",price:archivedMenuPriceLabel(result.priceMinor,result.priceMaxMinor,result.priceKind,result.currency)});}
+  const mappedRows=restaurantCoordinateRows.filter(row=>Object.hasOwn(evidence,row[0]));
   return <div className="resultsPage">
     <GlobalHeader results city={query.city} query={query.q}>
       <DishSearch defaultValue={query.q} city={query.city} inputId="results-dish-query" />
@@ -41,6 +52,8 @@ export function NativeSearchPilot({ query }: { readonly query:NativeSearchQuery 
       {data && query.q ? <>
         <div className="resultsIntro"><p className="eyebrow">{query.city}</p><h1>{query.q}</h1>
           <p className="resultsCount">{data.archiveMatches.length+primary.length} menytreff</p></div>
+        {query.city==="Oslo"&&mappedRows.length>0?<><button type="button" aria-expanded={showMap} onClick={()=>setShowMap(v=>!v)}>{showMap?"Skjul treffkart":"Vis treff på kart"}</button>{showMap?<RestaurantMap rows={mappedRows} dishQuery={query.q} evidence={evidence}/>:null}</>:null}
+        <NativeFavoriteButton name={query.q} query={query.q}/>
         <DishKnowledgeNote query={query.q}/>
         {data.hasArchive&&(data.archiveMatches.length>0||primary.length+near.length===0)?<ArchivedMenuResults results={data.archiveMatches} query={query.q} city={query.city}/>:null}
         {data.error&&!data.hasArchive?<SearchState title="Søket virker ikke akkurat nå."/>:null}

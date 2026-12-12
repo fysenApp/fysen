@@ -76,7 +76,7 @@ export function DishLearningSection() {
   const visibleDishes = showAll ? learningDishes : learningDishes.slice(0, featuredLearningDishCount);
 
   return (
-    <section className="dishLearningSection" aria-label={t("lexicon")}>
+    <section id="matleksikon" className="dishLearningSection" aria-label={t("lexicon")}>
       <div className="foodSectionHeading foodSectionHeadingLearning">
         <div>
           <p className="foodSectionEyebrow" lang={locale}>{t("lexicon")}</p>

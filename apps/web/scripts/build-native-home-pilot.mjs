@@ -1,6 +1,6 @@
 import console from "node:console";
 import assert from "node:assert/strict";
-import { cp, mkdtemp, mkdir, readFile, rm, symlink, writeFile, rename } from "node:fs/promises";
+import { cp, mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile, rename } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath, URL } from "node:url";
@@ -14,7 +14,13 @@ try {
   for (const dir of ["components", "content", "lib", "styles", "public"]) {
     await cp(path.join(web, dir), path.join(stage, dir), { recursive: true });
   }
-  await symlink(path.join(web, "node_modules"), path.join(stage, "node_modules"), "dir");
+  await mkdir(path.join(stage,"node_modules"));
+  for(const entry of await readdir(path.join(web,"node_modules"))){
+    if(entry.startsWith("."))continue;
+    await symlink(path.join(web,"node_modules",entry),path.join(stage,"node_modules",entry),"dir");
+  }
+  await symlink(path.join(root,"native-pilot/node_modules/@capacitor"),path.join(stage,"node_modules/@capacitor"),"dir");
+  await cp(path.join(root,"native-pilot/platform-actions.ts"),path.join(stage,"lib/platform-actions.ts"));
   await mkdir(path.join(stage, "app"));
   const layout = await readFile(path.join(web, "app/layout.tsx"), "utf8");
   assert.match(layout, /<FysenPwaRegistration \/>/);
@@ -33,7 +39,7 @@ try {
   await writeFile(path.join(stage, "next.config.mjs"),
     'export default { output: "export", trailingSlash: true, images: { unoptimized: true }, reactStrictMode: true };\n');
   const result = spawnSync(process.execPath, [path.join(web, "node_modules/next/dist/bin/next"), "build", "--webpack"], {
-    cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_FYSEN_BASE_PATH: "", NEXT_PUBLIC_FYSEN_API_BASE_URL: "", NEXT_PUBLIC_FYSEN_ENABLE_AHA_MIN_MAT: "false", NEXT_PUBLIC_DISABLE_FUNNEL_TRACKING: "1", NEXT_TELEMETRY_DISABLED: "1" },
+    cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_FYSEN_BASE_PATH: "", NEXT_PUBLIC_FYSEN_API_BASE_URL: "", NEXT_PUBLIC_FYSEN_ENABLE_AHA_MIN_MAT: "false", NEXT_PUBLIC_DISABLE_FUNNEL_TRACKING: "1", NEXT_PUBLIC_FYSEN_NATIVE_PILOT: "1", NEXT_TELEMETRY_DISABLED: "1" },
   });
   if (result.status !== 0) throw new Error("Local Next.js export failed");
   const out = path.join(stage, "out");

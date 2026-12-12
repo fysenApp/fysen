@@ -25,3 +25,8 @@
 .minMatNavLink { margin-left: auto; color: inherit; font-size: 0.88rem; font-weight: 800; text-decoration: none; }
 .minMatNavLink:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { .minMatShell { width: min(100% - 24px, 920px); padding-top: 28px; } .minMatAnalysis { align-items: stretch; flex-direction: column; } .minMatAnalysis .minMatPrimary { width: 100%; } .minMatList li { align-items: flex-start; padding: 16px; } .minMatPrimary { min-height: 48px; } }
+
+.localFoodForm { display:grid; gap:12px; margin:16px 0; }
+.localFoodForm label { display:grid; gap:5px; font-weight:650; }
+.localFoodForm input,.localFoodForm select,.localFoodForm textarea { width:100%; box-sizing:border-box; min-height:44px; font:inherit; padding:8px; border:1px solid currentColor; border-radius:8px; background:transparent; color:inherit; }
+.minMatPanel + .minMatPanel { margin-top:18px; }

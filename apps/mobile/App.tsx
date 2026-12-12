@@ -13,6 +13,7 @@ import {
   Pressable,
   RefreshControl,
   ScrollView,
+  Share,
   StatusBar,
   StyleSheet,
   Text,
@@ -41,6 +42,8 @@ import {loadFoodIndex,loadFoodArticle,foodImageUrl,type FoodIndex,type FoodArtic
 
 import {createMealJournal,type JournalState} from "./src/meal-journal-controller";
 import {journalStorage,localJournalId} from "./src/meal-journal-storage";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import {parseLocalFoodBackup} from "@fysen/contracts/local-food";
 import {localMealDate,sortedMeals,type MealInput} from "./src/meal-journal-model";
 import {getMinMatAvailability,MIN_MAT_WEB_URL,type MinMatAvailability} from "./src/min-mat";
 
@@ -1137,6 +1140,15 @@ function NativeFysen() {
           {minMatView==="favorites"?<FavoritesScreen wide={wide} favorites={favoriteState.items} ready={favoriteState.ready} onPick={navigateToSearch} onRemove={toggleFavorite}/>:null}
           {minMatView==="journal"?<MealJournalScreen city={city} wide={wide} state={journal} controller={journalController.current!}/>:null}
           {minMatView==="private"?<PrivateCollectionScreen wide={wide}/>:null}
+          <Pressable accessibilityRole="button" style={[styles.pill,{alignSelf:"center",margin:8}]} onPress={()=>Alert.alert("Privat sikkerhetskopi","Eksporter favoritter og matdagbok som tekst. Velg et privat sted. Ingenting slettes.",[{text:"Avbryt",style:"cancel"},{text:"Eksporter",onPress:()=>{void (async()=>{
+            try{
+              if(!favoriteState.ready||journal.saving)throw Error("Vent til lagring er ferdig");
+              await favoriteController.current?.flush();
+              const [favoritesRaw,mealsRaw]=await AsyncStorage.multiGet(["fysen:native:favorites:v1","fysen:native:meal-journal:v1"]);
+              const backup=parseLocalFoodBackup({version:1,format:"fysen-local-food",favorites:JSON.parse(favoritesRaw?.[1]??"[]"),meals:JSON.parse(mealsRaw?.[1]??"[]")});
+              await Share.share({message:JSON.stringify(backup)});
+            }catch{Alert.alert("Kunne ikke eksportere","Ingen data er endret. Prøv igjen når lagring er ferdig.");}
+          })();}}])}><Text style={styles.pillText}>Eksporter privat sikkerhetskopi</Text></Pressable>
         </>:null}
       </View>
       <View style={styles.tabs}>

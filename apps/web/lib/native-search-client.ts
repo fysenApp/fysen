@@ -3,7 +3,7 @@ import { dishBrowseResponseSchema, dishBrowseItemSchema, type DishBrowseResponse
 import type { ArchivedMenuMatch, ArchivedBrowseDish } from "./verified-menu-archive";
 import { nordicCities } from "./public-path.ts";
 
-export interface NativeSearchQuery { city: string; q: string; cuisine: string; region: string; mat: string }
+export interface NativeSearchQuery { city: string; q: string; cuisine: string; region: string; mat: string; view: string }
 export interface NativeSearchData {
   browseData: DishBrowseResponse | null; browseError: string | null;
   searchData: DishSearchResponse | null; error: string | null;
@@ -17,10 +17,10 @@ export function parseNativeSearchQuery(params: URLSearchParams): NativeSearchQue
     q: (params.get("q") ?? "").trim().slice(0,80),
     cuisine: (params.get("cuisine") ?? "").trim().slice(0,120),
     region: (params.get("region") ?? "").trim().slice(0,120),
-    mat: (params.get("mat") ?? "").trim().slice(0,120) };
+    mat: (params.get("mat") ?? "").trim().slice(0,120), view: params.get("view")==="map"?"map":"" };
 }
 export function nativeSearchParams(query: NativeSearchQuery): URLSearchParams {
-  return new URLSearchParams({ city:query.city, q:query.q, cuisine:query.cuisine, region:query.region, mat:query.mat });
+  return new URLSearchParams({ city:query.city, q:query.q, cuisine:query.cuisine, region:query.region, mat:query.mat,view:query.view });
 }
 function record(v: unknown): v is Record<string, unknown> { return typeof v==="object" && v!==null && !Array.isArray(v); }
 function date(v: unknown): v is string { return typeof v==="string" && Number.isFinite(Date.parse(v)); }

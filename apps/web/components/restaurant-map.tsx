@@ -10,6 +10,8 @@ import styles from "./restaurant-map.module.css";
 import { featuresInMapBounds, validMapBounds, discoverRestaurant, type MapBounds } from "../lib/map-explore.mjs";
 import { loadStaticMapIndex, searchStaticMap } from "../lib/static-map-menu";
 import { GlobalHeader } from "./global-header";
+import { requestDevicePosition } from "../lib/platform-actions";
+import { nativeRestaurantHistory } from "../lib/native-map-navigation";
 import { restaurantVisuals, restaurantMarkerArtwork } from "../lib/restaurant-visuals";
 import { ExploreRestaurantLogo, ExploreRestaurantPhoto, restaurantExplorePhoto } from "./explore-restaurant-photo";
 import { MapRestaurantArtwork } from "./map-restaurant-artwork";
@@ -73,7 +75,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   }, [selected]);
   function closeRestaurant() {
     setSelected(null);
-    if (directory) window.history.replaceState(null, "", withPublicBasePath("/restauranter"));
+    if (directory) window.history.replaceState(process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? window.history.state : null, "", process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? nativeRestaurantHistory(null) : withPublicBasePath("/restauranter"));
   }
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -231,10 +233,11 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   function requestLocation() {
     setExploreOpen(true);
     setSelected(null);
-    if (!navigator.geolocation) { setLocationStatus("unavailable"); return; }
+    if (process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT !== "1" && !navigator.geolocation) { setLocationStatus("unavailable"); return; }
     const request = ++locationRequest.current;
     setLocationStatus("loading");
-    navigator.geolocation.getCurrentPosition(position => {
+    const getPosition = process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? requestDevicePosition : navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+    getPosition(position => {
       if (request !== locationRequest.current) return;
       const { longitude, latitude } = position.coords;
       if (!Number.isFinite(longitude) || !Number.isFinite(latitude)) { setLocationStatus("unavailable"); return; }
@@ -257,7 +260,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   function select(feature: MapFeature) {
     mapPickedSlug.current = null;
     setSelected(feature.id);
-    if (directory) window.history.replaceState(null, "", withPublicBasePath("/restauranter") + "?" + new URLSearchParams({ restaurant: feature.id }));
+    if (directory) window.history.replaceState(process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? window.history.state : null, "", process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? nativeRestaurantHistory(feature.id) : withPublicBasePath("/restauranter") + "?" + new URLSearchParams({ restaurant: feature.id }));
     if (mode === "map") setExploreOpen(false);
   }
 

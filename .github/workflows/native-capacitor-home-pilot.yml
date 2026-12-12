@@ -5,7 +5,12 @@ on:
       - 'native-pilot/**'
       - 'apps/web/components/home-surface.tsx'
       - 'apps/web/components/native-home-pilot.tsx'
+      - 'apps/web/components/native-bottom-nav.tsx'
+      - 'apps/web/styles/native-shell.css'
+      - 'apps/web/lib/native-shell-navigation.ts'
       - 'apps/web/lib/native-home-client.ts'
+      - 'apps/web/lib/platform-actions.ts'
+      - 'apps/web/lib/native-external-url.ts'
       - 'apps/web/scripts/build-native-home-pilot.mjs'
       - 'apps/web/tests/native-home-pilot*'
       - '.github/workflows/native-capacitor-home-pilot.yml'
@@ -26,6 +31,14 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image generation dependency
+        run: python -m pip install Pillow==12.0.0
+      - name: Install native plugin dependencies
+        working-directory: native-pilot
+        run: npm install --no-audit --no-fund
       - name: Export shared Next.js home as local assets
         run: |
           pnpm --filter @fysen/contracts build
@@ -39,8 +52,9 @@ jobs:
       - name: Generate isolated Android QA project
         working-directory: native-pilot
         run: |
-          npm install --no-audit --no-fund
           npm exec -- cap add android
+          node scripts/configure-permissions.mjs android
+          python scripts/brand-assets.py android
           npm exec -- cap sync android
           test -s android/app/src/main/assets/public/index.html
           cmp www/index.html android/app/src/main/assets/public/index.html
@@ -56,5 +70,47 @@ jobs:
           path: |
             native-pilot/android/app/build/outputs/apk/debug/app-debug.apk
             ${{ runner.temp }}/capacitor-home/*.png
+          if-no-files-found: error
+          retention-days: 7
+
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image generation dependency
+        run: python -m pip install Pillow==12.0.0
+      - name: Install native plugin dependencies
+        working-directory: native-pilot
+        run: npm install --no-audit --no-fund
+      - name: Build identical local Next.js assets
+        run: |
+          pnpm --filter @fysen/contracts build
+          pnpm --filter @fysen/web exec node scripts/build-native-home-pilot.mjs
+      - name: Generate iOS QA project with location explanation
+        working-directory: native-pilot
+        run: |
+          xcodebuild -version
+          npm exec -- cap add ios
+          node scripts/configure-permissions.mjs ios
+          python scripts/brand-assets.py ios
+          npm exec -- cap sync ios
+          cmp www/index.html ios/App/App/public/index.html
+      - name: Build unsigned iOS simulator app
+        working-directory: native-pilot/ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/fysen-capacitor-ios" CODE_SIGNING_ALLOWED=NO build
+          test -d "$RUNNER_TEMP/fysen-capacitor-ios/Build/Products/Debug-iphonesimulator/App.app"
+      - name: Retain simulator build
+        run: |
+          ditto -c -k --keepParent "$RUNNER_TEMP/fysen-capacitor-ios/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/fysen-capacitor-ios.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fysen-capacitor-ios-simulator
+          path: ${{ runner.temp }}/fysen-capacitor-ios.zip
           if-no-files-found: error
           retention-days: 7
