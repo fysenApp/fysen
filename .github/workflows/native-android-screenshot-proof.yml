@@ -46,6 +46,7 @@ jobs:
           tools="$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -1)"
           "$tools/apksigner" verify android-release/Fysen-Android-test.apk
           "$tools/aapt" dump badging android-release/Fysen-Android-test.apk | grep -F "package: name='no.fysen.app'"
+          echo 'e972ccdca1e4debaa56a2387bcbfebcad410034c9bb7c22e615550d2c38764ce  android-release/Fysen-Android-test.apk' | sha256sum -c -
           cp android-release/qa-build-info.txt android-screens/
           sha256sum android-release/Fysen-Android-test.apk > android-screens/apk-sha256.txt
       - name: Enable KVM on standard Linux runner
@@ -57,9 +58,11 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
-          target: google_apis
+          target: default
           arch: x86_64
           profile: pixel_7
+          cores: 4
+          ram-size: 4096M
           disable-animations: true
           script: bash scripts/native-android-screenshots.sh
       - name: Upload screenshots and diagnostics
