@@ -132,6 +132,11 @@ export function NativeHomePilot() {
         {status === "error" ? <button type="button" onClick={retry}>Prøv igjen</button> : null}
         {notice ? <span> · Denne funksjonen er ikke tilgjengelig i appen ennå.</span> : null}
       </aside>
+      <details className="nativeQaStatus"><summary>Personvern og lokale data</summary>
+        <p>By og søkeord sendes til Fysens tjeneste for å finne menyer. Min mat lagres på enheten. Sikkerhetskopier kan inneholde personlige notater.</p>
+        <p>Posisjon er valgfri. Kartbakgrunn hentes fra en ekstern karttjeneste. Du kan endre posisjonstillatelsen og slette lokale appdata i Android-innstillingene. Ta vare på sikkerhetskopien før sletting.</p>
+        {process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL ? <a href={process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL}>Personvernerklæring</a> : <p>Fullstendig personvernerklæring er ikke publiseringsgodkjent for denne kandidaten.</p>}
+      </details>
       {minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} />}
       <NativeBottomNav active={minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={city}/>
     </div>

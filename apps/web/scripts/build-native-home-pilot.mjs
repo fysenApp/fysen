@@ -9,6 +9,14 @@ import process from "node:process";
 const web = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const root = path.resolve(web, "../..");
 const output = path.join(root, "native-pilot", "www");
+const approval = JSON.parse(await readFile(path.join(root,"native-pilot/store/approval.json"),"utf8"));
+let privacyUrl = "";
+if (approval.status === "approved") {
+  const url = new URL(approval.privacyPolicyUrl);
+  assert.equal(url.protocol,"https:");
+  assert.ok(!url.username && !url.password && !url.hash);
+  privacyUrl = url.href;
+}
 const stage = await mkdtemp(path.join(root, ".fysen-native-home-"));
 try {
   for (const dir of ["components", "content", "lib", "styles", "public"]) {
@@ -39,7 +47,7 @@ try {
   await writeFile(path.join(stage, "next.config.mjs"),
     'export default { output: "export", trailingSlash: true, images: { unoptimized: true }, reactStrictMode: true };\n');
   const result = spawnSync(process.execPath, [path.join(web, "node_modules/next/dist/bin/next"), "build", "--webpack"], {
-    cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_FYSEN_BASE_PATH: "", NEXT_PUBLIC_FYSEN_API_BASE_URL: "", NEXT_PUBLIC_FYSEN_ENABLE_AHA_MIN_MAT: "false", NEXT_PUBLIC_DISABLE_FUNNEL_TRACKING: "1", NEXT_PUBLIC_FYSEN_NATIVE_PILOT: "1", NEXT_PUBLIC_FYSEN_NATIVE_STORE_BUILD: process.env.FYSEN_NATIVE_STORE_BUILD === "1" ? "1" : "0", NEXT_TELEMETRY_DISABLED: "1" },
+    cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_FYSEN_BASE_PATH: "", NEXT_PUBLIC_FYSEN_API_BASE_URL: "", NEXT_PUBLIC_FYSEN_ENABLE_AHA_MIN_MAT: "false", NEXT_PUBLIC_DISABLE_FUNNEL_TRACKING: "1", NEXT_PUBLIC_FYSEN_NATIVE_PILOT: "1", NEXT_PUBLIC_FYSEN_PRIVACY_URL: privacyUrl, NEXT_PUBLIC_FYSEN_NATIVE_STORE_BUILD: process.env.FYSEN_NATIVE_STORE_BUILD === "1" ? "1" : "0", NEXT_TELEMETRY_DISABLED: "1" },
   });
   if (result.status !== 0) throw new Error("Local Next.js export failed");
   const out = path.join(stage, "out");

@@ -43,6 +43,10 @@ try {
     });
     await page.goto(base);
     await page.getByRole("heading", { name:"Hva har du lyst på?" }).waitFor();
+    await page.getByText("Personvern og lokale data",{exact:true}).click();
+    await page.getByText("By og søkeord sendes til Fysens tjeneste",{exact:false}).waitFor();
+    await page.getByText("Posisjon er valgfri.",{exact:false}).waitFor();
+    await page.getByText("Personvern og lokale data",{exact:true}).click();
     await page.getByText("Menydata er utilgjengelige.", { exact:false }).waitFor();
     offline = false;
     await page.getByRole("button", { name:"Prøv igjen", exact:true }).click();
@@ -101,8 +105,11 @@ try {
     await page.locator('input[name="query"]').fill("sushi");
     await page.getByRole("button",{name:"Lagre favoritt"}).click();
     await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
+    const marker="FYSEN_LOCAL_ONLY_QA_7FD3E1";
+    let markerLeaks=0;
+    page.on("request",request=>{if(request.url().includes(marker)||(request.postData()??"").includes(marker))markerLeaks++;});
     await page.locator('input[name="dish"]').fill("Ramen");
-    await page.locator('input[name="restaurant"]').fill("QA");
+    await page.locator('input[name="restaurant"]').fill(marker);
     await page.locator('input[name="date"]').fill("2020-01-01");
     await page.getByRole("button",{name:"Lagre måltid"}).click();
     await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
@@ -132,6 +139,7 @@ try {
     await page.getByRole("heading",{name:"Favoritter (2)"}).waitFor();
     await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
     if(process.env.FYSEN_QA_OUTPUT_DIR) await page.screenshot({path:path.join(process.env.FYSEN_QA_OUTPUT_DIR,"min-mat-"+viewport.width+".png")});
+    assert.equal(markerLeaks,0,"Synthetic local meal marker must not appear in observed browser requests");
     await page.close();
   }
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }

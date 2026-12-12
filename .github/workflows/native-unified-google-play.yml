@@ -120,6 +120,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Require explicit release approval before accessing signing secrets
+        run: node native-pilot/store/check-approval.mjs
       - run: node scripts/native-unified-release-proof.mjs --public
       - name: Sign using the approved existing upload key
         env:
