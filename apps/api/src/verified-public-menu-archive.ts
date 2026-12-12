@@ -378,3 +378,40 @@ export function archivedPublicBrowse(archive: VerifiedPublicArchive, city: strin
     ...(offset === undefined ? {} : { nextOffset: offset + page.length < dishes.length ? offset + page.length : null }),
   };
 }
+
+/** Registered menu rows for exactly one verified restaurant identity.
+ * This is not a live menu, nor a guarantee of complete restaurant coverage.
+ * Keep source and observed date per row and do not synthesize menu sections.
+ */
+export function archivedRestaurantMenu(
+  archive: VerifiedPublicArchive, city: string, slug: string, offset = 0,
+) {
+  const selected = selectedItems(archive, city).filter(({ restaurant }) => restaurant[1] === slug);
+  const first = selected[0]?.restaurant;
+  if (!first || selected.some(({ restaurant }) =>
+    restaurant[0] !== first[0] || restaurant[2] !== first[2] || restaurant[3] !== first[3])) return null;
+  const restaurant = { name: first[0], slug: first[1], address: first[2], city: first[3] };
+  const items: ArchivedPublicDish[] = [];
+  for (const { row, source } of selected) {
+    const currency = itemCurrency(archive.version ?? 1, first[3], row);
+    if (!currency) continue;
+    items.push({
+      name: row[1], normalizedName: row[2], priceMinor: row[3], priceKind: row[4],
+      priceMaxMinor: row[5], currency,
+      ...(archive.version === 2 && currency !== "NOK" && row[6] ? { priceNote: row[6] } : {}),
+      restaurant, menu: { sourceUrl: source[1], observedAt: source[2] },
+    });
+  }
+  // Keep all registered rows, including distinct menu observations and price variants.
+  // Original archive ordering breaks ties deterministically within the same snapshot.
+  items.sort((a,b) => b.menu.observedAt.localeCompare(a.menu.observedAt) ||
+    a.menu.sourceUrl.localeCompare(b.menu.sourceUrl) || a.name.localeCompare(b.name,"nb"));
+  const page = items.slice(offset, offset + 50);
+  return {
+    source: "verified-menu-archive" as const, realtime: false as const,
+    archiveDate: archive.archiveDate, lastRefreshAt: archive.lastRefreshAt,
+    snapshotId: createHash("sha256").update(JSON.stringify({ restaurant, items })).digest("hex"),
+    restaurant, count: items.length, items: page,
+    nextOffset: offset + page.length < items.length ? offset + page.length : null,
+  };
+}
