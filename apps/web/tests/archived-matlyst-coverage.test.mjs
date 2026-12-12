@@ -139,3 +139,11 @@ test("all restaurants remain visible regardless of the menu observation date", (
   assert.equal(result.restaurantExamples.length, 3);
   assert.equal(result.restaurantExamples.find((item) => item.id === "third-ramen-oslo").observedAt, "2020-01-01T01:00:00Z");
 });
+
+test("Nordic Matlyst only uses the selected verified city, never Oslo as a substitute",()=>{
+  const data={...fixture,version:2,restaurants:[...fixture.restaurants,["Danish Ramen","danish","Gate 6","København",""]],sources:[...fixture.sources,[5,"https://example.org/danish","2026-11-02T00:00:00Z"]],items:[...fixture.items,[5,"Ramen","ramen",10000,"exact",null,"","","DKK"]]};
+  const result=summarizeArchivedMatlyst(data,descriptors,"København");
+  assert.deepEqual(result.byDish.ramen.restaurantExamples.map(r=>r.id),["danish"]);
+  assert.equal(summarizeArchivedMatlyst(data,descriptors,"Helsinki").byDish.ramen.restaurantCount,0);
+  assert.equal(summarizeArchivedMatlyst({...data,version:1},descriptors,"København").byDish.ramen.restaurantCount,0);
+});

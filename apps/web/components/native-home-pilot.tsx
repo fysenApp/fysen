@@ -47,7 +47,7 @@ export function NativeHomePilot() {
     const target=backTarget(window.history.state,Boolean(dialog||disclosure),window.location.pathname==="/"&&!new URLSearchParams(window.location.search).has("screen")&&!window.location.hash);
     if(target==="overlay"){if(dialog){const allowed=dialog.dispatchEvent(new Event("cancel",{cancelable:true}));if(allowed&&dialog.open)dialog.close();}else if(disclosure)disclosure.open=false;return;}
     if(target==="history"){window.history.back();return;}
-    if(target==="home"){window.history.replaceState({fysenPilotDepth:0},"",homeCityHref(restoreCity(new URLSearchParams(window.location.search),window.localStorage.getItem(nativeCityKey))));window.dispatchEvent(new PopStateEvent("popstate"));window.scrollTo(0,0);}
+    if(target==="home"){window.history.replaceState({fysenPilotDepth:0},"",homeCityHref(restoreCity(new URLSearchParams(window.location.search),null)));window.dispatchEvent(new PopStateEvent("popstate"));window.scrollTo(0,0);}
   }),[]);
   useEffect(()=>{
     if(search||mapRoute||minMat||homeSection==="search")return;
@@ -62,7 +62,7 @@ export function NativeHomePilot() {
     setSearch(query);setMapRoute(null);setMinMat(false);setHomeSection(homeTab(hash));setNotice(false);window.scrollTo(0,0);
   }
   function navigateMap(route:NativeMapRoute){
-    window.history.pushState(nextPilotState(window.history.state),"","/?"+nativeMapParams(route).toString());
+    window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({...Object.fromEntries(nativeMapParams(route)),city}).toString());
     setMapRoute(route);setSearch(null);setMinMat(false);setNotice(false);window.scrollTo(0,0);
   }
   useEffect(() => {
@@ -88,7 +88,7 @@ export function NativeHomePilot() {
     if (!(anchor instanceof HTMLAnchorElement)) return;
     const url = new URL(anchor.href, window.location.href);
     if(url.origin===window.location.origin&&url.pathname==="/min-mat"){
-      event.preventDefault();window.history.pushState(nextPilotState(window.history.state),"","/?screen=min-mat");setMinMat(true);setMapRoute(null);setSearch(null);setNotice(false);window.scrollTo(0,0);return;
+      event.preventDefault();window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({screen:"min-mat",city}).toString());setMinMat(true);setMapRoute(null);setSearch(null);setNotice(false);window.scrollTo(0,0);return;
     }
     if(url.origin===window.location.origin&&(url.pathname==="/kart"||url.pathname==="/restauranter")){
       event.preventDefault();const params=new URLSearchParams(url.searchParams);params.set("screen",url.pathname==="/kart"?"map":"restaurants");
@@ -100,7 +100,7 @@ export function NativeHomePilot() {
       navigate(query);return;
     }
     if(url.origin===window.location.origin&&url.pathname==="/"&&(!url.search||canonicalCity(url.searchParams.get("city"))!==null)){
-      if(!search&&!mapRoute&&!minMat&&url.hash.startsWith("#learn-"))return;
+      if(!search&&!mapRoute&&!minMat&&url.hash.startsWith("#learn-")){event.preventDefault();window.location.hash=url.hash;return;}
       event.preventDefault();navigate(null,url.hash);return;
     }
     event.preventDefault();
