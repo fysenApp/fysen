@@ -4,7 +4,7 @@ import { createDatabasePool } from "./client.js";
 import { runMigrations } from "./migrate.js";
 import { MenuIndexRepository } from "./repository.js";
 import { upsertRestaurantAction } from "./restaurant-actions.js";
-import { searchDishes, type DishSearchDatabaseInput } from "./search.js";
+import { searchDishes, listLatestMenuVersions, type DishSearchDatabaseInput } from "./search.js";
 
 const databaseUrl = process.env.DATABASE_URL;
 const integrationDescribe = databaseUrl ? describe : describe.skip;
@@ -146,6 +146,14 @@ integrationDescribe("dish search integration", () => {
 
   afterAll(async () => {
     await pool.end();
+  });
+
+  it("rejects a foreign-currency Oslo menu without letting it supersede archive evidence", async () => {
+    await pool.query("UPDATE fysen.menu_items SET currency = 'DKK' WHERE normalized_name = 'biff tartar'");
+    try {
+      expect(await searchDishes(pool, searchInput("biff tartar"))).toHaveLength(0);
+      expect((await listLatestMenuVersions(pool,"Oslo")).some(row=>row.restaurantSlug==="search-bistro-oslo")).toBe(false);
+    } finally { await pool.query("UPDATE fysen.menu_items SET currency = 'NOK' WHERE normalized_name = 'biff tartar'"); }
   });
 
   it("returns exact and partial matches from only the latest fresh snapshot", async () => {

@@ -1,3 +1,4 @@
+import { expectedCityCurrency } from "./city-currency.js";
 import type { Pool, QueryResultRow } from "pg";
 import { publicIdentityQuarantineSlugs } from "./identity-quarantines.js";
 import {
@@ -173,6 +174,7 @@ export async function browseDishes(
           LIMIT 1
         ) AS preferred_query ON concept.id IS NOT NULL
         WHERE lower(restaurant.city) = lower($1)
+          AND ($3::text IS NULL OR item.currency = $3)
       )
       SELECT restaurant_id, restaurant_name, restaurant_address,
         json_agg(json_build_array(
@@ -183,7 +185,7 @@ export async function browseDishes(
       FROM browse_rows
       GROUP BY restaurant_id, restaurant_name, restaurant_address
     `,
-    [input.city, [...publicIdentityQuarantineSlugs]],
+    [input.city, [...publicIdentityQuarantineSlugs], expectedCityCurrency(input.city)],
   );
 
   // Send restaurant metadata once instead of repeating it for every menu item.
@@ -253,10 +255,11 @@ export async function browseDishes(
       LEFT JOIN fysen.dish_concepts AS concept
         ON concept.id = menu_alias.dish_concept_id AND concept.active = true
       WHERE candidates.restaurant_rank <= 5
+        AND ($3::text IS NULL OR item.currency = $3)
       ORDER BY candidates.detected_at DESC, restaurant.name, item.original_name
       LIMIT 300
     `,
-    [input.city, [...publicIdentityQuarantineSlugs]],
+    [input.city, [...publicIdentityQuarantineSlugs], expectedCityCurrency(input.city)],
   );
 
   const exclusions = Object.fromEntries(discoveryExclusionCategories.map((category) => [category, 0])) as Record<DiscoveryExclusionCategory, number>;
