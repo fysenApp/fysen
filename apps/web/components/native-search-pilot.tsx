@@ -32,7 +32,7 @@ export function NativeSearchPilot({ query }: { readonly query:NativeSearchQuery 
   },[query,attempt]);
   const primary=data?.searchData?.results.filter(result=>result.match.type!=="fuzzy")??[];
   const near=data?.searchData?.results.filter(result=>result.match.type==="fuzzy")??[];
-  const [showMap,setShowMap]=useState(false);
+  const [showMap,setShowMap]=useState(query.view==="map");
   const evidence:MapEvidenceBySlug=Object.create(null);
   for(const result of primary){if(safeMapMenuUrl(result.menu.sourceUrl))(evidence[result.restaurant.slug]??=[]).push({name:result.dish.name,sourceUrl:result.menu.sourceUrl,date:result.menu.lastCheckedAt,origin:"live",price:formatDishPrice(result.dish)});}
   for(const result of data?.archiveMatches??[]){if(safeMapMenuUrl(result.sourceUrl))(evidence[result.restaurantSlug]??=[]).push({name:result.name,sourceUrl:result.sourceUrl,date:result.observedAt,origin:"archive",price:archivedMenuPriceLabel(result.priceMinor,result.priceMaxMinor,result.priceKind,result.currency)});}

@@ -64,7 +64,19 @@ try {
     await page.locator("details.cuisineBrowseDisclosure summary").click();
     assert.equal(await page.locator(".cuisineBrowseChoice").count(),12);
     if(process.env.FYSEN_QA_OUTPUT_DIR) await page.screenshot({path:path.join(process.env.FYSEN_QA_OUTPUT_DIR,"home-"+viewport.width+".png")});
+    await page.route("https://fysen.vercel.app/api/native/restaurant-menu?**",route=>{
+      const slug=new URL(route.request().url()).searchParams.get("restaurant");
+      return route.fulfill({json:{restaurant:slug,realtime:false,tastingMenus:[],items:[{name:"QA menyrett",price:"129 kr",date:"2026-12-01",sourceUrl:"https://example.com/menu"}]},headers:{"Access-Control-Allow-Origin":"*"}});
+    });
+    await page.goto(base+"/?screen=restaurants&restaurant=lorry-restaurant-oslo");
+    await page.locator("#restaurant-page-title").waitFor();
+    await page.getByText("QA menyrett",{exact:true}).waitFor();
+    assert.match(await page.locator("#restaurant-page-title").innerText(),/Lorry/i);
+    await page.getByRole("button",{name:"Til alle restauranter"}).click();
+    assert.equal(new URL(page.url()).searchParams.get("screen"),"restaurants");
+    assert.equal(new URL(page.url()).searchParams.get("restaurant"),null);
+    await page.getByRole("heading",{name:"Restauranter i Oslo"}).waitFor();
     await page.close();
   }
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
-console.log("PASS: local home, error/retry, five-city selection, archive search, back, 12 cuisines on phone and tablet; fixture evidence only.");
+console.log("PASS: local home, error/retry, five-city selection, archive search, back, 12 cuisines and restaurant menu on phone and tablet; fixture evidence only.");
