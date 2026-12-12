@@ -1,3 +1,4 @@
+/* global self, caches, Request, URL, fetch, Response */
 /* Fysen's installable web app uses the live Next.js application.
  * Cache only the neutral offline document. Never cache menus, results, prices,
  * authenticated pages, API data, requests, or Next.js flight responses here.
