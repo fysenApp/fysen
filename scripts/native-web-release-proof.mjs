@@ -80,6 +80,17 @@ if(!publicReadOnly){
   await request("/api/native/search?city=Bergen&q=ramen",400);
   await request("/api/native/search?city=Oslo&q=x",400);
 }
+if(!publicReadOnly){
+  const menu=await fetch(base+"/api/native/restaurant-menu?restaurant=lorry-restaurant-oslo",{signal:AbortSignal.timeout(60000),headers:{Origin:"https://localhost"}});
+  assert.equal(menu.headers.get("access-control-allow-origin"),"https://localhost");
+  assert.match(menu.headers.get("cache-control")??"",/no-store/u);
+  // Archive availability is independent of this candidate; a failure must be explicit.
+  assert.ok([200,502].includes(menu.status));
+  const payload=await menu.json();
+  if(menu.ok){assert.equal(payload.restaurant,"lorry-restaurant-oslo");assert.equal(payload.realtime,false);assert.ok(Array.isArray(payload.items));}
+  else assert.equal(typeof payload.error,"string");
+  await request("/api/native/restaurant-menu?restaurant=unknown-proof-restaurant",404);
+}
 const state=await request("/api/native/min-mat-status");
 assert.deepEqual(state,{pilotEnabled:false,mode:"browser-only"});
 console.log(JSON.stringify({articles:index.articles.length,cuisines:index.cuisines.length,restaurants:map.restaurants.length,checkedAssets:assets.size,privatePilot:"paused",result:"PASS"}));

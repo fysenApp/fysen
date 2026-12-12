@@ -5,6 +5,8 @@ import type { HomeData } from "../lib/home-data";
 import { fetchNativeHomeData } from "../lib/native-home-client";
 import { HomeSurface } from "./home-surface";
 import { NativeSearchPilot } from "./native-search-pilot";
+import { NativeMapPilot } from "./native-map-pilot";
+import { parseNativeMapRoute,nativeMapParams,type NativeMapRoute } from "../lib/native-map-navigation";
 import { parseNativeSearchQuery, nativeSearchParams, type NativeSearchQuery } from "../lib/native-search-client";
 
 const empty: HomeData = { browseData: null, archiveCoverage: null };
@@ -15,10 +17,12 @@ export function NativeHomePilot() {
   const [attempt, setAttempt] = useState(0);
   const [notice, setNotice] = useState(false);
   const [search,setSearch]=useState<NativeSearchQuery|null>(null);
+  const [mapRoute,setMapRoute]=useState<NativeMapRoute|null>(null);
   useEffect(()=>{
     function restore(){
       const params=new URLSearchParams(window.location.search);
       setSearch(params.get("screen")==="search"?parseNativeSearchQuery(params):null);
+      setMapRoute(parseNativeMapRoute(params));
       setNotice(false);
     }
     restore();window.addEventListener("popstate",restore);
@@ -28,7 +32,11 @@ export function NativeHomePilot() {
     const params=query?nativeSearchParams(query):null;
     if(params)params.set("screen","search");
     window.history.pushState(null,"",params?"?"+params.toString():"/"+hash);
-    setSearch(query);setNotice(false);window.scrollTo(0,0);
+    setSearch(query);setMapRoute(null);setNotice(false);window.scrollTo(0,0);
+  }
+  function navigateMap(route:NativeMapRoute){
+    window.history.pushState(null,"","/?"+nativeMapParams(route).toString());
+    setMapRoute(route);setSearch(null);setNotice(false);window.scrollTo(0,0);
   }
   useEffect(() => {
     const controller = new AbortController();
@@ -51,11 +59,15 @@ export function NativeHomePilot() {
     const anchor = target.closest("a[href]");
     if (!(anchor instanceof HTMLAnchorElement)) return;
     const url = new URL(anchor.href, window.location.href);
-    if(url.origin===window.location.origin&&url.pathname==="/search"&&url.searchParams.get("view")!=="map"&&url.searchParams.get("mode")!=="map"){
+    if(url.origin===window.location.origin&&(url.pathname==="/kart"||url.pathname==="/restauranter")){
+      event.preventDefault();const params=new URLSearchParams(url.searchParams);params.set("screen",url.pathname==="/kart"?"map":"restaurants");
+      const route=parseNativeMapRoute(params);if(route)navigateMap(route);return;
+    }
+    if(url.origin===window.location.origin&&url.pathname==="/search"){
       event.preventDefault();navigate(parseNativeSearchQuery(url.searchParams));return;
     }
     if(url.origin===window.location.origin&&url.pathname==="/"&&!url.search){
-      if(!search)return;
+      if(!search&&!mapRoute)return;
       event.preventDefault();navigate(null,url.hash);return;
     }
     event.preventDefault();setNotice(true);
@@ -76,11 +88,11 @@ export function NativeHomePilot() {
   return (
     <div onClickCapture={onClick} onSubmitCapture={onSubmit}>
       <aside role="status" style={{ padding: "8px 16px", background: "#18241a", color: "#faf5d2" }}>
-        Fysen QA · lokal forside og søk. {status === "loading" ? "Henter data …" : status === "error" ? "Menydata er utilgjengelige." : "Datagrunnlag mottatt."}
+        Fysen QA · lokal forside, søk og restaurantkart. {status === "loading" ? "Henter data …" : status === "error" ? "Menydata er utilgjengelige." : "Datagrunnlag mottatt."}
         {status === "error" ? <button type="button" onClick={retry}>Prøv igjen</button> : null}
         {notice ? <span> · Denne navigasjonen er ikke flyttet til pilotappen ennå.</span> : null}
       </aside>
-      {search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface {...data} allowPreviewFetch={false} />}
+      {mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface {...data} allowPreviewFetch={false} />}
     </div>
   );
 }

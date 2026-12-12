@@ -39,8 +39,9 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
         .catch(() => { if (!controller.signal.aborted) setFailed(true); });
       return () => controller.abort();
     }
-    fetch(withPublicBasePath("/api/restaurants/menu") + "?" + new URLSearchParams({ restaurant: slug }), {
-      signal: controller.signal, headers: { accept: "application/json" },
+    const menuEndpoint = process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? "https://fysen.vercel.app/api/native/restaurant-menu" : withPublicBasePath("/api/restaurants/menu");
+    fetch(menuEndpoint + "?" + new URLSearchParams({ restaurant: slug }), {
+      signal: controller.signal, ...(process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? { credentials: "omit" as const, cache: "no-store" as const, redirect: "error" as const } : {}), headers: { accept: "application/json" },
     }).then(async response => {
       if (!response.ok) throw new Error("Menu unavailable");
       const payload: unknown = await response.json();
