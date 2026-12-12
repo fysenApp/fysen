@@ -1,0 +1,158 @@
+name: Fysen unified Google Play release candidate
+on:
+  pull_request:
+    paths:
+      - 'native-pilot/**'
+      - 'apps/web/**'
+      - 'packages/contracts/**'
+      - '.github/workflows/native-unified-google-play.yml'
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'Version code greater than every existing Play release'
+        required: true
+        type: string
+      version_name:
+        description: 'Public version name'
+        required: true
+        default: '1.0.0'
+        type: string
+      approved_sha:
+        description: 'Exact main commit approved for signing'
+        required: true
+        type: string
+      sign:
+        description: 'Sign with existing Play upload key (after migration acceptance)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: fysen-unified-play-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FYSEN_VERSION_CODE: ${{ inputs.version_code || '1' }}
+      FYSEN_VERSION_NAME: ${{ inputs.version_name || '1.0.0' }}
+      FYSEN_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      FYSEN_NATIVE_STORE_BUILD: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require exact approved main on manual build
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
+      - uses: ./.github/actions/setup-node-pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.0.0
+      - name: Install pinned native dependencies
+        working-directory: native-pilot
+        run: npm install --no-audit --no-fund
+      - name: Export local store UI and verify browser behavior
+        run: |
+          pnpm --filter @fysen/contracts build
+          pnpm --filter @fysen/web exec node scripts/build-native-home-pilot.mjs
+          pnpm --filter @fysen/web exec node tests/native-home-pilot-browser.mjs
+      - name: Configure real Android package (never overwrite a QA install)
+        working-directory: native-pilot
+        run: |
+          node scripts/configure-play-release.mjs config
+          npm exec -- cap add android
+          node scripts/configure-permissions.mjs android
+          node scripts/configure-play-release.mjs gradle
+          python scripts/brand-assets.py android
+          npm exec -- cap sync android
+          cmp www/index.html android/app/src/main/assets/public/index.html
+      - name: Build unsigned release bundle
+        working-directory: native-pilot/android
+        run: |
+          ./gradlew bundleRelease --no-daemon
+          test -s app/build/outputs/bundle/release/app-release.aab
+      - name: Verify release identity, target API, permissions and package
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest="$(find native-pilot/android/app/build/intermediates/merged_manifests/release -name AndroidManifest.xml -type f | head -n 1)"
+          test -n "$manifest"
+          mkdir -p "$RUNNER_TEMP/play-candidate"
+          cp native-pilot/android/app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/play-candidate/Fysen-unsigned.aab"
+          python native-pilot/scripts/verify-play-bundle.py "$RUNNER_TEMP/play-candidate/Fysen-unsigned.aab" "$manifest" "$RUNNER_TEMP/play-candidate/release-proof.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fysen-play-unsigned-candidate
+          path: ${{ runner.temp }}/play-candidate/
+          if-no-files-found: error
+          retention-days: 14
+  sign:
+    needs: candidate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.sign
+    runs-on: ubuntu-latest
+    environment: google-play
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: fysen-play-unsigned-candidate
+          path: candidate
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Require current production endpoint proof
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node scripts/native-unified-release-proof.mjs --public
+      - name: Sign using the approved existing upload key
+        env:
+          KEYSTORE_B64: ${{ secrets.FYSEN_PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.FYSEN_PLAY_UPLOAD_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.FYSEN_PLAY_UPLOAD_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.FYSEN_PLAY_UPLOAD_KEY_ALIAS }}
+          EXPECTED_CERT: ${{ vars.FYSEN_PLAY_UPLOAD_CERT_SHA256 }}
+          APPROVED_SHA: ${{ inputs.approved_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$KEYSTORE_B64" && test -n "$STORE_PASSWORD" && test -n "$KEY_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$EXPECTED_CERT"
+          test "$APPROVED_SHA" = "$GITHUB_SHA"
+          python -c 'import hashlib,json,os,pathlib; p=json.load(open("candidate/release-proof.json")); assert p["sourceCommit"]==os.environ["APPROVED_SHA"]; assert hashlib.file_digest(open("candidate/Fysen-unsigned.aab","rb"),"sha256").hexdigest()==p["sha256"]'
+          umask 077
+          key="$RUNNER_TEMP/fysen-upload.keystore"
+          trap 'rm -f "$key"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$key"
+          expected="$(printf '%s' "$EXPECTED_CERT" | tr -d ':[:space:]' | tr '[:lower:]' '[:upper:]')"
+          [[ "$expected" =~ ^[0-9A-F]{64}$ ]]
+          actual="$(keytool -exportcert -keystore "$key" -storepass:env STORE_PASSWORD -alias "$KEY_ALIAS" | sha256sum | cut -d' ' -f1 | tr '[:lower:]' '[:upper:]')"
+          test "$expected" = "$actual"
+          mkdir -p signed
+          jarsigner -keystore "$key" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD -signedjar signed/Fysen.aab candidate/Fysen-unsigned.aab "$KEY_ALIAS"
+          jarsigner -verify signed/Fysen.aab
+          keytool -printcert -jarfile signed/Fysen.aab > "$RUNNER_TEMP/fysen-cert.txt"
+          grep -F 'SHA256:' "$RUNNER_TEMP/fysen-cert.txt" | head -n1 | cut -d: -f2- | tr -d ':[:space:]' | grep -Fx "$expected"
+          cp candidate/release-proof.json signed/unsigned-release-proof.json
+          (cd signed && sha256sum Fysen.aab > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fysen-play-signed-aab
+          path: signed/
+          if-no-files-found: error
+          retention-days: 14

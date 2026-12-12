@@ -1,4 +1,5 @@
 import console from "node:console";
+import { Buffer } from "node:buffer";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { createServer } from "node:http";
@@ -115,6 +116,22 @@ try {
     await page.getByRole("button",{name:"Importer og slå sammen"}).click();
     await page.getByText("Sikkerhetskopien er importert.",{exact:true}).waitFor();
     await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
+    const incoming={...backup,favorites:[...backup.favorites,{name:"Taco",query:"taco"}]};
+    const file={name:"fysen-test.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(incoming))};
+    await page.getByLabel("Velg sikkerhetskopifil").setInputFiles(file);
+    await page.getByText("Forhåndsvisning: 2 favoritter og 1 måltider. Nye: 1 favoritter og 0 måltider.",{exact:true}).waitFor();
+    page.once("dialog",dialog=>dialog.dismiss());
+    await page.getByRole("button",{name:"Importer og slå sammen"}).click();
+    await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
+    page.once("dialog",dialog=>dialog.accept());
+    await page.getByRole("button",{name:"Importer og slå sammen"}).click();
+    await page.getByRole("heading",{name:"Favoritter (2)"}).waitFor();
+    await page.getByLabel("Velg sikkerhetskopifil").setInputFiles({name:"bad.json",mimeType:"application/json",buffer:Buffer.from("{}")});
+    await page.getByText("Filen kunne ikke importeres. Samlingen og tidligere tekst er beholdt.",{exact:true}).waitFor();
+    await page.reload();
+    await page.getByRole("heading",{name:"Favoritter (2)"}).waitFor();
+    await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
+    if(process.env.FYSEN_QA_OUTPUT_DIR) await page.screenshot({path:path.join(process.env.FYSEN_QA_OUTPUT_DIR,"min-mat-"+viewport.width+".png")});
     await page.close();
   }
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
