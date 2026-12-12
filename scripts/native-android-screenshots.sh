@@ -2,7 +2,7 @@
 set -euo pipefail
 out="$PWD/android-screens"
 mkdir -p "$out"
-trap 'adb exec-out screencap -p > "$out/last-screen.png" || true; adb logcat -d -t 1000 > "$out/logcat.txt" || true' EXIT
+trap 'adb exec-out screencap -p > "$out/last-screen.png" || true; adb logcat -d -t 4000 > "$out/logcat.txt" || true' EXIT
 apk="$PWD/android-release/Fysen-Android-test.apk"
 # Smaller portrait display reduces emulator GPU load. Start the installed activity
 # directly, rather than relying on Pixel Launcher or monkey.
@@ -30,7 +30,25 @@ capture(){
       break
     fi
     if [ -f "$out/$file.xml" ] && grep -Eq "(Pixel Launcher|Launcher3|Quickstep).*isn.t responding" "$out/$file.xml"; then
-      adb shell input keyevent 4
+      # Back does not dismiss this non-cancelable Android system dialog.
+      # Only close the unrelated launcher, identified by its actual UI text.
+      # Read the Close app button's bounds rather than guessing coordinates.
+      xy="$(python3 - "$out/$file.xml" <<'PY'
+import sys
+import re
+import xml.etree.ElementTree as ET
+nodes = list(ET.parse(sys.argv[1]).iter("node"))
+if not any(n.get("package") == "android" and n.get("text") in ("Quickstep isn't responding", "Pixel Launcher isn't responding", "Launcher3 isn't responding") for n in nodes):
+    sys.exit(1)
+button = next(n for n in nodes if n.get("package") == "android" and n.get("resource-id") == "android:id/aerr_close")
+x1,y1,x2,y2 = map(int,re.findall(r"\d+",button.get("bounds","")))
+print((x1+x2)//2,(y1+y2)//2)
+PY
+)"
+      read -r x y <<< "$xy"
+      adb shell input tap "$x" "$y"
+      adb shell am force-stop com.android.launcher3 || true
+      sleep 2
       adb shell am start -W -n "$activity" || true
     fi
   done
