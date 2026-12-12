@@ -76,6 +76,26 @@ try {
     assert.equal(new URL(page.url()).searchParams.get("screen"),"restaurants");
     assert.equal(new URL(page.url()).searchParams.get("restaurant"),null);
     await page.getByRole("heading",{name:"Restauranter i Oslo"}).waitFor();
+    await page.goto(base+"/?screen=min-mat");
+    await page.getByRole("heading",{name:"Min mat",exact:true}).waitFor();
+    await page.locator('input[name="query"]').fill("sushi");
+    await page.getByRole("button",{name:"Lagre favoritt"}).click();
+    await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
+    await page.locator('input[name="dish"]').fill("Ramen");
+    await page.locator('input[name="restaurant"]').fill("QA");
+    await page.locator('input[name="date"]').fill("2020-01-01");
+    await page.getByRole("button",{name:"Lagre måltid"}).click();
+    await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
+    await page.reload();
+    await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
+    await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
+    await page.getByRole("button",{name:"Vis sikkerhetskopi"}).click();
+    const backup=JSON.parse(await page.locator("textarea").inputValue());
+    assert.equal(backup.meals[0].dish,"Ramen");
+    page.once("dialog",dialog=>dialog.accept());
+    await page.getByRole("button",{name:"Importer og slå sammen"}).click();
+    await page.getByText("Sikkerhetskopien er importert.",{exact:true}).waitFor();
+    await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
     await page.close();
   }
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
