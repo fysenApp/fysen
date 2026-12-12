@@ -1,7 +1,7 @@
 import { dishSearchResponseSchema, type DishSearchResponse } from "@fysen/contracts";
 import { dishBrowseResponseSchema, dishBrowseItemSchema, type DishBrowseResponse, type DishBrowseItem } from "@fysen/contracts/dish-browse";
 import type { ArchivedMenuMatch, ArchivedBrowseDish } from "./verified-menu-archive";
-import { nordicCities } from "./public-path";
+import { nordicCities } from "./public-path.ts";
 
 export interface NativeSearchQuery { city: string; q: string; cuisine: string; region: string; mat: string }
 export interface NativeSearchData {
