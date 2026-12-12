@@ -28,6 +28,7 @@ import { cleanDishName, formatPrice, safeHttpsUrl, validateSearchTerm } from "./
 import { favoriteKey, readFavorites, writeFavorites, type FavoriteDish } from "./src/favorites";
 import { createFavoritesController, type FavoritesSnapshot } from "./src/favorites-controller";
 import { colors } from "./src/theme";
+import { cuisineCover } from "./src/cuisine-cover";
 import { isWideLayout } from "./src/layout";
 import { shouldRefreshAfterResume } from "./src/freshness";
 import { parseFysenDeepLink } from "./src/deep-link";
@@ -739,7 +740,7 @@ function FoodArtwork({image,name,large=false}:{image:FoodImage|null;name:string;
   const [failed,setFailed]=useState<string|null>(null);
   if(!image||!uri||failed===uri)return null;
   return <View style={{marginBottom:12,gap:4}}>
-    <Image source={{uri}} resizeMode="contain" style={{width:"100%",height:large?300:160}} accessibilityLabel={image.kind+" av "+name+", ikke restaurantfoto"} onError={()=>setFailed(uri)}/>
+    <Image source={{uri}} resizeMode="contain" style={{width:"100%",height:large?320:220,borderRadius:12}} accessibilityLabel={image.kind+" av "+name+", ikke restaurantfoto"} onError={()=>setFailed(uri)}/>
     <Text style={styles.muted}>{image.kind} · Ikke restaurantfoto</Text>
     {image.credit?<Text style={styles.muted}>{image.credit}</Text>:null}
     {image.source?<Pill label="Bildekilde ↗" onPress={()=>void openExternal(image.source)}/>:null}
@@ -790,6 +791,23 @@ function FoodArticleScreen({id,onClose,onPick,onRelated,onFavorite,favoritesRead
     </ScrollView>
   </SafeAreaView>;
 }
+function CuisineTile({cuisine,selected,onPress}:{cuisine:FoodIndex["cuisines"][number];selected:boolean;onPress:()=>void}) {
+  const cover=cuisineCover(cuisine);
+  const uri=foodImageUrl(cover?.image?.largePath??cover?.image?.path);
+  const [failed,setFailed]=useState<string|null>(null);
+  return <View style={styles.cuisineTile}>
+    <Pressable accessibilityRole="button" accessibilityState={{selected}} accessibilityLabel={"Utforsk "+cuisine.name} onPress={onPress} style={[styles.cuisineTileButton,selected&&styles.cityOptionSelected]}>
+      {uri&&failed!==uri?<Image source={{uri}} resizeMode="cover" style={styles.cuisineTileImage} accessibilityLabel={(cover?.image?.kind??"Illustrasjon")+" av "+cover?.name} onError={()=>setFailed(uri)}/>:<View style={styles.cuisineTilePlaceholder}><Text style={styles.cuisineTileName}>{cuisine.name}</Text></View>}
+      <Text style={styles.cuisineTileName}>{selected?"✓ ":""}{cuisine.name}</Text>
+      {uri&&failed!==uri&&cover?<Text style={styles.muted}>{cover.name} · {cover.image?.kind}</Text>:null}
+    </Pressable>
+    {uri&&failed!==uri&&cover?.image?<View style={{paddingHorizontal:10,paddingBottom:8}}>
+      {cover.image.credit?<Text style={styles.muted}>{cover.image.credit}</Text>:null}
+      {cover.image.source?<Pill label="Bildekilde ↗" onPress={()=>void openExternal(cover.image?.source)}/>:null}
+      {cover.image.license?<Pill label="Bildelisens ↗" onPress={()=>void openExternal(cover.image?.license)}/>:null}
+    </View>:null}
+  </View>;
+}
 function FoodKnowledgeScreen({wide,mode,city,onPick,onFavorite,favoritesReady,favorites,onArchive}:{wide:boolean;mode:"lexicon"|"discovery";city:NordicCity;onPick:(q:string)=>void;onFavorite:(dish:FavoriteDish)=>void;favoritesReady:boolean;favorites:readonly FavoriteDish[];onArchive:()=>void}) {
   const [index,setIndex]=useState<FoodIndex|null>(null);
   const [error,setError]=useState(false);
@@ -820,12 +838,12 @@ function FoodKnowledgeScreen({wide,mode,city,onPick,onFavorite,favoritesReady,fa
     {!index&&!error?<ActivityIndicator color={colors.green}/>:null}
     {index&&mode==="lexicon"?<TextInput value={filter} onChangeText={v=>{setFilter(v);setLimit(24);}} style={[styles.searchInput,styles.searchBox]} placeholder="Søk i matleksikonet" placeholderTextColor={colors.soft} accessibilityLabel="Søk i matleksikonet"/>:null}
     {index&&mode==="discovery"?<>
-      <View style={styles.actions}>{index.cuisines.map(c=><Pill key={c.name} label={(c.name===cuisine?"✓ ":"")+c.name} onPress={()=>{setCuisine(c.name);setArea("");setLimit(24);}}/>)}</View>
+      {selectedCuisine?<Pill label="‹ Alle matkulturer" onPress={()=>{setCuisine("");setArea("");setLimit(24);}}/>:<View style={styles.cuisineGrid}>{index.cuisines.map(c=><CuisineTile key={c.name} cuisine={c} selected={false} onPress={()=>{setCuisine(c.name);setArea("");setLimit(24);}}/>)}</View>}
       {selectedCuisine?<Text style={styles.description}>{selectedCuisine.context}</Text>:null}
       {selectedCuisine?<View style={styles.actions}><Pill label={(axis==="region"?"✓ ":"")+"Land og regioner"} onPress={()=>{setAxis("region");setArea("");setLimit(24);}}/><Pill label={(axis==="type"?"✓ ":"")+"Mattyper"} onPress={()=>{setAxis("type");setArea("");setLimit(24);}}/></View>:null}
       <View style={styles.actions}>{areas?.map(a=><Pill key={a.name} label={(a.name===area?"✓ ":"")+a.name} onPress={()=>{setArea(a.name);setLimit(24);}}/>)}</View>
     </>:null}
-    {index?<Text style={styles.resultsLabel}>{candidates.length} {mode==="lexicon"?"artikler":"retter"}</Text>:null}
+    {index&&(mode==="lexicon"||selectedArea)?<Text style={styles.resultsLabel}>{candidates.length} {mode==="lexicon"?"artikler":"retter"}</Text>:null}
     <View style={wide?styles.tabletGrid:undefined}>
       {candidates.slice(0,limit).map(d=><View key={d.id} style={wide?styles.tabletGridCell:undefined}><View style={styles.card}>
         <FoodArtwork image={d.image} name={d.name}/>
@@ -963,6 +981,7 @@ function NativeFysen() {
   if(!journalController.current)journalController.current=createMealJournal(journalStorage,setJournal,localJournalId);
   useEffect(()=>{if(tab==="favorites"&&minMatView==="journal")void journalController.current?.hydrate();},[tab,minMatView]);
   const [city,setCity] = useState<NordicCity>("Oslo");
+  const [cityPickerOpen,setCityPickerOpen] = useState(false);
   const [osloSource,setOsloSource] = useState<"archive"|"live">("archive");
   const archiveMode = city !== "Oslo" || osloSource === "archive";
   const [query, setQuery] = useState("");
@@ -1069,11 +1088,19 @@ function NativeFysen() {
           accessible
           accessibilityLabel="Fysen"
         />
-        <View style={styles.osloTag}><Text style={styles.osloTagText}>{city.toLocaleUpperCase("nb-NO")}</Text></View>
+        <Pressable style={styles.cityPickerButton} accessibilityRole="button" accessibilityLabel={"Velg by. Valgt by: "+city} accessibilityState={{expanded:cityPickerOpen}} onPress={()=>setCityPickerOpen(true)}>
+          <Text style={styles.cityPickerText}>{city}  ▾</Text>
+        </Pressable>
       </View>
-      <View style={[styles.actions,{paddingHorizontal:12,paddingVertical:8,justifyContent:"center"}]}>
-        {nordicCities.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}} style={[styles.pill,city===name&&{borderColor:colors.green}]} onPress={()=>{if(city!==name){setCity(name);if(validateSearchTerm(query))setSearchRequest(n=>n+1);}if(tab!=="map")setTab("search");}}><Text style={styles.pillText}>{name}</Text></Pressable>)}
-      </View>
+      <Modal visible={cityPickerOpen} transparent animationType="fade" onRequestClose={()=>setCityPickerOpen(false)}>
+        <View style={styles.cityPickerBackdrop}>
+          <View style={styles.cityPickerPanel} accessibilityViewIsModal>
+            <Text style={styles.dishName}>Velg by</Text>
+            {nordicCities.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}} style={[styles.cityOption,city===name&&styles.cityOptionSelected]} onPress={()=>{setCityPickerOpen(false);if(city!==name){setCity(name);if(validateSearchTerm(query))setSearchRequest(n=>n+1);}if(tab!=="map")setTab("search");}}><Text style={styles.cityPickerText}>{name}</Text><Text style={styles.cityPickerText}>{city===name?"✓":""}</Text></Pressable>)}
+            <Pill label="Lukk" onPress={()=>setCityPickerOpen(false)}/>
+          </View>
+        </View>
+      </Modal>
       {city === "Oslo" && (tab === "search" || tab === "matlyst") ? (
         <View style={[styles.actions,{paddingHorizontal:12,paddingBottom:8,justifyContent:"center"}]}>
           <Pressable accessibilityRole="button" accessibilityState={{selected:osloSource==="archive"}}
@@ -1137,8 +1164,18 @@ const styles = StyleSheet.create({
   hidden: { display: "none" },
   header: { height: 62, flexDirection: "row", alignItems: "center", paddingHorizontal: 22, borderBottomWidth: 1, borderBottomColor: colors.border },
   brandWordmark: { width: 116, height: 54 },
-  osloTag: { marginLeft: "auto", borderWidth: 1, borderColor: colors.border, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5 },
-  osloTagText: { color: colors.muted, fontSize: 11, letterSpacing: 1.5, fontWeight: "700" },
+  cityPickerButton: { marginLeft:"auto", borderWidth:1,borderColor:colors.border,borderRadius:20,minHeight:44,justifyContent:"center",paddingHorizontal:16 },
+  cityPickerText: { color:colors.green,fontSize:14,fontWeight:"700" },
+  cityPickerBackdrop: { flex:1,backgroundColor:"rgba(0,0,0,0.65)",justifyContent:"center",alignItems:"center",padding:20 },
+  cityPickerPanel: { width:"100%",maxWidth:380,backgroundColor:colors.paper,borderColor:colors.border,borderWidth:1,borderRadius:20,padding:20,gap:10 },
+  cityOption: { flexDirection:"row",justifyContent:"space-between",alignItems:"center",minHeight:48,borderRadius:12,paddingHorizontal:14,borderWidth:1,borderColor:colors.border },
+  cityOptionSelected: { borderColor:colors.green },
+  cuisineGrid: { flexDirection:"row",flexWrap:"wrap",gap:12,marginTop:18,marginBottom:12 },
+  cuisineTile: { width:"47%",flexGrow:1,borderRadius:16,borderWidth:1,borderColor:colors.border,backgroundColor:colors.paper,overflow:"hidden" },
+  cuisineTileButton: { padding:10,gap:6,minHeight:166 },
+  cuisineTileImage: { width:"100%",aspectRatio:1.25,borderRadius:9,backgroundColor:colors.surface },
+  cuisineTilePlaceholder: { aspectRatio:1.25,backgroundColor:colors.surface,justifyContent:"center",alignItems:"center",borderRadius:9,padding:8 },
+  cuisineTileName: { color:colors.white,fontSize:16,fontWeight:"800" },
   screenContent: { paddingHorizontal: 20, paddingTop: 22, paddingBottom: 44 },
   wideContent: { width: "100%", maxWidth: 1020, alignSelf: "center", paddingHorizontal: 28 },
   tabletGrid: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, alignItems: "stretch" },
