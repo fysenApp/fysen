@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import type { ReactNode } from "react";
+import { FysenPwaRegistration } from "../components/fysen-pwa-registration";
 import "../styles/tokens.css";
 import "./globals.css";
 import "../styles/theme.css";
@@ -51,7 +52,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="nb">
-      <body className={dmSans.variable}>{children}</body>
+      <body className={dmSans.variable}>{children}<FysenPwaRegistration /></body>
     </html>
   );
 }
