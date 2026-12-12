@@ -78,6 +78,13 @@ test "$(grep -Fc -- "$flag" "$workflow")" -eq 1
 printf '%s\n' "$api_job" | grep -F 'deploy --prebuilt --prod --skip-domain' >/dev/null
 printf '%s\n' "$api_job" | grep -F 'verify_archive staged' >/dev/null
 printf '%s\n' "$api_job" | grep -F 'verify_archive public' >/dev/null
+# Native restaurant menus must be verified on staged and public endpoints,
+# not just legacy archive search/browse.
+printf '%s\n' "$api_job" | grep -F '/v1/dishes/archive/restaurant?city=Oslo&slug=$slug' >/dev/null
+printf '%s\n' "$api_job" | grep -F '.restaurant == $identity' >/dev/null
+printf '%s\n' "$api_job" | grep -F '.snapshotId | type == "string" and test("^[0-9a-f]{64}$")' >/dev/null
+printf '%s\n' "$api_job" | grep -F '.nextOffset == (if .count > (.items | length)' >/dev/null
+
 grep -F 'https://fysen.vercel.app/' "$workflow" >/dev/null
 if grep -F 'https://fysen-matsgran-8572s-projects.vercel.app/' "$workflow" >/dev/null; then
   echo "Release verification must use the public Fysen web alias, not the Vercel team alias" >&2
@@ -125,5 +132,18 @@ for obsolete in \
     exit 1
   fi
 done
+
+# The isolated API preview must reproduce the same runtime compatibility flag
+# as staged production, without promoting or deploying to production.
+api_preview=.github/workflows/verify-free-archive-api-preview.yml
+test -f "$api_preview"
+grep -F "VERCEL_CLI_VERSION: '66.6.0'" "$api_preview" >/dev/null
+grep -F 'deploy --prebuilt' "$api_preview" >/dev/null
+test "$(grep -Fc -- "$flag" "$api_preview")" -eq 1
+grep -F 'probe_json health /v1/health' "$api_preview" >/dev/null
+if grep -E 'deploy[^[:cntrl:]]*--prod|[[:space:]]promote[[:space:]]|vercel@latest' "$api_preview" >/dev/null; then
+  echo "API preview must remain isolated and use a pinned CLI" >&2
+  exit 1
+fi
 
 echo "Verified-PR-merge or on-demand, maximum-three-daily Vercel Free public release contract passed"

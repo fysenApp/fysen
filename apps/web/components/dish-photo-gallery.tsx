@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { usePreviewLocale } from "./language-preview";
+import { selectMatlystCover } from "../lib/matlyst-cover";
 import { galleryName, visualText } from "../lib/visual-messages";
 import { dishSearchHref, withPublicBasePath } from "../lib/public-path";
 import manifest from "../public/dish-images/manifest.json";
@@ -66,8 +68,52 @@ function findAdditionalThumbnail(dishId: string) {
 // Pizza margherita (0), Cheeseburger (1), Sushi (5), Ramen (6), Carbonara (10), Butter chicken (11), Pad thai med reker (12), Tiramisu (14), Gyoza (17), Tom yum (33), Pad kra pao (34), Bánh mì (35), Bún chả (36), Gỏi cuốn (37), Tandoorikylling (38), Naan (39), Dal makhani (40), Idli (41), Sambar (42), and Medu vada (43) use separate sharp AVIF files.
 // Editorial photos are clearly labelled; all other images are representative AI illustrations, never restaurant photographs.
 // Keep individual restaurant listings separate from these editorial images.
+const coverImages = manifest.images;
+const coverStorageKey = "fysen:matlyst:last-cover";
+type CoverImage = (typeof coverImages)[number];
+
+function readLastCover(): string | null {
+  try { return window.localStorage.getItem(coverStorageKey); } catch { return null; }
+}
+
+function rememberCover(id: string): void {
+  try { window.localStorage.setItem(coverStorageKey, id); } catch { /* Storage is optional. */ }
+}
+
 export function DishPhotoGallery() {
   const locale = usePreviewLocale();
+  // Keep the initial server and client markup identical for static exports.
+  const [cover, setCover] = useState<CoverImage | null>(coverImages[0] ?? null);
+  const currentCover = useRef<CoverImage | null>(coverImages[0] ?? null);
+  const initialized = useRef(false);
+  const failedImages = useRef(new Set<string>());
+
+  useEffect(() => {
+    function chooseForVisit() {
+      failedImages.current.clear();
+      const next = selectMatlystCover(coverImages, readLastCover() ?? (initialized.current ? currentCover.current?.id ?? null : null));
+      initialized.current = true;
+      currentCover.current = next ?? null;
+      setCover(next ?? null);
+      if (next) rememberCover(next.id);
+    }
+
+    if (!initialized.current) chooseForVisit();
+    function onPageShow(event: PageTransitionEvent) {
+      if (event.persisted) chooseForVisit();
+    }
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
+  function replaceFailedCover(id: string) {
+    if (currentCover.current?.id !== id) return;
+    failedImages.current.add(id);
+    const next = selectMatlystCover(coverImages.filter((image) => !failedImages.current.has(image.id)), id);
+    currentCover.current = next ?? null;
+    setCover(next ?? null);
+    if (next) rememberCover(next.id);
+  }
   return (
     <details className="dishPhotos" lang={locale} aria-labelledby="dish-photos-title">
       <summary className="dishPhotosPreview">
@@ -78,11 +124,18 @@ export function DishPhotoGallery() {
             {visualText(locale, "explore", { count: illustratedDishes.length })} <span aria-hidden="true">↗</span>
           </span>
         </span>
-        <span
-          className="dishPhotosCover"
-          role="img"
-          aria-label={visualText(locale, "cover")}
-        />
+        {cover ? (
+          <img
+            key={cover.id}
+            className="dishPhotosCover"
+            src={withPublicBasePath(`/dish-images/${cover.atlas}`)}
+            alt={galleryName(cover.id, cover.label, locale)}
+            width={132}
+            height={132}
+            decoding="async"
+            onError={() => replaceFailedCover(cover.id)}
+          />
+        ) : null}
       </summary>
       <div className="dishPhotosInside">
         <div className="dishPhotosHeading">

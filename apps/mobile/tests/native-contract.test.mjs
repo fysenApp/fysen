@@ -35,7 +35,9 @@ test("Favorites are local and limited, and external URLs are validated", () => {
 test("First release does not ask for GPS or account access", () => {
   const app = JSON.parse(read("app.json"));
   assert.equal(app.expo.android.package, "no.fysen.app");
-  assert.equal(app.expo.plugins, undefined);
+  assert.deepEqual(app.expo.plugins, ["@maplibre/maplibre-react-native"]);
+  assert.equal(app.expo.ios.infoPlist?.NSLocationWhenInUseUsageDescription, undefined);
+  assert.equal(app.expo.android.permissions, undefined);
   const screen = read("App.tsx");
   assert.doesNotMatch(screen, /requestForegroundPermissions|requestLocationPermissions/);
 });

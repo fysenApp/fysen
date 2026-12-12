@@ -2,12 +2,14 @@ name: Fysen Android installable test APK
 
 # Build one QA APK on Android-workflow edits. Also produce a new exact-main
 # installable APK when the native app config changes (e.g., a tablet release).
+# The integrated native release-proof workflow also triggers a QA APK.
 # Ordinary app UI PRs remain opt-in via workflow_dispatch to save CI minutes.
 # No paid Expo, Google Play, or Apple account is required.
 on:
   pull_request:
     paths:
       - ".github/workflows/native-android-apk.yml"
+      - ".github/workflows/native-web-release-proof.yml"
   push:
     branches: [main]
     paths:

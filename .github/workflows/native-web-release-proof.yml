@@ -1,0 +1,50 @@
+name: Fysen native web endpoint release proof
+on:
+  pull_request:
+    paths:
+      - "apps/web/app/api/native/**"
+      - "apps/web/lib/native-*.ts"
+      - "scripts/native-web-release-proof.mjs"
+      - ".github/workflows/native-web-release-proof.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fysen-native-web-proof-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: "1"
+      NEXT_PUBLIC_FYSEN_ENABLE_AHA_MIN_MAT: "false"
+      FYSEN_PROOF_WEB_ORIGIN: http://127.0.0.1:3108
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Build the isolated web candidate
+        run: |
+          pnpm --filter @fysen/contracts build
+          pnpm --filter @fysen/web build
+      - name: Verify native endpoints against the running candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          pnpm --filter @fysen/web exec next start -H 127.0.0.1 -p 3108 > "$RUNNER_TEMP/native-web.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..60}; do
+            if curl -fsS "$FYSEN_PROOF_WEB_ORIGIN/api/native/min-mat-status" > /dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/native-web-release-proof.mjs
+          echo "Native food, map, restaurant profile, image assets and paused Min mat HTTP contracts passed locally. No deployment or private database access." >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve local server log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-web-proof-log
+          path: ${{ runner.temp }}/native-web.log
+          if-no-files-found: ignore
+          retention-days: 7

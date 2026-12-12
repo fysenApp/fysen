@@ -1,0 +1,30 @@
+name: Fysen public native endpoint proof
+
+on:
+  pull_request:
+    paths:
+      - "scripts/native-web-release-proof.mjs"
+      - ".github/workflows/native-public-endpoint-proof.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-readonly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.18.0'
+      - name: Verify deployed public native JSON contracts and images
+        run: node scripts/native-web-release-proof.mjs --public-readonly
+      - name: Record proof scope
+        run: |
+          echo '## Public native endpoint proof' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Read-only HTTPS checks against fysen.vercel.app: food knowledge, map, profile, images, and paused Min mat. No deployment, credentials, private data access or mutation.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This verifies the deployed public responses, not the PR source or physical device behavior. Verify production alias source separately.' >> "$GITHUB_STEP_SUMMARY"

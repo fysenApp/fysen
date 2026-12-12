@@ -1,7 +1,9 @@
 export type NativeDestination =
   | { tab: "search"; query: string | null }
   | { tab: "matlyst" }
-  | { tab: "favorites" };
+  | { tab: "favorites" }
+  | { tab: "lexicon" }
+  | { tab: "map" };
 
 /**
  * Only accept Fysen-owned deep links. An arbitrary URL must never cause an
@@ -17,7 +19,9 @@ export function parseFysenDeepLink(raw: string | null): NativeDestination | null
     if (value.pathname !== "" && value.pathname !== "/") return null;
 
     if (value.hostname === "matlyst") return { tab: "matlyst" };
-    if (value.hostname === "favorites") return { tab: "favorites" };
+    if (value.hostname === "favorites" || value.hostname === "min-mat") return { tab: "favorites" };
+    if (value.hostname === "lexicon") return { tab: "lexicon" };
+    if (value.hostname === "map") return { tab: "map" };
     if (value.hostname !== "search") return null;
 
     const candidate = value.searchParams.get("q")?.trim() ?? null;

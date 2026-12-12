@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+// Production verification is an explicit read-only mode, never a configurable remote host.
+const publicReadOnly=process.argv.length===3&&process.argv[2]==="--public-readonly";
+const base=publicReadOnly?"https://fysen.vercel.app":process.env.FYSEN_PROOF_WEB_ORIGIN;
+if(!publicReadOnly&&(process.argv.length!==2||!base||!/^http:\/\/127\.0\.0\.1:\d+$/u.test(base)))throw Error("Use an isolated local web server, or explicitly request --public-readonly");
+async function request(path,status=200){
+  const r=await fetch(base+path,{signal:AbortSignal.timeout(15000),redirect:"error",headers:{Accept:"application/json"}});
+  assert.equal(r.status,status,path);
+  assert.match(r.headers.get("content-type")??"",/application\/json/u,path);
+  return r.json();
+}
+const index=await request("/api/native/food-knowledge");
+assert.equal(index.language,"nb");
+assert.ok(index.articles.length>=200);
+assert.equal(new Set(index.articles.map(a=>a.id)).size,index.articles.length);
+assert.ok(index.cuisines.length>=12);
+assert.ok(index.cuisines.every(c=>Array.isArray(c.areas)&&Array.isArray(c.foodTypes)));
+const ramen=index.articles.find(a=>a.id==="ramen");
+assert.ok(ramen);
+const article=await request("/api/native/food-knowledge?id=ramen");
+assert.equal(article.id,ramen.id);
+assert.equal(article.summary,ramen.summary);
+assert.ok(article.recipe.ingredients.length&&article.recipe.steps.length&&article.sources.length);
+assert.ok(article.history&&article.technique);
+await request("/api/native/food-knowledge?id=unknown-proof-dish",404);
+await request("/api/native/food-knowledge?id=..%2Funknown",400);
+const map=await request("/api/native/restaurant-map?city=Oslo");
+assert.equal(map.city,"Oslo");
+assert.equal(map.source,"fysen-restaurant-catalog");
+assert.ok(map.restaurants.length>=300);
+assert.equal(new Set(map.restaurants.map(r=>r.slug)).size,map.restaurants.length);
+for(const r of map.restaurants){
+  assert.ok(r.latitude>=59.7&&r.latitude<=60.2&&r.longitude>=10.4&&r.longitude<=11.1);
+  assert.ok(r.name&&r.address&&r.city==="Oslo");
+}
+await request("/api/native/restaurant-map?city=Stockholm",404);
+const lorry=map.restaurants.find(r=>r.slug==="lorry-restaurant-oslo");
+assert.ok(lorry);
+const profile=await request("/api/native/restaurant-profile?city=Oslo&slug=lorry-restaurant-oslo");
+for(const key of ["name","address","slug","city"])assert.equal(profile.restaurant[key],lorry[key]);
+assert.ok(profile.logo&&profile.scenes.length===2&&profile.facts);
+await request("/api/native/restaurant-profile?city=Stockholm&slug=lorry-restaurant-oslo",400);
+await request("/api/native/restaurant-profile?city=Oslo&slug=unknown-proof-restaurant",404);
+const assets=new Set([ramen.image?.path,profile.logo.path,...profile.scenes.map(s=>s.path)].filter(Boolean));
+assert.ok(assets.size>=3);
+for(const path of assets){
+  assert.match(path,/^\/(?:dish-images|restaurants)\//u);
+  const r=await fetch(base+path,{signal:AbortSignal.timeout(15000),redirect:"error"});
+  assert.equal(r.status,200,path);
+  assert.match(r.headers.get("content-type")??"",/^image\//u,path);
+  assert.ok((await r.arrayBuffer()).byteLength>0,path);
+}
+const state=await request("/api/native/min-mat-status");
+assert.deepEqual(state,{pilotEnabled:false,mode:"browser-only"});
+console.log(JSON.stringify({articles:index.articles.length,cuisines:index.cuisines.length,restaurants:map.restaurants.length,checkedAssets:assets.size,privatePilot:"paused",result:"PASS"}));
