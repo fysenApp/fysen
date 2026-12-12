@@ -12,6 +12,7 @@ import { usePreviewLocale } from "./language-preview";
 import { resultText } from "../lib/result-messages";
 import { dishDisplayName } from "../lib/dish-display-names";
 import { cuisineLabel } from "../lib/cuisine-labels";
+import { requestDevicePosition } from "../lib/platform-actions";
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { browseDishesClient } from "../lib/client-dish-search";
 import { RecentDishes } from "./recent-dishes";
@@ -372,7 +373,9 @@ function DiscoveryDishList({
 export function CuisineExplorer({
   browseData,
   archiveCoverage,
+  allowPreviewFetch = true,
 }: {
+  readonly allowPreviewFetch?: boolean;
   readonly browseData: DishBrowseResponse | null;
   readonly archiveCoverage: ArchivedMatlystCoverage | null;
 }) {
@@ -391,7 +394,7 @@ export function CuisineExplorer({
   const liveDishes = effectiveBrowseData?.dishes ?? [];
 
   useEffect(() => {
-    if (browseData || archiveCoverage) return;
+    if (!allowPreviewFetch || browseData || archiveCoverage) return;
 
     const controller = new AbortController();
     void browseDishesClient("Oslo", { signal: controller.signal })
@@ -405,7 +408,7 @@ export function CuisineExplorer({
       });
 
     return () => controller.abort();
-  }, [browseData, archiveCoverage]);
+  }, [browseData, archiveCoverage, allowPreviewFetch]);
 
   const selectedArea = useMemo<CuisineArea | null>(() => {
     if (!selectedCuisine) return null;
@@ -457,13 +460,14 @@ export function CuisineExplorer({
   }, [selectedCuisine]);
 
   function requestLocation(): void {
-    if (!navigator.geolocation) {
+    if (process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT !== "1" && !navigator.geolocation) {
       setLocationStatus("Posisjon støttes ikke i denne nettleseren.");
       return;
     }
     setLocating(true);
     setLocationStatus("");
-    navigator.geolocation.getCurrentPosition(
+    const getPosition = process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? requestDevicePosition : navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+    getPosition(
       ({ coords }) => {
         // Position is used only in memory in this browser; no API call or storage.
         setLocation({ latitude: coords.latitude, longitude: coords.longitude });
@@ -511,7 +515,7 @@ export function CuisineExplorer({
   }
 
   return (
-    <section className="cuisineExplorer" aria-label="Matlyst">
+    <section id="matlyst" className="cuisineExplorer" aria-label="Matlyst">
       <RecentDishes dishes={effectiveBrowseData?.recentDishes ?? []} />
       <PopularDishes dishes={effectiveBrowseData?.popularDishes ?? []} />
 

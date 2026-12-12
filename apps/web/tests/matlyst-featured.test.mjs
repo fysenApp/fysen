@@ -8,7 +8,7 @@ import { priceProvenanceLabel } from "../lib/price-provenance.ts";
 const read = (file) => readFileSync(fileURLToPath(new URL(file, import.meta.url)), "utf8");
 
 test("new and most searched dishes are part of Matlyst rather than a separate hero section", () => {
-  const home = read("../app/page.tsx");
+  const home = read("../components/home-surface.tsx");
   const explorer = read("../components/cuisine-explorer.tsx");
   const recent = read("../components/recent-dishes.tsx");
   const popular = read("../components/popular-dishes.tsx");

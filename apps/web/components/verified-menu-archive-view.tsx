@@ -4,7 +4,8 @@ import { LocalizedText } from "./language-preview";
 import { ArchivePrice, ArchiveResultText } from "./localized-archive-result";
 import { cuisines, homeCuisines, discoveryDishesForCuisine } from "./cuisine-explorer-data";
 import { dishSearchHref, foodKnowledgeHref, withPublicBasePath } from "../lib/public-path";
-import { browseArchivedMenuDishes, normalizeArchiveQuery, type ArchivedMenuMatch, type PublicMenuArchive } from "../lib/verified-menu-archive";
+import type { ArchivedMenuMatch, ArchivedBrowseDish } from "../lib/verified-menu-archive";
+import { normalizeArchiveQuery } from "../lib/archive-query";
 import styles from "./verified-menu-archive-view.module.css";
 import type { DishBrowseItem } from "@fysen/contracts/dish-browse";
 import { FoodIllustration } from "./food-illustration";
@@ -55,13 +56,13 @@ export function ArchivedMenuResults({
 }
 
 export function ArchivedMenuBrowse({
-  city, initialCuisineName, initialFoodTypeName = "", initialAreaName = "", archive, liveDishes = [],
+  city, initialCuisineName, initialFoodTypeName = "", initialAreaName = "", archivedDishes, liveDishes = [],
 }: {
   readonly city: string;
   readonly initialCuisineName: string;
   readonly initialFoodTypeName?: string;
   readonly initialAreaName?: string;
-  readonly archive: PublicMenuArchive;
+  readonly archivedDishes: readonly ArchivedBrowseDish[];
   readonly liveDishes?: readonly DishBrowseItem[];
 }) {
   // The twelve main kitchen families and their 101 undercategories are
@@ -115,8 +116,8 @@ export function ArchivedMenuBrowse({
         }))
     : [];
   const visibleSuggestions = [...suggestions, ...supplementalFoodTypeDishes];
-  const archivedDishes = selectedCuisine ? [] : browseArchivedMenuDishes(archive, city, 48);
-  const mergedDishes = new Map(archivedDishes.map((dish) => [dish.query, { ...dish }]));
+
+  const mergedDishes = new Map((selectedCuisine ? [] : archivedDishes).map((dish) => [dish.query, { ...dish }]));
   if (!selectedCuisine) {
     for (const dish of liveDishes) {
       const query = normalizeArchiveQuery(dish.query);

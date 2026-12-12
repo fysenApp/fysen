@@ -57,7 +57,9 @@ test("archive keeps country flags, regional flags, and original food drawings se
   assert.ok(browse.includes("visibleSuggestions.map"));
   assert.ok(browse.includes('<BrowseText message="suggestionOnly" />'));
   assert.match(browseText("nb","suggestionOnly"), /ikke bekreftede menytreff/u);
-  assert.ok(browse.includes("browseArchivedMenuDishes(archive, city, 48)"));
+  const searchData = await readFile(new URL("../lib/search-data.ts", import.meta.url), "utf8");
+  assert.ok(searchData.includes("browseArchivedMenuDishes(archive, city, 48)"));
+  assert.ok(browse.includes("archivedDishes"));
   assert.ok(browse.includes("seenSuggestionNames"));
   assert.match(css, /\.italianAtlasTiles/u);
   assert.match(css, /\.atlasCountryFlag/u);

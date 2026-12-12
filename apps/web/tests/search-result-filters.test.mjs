@@ -51,7 +51,8 @@ describe("Client map and list contract", () => {
     assert.match(code, /filteredNear\.map/u);
     assert.match(code, /filteredPrimary\.map/u);
     assert.doesNotMatch(code, /maksimalt 20/u);
-    assert.match(page, /all: "true"/u);
+    assert.match(page, /await loadSearchData\(/u);
+    assert.match(read("../lib/search-data.ts"), /all: "true"/u);
     assert.match(page, /<SearchResults/u);
   });
 });

@@ -1,3 +1,4 @@
+import { normalizeArchiveQuery } from "./archive-query.ts";
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
 import { tastingMenuOfferSchema, tastingMenuListingState, type TastingMenuOffer } from "@fysen/contracts";
@@ -244,10 +245,7 @@ export function archiveHasCity(archive: PublicMenuArchive, city: string): boolea
   });
 }
 
-export function normalizeArchiveQuery(input: string): string {
-  return input.normalize("NFKC").toLocaleLowerCase("nb-NO")
-    .replace(/[^\p{L}\p{N}]+/gu, " ").trim().replace(/\s+/gu, " ");
-}
+export { normalizeArchiveQuery } from "./archive-query.ts";
 
 export function searchPublicMenuArchive(
   archive: PublicMenuArchive,

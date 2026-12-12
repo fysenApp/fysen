@@ -1,0 +1,111 @@
+import console from "node:console";
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath, URL } from "node:url";
+import process from "node:process";
+
+const root = fileURLToPath(new URL("../../../native-pilot/www/", import.meta.url));
+const types = { ".html":"text/html; charset=utf-8", ".js":"text/javascript", ".css":"text/css", ".svg":"image/svg+xml", ".png":"image/png", ".avif":"image/avif", ".webp":"image/webp", ".woff2":"font/woff2" };
+const server = createServer(async (request, response) => {
+  try {
+    const relative = decodeURIComponent(new URL(request.url, "http://localhost").pathname).replace(/^\/+/, "");
+    let target = path.resolve(root, relative || "index.html");
+    if (!target.startsWith(path.resolve(root)+path.sep)) throw Error("outside root");
+    if ((await stat(target)).isDirectory()) target = path.join(target, "index.html");
+    response.writeHead(200, { "Content-Type": types[path.extname(target)] ?? "application/octet-stream" });
+    response.end(await readFile(target));
+  } catch { response.writeHead(404); response.end(); }
+});
+await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+const base = "http://127.0.0.1:"+server.address().port;
+const browser = await chromium.launch({ channel:"chrome", headless:true });
+try {
+  for (const viewport of [{ width:390, height:844 }, { width:820, height:1180 }]) {
+    const page = await browser.newPage({ viewport, isMobile:true, hasTouch:true });
+    let offline = true;
+    let calls = 0;
+    await page.route("https://fysen.vercel.app/api/native/home", async route => {
+      calls++;
+      if (offline) return route.abort();
+      return route.fulfill({ json: { version:1, city:"Oslo", browseData:null, archiveCoverage:{ archiveDate:"2026-12-01", byDish:{} } },
+        headers:{ "Access-Control-Allow-Origin":"*", "Cache-Control":"no-store" } });
+    });
+    await page.route("https://fysen.vercel.app/api/native/search?**",async route=>{
+      const url=new URL(route.request().url());
+      const city=url.searchParams.get("city"),q=url.searchParams.get("q");
+      assert.equal(city,"København");
+      const archiveMatches=q?[{name:"Ramen",restaurantName:"QA restaurant",restaurantSlug:"qa",address:"QA gate",priceMinor:12900,priceMaxMinor:null,priceKind:"exact",currency:"DKK",sourceUrl:"https://example.com/menu",observedAt:"2026-12-01T10:00:00Z"}]:[];
+      return route.fulfill({json:{version:1,city,q,browseData:null,browseError:null,searchData:null,error:null,searchLimitReached:false,hasArchive:true,archiveMatches,archivedDishes:[],liveDishes:[]},headers:{"Access-Control-Allow-Origin":"*","Cache-Control":"no-store"}});
+    });
+    await page.goto(base);
+    await page.getByRole("heading", { name:"Hva har du lyst på?" }).waitFor();
+    await page.getByText("Menydata er utilgjengelige.", { exact:false }).waitFor();
+    offline = false;
+    await page.getByRole("button", { name:"Prøv igjen", exact:true }).click();
+    await page.getByText("Datagrunnlag mottatt.", { exact:false }).waitFor();
+    assert.ok(calls >= 2);
+    const picker=page.locator("details.cityMenu");
+    await picker.locator("summary").click();
+    assert.equal(await picker.getByRole("link").count(),5);
+    await picker.getByRole("link",{ name:"København" }).click();
+    await page.getByRole("heading",{name:"Alle retter i København"}).waitFor();
+    await page.getByRole("searchbox").fill("ramen");
+    await page.getByRole("searchbox").press("Enter");
+    await page.getByText("QA restaurant",{exact:true}).waitFor();
+    assert.equal(new URL(page.url()).origin,base);
+    assert.equal(new URL(page.url()).searchParams.get("city"),"København");
+    await page.goBack();
+    await page.getByRole("heading",{name:"Alle retter i København"}).waitFor();
+    await page.goBack();
+    await page.getByRole("heading",{name:"Hva har du lyst på?"}).waitFor();
+    const tabs=page.getByRole("navigation",{name:"Appnavigasjon"});
+    assert.equal(await tabs.getByRole("link").count(),5);
+    await tabs.getByRole("link",{name:"Matlyst",exact:true}).click();
+    assert.equal(await tabs.getByRole("link",{name:"Matlyst",exact:true}).getAttribute("aria-current"),"page");
+    await tabs.getByRole("link",{name:"Matleksikon",exact:true}).click();
+    assert.equal(await tabs.getByRole("link",{name:"Matleksikon",exact:true}).getAttribute("aria-current"),"page");
+    await tabs.getByRole("link",{name:"Søk",exact:true}).click();
+    await page.getByRole("heading",{name:"Hva har du lyst på?"}).waitFor();
+    assert.equal(await page.locator('html').evaluate(root=>root.scrollWidth<=root.clientWidth),true);
+    await page.locator("details.cuisineBrowseDisclosure summary").click();
+    assert.equal(await page.locator(".cuisineBrowseChoice").count(),12);
+    if(process.env.FYSEN_QA_OUTPUT_DIR) await page.screenshot({path:path.join(process.env.FYSEN_QA_OUTPUT_DIR,"home-"+viewport.width+".png")});
+    await page.route("https://fysen.vercel.app/api/native/restaurant-menu?**",route=>{
+      const slug=new URL(route.request().url()).searchParams.get("restaurant");
+      return route.fulfill({json:{restaurant:slug,realtime:false,tastingMenus:[],items:[{name:"QA menyrett",price:"129 kr",date:"2026-12-01",sourceUrl:"https://example.com/menu"}]},headers:{"Access-Control-Allow-Origin":"*"}});
+    });
+    await page.goto(base+"/?screen=restaurants&restaurant=lorry-restaurant-oslo");
+    await page.locator("#restaurant-page-title").waitFor();
+    await page.getByText("QA menyrett",{exact:true}).waitFor();
+    assert.match(await page.locator("#restaurant-page-title").innerText(),/Lorry/i);
+    await page.getByRole("button",{name:"Til alle restauranter"}).click();
+    assert.equal(new URL(page.url()).searchParams.get("screen"),"restaurants");
+    assert.equal(new URL(page.url()).searchParams.get("restaurant"),null);
+    await page.getByRole("heading",{name:"Restauranter i Oslo"}).waitFor();
+    await page.getByRole("navigation",{name:"Appnavigasjon"}).getByRole("link",{name:"Min mat"}).click();
+    await page.getByRole("heading",{name:"Min mat",exact:true}).waitFor();
+    await page.locator('input[name="query"]').fill("sushi");
+    await page.getByRole("button",{name:"Lagre favoritt"}).click();
+    await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
+    await page.locator('input[name="dish"]').fill("Ramen");
+    await page.locator('input[name="restaurant"]').fill("QA");
+    await page.locator('input[name="date"]').fill("2020-01-01");
+    await page.getByRole("button",{name:"Lagre måltid"}).click();
+    await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
+    await page.reload();
+    await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
+    await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
+    await page.getByRole("button",{name:"Vis sikkerhetskopi"}).click();
+    const backup=JSON.parse(await page.locator("textarea").inputValue());
+    assert.equal(backup.meals[0].dish,"Ramen");
+    page.once("dialog",dialog=>dialog.accept());
+    await page.getByRole("button",{name:"Importer og slå sammen"}).click();
+    await page.getByText("Sikkerhetskopien er importert.",{exact:true}).waitFor();
+    await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
+    await page.close();
+  }
+} finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+console.log("PASS: local home, error/retry, five-city selection, archive search, back, 12 cuisines and restaurant menu on phone and tablet; fixture evidence only.");

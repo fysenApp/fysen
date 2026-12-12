@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import type { ReactNode } from "react";
+import { FysenPwaRegistration } from "../components/fysen-pwa-registration";
 import "../styles/tokens.css";
 import "./globals.css";
 import "../styles/theme.css";
@@ -21,6 +22,7 @@ import "../styles/restaurant-claim.css";
 import "../styles/fysen-pro.css";
 import "../styles/min-mat.css";
 import "../styles/home-discovery-refresh.css";
+import "../styles/native-shell.css";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -46,12 +48,13 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#090b09",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="nb">
-      <body className={dmSans.variable}>{children}</body>
+      <body className={dmSans.variable}>{children}<FysenPwaRegistration /></body>
     </html>
   );
 }
