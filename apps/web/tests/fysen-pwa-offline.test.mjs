@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import vm from "node:vm";
+import { URL } from "node:url";
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
 const worker = read("../public/fysen-sw.js");
@@ -16,7 +17,7 @@ function harness({ offline = false, emptyCache = false } = {}) {
   const self = { location: { origin: "https://fysen.example" }, clients: { claim: async () => {} },
     addEventListener(name, callback) { handlers.set(name, callback); } };
   vm.runInNewContext(worker, {
-    self, URL, Response,
+    self, URL, Response: globalThis.Response,
     Request: class { constructor(url, options) { this.url = url; this.options = options; } },
     caches: {
       open: async () => ({ add: async (request) => added.push(request.url), match: async () => emptyCache ? undefined : fallback }),
