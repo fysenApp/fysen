@@ -9,6 +9,7 @@ import { ArchivedMenuBrowse, ArchivedMenuResults } from "./verified-menu-archive
 import { SearchResults } from "./search-results";
 import { DishKnowledgeNote } from "./dish-knowledge-note";
 import { SearchState } from "./search-state";
+import { NativeFavoriteButton } from "./native-favorite-button";
 import { RestaurantMap } from "./restaurant-map";
 import { restaurantCoordinateRows } from "../lib/restaurant-coordinate-data";
 import { safeMapMenuUrl,type MapEvidenceBySlug } from "../lib/map-menu-evidence";
@@ -52,6 +53,7 @@ export function NativeSearchPilot({ query }: { readonly query:NativeSearchQuery 
         <div className="resultsIntro"><p className="eyebrow">{query.city}</p><h1>{query.q}</h1>
           <p className="resultsCount">{data.archiveMatches.length+primary.length} menytreff</p></div>
         {query.city==="Oslo"&&mappedRows.length>0?<><button type="button" aria-expanded={showMap} onClick={()=>setShowMap(v=>!v)}>{showMap?"Skjul treffkart":"Vis treff på kart"}</button>{showMap?<RestaurantMap rows={mappedRows} dishQuery={query.q} evidence={evidence}/>:null}</>:null}
+        <NativeFavoriteButton name={query.q} query={query.q}/>
         <DishKnowledgeNote query={query.q}/>
         {data.hasArchive&&(data.archiveMatches.length>0||primary.length+near.length===0)?<ArchivedMenuResults results={data.archiveMatches} query={query.q} city={query.city}/>:null}
         {data.error&&!data.hasArchive?<SearchState title="Søket virker ikke akkurat nå."/>:null}

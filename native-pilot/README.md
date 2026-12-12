@@ -6,3 +6,5 @@ Home, cuisine, food knowledge, city selection and relevance search/browse are bu
 
 Build from the repository: pnpm --filter @fysen/contracts build, then pnpm --filter @fysen/web exec node scripts/build-native-home-pilot.mjs.
 From native-pilot: npm install, npm exec -- cap add android, npm exec -- cap sync android. The iOS platform is configured but must be built separately on macOS. The pilot workflow verifies the local static export and builds an Android debug APK without production signing. No remote server.url.
+
+Min mat stores personal favorites and diary entries locally under one versioned key. The old React Native app can explicitly share a JSON backup; the new app merges it without deleting existing entries. Do not publish or replace the old app until an actual two-app migration on physical hardware is proven. Local browser storage is not a guaranteed durable native database. Export a private backup before uninstall or OS storage reset. AHA private collection remains paused.
