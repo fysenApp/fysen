@@ -250,7 +250,7 @@ describe("Bastard Facebook tracking document isolation",()=>{
   for(const changed of [
    {...base,documentFrame:"main" as const},
    {...base,documentFrame:"unknown" as const},
-   {...base,documentFrame:undefined},
+   {sourceOrigin:base.sourceOrigin,requestUrl:base.requestUrl,resourceType:base.resourceType,requestMethod:base.requestMethod},
    {...base,requestMethod:"POST"},
    {...base,sourceOrigin:"https://example.com"},
    {...base,requestUrl:"https://www.facebook.com/plugins/page.php"},
