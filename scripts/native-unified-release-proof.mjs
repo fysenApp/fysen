@@ -37,7 +37,7 @@ for(const [index,[city,currency]] of cities.entries()){
   assert.equal(search.version,1);assert.equal(search.city,city);assert.equal(search.q,query);
   assert.ok(Array.isArray(search.archiveMatches));assert.ok(Array.isArray(search.archivedDishes));
   for(const item of search.archiveMatches){assert.equal(item.currency,currency);source(item.sourceUrl);date(item.observedAt);}
-  for(const result of search.searchData?.results??[]){assert.equal(result.restaurant.city,city);assert.equal(result.dish.currency,currency);source(result.menu.sourceUrl);date(result.menu.lastCheckedAt);}
+  for(const result of search.searchData?.results??[]){assert.equal(result.restaurant.city,city);assert.equal(result.dish.currency,currency,city+" / "+result.restaurant.slug+" / "+result.dish.name);source(result.menu.sourceUrl);date(result.menu.lastCheckedAt);}
   const browse=await request("/api/native/search?"+new URLSearchParams({city}),origin);
   assert.equal(browse.city,city);assert.equal(browse.q,"");
   const evidence=search.archiveMatches.length+(search.searchData?.results?.length??0);

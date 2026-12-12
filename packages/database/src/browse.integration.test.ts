@@ -168,6 +168,15 @@ integrationDescribe("dish browse integration", () => {
     await pool.end();
   });
 
+  it("does not count wrong-currency Oslo rows in browse or recent dishes",async()=>{
+    await pool.query("UPDATE fysen.menu_items SET currency = 'DKK' WHERE normalized_name = 'biff tartar'");
+    try {
+      const result=await browseDishes(pool,{city:"Oslo"});
+      expect(result.dishes.find(dish=>dish.id==="concept:beef-tartare")?.restaurantCount).toBe(1);
+      expect(result.recentDishes.every(dish=>dish.currency==="NOK")).toBe(true);
+    }finally{await pool.query("UPDATE fysen.menu_items SET currency = 'NOK' WHERE normalized_name = 'biff tartar'");}
+  });
+
   it("keeps dated menus in the ordinary browse index", async () => {
     await pool.query("UPDATE fysen.menu_sources SET last_checked_at = now() - interval '90 days'");
     try {

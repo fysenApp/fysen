@@ -1,3 +1,4 @@
+import { validateLiveSearch, validateLiveBrowse } from "./live-city-evidence";
 import {
   dishBrowseQuerySchema,
   dishBrowseResponseSchema,
@@ -53,7 +54,7 @@ export async function browseDishes(input: DishBrowseQuery): Promise<DishBrowseRe
     throw new Error(`Fysen API dish browse failed with HTTP ${response.status}`);
   }
 
-  return dishBrowseResponseSchema.parse(await response.json());
+  return validateLiveBrowse(dishBrowseResponseSchema.parse(await response.json()), query.city);
 }
 
 export async function searchDishes(input: DishSearchQuery): Promise<DishSearchResponse> {
@@ -80,7 +81,7 @@ export async function searchDishes(input: DishSearchQuery): Promise<DishSearchRe
     throw new Error(`Fysen API dish search failed with HTTP ${response.status}`);
   }
 
-  return dishSearchResponseSchema.parse(await response.json());
+  return validateLiveSearch(dishSearchResponseSchema.parse(await response.json()), query.city);
 }
 
 export async function recordConversionEvent(input: ConversionEventInput): Promise<ConversionEventReceipt> {
