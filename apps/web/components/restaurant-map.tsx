@@ -75,7 +75,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   }, [selected]);
   function closeRestaurant() {
     setSelected(null);
-    if (directory) window.history.replaceState(null, "", process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? nativeRestaurantHistory(null) : withPublicBasePath("/restauranter"));
+    if (directory) window.history.replaceState(process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? window.history.state : null, "", process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? nativeRestaurantHistory(null) : withPublicBasePath("/restauranter"));
   }
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
@@ -260,7 +260,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   function select(feature: MapFeature) {
     mapPickedSlug.current = null;
     setSelected(feature.id);
-    if (directory) window.history.replaceState(null, "", process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? nativeRestaurantHistory(feature.id) : withPublicBasePath("/restauranter") + "?" + new URLSearchParams({ restaurant: feature.id }));
+    if (directory) window.history.replaceState(process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? window.history.state : null, "", process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? nativeRestaurantHistory(feature.id) : withPublicBasePath("/restauranter") + "?" + new URLSearchParams({ restaurant: feature.id }));
     if (mode === "map") setExploreOpen(false);
   }
 

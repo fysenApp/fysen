@@ -515,7 +515,7 @@ export function CuisineExplorer({
   }
 
   return (
-    <section className="cuisineExplorer" aria-label="Matlyst">
+    <section id="matlyst" className="cuisineExplorer" aria-label="Matlyst">
       <RecentDishes dishes={effectiveBrowseData?.recentDishes ?? []} />
       <PopularDishes dishes={effectiveBrowseData?.popularDishes ?? []} />
 

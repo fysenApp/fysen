@@ -5,6 +5,9 @@ on:
       - 'native-pilot/**'
       - 'apps/web/components/home-surface.tsx'
       - 'apps/web/components/native-home-pilot.tsx'
+      - 'apps/web/components/native-bottom-nav.tsx'
+      - 'apps/web/styles/native-shell.css'
+      - 'apps/web/lib/native-shell-navigation.ts'
       - 'apps/web/lib/native-home-client.ts'
       - 'apps/web/lib/platform-actions.ts'
       - 'apps/web/lib/native-external-url.ts'
@@ -28,6 +31,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image generation dependency
+        run: python -m pip install Pillow==12.0.0
       - name: Install native plugin dependencies
         working-directory: native-pilot
         run: npm install --no-audit --no-fund
@@ -46,6 +54,7 @@ jobs:
         run: |
           npm exec -- cap add android
           node scripts/configure-permissions.mjs android
+          python scripts/brand-assets.py android
           npm exec -- cap sync android
           test -s android/app/src/main/assets/public/index.html
           cmp www/index.html android/app/src/main/assets/public/index.html
@@ -70,6 +79,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-node-pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install image generation dependency
+        run: python -m pip install Pillow==12.0.0
       - name: Install native plugin dependencies
         working-directory: native-pilot
         run: npm install --no-audit --no-fund
@@ -83,6 +97,7 @@ jobs:
           xcodebuild -version
           npm exec -- cap add ios
           node scripts/configure-permissions.mjs ios
+          python scripts/brand-assets.py ios
           npm exec -- cap sync ios
           cmp www/index.html ios/App/App/public/index.html
       - name: Build unsigned iOS simulator app
