@@ -33,6 +33,10 @@
     "./aha-min-mat": {
       "types": "./dist/aha-min-mat.d.ts",
       "default": "./dist/aha-min-mat.js"
+    },
+    "./local-food": {
+      "types": "./dist/local-food.d.ts",
+      "default": "./dist/local-food.js"
     }
   },
   "scripts": {
