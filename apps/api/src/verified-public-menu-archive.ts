@@ -99,9 +99,16 @@ export function normalizeArchiveDishName(value: string): string {
 }
 
 /** Fail closed: no archived rows without matching manifest and valid quarantine. */
-export function parseVerifiedPublicArchive(manifestValue: unknown, indexValue: unknown): VerifiedPublicArchive {
+export function parseVerifiedPublicArchive(manifestValue: unknown, indexValue: unknown, mode?: "isolated-revision-test"): VerifiedPublicArchive {
   const manifest = record(manifestValue);
   const index = record(indexValue);
+  // Revision test snapshots are never admissible through ordinary public loading.
+  const isolated = manifest.archivePurpose !== undefined || index.archivePurpose !== undefined;
+  if (isolated || mode !== undefined) {
+    if (mode !== "isolated-revision-test" || manifest.archivePurpose !== "isolated-revision-test" || index.archivePurpose !== "isolated-revision-test") {
+      throw new Error("Isolated revision archive is not public");
+    }
+  }
   if ((manifest.version !== 1 && manifest.version !== 2) || index.version !== manifest.version ||
       !date(manifest.archiveDate) || manifest.archiveDate !== index.archiveDate ||
       !Array.isArray(index.restaurants) || !Array.isArray(index.sources) ||
