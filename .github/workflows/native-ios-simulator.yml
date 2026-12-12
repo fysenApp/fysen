@@ -176,6 +176,25 @@ jobs:
             exit 1
           fi
 
+          # Exercise new native navigation, without assuming production already
+          # serves the candidate's food/map endpoints. These screenshots are
+          # navigation smoke evidence, not proof that remote content loaded.
+          for screen in lexicon map; do
+            xcrun simctl openurl "$device" "fysen://$screen"
+            sleep 10
+            xcrun simctl io "$device" screenshot "ios/fysen-iphone-$screen.png"
+            test -s "ios/fysen-iphone-$screen.png"
+            sips --cropToHeightWidth 1700 1080 \
+              "ios/fysen-iphone-$screen.png" --out "ios/qa-content/$screen.png" >/dev/null
+          done
+          for pair in "favorites lexicon" "lexicon map"; do
+            read -r previous next <<< "$pair"
+            if cmp -s "ios/qa-content/$previous.png" "ios/qa-content/$next.png"; then
+              echo "::error::$next did not replace $previous"
+              exit 1
+            fi
+          done
+
           # Install the same native release build on a real iPad simulator.
           # This catches iPad-only startup/layout crashes; physical tablet and
           # landscape usability must still be checked before distribution.

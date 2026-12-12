@@ -3,6 +3,7 @@ import { gzipSync } from "node:zlib";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   archivedPublicBrowse,
+  archivedRestaurantMenu,
   archivedPublicSearch,
   getVerifiedPublicArchive,
   normalizeArchiveDishName,
@@ -225,5 +226,48 @@ describe("Archive Matlyst pagination",()=>{
     expect(second.nextOffset).toBeNull();
     expect(new Set([...first.dishes,...second.dishes].map(d=>d.query)).size).toBe(67);
     expect(archivedPublicBrowse(archive,"Helsinki",0).dishes).toEqual([]);
+  });
+});
+
+describe("Verified restaurant menu read API", () => {
+  it("preserves all observations for one restaurant with source and date", () => {
+    const archive = parseVerifiedPublicArchive(metadata, rawIndex);
+    const result = archivedRestaurantMenu(archive, "Oslo", "ramenhuset-oslo");
+    expect(result?.restaurant.name).toBe("Ramenhuset");
+    expect(result?.count).toBe(2);
+    expect(result?.items.map(item => item.name)).toEqual(["Ramen", "Spicy ramen"]);
+    expect(result?.items[1]?.priceMaxMinor).toBe(28000);
+    expect(result?.items.every(item => item.currency === "NOK" &&
+      item.menu.sourceUrl === "https://example.org/ramen" &&
+      item.menu.observedAt === "2026-11-02T12:00:00Z")).toBe(true);
+    expect(result?.realtime).toBe(false);
+  });
+  it("excludes quarantined, unknown, and wrong-city restaurants", () => {
+    const archive = parseVerifiedPublicArchive(metadata, rawIndex);
+    for (const slug of quarantinedSlugs) expect(archivedRestaurantMenu(archive,"Oslo",slug)).toBeNull();
+    expect(archivedRestaurantMenu(archive,"Stockholm","ramenhuset-oslo")).toBeNull();
+    expect(archivedRestaurantMenu(archive,"Oslo","unknown")).toBeNull();
+  });
+  it("pages without dropping registered price variants", () => {
+    const raw = structuredClone(rawIndex);
+    for(let i=0;i<55;i++) raw.items.push([4,"Ramen","ramen",10000+i,"exact",null,"",""]);
+    const archive = parseVerifiedPublicArchive({...metadata,dishes:raw.items.length},raw);
+    const first=archivedRestaurantMenu(archive,"Oslo","ramenhuset-oslo")!;
+    const second=archivedRestaurantMenu(archive,"Oslo","ramenhuset-oslo",first.nextOffset!)!;
+    expect(first.items).toHaveLength(50);
+    expect(second.items).toHaveLength(7);
+    expect(second.nextOffset).toBeNull();
+    expect(first.snapshotId).toMatch(/^[a-f0-9]{64}$/u);
+    expect(second.snapshotId).toBe(first.snapshotId);
+    raw.items[raw.items.length-1]![3]=99999;
+    const changed=parseVerifiedPublicArchive({...metadata,dishes:raw.items.length},raw);
+    expect(archivedRestaurantMenu(changed,"Oslo","ramenhuset-oslo")?.snapshotId).not.toBe(first.snapshotId);
+    expect(new Set([...first.items,...second.items].map(item=>item.priceMinor)).size).toBe(57);
+  });
+  it("rejects invalid identities and offsets before loading the archive", async () => {
+    const controller = new VerifiedPublicArchiveController();
+    await expect(controller.restaurant({city:"Oslo",slug:"../invalid"})).rejects.toThrow(/identity/u);
+    await expect(controller.restaurant({city:"Bergen",slug:"ramenhuset-oslo"})).rejects.toThrow(/identity/u);
+    await expect(controller.restaurant({city:"Oslo",slug:"ramenhuset-oslo",offset:"-1"})).rejects.toThrow(/offset/u);
   });
 });

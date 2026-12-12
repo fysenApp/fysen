@@ -1,0 +1,76 @@
+name: Fysen Android signed Play bundle
+
+# Build only, never publish or submit automatically. Account owner must
+# deliberately request this job after approving the source and EAS costs.
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type BUILD to request a signed Android App Bundle on EAS'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fysen-android-play
+  cancel-in-progress: false
+
+jobs:
+  android-play:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'BUILD'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: '1'
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EAS_PROJECT_ID: ${{ vars.EAS_PROJECT_ID }}
+    steps:
+      - name: Checkout approved main
+        uses: actions/checkout@v4
+      - name: Setup canonical workspace
+        uses: ./.github/actions/setup-node-pnpm
+      - name: Compile shared contracts
+        run: pnpm --filter @fysen/contracts build
+      - name: Validate Android store configuration
+        working-directory: apps/mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${EXPO_TOKEN:-}" ]; then
+            echo '::error::Configure EXPO_TOKEN in GitHub Actions secrets.'
+            exit 1
+          fi
+          node <<'NODE'
+          const fs = require('node:fs');
+          const id = process.env.EAS_PROJECT_ID || '';
+          if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+            throw new Error('Configure the existing Expo EAS project UUID.');
+          }
+          const app = JSON.parse(fs.readFileSync('app.json', 'utf8'));
+          const eas = JSON.parse(fs.readFileSync('eas.json', 'utf8'));
+          if (app.expo.android.package !== 'no.fysen.app') throw new Error('Unexpected Android package');
+          if (eas.cli.appVersionSource !== 'remote' || eas.build.production.autoIncrement !== true) {
+            throw new Error('Store builds require remote incrementing versions');
+          }
+          const p = eas.build.production;
+          if (p.distribution && p.distribution !== 'store' || p.developmentClient || p.android?.buildType === 'apk' || p.android?.gradleCommand || p.extends) {
+            throw new Error('Production must generate a store AAB, not a QA APK');
+          }
+          app.expo.extra ??= {};
+          app.expo.extra.eas ??= {};
+          if (app.expo.extra.eas.projectId && app.expo.extra.eas.projectId !== id) {
+            throw new Error('Existing Expo project does not match configured project');
+          }
+          app.expo.extra.eas.projectId = id;
+          fs.writeFileSync('app.json', JSON.stringify(app, null, 2) + '\n');
+          NODE
+      - name: Request signed Android store bundle
+        working-directory: apps/mobile
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes eas-cli@latest build --platform android --profile production --non-interactive --no-wait
+          echo "Source commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          echo 'EAS build requested only. Verify completed signed AAB in Expo before manually uploading to Play Console internal testing. No submission requested.' >> "$GITHUB_STEP_SUMMARY"

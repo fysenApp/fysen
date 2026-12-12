@@ -408,12 +408,18 @@ jobs:
             fi
           }
           verify_archive() {
-            local phase="$1" attempt health status search browse
+            local phase="$1" attempt health status search browse restaurant slug identity
             for attempt in $(seq 1 18); do
             health="$(get_json '/v1/health')"
             status="$(get_json '/v1/dishes/archive/status')"
             search="$(get_json '/v1/dishes/archive/search?q=ramen&city=Oslo&limit=10')"
             browse="$(get_json '/v1/dishes/archive/browse?city=Oslo')"
+            slug="$(printf '%s' "$search" | jq -r '.results[0].restaurant.slug // empty' 2>/dev/null || true)"
+            identity="$(printf '%s' "$search" | jq -c '.results[0].restaurant // null' 2>/dev/null || true)"
+            restaurant=""
+            if [[ "$slug" =~ ^[a-z0-9][a-z0-9_-]{0,199}$ ]]; then
+              restaurant="$(get_json "/v1/dishes/archive/restaurant?city=Oslo&slug=$slug")"
+            fi
 
             if printf '%s' "$health" | jq -e '.service == "fysen-api" and .status == "ok"' >/dev/null 2>&1 \
               && printf '%s' "$status" | jq -e '
@@ -430,8 +436,21 @@ jobs:
               && printf '%s' "$browse" | jq -e '
                 .source == "verified-menu-archive" and .realtime == false and
                 (.dishes | type == "array" and length > 0)
+              ' >/dev/null 2>&1 \
+              && [[ -n "$identity" && "$identity" != "null" ]] \
+              && printf '%s' "$restaurant" | jq -e --argjson identity "$identity" '
+                .source == "verified-menu-archive" and .realtime == false and
+                .restaurant == $identity and
+                (.snapshotId | type == "string" and test("^[0-9a-f]{64}$")) and
+                (.items | type == "array" and length > 0 and length <= 50) and
+                (.count | type == "number") and
+                (.count >= (.items | length)) and
+                (.nextOffset == (if .count > (.items | length) then (.items | length) else null end)) and
+                all(.items[]; .restaurant == $identity and .currency == "NOK" and
+                  (.menu.observedAt | type == "string") and
+                  (.menu.sourceUrl | startswith("http")))
               ' >/dev/null 2>&1; then
-              echo "PASS: $phase API health and three independent archive endpoints."
+              echo "PASS: $phase API health and four independent archive endpoints."
               return 0
             fi
             echo "Waiting for verified $phase archive API ($attempt/18)"
@@ -455,7 +474,7 @@ jobs:
             echo '## Public Fysen archive API proof'
             echo
             printf -- '- Deployed source: %s\n' "$SOURCE_SHA"
-            echo '- PASS: staged and public health and 3 archived menu endpoints'
+            echo '- PASS: staged and public health and 4 archived menu endpoints (including native restaurant menus)'
             echo '- Archive results are historical, not realtime'
             echo '- Legacy PostgreSQL search must pass separate production proof before full service is claimed'
           } >> "$GITHUB_STEP_SUMMARY"

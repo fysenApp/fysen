@@ -1,8 +1,9 @@
-import { BadRequestException, Controller, Get, Query, ServiceUnavailableException } from "@nestjs/common";
+import { BadRequestException, Controller, Get, Query, NotFoundException, ServiceUnavailableException } from "@nestjs/common";
 import { dishBrowseQuerySchema } from "@fysen/contracts/dish-browse";
 import { dishSearchQuerySchema } from "@fysen/contracts";
 import {
   archivedPublicBrowse,
+  archivedRestaurantMenu,
   archivedPublicSearch,
   getVerifiedPublicArchive,
   type VerifiedPublicArchive,
@@ -78,4 +79,20 @@ export class VerifiedPublicArchiveController {
     const archive = await archiveOrUnavailable();
     return archivedPublicSearch(archive, parsed.data.q, parsed.data.city, parsed.data.limit, offset);
   }
+  @Get("restaurant")
+  async restaurant(@Query() query: unknown) {
+    const raw = query && typeof query === "object" ? query as Record<string, unknown> : {};
+    const { slug, city, offset: offsetValue } = raw;
+    if (typeof slug !== "string" || !/^[a-z0-9][a-z0-9_-]{0,199}$/u.test(slug) ||
+        typeof city !== "string" || !["Oslo", "København", "Stockholm", "Helsinki", "Reykjavík"].includes(city)) {
+      throw new BadRequestException("Invalid archived restaurant identity");
+    }
+    const offset = offsetValue === undefined ? 0 :
+      typeof offsetValue === "string" && /^\d{1,6}$/u.test(offsetValue) ? Number(offsetValue) : NaN;
+    if (!Number.isSafeInteger(offset) || offset < 0) throw new BadRequestException("Invalid restaurant menu offset");
+    const menu = archivedRestaurantMenu(await archiveOrUnavailable(), city, slug, offset);
+    if (!menu) throw new NotFoundException("No verified restaurant menu for this identity");
+    return menu;
+  }
+
 }

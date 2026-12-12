@@ -72,11 +72,8 @@ export async function searchArchivedCity(term:string, city:NordicCity, offset=0,
     !("nextOffset" in data) || !(data.nextOffset === null || typeof data.nextOffset === "number" && Number.isSafeInteger(data.nextOffset) && data.nextOffset > offset)) {
     throw new Error("Ugyldig arkivsvar");
   }
-  const currency = {Oslo:"NOK",København:"DKK",Stockholm:"SEK",Helsinki:"EUR","Reykjavík":"ISK"}[city];
-  if (data.results.some((row:ArchivedNativeDish)=>row?.restaurant?.city!==city||row?.currency!==currency||
-    typeof row?.name!=="string"||(row.priceNote!==undefined&&typeof row.priceNote!=="string")||typeof row?.menu?.sourceUrl!=="string"||!Number.isFinite(Date.parse(row?.menu?.observedAt)))) {
-    throw new Error("Ugyldig by, valuta eller menykilde");
-  }
+  if (!("city" in data) || data.city !== city) throw new Error("Ugyldig by");
+  validateArchiveRows(data.results, city);
   return {results:data.results as ArchivedNativeDish[],nextOffset:data.nextOffset as number|null};
 }
 
@@ -93,4 +90,54 @@ export async function loadArchivedMatlyst(city:NordicCity,offset=0,signal?:Abort
   if(data.dishes.some((dish:ArchivedBrowseDish)=>typeof dish?.name!=="string"||typeof dish?.query!=="string"||
     !Number.isSafeInteger(dish?.restaurantCount)||dish.restaurantCount<1)) throw new Error("Ugyldig rettoversikt");
   return {dishes:data.dishes as ArchivedBrowseDish[],nextOffset:data.nextOffset as number|null};
+}
+
+function validateArchiveRows(rows: ArchivedNativeDish[], city: NordicCity): void {
+  const currency = {Oslo:"NOK",København:"DKK",Stockholm:"SEK",Helsinki:"EUR","Reykjavík":"ISK"}[city];
+  const validPrice = (value: unknown) => value === null || (typeof value === "number" && Number.isSafeInteger(value) && value >= 0);
+  const nonempty = (value: unknown) => typeof value === "string" && value.trim().length > 0;
+  const validSource = (value: unknown) => {
+    if (typeof value !== "string") return false;
+    try { return ["https:", "http:"].includes(new URL(value).protocol); } catch { return false; }
+  };
+  if (rows.some((row:ArchivedNativeDish)=>
+    row?.restaurant?.city!==city || row?.currency!==currency ||
+    !nonempty(row?.name) || !nonempty(row?.normalizedName) ||
+    !nonempty(row?.restaurant?.name) || !nonempty(row?.restaurant?.slug) || typeof row?.restaurant?.address!=="string" ||
+    !validPrice(row?.priceMinor) || !validPrice(row?.priceMaxMinor) ||
+    !["exact","from","multiple"].includes(row?.priceKind) ||
+    (row.priceKind==="multiple" && row.priceMaxMinor!==null && (row.priceMinor===null || row.priceMaxMinor<row.priceMinor)) ||
+    (row.priceNote!==undefined&&typeof row.priceNote!=="string") ||
+    !validSource(row?.menu?.sourceUrl) || typeof row?.menu?.observedAt!=="string" || !Number.isFinite(Date.parse(row.menu.observedAt)))) {
+    throw new Error("Ugyldig by, valuta eller menykilde");
+  }
+}
+
+export type ArchivedRestaurantPage = {
+  snapshotId: string;
+  restaurant: ArchivedNativeDish["restaurant"];
+  count: number;
+  items: ArchivedNativeDish[];
+  nextOffset: number | null;
+};
+
+export async function loadArchivedRestaurant(city: NordicCity, slug: string, offset=0, signal?: AbortSignal): Promise<ArchivedRestaurantPage> {
+  if (!/^[a-z0-9][a-z0-9_-]{0,199}$/u.test(slug) || !Number.isSafeInteger(offset) || offset<0) throw new Error("Ugyldig restaurant");
+  const params = new URLSearchParams({city,slug,offset:String(offset)});
+  const data = await getJson("/v1/dishes/archive/restaurant?"+params.toString(), signal);
+  if (!data || typeof data !== "object" || !("source" in data) || data.source !== "verified-menu-archive" ||
+      !("realtime" in data) || data.realtime !== false || !("snapshotId" in data) ||
+      typeof data.snapshotId !== "string" || !/^[a-f0-9]{64}$/u.test(data.snapshotId) || !("restaurant" in data) ||
+      !data.restaurant || typeof data.restaurant !== "object" || !("items" in data) || !Array.isArray(data.items) ||
+      !("count" in data) || typeof data.count !== "number" || !Number.isSafeInteger(data.count) || data.count < 1 ||
+      data.items.length > 50 || offset+data.items.length > data.count || !("nextOffset" in data) ||
+      data.nextOffset !== (offset+data.items.length < data.count ? offset+data.items.length : null) ||
+      (data.nextOffset !== null && data.items.length === 0)) throw new Error("Ugyldig restaurantmeny");
+  const restaurant = data.restaurant as ArchivedNativeDish["restaurant"];
+  if (restaurant.slug !== slug || restaurant.city !== city || typeof restaurant.name !== "string" ||
+      !restaurant.name.trim() || typeof restaurant.address !== "string") throw new Error("Ugyldig restaurantidentitet");
+  validateArchiveRows(data.items, city);
+  if (data.items.some(row => row.restaurant.slug !== slug || row.restaurant.name !== restaurant.name ||
+      row.restaurant.address !== restaurant.address)) throw new Error("Menytreff fra feil restaurant");
+  return {restaurant,snapshotId:data.snapshotId,count:data.count,items:data.items,nextOffset:data.nextOffset as number|null};
 }

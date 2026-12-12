@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "source": "Preferred recovered ChatGPT library PNG originals previously used in PR #1638; exact bytes, no recompression or upscaling.",
+  "zipSha256": "963372a4ace371d598e358c307904644495e5a3cc3d8ca3de476c03bd1a713fc",
+  "records": [
+    {
+      "id": "smashburger",
+      "sha256": "fb1a98fa1ed428f566d0bd3b1338cec663e1b0a3be86fbc0a69315f2f6c0d0dd",
+      "blob": "f6aeaec156f9b2f93a81fc424fa5a2bfff8bb333",
+      "bytes": 1500995,
+      "path": "assets/fysen-dish-originals/smashburger-original.png",
+      "nativeDimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "japchae",
+      "sha256": "565a60d3f7d01ee4bc89906d660c64bd2eab93746ce670e827bcc329dbe94a11",
+      "blob": "d90e0b2b5ce4f37a51c984c6032f738f8022bec2",
+      "bytes": 2021260,
+      "path": "assets/fysen-dish-originals/japchae-original.png",
+      "nativeDimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "bulgogi",
+      "sha256": "2f2a854e7db81fd9ea828488968d030081c9b813a4dcd7cd32bffa93fd15e378",
+      "blob": "087baa513c0aedf8ce3bac027197f6320102a59a",
+      "bytes": 1822477,
+      "path": "assets/fysen-dish-originals/bulgogi-original.png",
+      "nativeDimensions": [
+        1254,
+        1254
+      ]
+    }
+  ],
+  "verification": "All SHA-256 values match matlyst-68-derivative-report-20261210.json; all Git blob SHA-1 values matched on upload. No public images, manifest entries or archived alternatives changed. Large view remains disabled.",
+  "productionProof": {
+    "runId": 48502678797,
+    "jobId": 149002851873,
+    "verifiedPublishedImages": 70
+  }
+}
