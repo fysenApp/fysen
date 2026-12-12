@@ -144,13 +144,13 @@ test("Matlyst, menu search and knowledge cards display approved originals inline
   assert.match(css, /object-fit: contain/u);
   assert.ok(layout.indexOf("home-discovery-refresh.css") > layout.indexOf("dish-photos.css"));
   assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/u);
-  assert.match(gallery, /<a href=\{dishSearchHref\(dish\.query\)\} className="dishPhotoSearch">/u);
+  assert.match(gallery, /<a href=\{dishSearchHref\(dish\.query, city\)\} className="dishPhotoSearch">/u);
 });
 
 test("disclosure uses semantic HTML with no Javascript dependency or fake availability", () => {
   assert.match(gallery, /visualText\(locale, "disclaimer"\)/u);
   assert.equal(visualText("nb", "disclaimer"), "Illustrasjoner og foto av rettetyper, ikke restaurantbilder.");
-  assert.match(gallery, /dishSearchHref\(dish\.query\)/u);
+  assert.match(gallery, /dishSearchHref\(dish\.query, city\)/u);
   assert.doesNotMatch(gallery, /Tilgjengelig nå|Åpent nå/u);
 });
 
