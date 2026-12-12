@@ -1,0 +1,13 @@
+{
+  "name": "fysen-unified-native-qa",
+  "private": true,
+  "version": "0.0.1",
+  "dependencies": {
+    "@capacitor/core": "8.6.3",
+    "@capacitor/android": "8.6.3",
+    "@capacitor/ios": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}

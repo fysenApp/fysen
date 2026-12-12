@@ -1,0 +1,11 @@
+{
+  "appId": "no.fysen.qa.unified",
+  "appName": "Fysen QA",
+  "webDir": "www",
+  "server": {
+    "hostname": "localhost",
+    "androidScheme": "https",
+    "iosScheme": "capacitor",
+    "cleartext": false
+  }
+}

@@ -372,7 +372,9 @@ function DiscoveryDishList({
 export function CuisineExplorer({
   browseData,
   archiveCoverage,
+  allowPreviewFetch = true,
 }: {
+  readonly allowPreviewFetch?: boolean;
   readonly browseData: DishBrowseResponse | null;
   readonly archiveCoverage: ArchivedMatlystCoverage | null;
 }) {
@@ -391,7 +393,7 @@ export function CuisineExplorer({
   const liveDishes = effectiveBrowseData?.dishes ?? [];
 
   useEffect(() => {
-    if (browseData || archiveCoverage) return;
+    if (!allowPreviewFetch || browseData || archiveCoverage) return;
 
     const controller = new AbortController();
     void browseDishesClient("Oslo", { signal: controller.signal })
@@ -405,7 +407,7 @@ export function CuisineExplorer({
       });
 
     return () => controller.abort();
-  }, [browseData, archiveCoverage]);
+  }, [browseData, archiveCoverage, allowPreviewFetch]);
 
   const selectedArea = useMemo<CuisineArea | null>(() => {
     if (!selectedCuisine) return null;

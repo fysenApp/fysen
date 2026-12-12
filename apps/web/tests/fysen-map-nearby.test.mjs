@@ -16,7 +16,7 @@ test("nearest map restaurants are sorted by local distance with a four-item defa
 
 test("nearby uses explicit position request and does not pass position to map iframe", () => {
   const view = readFileSync(new URL("../components/restaurant-map.tsx", import.meta.url), "utf8");
-  const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const home = readFileSync(new URL("../components/home-surface.tsx", import.meta.url), "utf8");
   assert.match(view, /onClick=\{requestLocation\}/);
   assert.match(view, /navigator\.geolocation\.getCurrentPosition/);
   assert.match(view, /nearestMapFeatures\(filtered\.features, location, 4\)/);
