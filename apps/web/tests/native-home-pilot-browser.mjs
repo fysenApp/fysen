@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright-core";
+import { createServer } from "node:http";
+import { readFile, stat } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath, URL } from "node:url";
+import process from "node:process";
+
+const root = fileURLToPath(new URL("../../../native-pilot/www/", import.meta.url));
+const types = { ".html":"text/html; charset=utf-8", ".js":"text/javascript", ".css":"text/css", ".svg":"image/svg+xml", ".png":"image/png", ".avif":"image/avif", ".webp":"image/webp", ".woff2":"font/woff2" };
+const server = createServer(async (request, response) => {
+  try {
+    const relative = decodeURIComponent(new URL(request.url, "http://localhost").pathname).replace(/^\/+/, "");
+    let target = path.resolve(root, relative || "index.html");
+    if (!target.startsWith(path.resolve(root)+path.sep)) throw Error("outside root");
+    if ((await stat(target)).isDirectory()) target = path.join(target, "index.html");
+    response.writeHead(200, { "Content-Type": types[path.extname(target)] ?? "application/octet-stream" });
+    response.end(await readFile(target));
+  } catch { response.writeHead(404); response.end(); }
+});
+await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
+const base = "http://127.0.0.1:"+server.address().port;
+const browser = await chromium.launch({ channel:"chrome", headless:true });
+try {
+  for (const viewport of [{ width:390, height:844 }, { width:820, height:1180 }]) {
+    const page = await browser.newPage({ viewport, isMobile:true, hasTouch:true });
+    let offline = true;
+    let calls = 0;
+    await page.route("https://fysen.vercel.app/api/native/home", async route => {
+      calls++;
+      if (offline) return route.abort();
+      return route.fulfill({ json: { version:1, city:"Oslo", browseData:null, archiveCoverage:{ archiveDate:"2026-12-01", byDish:{} } },
+        headers:{ "Access-Control-Allow-Origin":"*", "Cache-Control":"no-store" } });
+    });
+    await page.goto(base);
+    await page.getByRole("heading", { name:"Hva har du lyst på?" }).waitFor();
+    await page.getByText("Menydata er utilgjengelige.", { exact:false }).waitFor();
+    offline = false;
+    await page.getByRole("button", { name:"Prøv igjen", exact:true }).click();
+    await page.getByText("Datagrunnlag mottatt.", { exact:false }).waitFor();
+    assert.ok(calls >= 2);
+    const picker=page.locator("details.cityMenu");
+    await picker.locator("summary").click();
+    assert.equal(await picker.getByRole("link").count(),5);
+    await picker.getByRole("link",{ name:"København" }).click();
+    await page.getByText("Denne navigasjonen er ikke flyttet til pilotappen ennå.",{ exact:false }).waitFor();
+    assert.equal(new URL(page.url()).origin,base);
+    await picker.locator("summary").click();
+    await page.locator("details.cuisineBrowseDisclosure summary").click();
+    assert.equal(await page.locator(".cuisineBrowseChoice").count(),12);
+    if(process.env.FYSEN_QA_OUTPUT_DIR) await page.screenshot({path:path.join(process.env.FYSEN_QA_OUTPUT_DIR,"home-"+viewport.width+".png")});
+    await page.close();
+  }
+} finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
+console.log("PASS: local home, error/retry, five-city disclosure, 12 cuisines on phone and tablet; fixture evidence only.");
