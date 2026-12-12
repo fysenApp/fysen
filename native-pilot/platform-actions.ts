@@ -2,6 +2,7 @@ import {Capacitor} from "@capacitor/core";
 import {Geolocation} from "@capacitor/geolocation";
 import {Browser} from "@capacitor/browser";
 import {App} from "@capacitor/app";
+import {Preferences} from "@capacitor/preferences";
 export type PositionCallback=(position:{coords:{latitude:number;longitude:number}})=>void;
 export function requestDevicePosition(success:PositionCallback,failure:()=>void,options:PositionOptions):void{
   if(!Capacitor.isNativePlatform()){
@@ -33,4 +34,9 @@ export function registerDeviceBack(handler:()=>void):()=>void{
   let disposed=false;
   const listener=App.addListener("backButton",()=>{if(!disposed)handler();});
   return()=>{disposed=true;void listener.then(handle=>handle.remove()).catch(()=>undefined);};
+}
+
+export function nativePreferenceStorage(key:string):{read:()=>Promise<string|null>;write:(raw:string)=>Promise<void>}|null{
+  if(!Capacitor.isNativePlatform())return null;
+  return {read:async()=>(await Preferences.get({key})).value,write:async(value)=>{await Preferences.set({key,value});}};
 }

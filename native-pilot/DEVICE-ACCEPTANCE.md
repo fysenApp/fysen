@@ -20,3 +20,5 @@ Record device model, operating system, exact QA source commit, test date and act
 | Offline shell, retry after network returns | | | |
 
 The Android debug APK is installable on a phone. The iOS simulator ZIP is not an IPA and cannot be installed on a physical iPhone or iPad. A signed QA build requires appropriate Apple credentials and explicit distribution setup. This document does not certify any physical device. Browser fixtures and actual simulator launch are separate evidence levels. Do not replace production app before physical migration and signing are verified.
+
+The unified app now uses native Capacitor Preferences for its single validated Min mat record. The previous QA WebView localStorage record is copied only if the native record is absent, and is never removed by migration. This does not automatically migrate the separate legacy React Native app. Explicit backup transfer and physical kill/relaunch testing remain required. iOS App Store privacy manifest and required-reason API declarations must be reviewed before distribution; the present QA build is not a store release.
