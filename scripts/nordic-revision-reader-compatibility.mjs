@@ -16,7 +16,9 @@ export function appendRevisionSnapshot(old,g,venue,now){
  need(venue.restaurantSlugCandidate===g.restaurantSlug&&venue.currency===g.currency&&["ISK","SEK"].includes(g.currency)&&[venue.name,venue.address,venue.city].every(s=>typeof s==="string"&&s.trim()),"Wrong venue");
  need(/^https:\/\//u.test(g.sourceUrl)&&typeof g.service==="string"&&g.service.length>0,"Invalid revision scope");
  need(Array.isArray(g.rows)&&g.rows.length>0&&g.rows.every(x=>x.publishEligible===false&&x.reviewDecision==="pending"&&typeof x.name==="string"&&norm(x.name).length>=2&&typeof x.section==="string"&&x.section.trim()&&Number.isSafeInteger(x.priceMinor)&&x.priceMinor>0&&(x.portion===null||typeof x.portion==="string")&&["unchanged","price-change","identity-change","new-seasonal-title","source-migration"].includes(x.classification)),"Invalid candidate rows");
+ need(old.archivePurpose===undefined,"Input archive already marked as isolated");
  const next=JSON.parse(JSON.stringify(old));
+ next.archivePurpose="isolated-revision-test";
  const slugs=old.restaurants.flatMap((x,i)=>x[1]===g.restaurantSlug?[i]:[]);
  need(slugs.length<=1,"Duplicate venue");
  const ri=slugs[0]??next.restaurants.length;
@@ -63,9 +65,17 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    const candidate=appendRevisionSnapshot(old,g,venue,Date.now());
    const bytes=gzipSync(JSON.stringify(candidate.index),{level:9});
    assert.ok(bytes.length<=4*1024*1024);
-   const manifest={...m,restaurants:candidate.index.restaurants.length,sources:candidate.index.sources.length,dishes:candidate.index.items.length,bytes:bytes.length,sha256:sha(bytes)};
-   const w=web.reconcileMenuVersions(web.parsePublicMenuArchive(manifest,candidate.index),[]).archive;
-   const a=api.parseVerifiedPublicArchive(manifest,candidate.index);
+   const manifest={...m,archivePurpose:"isolated-revision-test",restaurants:candidate.index.restaurants.length,sources:candidate.index.sources.length,dishes:candidate.index.items.length,bytes:bytes.length,sha256:sha(bytes)};
+   // Verify fail-closed public loading before explicit test-only parsing.
+   for(const parse of [web.parsePublicMenuArchive,api.parseVerifiedPublicArchive]){
+    assert.throws(()=>parse(manifest,candidate.index),/Isolated revision archive is not public/u);
+    assert.throws(()=>parse({...manifest,archivePurpose:undefined},candidate.index,"isolated-revision-test"),/Isolated revision archive is not public/u);
+    assert.throws(()=>parse(manifest,{...candidate.index,archivePurpose:undefined},"isolated-revision-test"),/Isolated revision archive is not public/u);
+    assert.throws(()=>parse(m,old,"isolated-revision-test"),/Isolated revision archive is not public/u);
+    assert.throws(()=>parse({...manifest,archivePurpose:"unknown"},candidate.index,"isolated-revision-test"),/Isolated revision archive is not public/u);
+   }
+   const w=web.reconcileMenuVersions(web.parsePublicMenuArchive(manifest,candidate.index,"isolated-revision-test"),[]).archive;
+   const a=api.parseVerifiedPublicArchive(manifest,candidate.index,"isolated-revision-test");
    for(const item of candidate.checks){
     const query=web.normalizeArchiveQuery(item.name);
     const match=x=>x.name===item.name&&x.currency===item.currency&&x.priceMinor===item.priceMinor&&x.priceMaxMinor===null&&x.priceNote===item.priceNote;
@@ -83,7 +93,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
    writeFileSync(resolve(dir,"index.json.gz"),bytes,{flag:"wx"});
    writeFileSync(resolve(dir,"manifest.json"),JSON.stringify(manifest,null,2)+"\n",{flag:"wx"});
    writeFileSync(resolve(dir,"proof.json"),JSON.stringify({status:"revision-reader-compatible-isolated",publication:"none",activationAllowed:false,readerVerifiedAdded:0,baseArchiveSha256:m.sha256,checks:candidate.checks},null,2)+"\n",{flag:"wx"});
-   groups.push({restaurantSlug:g.restaurantSlug,readerCompatibleCandidates:candidate.checks.length,status:"isolated-reader-compatible"});
+   groups.push({restaurantSlug:g.restaurantSlug,readerCompatibleCandidates:candidate.checks.length,publicRejectionChecks:10,status:"isolated-reader-compatible"});
   }catch(e){groups.push({restaurantSlug:g.restaurantSlug,readerCompatibleCandidates:0,status:"held",reason:String(e?.message??e).slice(0,600)});}
  }
  assert.equal(sha(readFileSync(resolve(base,"index.json.gz"))),m.sha256);
