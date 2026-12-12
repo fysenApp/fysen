@@ -28,5 +28,5 @@ test("localized labels do not alter canonical names, dish queries, or filter sel
   const explorer = read("cuisine-explorer.tsx");
   assert.match(explorer, /setSelectedAreaName\(area.name\)/u);
   assert.match(explorer, /setSelectedTypeName\(type.name\)/u);
-  assert.match(explorer, /dishSearchHref\(dish.query\)/u);
+  assert.match(explorer, /dishSearchHref\(dish\.query, city\)/u);
 });

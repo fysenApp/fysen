@@ -13,11 +13,11 @@ test("one server-side loader supplies the existing web home and local-app API", 
   assert.match(page, /await loadHomeData\(\)/);
   assert.match(page, /<HomeSurface \{\.\.\.data\} \/>/);
   assert.match(read("../components/home-surface.tsx"), /<CuisineExplorer browseData=\{browseData\} archiveCoverage=\{archiveCoverage\}/);
-  assert.match(route, /await loadHomeData\(\)/);
-  assert.match(route, /version: 1, city: "Oslo", \.\.\.data/);
+  assert.match(route, /await loadHomeData\(city\)/);
+  assert.match(route, /version: 1, city, \.\.\.data/);
   assert.match(loader, /reconcileMenuVersions\(stored, browseData\?\.menuVersions/);
   assert.match(loader, /!suppressedLiveIds\.has\(restaurant\.id\)/);
-  assert.match(loader, /summarizeArchivedMatlyst\(archive, dishes\)/);
+  assert.match(loader, /summarizeArchivedMatlyst\(archive, dishes, city\)/);
   assert.doesNotMatch(page, /getPublicMenuArchive|reconcileMenuVersions/);
   assert.doesNotMatch(route, /cookies\(|Authorization|Access-Control-Allow-Credentials/);
 });

@@ -1,11 +1,16 @@
 import { loadHomeData } from "../../../../lib/home-data";
+import { canonicalCity } from "../../../../lib/native-city";
 import { nativeHomeHeaders } from "../../../../lib/native-home-origin";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  const data = await loadHomeData();
-  return Response.json({ version: 1, city: "Oslo", ...data }, {
+  const headers = nativeHomeHeaders(request.headers.get("Origin"));
+  const raw = new URL(request.url).searchParams.get("city") ?? "Oslo";
+  const city = canonicalCity(raw);
+  if (!city) return Response.json({ error: "Ukjent by" }, { status: 400, headers });
+  const data = await loadHomeData(city);
+  return Response.json({ version: 1, city, ...data }, {
     headers: nativeHomeHeaders(request.headers.get("Origin")),
   });
 }

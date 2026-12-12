@@ -1,4 +1,5 @@
 import type {ReactNode} from "react";
+import {homeCityHref} from "../lib/native-city";
 export type NativeTab="search"|"matlyst"|"lexicon"|"map"|"min-mat";
 const tabs:readonly {id:NativeTab;label:string;href:string;glyph:ReactNode}[]=[
   {id:"search",label:"Søk",href:"/",glyph:<><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></>},
@@ -9,7 +10,7 @@ const tabs:readonly {id:NativeTab;label:string;href:string;glyph:ReactNode}[]=[
 ];
 export function NativeBottomNav({active,city="Oslo"}:{active:NativeTab;city?:string}){
   return <nav className="nativeBottomNav" aria-label="Appnavigasjon">
-    {tabs.map(tab=><a key={tab.id} href={tab.id==="search"&&city!=="Oslo"?"/search?"+new URLSearchParams({city}):tab.href} aria-current={active===tab.id?"page":undefined}>
+    {tabs.map(tab=><a key={tab.id} href={tab.id==="search"?homeCityHref(city):tab.href} aria-current={active===tab.id?"page":undefined}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{tab.glyph}</svg><span>{tab.label}</span>
     </a>)}
   </nav>;

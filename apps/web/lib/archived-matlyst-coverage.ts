@@ -56,7 +56,10 @@ function containsPhrase(value: string, phrase: string): boolean {
 export function summarizeArchivedMatlyst(
   archive: PublicMenuArchive,
   descriptors: readonly ArchivedMatlystDishDescriptor[],
+  city = "Oslo",
 ): ArchivedMatlystCoverage {
+  const cityKey = (value: string) => ({ copenhagen: "kobenhavn", helsingfors: "helsinki" } as Record<string,string>)[normalizedWords(value)] ?? normalizedWords(value);
+  const selectedCity = cityKey(city);
   const unique = new Map<string, { terms: readonly string[] }>();
   for (const dish of descriptors) {
     if (!dish.id || unique.has(dish.id)) continue;
@@ -73,7 +76,7 @@ export function summarizeArchivedMatlyst(
     if (!source) continue;
     const restaurant = archive.restaurants[source[0]];
     if (!restaurant || archive.quarantinedSlugs.has(restaurant[1]) ||
-        normalizedWords(restaurant[3]) !== "oslo") continue;
+        cityKey(restaurant[3]) !== selectedCity || (archive.version !== 2 && selectedCity !== "oslo")) continue;
 
     const name = normalizedWords(row[2]);
     if (!name) continue;

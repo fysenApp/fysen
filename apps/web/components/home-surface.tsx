@@ -7,10 +7,10 @@ import { dishBrowseHref, withPublicBasePath } from "../lib/public-path";
 
 import type { HomeData } from "../lib/home-data";
 
-export function HomeSurface({ browseData, archiveCoverage, allowPreviewFetch = true }: HomeData & { readonly allowPreviewFetch?: boolean }) {
+export function HomeSurface({ browseData, archiveCoverage, allowPreviewFetch = true, city = "Oslo" }: HomeData & { readonly allowPreviewFetch?: boolean; readonly city?: string }) {
   return (
     <div className="homePage">
-      <GlobalHeader />
+      <GlobalHeader city={city} />
       <main className="homeMain">
         <section className="homeHero" aria-labelledby="fysen-title">
           <div className="homeHeroTopline">
@@ -22,18 +22,18 @@ export function HomeSurface({ browseData, archiveCoverage, allowPreviewFetch = t
             <p className="searchProof">
               <LocalizedText message="proof" />
             </p>
-            <DishSearch />
-            <a className="homeDishBrowseLink" href={withPublicBasePath("/restauranter")}>Finn restaurant <span aria-hidden="true">→</span></a>
+            <DishSearch city={city} />
+            {city === "Oslo" ? <a className="homeDishBrowseLink" href={withPublicBasePath("/restauranter")}>Finn restaurant <span aria-hidden="true">→</span></a> : null}
             <nav aria-label="Finn retter i en by">
-              <a className="homeDishBrowseLink" href={dishBrowseHref("Oslo")}>
-                <LocalizedText message="allDishes" city="Oslo" />
+              <a className="homeDishBrowseLink" href={dishBrowseHref(city)}>
+                <LocalizedText message="allDishes" city={city} />
                 <span aria-hidden="true">→</span>
               </a>
             </nav>
           </div>
         </section>
-        <CuisineExplorer browseData={browseData} archiveCoverage={archiveCoverage} allowPreviewFetch={allowPreviewFetch} />
-        <DishLearningSection />
+        <CuisineExplorer browseData={browseData} archiveCoverage={archiveCoverage} allowPreviewFetch={allowPreviewFetch} city={city} />
+        <DishLearningSection city={city} />
       </main>
     </div>
   );

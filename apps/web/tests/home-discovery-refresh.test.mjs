@@ -21,7 +21,7 @@ const layout = read("app/layout.tsx");
 const manifest = JSON.parse(read("public/dish-images/manifest.json"));
 
 test("home page keeps dish search as the primary action", () => {
-  assert.ok(home.indexOf("<DishSearch />") < home.indexOf("<CuisineExplorer"));
+  assert.ok(home.indexOf("<DishSearch city={city} />") < home.indexOf("<CuisineExplorer"));
   assert.ok(home.includes('<LocalizedText message="hero" />'));
   assert.equal(translate("nb", "hero"), "Hva har du lyst på?");
   assert.match(css, /\.homePage \.homeHero/u);
@@ -33,7 +33,7 @@ test("Utforsk matretter is a closed-by-default accordion before the optional pho
   assert.ok(explorer.includes('resultText(locale, "explore")'));
   assert.equal(resultText("nb", "explore"), "Utforsk matretter");
   assert.doesNotMatch(explorer, /<details className="cuisineBrowseDisclosure"[^>]*\sopen(?:\s|>)/u);
-  assert.ok(explorer.indexOf('className="cuisineBrowseList"') < explorer.indexOf("<DishPhotoGallery />"));
+  assert.ok(explorer.indexOf('className="cuisineBrowseList"') < explorer.indexOf("<DishPhotoGallery city={city} />"));
   assert.match(explorer, /<details className="cuisineBrowseDisclosure"/u);
   assert.match(explorer, /<summary className="cuisineBrowsePreview"/u);
   assert.match(explorer, /homeCuisines\.map/u);
@@ -144,13 +144,13 @@ test("Matlyst, menu search and knowledge cards display approved originals inline
   assert.match(css, /object-fit: contain/u);
   assert.ok(layout.indexOf("home-discovery-refresh.css") > layout.indexOf("dish-photos.css"));
   assert.match(css, /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/u);
-  assert.match(gallery, /<a href=\{dishSearchHref\(dish\.query\)\} className="dishPhotoSearch">/u);
+  assert.match(gallery, /<a href=\{dishSearchHref\(dish\.query, city\)\} className="dishPhotoSearch">/u);
 });
 
 test("disclosure uses semantic HTML with no Javascript dependency or fake availability", () => {
   assert.match(gallery, /visualText\(locale, "disclaimer"\)/u);
   assert.equal(visualText("nb", "disclaimer"), "Illustrasjoner og foto av rettetyper, ikke restaurantbilder.");
-  assert.match(gallery, /dishSearchHref\(dish\.query\)/u);
+  assert.match(gallery, /dishSearchHref\(dish\.query, city\)/u);
   assert.doesNotMatch(gallery, /Tilgjengelig nå|Åpent nå/u);
 });
 

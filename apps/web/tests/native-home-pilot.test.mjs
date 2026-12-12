@@ -9,7 +9,7 @@ const response = { version: 1, city: "Oslo", browseData: null, archiveCoverage: 
 
 test("shared Next.js home is used by the server route and the QA client", () => {
   assert.match(read("../app/page.tsx"), /<HomeSurface \{\.\.\.data\} \/>/);
-  assert.match(read("../components/native-home-pilot.tsx"), /<HomeSurface \{\.\.\.data\} allowPreviewFetch=\{false\} \/>/);
+  assert.match(read("../components/native-home-pilot.tsx"), /<HomeSurface key=\{city\} .*allowPreviewFetch=\{false\} city=\{city\}/);
   const home = read("../components/home-surface.tsx");
   for (const component of ["GlobalHeader", "DishSearch", "CuisineExplorer", "DishLearningSection"]) assert.ok(home.includes("<"+component));
   const config = JSON.parse(read("../../../native-pilot/capacitor.config.json"));

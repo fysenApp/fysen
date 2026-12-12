@@ -27,10 +27,10 @@ try {
     const page = await browser.newPage({ viewport, isMobile:true, hasTouch:true });
     let offline = true;
     let calls = 0;
-    await page.route("https://fysen.vercel.app/api/native/home", async route => {
+    await page.route("https://fysen.vercel.app/api/native/home**", async route => {
       calls++;
       if (offline) return route.abort();
-      return route.fulfill({ json: { version:1, city:"Oslo", browseData:null, archiveCoverage:{ archiveDate:"2026-12-01", byDish:{} } },
+      return route.fulfill({ json: { version:1, city:new URL(route.request().url()).searchParams.get("city")??"Oslo", browseData:null, archiveCoverage:{ archiveDate:"2026-12-01", byDish:{} } },
         headers:{ "Access-Control-Allow-Origin":"*", "Cache-Control":"no-store" } });
     });
     await page.route("https://fysen.vercel.app/api/native/search?**",async route=>{
@@ -64,11 +64,14 @@ try {
     const tabs=page.getByRole("navigation",{name:"Appnavigasjon"});
     assert.equal(await tabs.getByRole("link").count(),5);
     await tabs.getByRole("link",{name:"Matlyst",exact:true}).click();
+    assert.equal(await page.locator("details.cityMenu summary").innerText(),"København");
     assert.equal(await tabs.getByRole("link",{name:"Matlyst",exact:true}).getAttribute("aria-current"),"page");
     await tabs.getByRole("link",{name:"Matleksikon",exact:true}).click();
     assert.equal(await tabs.getByRole("link",{name:"Matleksikon",exact:true}).getAttribute("aria-current"),"page");
     await tabs.getByRole("link",{name:"Søk",exact:true}).click();
     await page.getByRole("heading",{name:"Hva har du lyst på?"}).waitFor();
+    await page.reload();
+    await page.locator("details.cityMenu summary").filter({hasText:"København"}).waitFor();
     assert.equal(await page.locator('html').evaluate(root=>root.scrollWidth<=root.clientWidth),true);
     await page.locator("details.cuisineBrowseDisclosure summary").click();
     assert.equal(await page.locator(".cuisineBrowseChoice").count(),12);
@@ -77,7 +80,14 @@ try {
       const slug=new URL(route.request().url()).searchParams.get("restaurant");
       return route.fulfill({json:{restaurant:slug,realtime:false,tastingMenus:[],items:[{name:"QA menyrett",price:"129 kr",date:"2026-12-01",sourceUrl:"https://example.com/menu"}]},headers:{"Access-Control-Allow-Origin":"*"}});
     });
-    await page.goto(base+"/?screen=restaurants&restaurant=lorry-restaurant-oslo");
+    // The persisted Copenhagen selection must not silently show Oslo restaurants.
+    await page.goto(base+"/?screen=map&city=K%C3%B8benhavn");
+    await page.getByRole("heading",{name:"Kart · København"}).waitFor();
+    assert.equal(await page.locator("#restaurant-page-title").count(),0);
+    await page.getByRole("link",{name:"Bytt til Oslo-kartet"}).click();
+    await page.getByRole("heading",{name:"Kart · Oslo"}).waitFor();
+    assert.equal(await page.locator("details.cityMenu summary").innerText(),"Oslo");
+    await page.goto(base+"/?screen=restaurants&city=Oslo&restaurant=lorry-restaurant-oslo");
     await page.locator("#restaurant-page-title").waitFor();
     await page.getByText("QA menyrett",{exact:true}).waitFor();
     assert.match(await page.locator("#restaurant-page-title").innerText(),/Lorry/i);

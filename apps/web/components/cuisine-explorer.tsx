@@ -326,7 +326,9 @@ function DiscoveryDishList({
   coverage,
   onOpenKnowledge,
   location,
+  city,
 }: {
+  readonly city: string;
   readonly coverage: readonly DishCoverage[];
   readonly location: Coordinates | null;
   readonly onOpenKnowledge: (dishId: string) => void;
@@ -356,7 +358,7 @@ function DiscoveryDishList({
                   {resultText(locale, "learnDish")} <span aria-hidden="true">↗</span>
                 </button>
               ) : null}
-              <a href={dishSearchHref(dish.query)}>
+              <a href={dishSearchHref(dish.query, city)}>
                 {restaurantCount > 0 ? resultText(locale, "menuMatches") : resultText(locale, "searchDish")} <span aria-hidden="true">→</span>
               </a>
             </div>
@@ -374,7 +376,9 @@ export function CuisineExplorer({
   browseData,
   archiveCoverage,
   allowPreviewFetch = true,
+  city = "Oslo",
 }: {
+  readonly city?: string;
   readonly allowPreviewFetch?: boolean;
   readonly browseData: DishBrowseResponse | null;
   readonly archiveCoverage: ArchivedMatlystCoverage | null;
@@ -397,7 +401,7 @@ export function CuisineExplorer({
     if (!allowPreviewFetch || browseData || archiveCoverage) return;
 
     const controller = new AbortController();
-    void browseDishesClient("Oslo", { signal: controller.signal })
+    void browseDishesClient(city, { signal: controller.signal })
       .then((data) => {
         setPreviewBrowseData(data);
       })
@@ -408,7 +412,7 @@ export function CuisineExplorer({
       });
 
     return () => controller.abort();
-  }, [browseData, archiveCoverage, allowPreviewFetch]);
+  }, [browseData, archiveCoverage, allowPreviewFetch, city]);
 
   const selectedArea = useMemo<CuisineArea | null>(() => {
     if (!selectedCuisine) return null;
@@ -516,8 +520,8 @@ export function CuisineExplorer({
 
   return (
     <section id="matlyst" className="cuisineExplorer" aria-label="Matlyst">
-      <RecentDishes dishes={effectiveBrowseData?.recentDishes ?? []} />
-      <PopularDishes dishes={effectiveBrowseData?.popularDishes ?? []} />
+      <RecentDishes city={city} dishes={effectiveBrowseData?.recentDishes ?? []} />
+      <PopularDishes city={city} dishes={effectiveBrowseData?.popularDishes ?? []} />
 
       <details className="cuisineBrowseDisclosure" aria-labelledby="cuisine-browse-title">
         <summary className="cuisineBrowsePreview">
@@ -555,7 +559,7 @@ export function CuisineExplorer({
         </div>
       </details>
 
-      <DishPhotoGallery />
+      <DishPhotoGallery city={city} />
 
       <dialog
         ref={dialogRef}
@@ -673,6 +677,7 @@ export function CuisineExplorer({
                 <span role="status">{location ? browseText(locale,"sortedDistance") : locationStatus || browseText(locale,"localOnly")}</span>
               </div>
               <DiscoveryDishList
+                city={city}
                 location={location}
                 coverage={showAllDishes ? selectedDishCoverage : selectedDishCoverage.slice(0, 12)}
                 onOpenKnowledge={openFoodKnowledge}
