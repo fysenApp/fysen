@@ -239,3 +239,25 @@ describe("Bastard exact Cloud Run event isolation",()=>{
   expect(result).toEqual({budget:{routeEvents:11,networkRequests:5},violation:null});
  });
 });
+
+
+describe("Bastard Facebook tracking document isolation",()=>{
+ const base={sourceOrigin:"https://www.bastard.is",requestUrl:"https://www.facebook.com/tr/?id=example",resourceType:"document",requestMethod:"GET",documentFrame:"subframe" as const};
+ it("blocks the exact known tracking child frame without aborting menu capture",()=>{
+  expect(browserRequestDecision(base)).toEqual({action:"block",reason:"blocked Bastard Facebook tracking subframe",fatal:false});
+ });
+ it("keeps other frames, methods, sources, origins and paths fatal",()=>{
+  for(const changed of [
+   {...base,documentFrame:"main" as const},
+   {...base,documentFrame:"unknown" as const},
+   {...base,documentFrame:undefined},
+   {...base,requestMethod:"POST"},
+   {...base,sourceOrigin:"https://example.com"},
+   {...base,requestUrl:"https://www.facebook.com/plugins/page.php"},
+   {...base,requestUrl:"https://www.facebook.com/tr/other"},
+   {...base,requestUrl:"https://facebook.com/tr/"},
+   {...base,requestUrl:"https://www.facebook.com.example.org/tr/"},
+   {...base,requestUrl:"http://www.facebook.com/tr/"}
+  ])expect(browserRequestDecision(changed)).toMatchObject({action:"block",fatal:true});
+ });
+});
