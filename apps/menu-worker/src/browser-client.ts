@@ -57,6 +57,7 @@ export interface BrowserRequestPolicyInput {
   readonly requestUrl: string;
   readonly resourceType: string;
   readonly requestMethod?: string;
+  readonly documentFrame?: "main" | "subframe" | "unknown";
   readonly redirectOrigins?: readonly string[];
   readonly browserDataOrigins?: readonly string[];
   readonly browserBlockedOrigins?: readonly string[];
@@ -159,6 +160,17 @@ export function browserRequestDecision(input: BrowserRequestPolicyInput): Browse
     return { action: "block", reason: "blocked external Bastard Cloud Run event POST", fatal: false };
   }
 
+  // Run 49035584451 identified a Facebook tracking document in a child frame.
+  // Do not load it. Only the exact read-only pixel path in a confirmed
+  // child frame is non-fatal; main/unknown frames and other paths stay fatal.
+  if (input.sourceOrigin === "https://www.bastard.is" &&
+      requestUrl.origin === "https://www.facebook.com" &&
+      requestUrl.pathname === "/tr/" &&
+      input.resourceType === "document" && input.requestMethod === "GET" &&
+      input.documentFrame === "subframe") {
+    return { action: "block", reason: "blocked Bastard Facebook tracking subframe", fatal: false };
+  }
+
   if ((input.browserBlockedOrigins ?? []).includes(requestUrl.origin)) {
     return {
       action: "block",
@@ -248,11 +260,17 @@ async function installNetworkPolicy(
   await context.route("**/*", async (route: Route) => {
     try {
       const request = route.request();
+      let documentFrame: "main" | "subframe" | "unknown" = "unknown";
+      if (request.resourceType() === "document") {
+        try { documentFrame = request.frame().parentFrame() ? "subframe" : "main"; }
+        catch { /* A navigation frame may not exist yet; fail closed. */ }
+      }
       const decision = browserRequestDecision({
         sourceOrigin,
         requestUrl: request.url(),
         resourceType: request.resourceType(),
         requestMethod: request.method(),
+        documentFrame,
         redirectOrigins: support.redirectOrigins,
         browserDataOrigins: support.browserDataOrigins,
         ...(support.browserBlockedOrigins !== undefined
