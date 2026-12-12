@@ -150,8 +150,10 @@ test("a successful empty live API response still exposes the historical menu rou
   const archivedView = readFileSync(new URL("../components/verified-menu-archive-view.tsx", import.meta.url), "utf8");
   assert.match(search, /searchPublicMenuArchive\(archive, q, city, Infinity, expandNordicNames\)/u);
   assert.match(search, /archive=\{archive\}/u);
-  assert.match(home, /browseData\.dishes\.length === 0/u);
-  assert.match(home, /reconcileMenuVersions\(stored, browseData\?\.menuVersions/u);
+  const homeData = readFileSync(new URL("../lib/home-data.ts", import.meta.url), "utf8");
+  assert.match(home, /await loadHomeData\(\)/u);
+  assert.match(homeData, /browseData\.dishes\.length === 0/u);
+  assert.match(homeData, /reconcileMenuVersions\(stored, browseData\?\.menuVersions/u);
   assert.match(preview, /response\.browse\?\.dishes\.length === 0/u);
   assert.match(preview, /response\.search\?\.results\.length === 0/u);
   assert.match(archivedView, /browseArchivedMenuDishes\(archive, city, 48\)/u);
