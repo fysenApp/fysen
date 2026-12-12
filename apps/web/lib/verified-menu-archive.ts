@@ -94,9 +94,16 @@ function validHttpUrl(value: unknown): value is string {
  * Metadata and compressed index must match exactly. No timestamps are
  * changed and no archive rows are ever written to the live database.
  */
-export function parsePublicMenuArchive(manifestValue: unknown, indexValue: unknown): PublicMenuArchive {
+export function parsePublicMenuArchive(manifestValue: unknown, indexValue: unknown, mode?: "isolated-revision-test"): PublicMenuArchive {
   const manifest = dictionary(manifestValue);
   const index = dictionary(indexValue);
+  // Revision test snapshots are never admissible through ordinary public loading.
+  const isolated = manifest.archivePurpose !== undefined || index.archivePurpose !== undefined;
+  if (isolated || mode !== undefined) {
+    if (mode !== "isolated-revision-test" || manifest.archivePurpose !== "isolated-revision-test" || index.archivePurpose !== "isolated-revision-test") {
+      throw new Error("Isolated revision archive is not public");
+    }
+  }
   if ((manifest.version !== 1 && manifest.version !== 2) || index.version !== manifest.version ||
       !validDate(manifest.archiveDate) || manifest.archiveDate !== index.archiveDate ||
       !Array.isArray(index.restaurants) || !Array.isArray(index.sources) ||
