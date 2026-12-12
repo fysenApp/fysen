@@ -54,6 +54,16 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
  const web=await import("../apps/web/lib/verified-menu-archive.ts");
  const api=await import("../apps/api/src/verified-public-menu-archive.ts");
  web.parsePublicMenuArchive(m,old);api.parseVerifiedPublicArchive(m,old);
+ // Run the marker gate independently of successful restaurant source captures.
+ const testManifest={...m,archivePurpose:"isolated-revision-test"};
+ const testIndex={...old,archivePurpose:"isolated-revision-test"};
+ let markerChecks=0;
+ for(const parse of [web.parsePublicMenuArchive,api.parseVerifiedPublicArchive]){
+  parse(testManifest,testIndex,"isolated-revision-test");markerChecks++;
+  for(const [manifest,index,mode] of [[testManifest,testIndex,undefined],[m,testIndex,"isolated-revision-test"],[testManifest,old,"isolated-revision-test"],[m,old,"isolated-revision-test"],[{...m,archivePurpose:"unknown"},testIndex,"isolated-revision-test"]]){
+   assert.throws(()=>parse(manifest,index,mode),/Isolated revision archive is not public/u);markerChecks++;
+  }
+ }
  mkdirSync(out);
  const groups=[];
  for(const g of input.groups){
@@ -97,7 +107,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   }catch(e){groups.push({restaurantSlug:g.restaurantSlug,readerCompatibleCandidates:0,status:"held",reason:String(e?.message??e).slice(0,600)});}
  }
  assert.equal(sha(readFileSync(resolve(base,"index.json.gz"))),m.sha256);
- const result={status:"revision-reader-compatibility-not-publication",publication:"none",activationAllowed:false,readerVerifiedAdded:0,readerCompatibleCandidates:groups.reduce((n,g)=>n+g.readerCompatibleCandidates,0),groups};
+ const result={status:"revision-reader-compatibility-not-publication",publication:"none",activationAllowed:false,readerVerifiedAdded:0,readerCompatibleCandidates:groups.reduce((n,g)=>n+g.readerCompatibleCandidates,0),markerChecks,groups};
  writeFileSync(resolve(out,"summary.json"),JSON.stringify(result,null,2)+"\n",{flag:"wx"});
  console.log(JSON.stringify(result));
 }
