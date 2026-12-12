@@ -1,0 +1,56 @@
+name: Import reviewed Matlyst thumbnail package
+
+on:
+  push:
+    branches: ['matlyst/intake-*']
+    paths: ['matlyst-intake/*.zip']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: matlyst-intake-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: github.repository == 'fysenApp/fysen'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Import approved bytes onto separate candidate branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^matlyst/intake-([a-z0-9-]+)$ ]]
+          output="matlyst/import-${BASH_REMATCH[1]}"
+          parent="$(git rev-parse HEAD^)"
+          approval="$(git show "$parent:matlyst-intake/approval.json")"
+          package="$(printf '%s' "$approval" | python -c 'import json,sys; print(json.load(sys.stdin)["packageFile"])')"
+          [[ "$package" =~ ^matlyst-intake/[a-zA-Z0-9-]+\.zip$ ]]
+          [[ "$(git diff --name-only "$parent" HEAD)" == "$package" ]]
+          test -f "$package"
+          test ! -L "$package"
+          if [[ -n "$(git ls-remote --heads origin "refs/heads/$output")" ]]; then
+            echo "Candidate branch already exists; refusing to overwrite."
+            exit 1
+          fi
+          cp "$package" "$RUNNER_TEMP/package.zip"
+          git switch --detach "$parent"
+          cp apps/web/public/dish-images/manifest.json "$RUNNER_TEMP/base.json"
+          python scripts/import-matlyst-thumbnail-package.py "$RUNNER_TEMP/package.zip" matlyst-intake/approval.json --apply
+          node scripts/verify-matlyst-image-preservation.mjs "$RUNNER_TEMP/base.json" apps/web/public/dish-images/manifest.json
+          git add -- apps/web/public/dish-images assets/fysen-dish-originals assets/fysen-dish-derivatives docs/fysen-image-reviews
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import reviewed Matlyst thumbnail assets and append manifest"
+          git push origin "HEAD:refs/heads/$output"
+          printf 'Candidate branch: %s\nThe intake ZIP remains on the intake branch. Open the real PR and require normal CI and production proof.\n' "$output" >> "$GITHUB_STEP_SUMMARY"
