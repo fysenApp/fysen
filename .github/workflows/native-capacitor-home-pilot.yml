@@ -111,6 +111,9 @@ jobs:
           xcodebuild -version
           npm exec -- cap add ios
           node scripts/configure-permissions.mjs ios
+          ruby -e 'gem "xcodeproj", "1.27.0"; require "xcodeproj"' || gem install xcodeproj -v 1.27.0 --no-document
+          ruby -e 'gem "xcodeproj", "1.27.0"; load "scripts/install-privacy-manifest.rb"'
+          plutil -lint ios/App/App/PrivacyInfo.xcprivacy
           python scripts/brand-assets.py ios
           npm exec -- cap sync ios
           cmp www/index.html ios/App/App/public/index.html
@@ -119,6 +122,7 @@ jobs:
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/fysen-capacitor-ios" CODE_SIGNING_ALLOWED=NO build
           test -d "$RUNNER_TEMP/fysen-capacitor-ios/Build/Products/Debug-iphonesimulator/App.app"
+          python "$GITHUB_WORKSPACE/native-pilot/scripts/verify-privacy-manifest.py" "$RUNNER_TEMP/fysen-capacitor-ios/Build/Products/Debug-iphonesimulator/App.app/PrivacyInfo.xcprivacy"
       - name: Launch the actual bundled app on iPhone and iPad simulators
         shell: bash
         run: |
