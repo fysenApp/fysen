@@ -69,7 +69,7 @@ try {
     assert.equal(await tabs.getByRole("link",{name:"Matleksikon",exact:true}).getAttribute("aria-current"),"page");
     await tabs.getByRole("link",{name:"Søk",exact:true}).click();
     await page.getByRole("heading",{name:"Hva har du lyst på?"}).waitFor();
-    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+    assert.equal(await page.locator('html').evaluate(root=>root.scrollWidth<=root.clientWidth),true);
     await page.locator("details.cuisineBrowseDisclosure summary").click();
     assert.equal(await page.locator(".cuisineBrowseChoice").count(),12);
     if(process.env.FYSEN_QA_OUTPUT_DIR) await page.screenshot({path:path.join(process.env.FYSEN_QA_OUTPUT_DIR,"home-"+viewport.width+".png")});
