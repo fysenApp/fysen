@@ -80,7 +80,14 @@ try {
       const slug=new URL(route.request().url()).searchParams.get("restaurant");
       return route.fulfill({json:{restaurant:slug,realtime:false,tastingMenus:[],items:[{name:"QA menyrett",price:"129 kr",date:"2026-12-01",sourceUrl:"https://example.com/menu"}]},headers:{"Access-Control-Allow-Origin":"*"}});
     });
-    await page.goto(base+"/?screen=restaurants&restaurant=lorry-restaurant-oslo");
+    // The persisted Copenhagen selection must not silently show Oslo restaurants.
+    await page.goto(base+"/?screen=map&city=K%C3%B8benhavn");
+    await page.getByRole("heading",{name:"Kart · København"}).waitFor();
+    assert.equal(await page.locator("#restaurant-page-title").count(),0);
+    await page.getByRole("link",{name:"Bytt til Oslo-kartet"}).click();
+    await page.getByRole("heading",{name:"Kart · Oslo"}).waitFor();
+    assert.equal(await page.locator("details.cityMenu summary").innerText(),"Oslo");
+    await page.goto(base+"/?screen=restaurants&city=Oslo&restaurant=lorry-restaurant-oslo");
     await page.locator("#restaurant-page-title").waitFor();
     await page.getByText("QA menyrett",{exact:true}).waitFor();
     assert.match(await page.locator("#restaurant-page-title").innerText(),/Lorry/i);
