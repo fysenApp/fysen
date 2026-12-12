@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   android-screenshots:
@@ -18,14 +19,28 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Download exact public QA release
+      - name: Record exact APK source
+        run: |
+          mkdir -p android-release android-screens
+          echo 'APK from main run 48964751815, artifact 16612598026, source 8290593a62c76433f67d7f8d12661d40f2e8d01e' > android-screens/source.txt
+      - name: Diagnose public release without changing it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release view fysen-native-android-qa-8290593a62c7 --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease,assets,url > android-screens/release-metadata.json 2>android-screens/release-diagnostic.txt || true
+      - name: Download verified exact-main QA artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: fysen-android-qa-apk
+          run-id: 48964751815
+          github-token: ${{ github.token }}
+          path: android-release
+      - name: Verify package and source
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p android-release android-screens
-          origin="https://github.com/fysenApp/fysen/releases/download/fysen-native-android-qa-8290593a62c7"
-          curl --fail --location --retry 3 "$origin/Fysen-Android-test.apk" -o android-release/Fysen-Android-test.apk
-          curl --fail --location --retry 3 "$origin/qa-build-info.txt" -o android-release/qa-build-info.txt
+          mv android-release/app-release.apk android-release/Fysen-Android-test.apk
           grep -Fx 'Source commit: 8290593a62c76433f67d7f8d12661d40f2e8d01e' android-release/qa-build-info.txt
           grep -Fx 'CI checkout: 8290593a62c76433f67d7f8d12661d40f2e8d01e' android-release/qa-build-info.txt
           tools="$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -1)"
@@ -38,7 +53,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Run published APK and capture real Android screens
+      - name: Run exact-main APK and capture real Android screens
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
