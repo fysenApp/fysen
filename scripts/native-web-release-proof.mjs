@@ -66,6 +66,20 @@ if(!publicReadOnly){
   assert.equal(denied.status,204);
   assert.equal(denied.headers.get("access-control-allow-origin"),null);
 }
+if(!publicReadOnly){
+  for(const city of ["Oslo","København","Stockholm","Helsinki","Reykjavík"]){
+    const path="/api/native/search?"+new URLSearchParams({city,q:"ramen"});
+    const response=await fetch(base+path,{signal:AbortSignal.timeout(60000),headers:{Origin:"https://localhost"}});
+    assert.equal(response.status,200,city);
+    assert.equal(response.headers.get("access-control-allow-origin"),"https://localhost");
+    assert.match(response.headers.get("cache-control")??"",/no-store/u);
+    const body=await response.json();
+    assert.equal(body.city,city);assert.equal(body.q,"ramen");assert.equal(body.version,1);
+    assert.ok(Array.isArray(body.archiveMatches));assert.ok(Array.isArray(body.archivedDishes));
+  }
+  await request("/api/native/search?city=Bergen&q=ramen",400);
+  await request("/api/native/search?city=Oslo&q=x",400);
+}
 const state=await request("/api/native/min-mat-status");
 assert.deepEqual(state,{pilotEnabled:false,mode:"browser-only"});
 console.log(JSON.stringify({articles:index.articles.length,cuisines:index.cuisines.length,restaurants:map.restaurants.length,checkedAssets:assets.size,privatePilot:"paused",result:"PASS"}));
