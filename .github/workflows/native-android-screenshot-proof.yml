@@ -1,0 +1,75 @@
+name: Fysen Android public APK screenshot proof
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/native-android-screenshot-proof.yml"
+      - "scripts/native-android-screenshots.sh"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  android-screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record exact APK source
+        run: |
+          mkdir -p android-release android-screens
+          echo 'APK from main run 48964751815, artifact 16612598026, source 8290593a62c76433f67d7f8d12661d40f2e8d01e' > android-screens/source.txt
+      - name: Diagnose public release without changing it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release view fysen-native-android-qa-8290593a62c7 --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease,assets,url > android-screens/release-metadata.json 2>android-screens/release-diagnostic.txt || true
+      - name: Download verified exact-main QA artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: fysen-android-qa-apk
+          run-id: 48964751815
+          github-token: ${{ github.token }}
+          path: android-release
+      - name: Verify package and source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mv android-release/app-release.apk android-release/Fysen-Android-test.apk
+          grep -Fx 'Source commit: 8290593a62c76433f67d7f8d12661d40f2e8d01e' android-release/qa-build-info.txt
+          grep -Fx 'CI checkout: 8290593a62c76433f67d7f8d12661d40f2e8d01e' android-release/qa-build-info.txt
+          tools="$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -1)"
+          "$tools/apksigner" verify android-release/Fysen-Android-test.apk
+          "$tools/aapt" dump badging android-release/Fysen-Android-test.apk | grep -F "package: name='no.fysen.app'"
+          echo 'e972ccdca1e4debaa56a2387bcbfebcad410034c9bb7c22e615550d2c38764ce  android-release/Fysen-Android-test.apk' | sha256sum -c -
+          cp android-release/qa-build-info.txt android-screens/
+          sha256sum android-release/Fysen-Android-test.apk > android-screens/apk-sha256.txt
+      - name: Enable KVM on standard Linux runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run exact-main APK and capture real Android screens
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: default
+          arch: x86_64
+          profile: pixel_7
+          cores: 4
+          ram-size: 4096M
+          disable-animations: true
+          script: bash scripts/native-android-screenshots.sh
+      - name: Upload screenshots and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fysen-android-real-screens
+          path: android-screens/
+          retention-days: 14
+          if-no-files-found: error
