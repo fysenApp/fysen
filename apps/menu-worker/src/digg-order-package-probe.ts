@@ -32,12 +32,24 @@ async function main(){
    const individualGroup=individual.groups.find(x=>x.restaurantSlug===g.restaurantSlug);
    if(!individualGroup||individualGroup.source!==g.source||individualGroup.address!==g.address)throw new Error("Individual scope identity changed");
    const sourceBlocks=blocks(q.body);
-   const parsed=reconcileDiggPackages(sourceBlocks,g,g.source);
-   const individualItems=reconcileDiggIndividual(sourceBlocks,individualGroup,g.source);
-   restaurants.push({restaurantSlug:g.restaurantSlug,sourceUrl:g.source,observedAt:q.fetchedAt,rawSha256:q.rawSha256,service:"online-order",currency:"NOK",...parsed,individualItems,individualOfferCount:individualItems.length});
+   // Reconcile both scopes independently against the very same response.
+   // Partial observations are diagnostic only and never enter restaurants.
+   const scopeErrors:{scope:string;error:string}[]=[];
+   let packages:ReturnType<typeof reconcileDiggPackages>|undefined;
+   let individualItems:ReturnType<typeof reconcileDiggIndividual>|undefined;
+   try{packages=reconcileDiggPackages(sourceBlocks,g,g.source);}
+   catch(e:unknown){scopeErrors.push({scope:"packages",error:e instanceof Error?e.message:String(e)});}
+   try{individualItems=reconcileDiggIndividual(sourceBlocks,individualGroup,g.source);}
+   catch(e:unknown){scopeErrors.push({scope:"individual",error:e instanceof Error?e.message:String(e)});}
+   const evidence={restaurantSlug:g.restaurantSlug,sourceUrl:g.source,observedAt:q.fetchedAt,rawSha256:q.rawSha256,service:"online-order",currency:"NOK"};
+   if(!packages||!individualItems||scopeErrors.length){
+    errors.push({...evidence,status:"partial-scope-diagnostic-only",publication:"none",activationAllowed:false,readerVerifiedAdded:0,scopeErrors,packageDiagnostic:packages??null,individualDiagnostic:individualItems??null});
+    continue;
+   }
+   restaurants.push({...evidence,...packages,individualItems,individualOfferCount:individualItems.length});
   }catch(e:unknown){errors.push({restaurantSlug:g.restaurantSlug,error:e instanceof Error?e.message:String(e)});}
  }
- console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",activationAllowed:false,restaurants,errors},null,2));
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",activationAllowed:false,restaurants,errors,heldBranches:[{restaurantSlug:"digg-grunerlokka-oslo",reason:"order-address-differs-from-canonical-address",publication:"none",activationAllowed:false,readerVerifiedAdded:0}]},null,2));
  if(errors.length)process.exitCode=1;
 }
 void main().catch((e:unknown)=>{console.error(e instanceof Error?e.message:String(e));process.exitCode=1;});
