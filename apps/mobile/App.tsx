@@ -963,6 +963,7 @@ function NativeFysen() {
   if(!journalController.current)journalController.current=createMealJournal(journalStorage,setJournal,localJournalId);
   useEffect(()=>{if(tab==="favorites"&&minMatView==="journal")void journalController.current?.hydrate();},[tab,minMatView]);
   const [city,setCity] = useState<NordicCity>("Oslo");
+  const [cityMenuOpen,setCityMenuOpen] = useState(false);
   const [osloSource,setOsloSource] = useState<"archive"|"live">("archive");
   const archiveMode = city !== "Oslo" || osloSource === "archive";
   const [query, setQuery] = useState("");
@@ -1069,11 +1070,37 @@ function NativeFysen() {
           accessible
           accessibilityLabel="Fysen"
         />
-        <View style={styles.osloTag}><Text style={styles.osloTagText}>{city.toLocaleUpperCase("nb-NO")}</Text></View>
+        <Pressable style={styles.osloTag} accessibilityRole="button"
+          accessibilityLabel={city + ". Velg by"} accessibilityState={{expanded:cityMenuOpen}}
+          onPress={()=>{Keyboard.dismiss();setCityMenuOpen(true);}}>
+          <Text style={styles.osloTagText}>{city.toLocaleUpperCase("nb-NO")} ▾</Text>
+        </Pressable>
       </View>
-      <View style={[styles.actions,{paddingHorizontal:12,paddingVertical:8,justifyContent:"center"}]}>
-        {nordicCities.map(name=><Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}} style={[styles.pill,city===name&&{borderColor:colors.green}]} onPress={()=>{if(city!==name){setCity(name);if(validateSearchTerm(query))setSearchRequest(n=>n+1);}if(tab!=="map")setTab("search");}}><Text style={styles.pillText}>{name}</Text></Pressable>)}
-      </View>
+      <Modal visible={cityMenuOpen} transparent animationType="fade" onRequestClose={()=>setCityMenuOpen(false)}>
+        <SafeAreaView style={styles.cityMenuOverlay} edges={["top","left","right","bottom"]}>
+          <Pressable style={StyleSheet.absoluteFillObject} accessibilityRole="button"
+            accessibilityLabel="Lukk stedsvelger" onPress={()=>setCityMenuOpen(false)}/>
+          <View style={styles.cityMenuPanel} accessibilityViewIsModal>
+            <Text style={styles.cityMenuHeading}>Velg by</Text>
+            <ScrollView keyboardShouldPersistTaps="handled" bounces={false}>
+              {nordicCities.map(name=>(
+                <Pressable key={name} accessibilityRole="button" accessibilityState={{selected:city===name}}
+                  style={[styles.cityMenuItem,city===name&&styles.cityMenuItemSelected]}
+                  onPress={()=>{
+                    if(city!==name){
+                      setCity(name);
+                      if(validateSearchTerm(query))setSearchRequest(n=>n+1);
+                    }
+                    setCityMenuOpen(false);
+                  }}>
+                  <Text style={styles.cityMenuItemText}>{name}</Text>
+                  {city===name?<Text style={styles.cityMenuItemText} accessibilityElementsHidden>✓</Text>:null}
+                </Pressable>
+              ))}
+            </ScrollView>
+          </View>
+        </SafeAreaView>
+      </Modal>
       {city === "Oslo" && (tab === "search" || tab === "matlyst") ? (
         <View style={[styles.actions,{paddingHorizontal:12,paddingBottom:8,justifyContent:"center"}]}>
           <Pressable accessibilityRole="button" accessibilityState={{selected:osloSource==="archive"}}
@@ -1137,8 +1164,14 @@ const styles = StyleSheet.create({
   hidden: { display: "none" },
   header: { height: 62, flexDirection: "row", alignItems: "center", paddingHorizontal: 22, borderBottomWidth: 1, borderBottomColor: colors.border },
   brandWordmark: { width: 116, height: 54 },
-  osloTag: { marginLeft: "auto", borderWidth: 1, borderColor: colors.border, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5 },
+  osloTag: { marginLeft: "auto", borderWidth: 1, borderColor: colors.border, borderRadius: 20, paddingHorizontal: 12, minHeight: 44, justifyContent: "center" },
   osloTagText: { color: colors.muted, fontSize: 11, letterSpacing: 1.5, fontWeight: "700" },
+  cityMenuOverlay: { flex: 1, backgroundColor: "rgba(0,0,0,0.45)", alignItems: "flex-end" },
+  cityMenuPanel: { marginTop: 64, marginRight: 16, marginLeft: 16, width: 250, maxWidth: "90%", maxHeight: "75%", padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: 16, backgroundColor: colors.paper },
+  cityMenuHeading: { color: colors.muted, fontWeight: "700", fontSize: 12, paddingHorizontal: 10, paddingBottom: 10 },
+  cityMenuItem: { minHeight: 48, paddingHorizontal: 12, paddingVertical: 10, flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderRadius: 10, borderWidth: 1, borderColor: "transparent" },
+  cityMenuItemSelected: { borderColor: colors.green, backgroundColor: colors.surface },
+  cityMenuItemText: { color: colors.green, fontSize: 15, fontWeight: "700" },
   screenContent: { paddingHorizontal: 20, paddingTop: 22, paddingBottom: 44 },
   wideContent: { width: "100%", maxWidth: 1020, alignSelf: "center", paddingHorizontal: 28 },
   tabletGrid: { flexDirection: "row", flexWrap: "wrap", columnGap: 16, alignItems: "stretch" },
