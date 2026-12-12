@@ -12,5 +12,7 @@ export function nativeMapParams(route:NativeMapRoute):URLSearchParams {
   return params;
 }
 export function nativeRestaurantHistory(slug:string|null):string {
-  return "/?"+nativeMapParams({screen:"restaurants",restaurant:slug??"",mode:""}).toString();
+  const params=nativeMapParams({screen:"restaurants",restaurant:slug??"",mode:""});
+  params.set("city","Oslo");
+  return "/?"+params.toString();
 }

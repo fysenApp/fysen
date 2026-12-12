@@ -34,6 +34,7 @@ export function NativeHomePilot() {
       const params=new URLSearchParams(window.location.search);
       let stored:string|null=null;try{stored=window.localStorage.getItem(nativeCityKey);}catch{/* optional preference */}
       selectCity(restoreCity(params,stored));
+      if(!params.has("city"))params.set("city",restoreCity(params,stored));
       setSearch(params.get("screen")==="search"?parseNativeSearchQuery(params):null);
       setMapRoute(parseNativeMapRoute(params));setMinMat(params.get("screen")==="min-mat");
       setHomeSection(homeTab(window.location.hash));setNotice(false);
@@ -61,8 +62,9 @@ export function NativeHomePilot() {
     if(query)selectCity(query.city);
     setSearch(query);setMapRoute(null);setMinMat(false);setHomeSection(homeTab(hash));setNotice(false);window.scrollTo(0,0);
   }
-  function navigateMap(route:NativeMapRoute){
-    window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({...Object.fromEntries(nativeMapParams(route)),city}).toString());
+  function navigateMap(route:NativeMapRoute,selectedCity=city){
+    selectCity(selectedCity);
+    window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({...Object.fromEntries(nativeMapParams(route)),city:selectedCity}).toString());
     setMapRoute(route);setSearch(null);setMinMat(false);setNotice(false);window.scrollTo(0,0);
   }
   useEffect(() => {
@@ -92,10 +94,11 @@ export function NativeHomePilot() {
     }
     if(url.origin===window.location.origin&&(url.pathname==="/kart"||url.pathname==="/restauranter")){
       event.preventDefault();const params=new URLSearchParams(url.searchParams);params.set("screen",url.pathname==="/kart"?"map":"restaurants");
-      const route=parseNativeMapRoute(params);if(route)navigateMap(route);return;
+      const route=parseNativeMapRoute(params);if(route)navigateMap(route,canonicalCity(params.get("city"))??city);return;
     }
     if(url.origin===window.location.origin&&url.pathname==="/search"){
       event.preventDefault();const params=new URLSearchParams(url.searchParams);
+      if(!params.has("city"))params.set("city",city);
       const query=parseNativeSearchQuery(params);
       navigate(query);return;
     }
@@ -129,7 +132,7 @@ export function NativeHomePilot() {
         {status === "error" ? <button type="button" onClick={retry}>Prøv igjen</button> : null}
         {notice ? <span> · Denne navigasjonen er ikke flyttet til pilotappen ennå.</span> : null}
       </aside>
-      {minMat?<LocalFoodPilot/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} />}
+      {minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} />}
       <NativeBottomNav active={minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={city}/>
     </div>
   );

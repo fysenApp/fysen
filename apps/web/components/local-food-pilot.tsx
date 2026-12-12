@@ -5,7 +5,7 @@ import {readLocalFood,writeLocalFood,importLocalFood,emptyLocalFood} from "../li
 import {GlobalHeader} from "./global-header";
 import {dishSearchHref} from "../lib/public-path";
 
-export function LocalFoodPilot(){
+export function LocalFoodPilot({city="Oslo"}:{city?:string} = {}){
   const [data,setData]=useState<LocalFoodBackup>(emptyLocalFood);
   const [ready,setReady]=useState(false);
   const [notice,setNotice]=useState("");
@@ -43,17 +43,17 @@ export function LocalFoodPilot(){
     try{setData(importLocalFood(window.localStorage,backup));setBackup("");setNotice("Sikkerhetskopien er importert.");}
     catch{setNotice("Import avvist. Ingen data er overskrevet.");}
   }
-  return <div className="minMatPage"><GlobalHeader/><main className="minMatShell">
+  return <div className="minMatPage"><GlobalHeader city={city}/><main className="minMatShell">
     <header className="minMatHero"><p className="minMatEyebrow">Fysen · lokalt</p><h1>Min mat</h1><p>Favoritter og matdagbok lagres på denne enheten. AHA-samlingen er fortsatt satt på pause.</p></header>
     <p role="status">{notice}</p>
     <section className="minMatPanel"><h2>Favoritter ({data.favorites.length})</h2>
       <form className="localFoodForm" onSubmit={favorite}><label>Rett<input name="query" minLength={2} maxLength={80} required/></label><button className="minMatPrimary" disabled={!ready}>Lagre favoritt</button></form>
-      <ul className="minMatList">{data.favorites.map(item=><li key={favoriteKey(item.query)}><a href={dishSearchHref(item.query)}>{item.name}</a><button type="button" className="minMatTextButton" disabled={!ready} onClick={()=>change(current=>({...current,favorites:current.favorites.filter(f=>favoriteKey(f.query)!==favoriteKey(item.query))}))}>Fjern</button></li>)}</ul>
+      <ul className="minMatList">{data.favorites.map(item=><li key={favoriteKey(item.query)}><a href={dishSearchHref(item.query,city)}>{item.name}</a><button type="button" className="minMatTextButton" disabled={!ready} onClick={()=>change(current=>({...current,favorites:current.favorites.filter(f=>favoriteKey(f.query)!==favoriteKey(item.query))}))}>Fjern</button></li>)}</ul>
     </section>
     <section className="minMatPanel"><h2>Matdagbok ({data.meals.length})</h2>
       <form className="localFoodForm" onSubmit={meal}>
         <label>Rett<input name="dish" maxLength={160} required/></label><label>Restaurant<input name="restaurant" maxLength={160}/></label>
-        <label>By<input name="city" maxLength={80} defaultValue="Oslo"/></label>
+        <label>By<input name="city" maxLength={80} defaultValue={city}/></label>
         <label>Dato<input type="date" name="date" defaultValue={localMealDate()} max={localMealDate()} min="1900-01-01" required/></label>
         <label>Vurdering<select name="liked"><option value="">Ikke vurdert</option><option value="yes">Likte</option><option value="no">Likte ikke</option></select></label>
         <button className="minMatPrimary" disabled={!ready}>Lagre måltid</button>

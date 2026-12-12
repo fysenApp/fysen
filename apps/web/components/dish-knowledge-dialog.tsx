@@ -13,6 +13,7 @@ import {
   getRelatedFoodDishes,
   type FoodKnowledgeDish,
 } from "../content/food-knowledge";
+import { fetchNativeSearchData,parseNativeSearchQuery } from "../lib/native-search-client";
 import { searchDishesClient } from "../lib/client-dish-search";
 import { formatDishPrice } from "../lib/dish-price";
 import { dishSearchHref } from "../lib/public-path";
@@ -68,10 +69,13 @@ export function DishKnowledgeDialog({
 
     const controller = new AbortController();
     setRestaurantLoading(true);
-    void searchDishesClient(dish.query, { city, limit: 10, signal: controller.signal })
+    const request = process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1"
+      ? fetchNativeSearchData(parseNativeSearchQuery(new URLSearchParams({city,q:dish.query})),controller.signal).then(data=>({results:data.searchData?.results??[]}))
+      : searchDishesClient(dish.query, { city, limit: 10, signal: controller.signal });
+    void request
       .then((response) => {
         if (!controller.signal.aborted) {
-          setRestaurantResults(primaryRestaurantResults(response.results, 4));
+          setRestaurantResults(primaryRestaurantResults(response.results.filter(result=>result.restaurant.city===city), 4));
         }
       })
       .catch(() => {
