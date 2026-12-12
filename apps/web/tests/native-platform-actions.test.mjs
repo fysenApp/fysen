@@ -18,7 +18,7 @@ test("native geolocation is invoked only by user-triggered map and discovery act
   assert.doesNotMatch(adapter,/watchPosition\(/);
   assert.match(adapter,/enableHighAccuracy:false/);
   assert.match(read("../components/restaurant-map.tsx"),/onClick=\{requestLocation\}/);
-  assert.match(read("../components/cuisine-explorer.tsx"),/onClick=\{requestLocation\}/);
+  assert.match(read("../components/cuisine-explorer.tsx"),/onClick=\{location \? .* : requestLocation\}/);
   assert.match(read("../components/native-home-pilot.tsx"),/openDeviceBrowser\(external\)/);
 });
 test("native packages contain both platform build jobs, no background permission or production signing",()=>{
