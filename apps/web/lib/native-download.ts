@@ -6,5 +6,5 @@ export const androidQaRelease = {
   date: "12. desember 2026",
   sourceSha: "8290593a62c76433f67d7f8d12661d40f2e8d01e",
   releaseUrl: "https://github.com/fysenApp/fysen/releases/tag/fysen-native-android-qa-8290593a62c7",
-  apkUrl: "https://github.com/fysenApp/fysen/releases/download/fysen-native-android-qa-8290593a62c7/Fysen-Android-test.apk",
+  apkUrl: "https://github.com/fysenApp/fysen/releases/download/fysen-native-android-qa-8290593a62c7/app-release.apk",
 } as const;

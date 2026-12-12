@@ -8,7 +8,7 @@ test("Android public link points only to the explicit verified main QA release",
   assert.match(androidQaRelease.sourceSha,/^[0-9a-f]{40}$/);
   const tag="fysen-native-android-qa-"+androidQaRelease.sourceSha.slice(0,12);
   assert.equal(androidQaRelease.releaseUrl,"https://github.com/fysenApp/fysen/releases/tag/"+tag);
-  assert.equal(androidQaRelease.apkUrl,"https://github.com/fysenApp/fysen/releases/download/"+tag+"/Fysen-Android-test.apk");
+  assert.equal(androidQaRelease.apkUrl,"https://github.com/fysenApp/fysen/releases/download/"+tag+"/app-release.apk");
 });
 test("download route is discoverable and distinguishes native QA, iOS and web",()=>{
   for(const path of ["../components/global-header.tsx","../app/page.tsx"])assert.ok(read(path).includes('withPublicBasePath("/app")'));
