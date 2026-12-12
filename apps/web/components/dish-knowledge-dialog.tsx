@@ -36,7 +36,9 @@ export function DishKnowledgeDialog({
   dish,
   onClosed,
   onOpenDish,
+  city = "Oslo",
 }: {
+  city?: string;
   dish: FoodKnowledgeDish | null;
   onClosed: () => void;
   onOpenDish: (dish: FoodKnowledgeDish) => void;
@@ -66,7 +68,7 @@ export function DishKnowledgeDialog({
 
     const controller = new AbortController();
     setRestaurantLoading(true);
-    void searchDishesClient(dish.query, { limit: 10, signal: controller.signal })
+    void searchDishesClient(dish.query, { city, limit: 10, signal: controller.signal })
       .then((response) => {
         if (!controller.signal.aborted) {
           setRestaurantResults(primaryRestaurantResults(response.results, 4));
@@ -80,7 +82,7 @@ export function DishKnowledgeDialog({
       });
 
     return () => controller.abort();
-  }, [dish]);
+  }, [dish, city]);
 
   function close(): void {
     const dialog = dialogRef.current;
@@ -237,7 +239,7 @@ export function DishKnowledgeDialog({
                       {dishDisplayName(relatedDish.id, relatedDish.name, locale)}
                     </button>
                   ) : (
-                    <a href={dishSearchHref(relatedDish.query)} key={relatedDish.id}>{dishDisplayName(relatedDish.id, relatedDish.name, locale)}</a>
+                    <a href={dishSearchHref(relatedDish.query, city)} key={relatedDish.id}>{dishDisplayName(relatedDish.id, relatedDish.name, locale)}</a>
                   );
                 })}
               </div>
@@ -250,7 +252,7 @@ export function DishKnowledgeDialog({
                 <p className="dishKnowledgeMiniEyebrow">{t("restaurants")}</p>
                 <h3 id="dish-knowledge-restaurants-title">{t("where", { name: dishDisplayName(dish.id, dish.name, locale).toLocaleLowerCase(locale) })}</h3>
               </div>
-              <a href={dishSearchHref(dish.query)}>{t("allMatches")} <span aria-hidden="true">→</span></a>
+              <a href={dishSearchHref(dish.query, city)}>{t("allMatches")} <span aria-hidden="true">→</span></a>
             </div>
 
             {restaurantLoading ? <p className="dishKnowledgeRestaurantStatus">{t("loading")}</p> : null}
@@ -261,7 +263,7 @@ export function DishKnowledgeDialog({
             {!restaurantLoading && !restaurantError && restaurantResults.length > 0 ? (
               <div className="dishKnowledgeRestaurantGrid">
                 {restaurantResults.map((result) => (
-                  <a href={dishSearchHref(dish.query)} key={result.restaurant.id}>
+                  <a href={dishSearchHref(dish.query, city)} key={result.restaurant.id}>
                     <strong>{result.restaurant.name}</strong>
                     <span>{result.dish.name}</span>
                     <small>
@@ -294,7 +296,7 @@ export function DishKnowledgeDialog({
             <small>
               Generell matkunnskap og hjemmeoppskrift · ikke en påstand om ingrediensene hos en bestemt restaurant.
             </small>
-            <a href={dishSearchHref(dish.query)}>Finn {dish.name.toLocaleLowerCase("nb-NO")} i Oslo <span aria-hidden="true">→</span></a>
+            <a href={dishSearchHref(dish.query, city)}>Finn {dish.name.toLocaleLowerCase("nb-NO")} i {city} <span aria-hidden="true">→</span></a>
           </footer>
         </div>
       ) : null}
