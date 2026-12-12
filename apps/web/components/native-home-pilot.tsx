@@ -7,6 +7,8 @@ import { HomeSurface } from "./home-surface";
 import { NativeSearchPilot } from "./native-search-pilot";
 import { NativeMapPilot } from "./native-map-pilot";
 import { LocalFoodPilot } from "./local-food-pilot";
+import { openDeviceBrowser } from "../lib/platform-actions";
+import { nativeExternalUrl } from "../lib/native-external-url";
 import { parseNativeMapRoute,nativeMapParams,type NativeMapRoute } from "../lib/native-map-navigation";
 import { parseNativeSearchQuery, nativeSearchParams, type NativeSearchQuery } from "../lib/native-search-client";
 
@@ -75,7 +77,10 @@ export function NativeHomePilot() {
       if(!search&&!mapRoute&&!minMat)return;
       event.preventDefault();navigate(null,url.hash);return;
     }
-    event.preventDefault();setNotice(true);
+    event.preventDefault();
+    const external=nativeExternalUrl(anchor.href,window.location.origin);
+    if(external){void openDeviceBrowser(external).then(opened=>{if(!opened)setNotice(true);}).catch(()=>setNotice(true));return;}
+    setNotice(true);
   }
   function onSubmit(event: FormEvent<HTMLDivElement>) {
     if(event.target instanceof HTMLFormElement&&event.target.closest(".localFoodForm"))return;
