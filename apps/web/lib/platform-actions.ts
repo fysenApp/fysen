@@ -4,3 +4,5 @@ export function requestDevicePosition(success:PositionCallback,failure:()=>void,
   navigator.geolocation.getCurrentPosition(success,failure,options);
 }
 export async function openDeviceBrowser(url:string):Promise<boolean>{void url;return false;}
+
+export function registerDeviceBack(handler:()=>void):()=>void{void handler;return()=>{};}

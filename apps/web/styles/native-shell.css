@@ -1,0 +1,12 @@
+.nativeAppShell{min-height:100dvh;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));}
+.nativeAppShell .globalHeader{top:env(safe-area-inset-top,0px);}
+.nativeAppShell .nativeQaStatus{padding:6px 16px;font-size:12px;line-height:1.45;background:#18241a;color:#faf5d2;}
+.nativeBottomNav{position:fixed;z-index:40;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--color-bg,#090b09);border-top:1px solid var(--color-line,#394239);padding:4px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));}
+.nativeBottomNav a{display:flex;min-height:58px;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;text-decoration:none;color:var(--color-muted,#acb4ac);font-size:11px;line-height:1.2;font-weight:650;}
+.nativeBottomNav a[aria-current="page"]{color:var(--color-ink,#fff);font-weight:800;}
+.nativeBottomNav svg{height:24px;width:24px;flex-shrink:0;}
+.nativeBottomNav a:focus-visible{outline:2px solid currentColor;outline-offset:-3px;border-radius:8px;}
+.nativeAppShell #matlyst,.nativeAppShell #matleksikon{scroll-margin-top:24px;}
+@media(min-width:768px){.nativeBottomNav{padding-inline:max(18px,calc((100vw - 840px)/2));}}
+@media(max-width:360px){.nativeBottomNav a{font-size:10px;}}
+@media(prefers-reduced-motion:reduce){.nativeAppShell *{scroll-behavior:auto!important;}}

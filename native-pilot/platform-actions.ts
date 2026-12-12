@@ -1,6 +1,7 @@
 import {Capacitor} from "@capacitor/core";
 import {Geolocation} from "@capacitor/geolocation";
 import {Browser} from "@capacitor/browser";
+import {App} from "@capacitor/app";
 export type PositionCallback=(position:{coords:{latitude:number;longitude:number}})=>void;
 export function requestDevicePosition(success:PositionCallback,failure:()=>void,options:PositionOptions):void{
   if(!Capacitor.isNativePlatform()){
@@ -25,4 +26,11 @@ export function requestDevicePosition(success:PositionCallback,failure:()=>void,
 export async function openDeviceBrowser(url:string):Promise<boolean>{
   if(!Capacitor.isNativePlatform())return false;
   await Browser.open({url});return true;
+}
+
+export function registerDeviceBack(handler:()=>void):()=>void{
+  if(Capacitor.getPlatform()!=="android")return()=>{};
+  let disposed=false;
+  const listener=App.addListener("backButton",()=>{if(!disposed)handler();});
+  return()=>{disposed=true;void listener.then(handle=>handle.remove()).catch(()=>undefined);};
 }
