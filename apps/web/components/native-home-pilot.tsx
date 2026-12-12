@@ -39,7 +39,7 @@ export function NativeHomePilot() {
     const dialog=document.querySelector<HTMLDialogElement>("dialog[open]");
     const disclosure=document.querySelector<HTMLDetailsElement>("details.cityMenu[open],details.siteMenu[open]");
     const target=backTarget(window.history.state,Boolean(dialog||disclosure),window.location.pathname==="/"&&!window.location.search&&!window.location.hash);
-    if(target==="overlay"){if(dialog)dialog.dispatchEvent(new Event("cancel",{cancelable:true}));else if(disclosure)disclosure.open=false;return;}
+    if(target==="overlay"){if(dialog){const allowed=dialog.dispatchEvent(new Event("cancel",{cancelable:true}));if(allowed&&dialog.open)dialog.close();}else if(disclosure)disclosure.open=false;return;}
     if(target==="history"){window.history.back();return;}
     if(target==="home"){window.history.replaceState({fysenPilotDepth:0},"","/");window.dispatchEvent(new PopStateEvent("popstate"));window.scrollTo(0,0);}
   }),[]);

@@ -61,6 +61,15 @@ try {
     await page.getByRole("heading",{name:"Alle retter i København"}).waitFor();
     await page.goBack();
     await page.getByRole("heading",{name:"Hva har du lyst på?"}).waitFor();
+    const tabs=page.getByRole("navigation",{name:"Appnavigasjon"});
+    assert.equal(await tabs.getByRole("link").count(),5);
+    await tabs.getByRole("link",{name:"Matlyst",exact:true}).click();
+    assert.equal(await tabs.getByRole("link",{name:"Matlyst",exact:true}).getAttribute("aria-current"),"page");
+    await tabs.getByRole("link",{name:"Matleksikon",exact:true}).click();
+    assert.equal(await tabs.getByRole("link",{name:"Matleksikon",exact:true}).getAttribute("aria-current"),"page");
+    await tabs.getByRole("link",{name:"Søk",exact:true}).click();
+    await page.getByRole("heading",{name:"Hva har du lyst på?"}).waitFor();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
     await page.locator("details.cuisineBrowseDisclosure summary").click();
     assert.equal(await page.locator(".cuisineBrowseChoice").count(),12);
     if(process.env.FYSEN_QA_OUTPUT_DIR) await page.screenshot({path:path.join(process.env.FYSEN_QA_OUTPUT_DIR,"home-"+viewport.width+".png")});
@@ -76,7 +85,7 @@ try {
     assert.equal(new URL(page.url()).searchParams.get("screen"),"restaurants");
     assert.equal(new URL(page.url()).searchParams.get("restaurant"),null);
     await page.getByRole("heading",{name:"Restauranter i Oslo"}).waitFor();
-    await page.goto(base+"/?screen=min-mat");
+    await page.getByRole("navigation",{name:"Appnavigasjon"}).getByRole("link",{name:"Min mat"}).click();
     await page.getByRole("heading",{name:"Min mat",exact:true}).waitFor();
     await page.locator('input[name="query"]').fill("sushi");
     await page.getByRole("button",{name:"Lagre favoritt"}).click();
