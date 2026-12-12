@@ -1,0 +1,41 @@
+name: Fysen production menu currency audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/production-menu-currency-audit.mjs'
+      - '.github/workflows/production-menu-currency-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fysen-production-menu-currency-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Build database dependencies
+        run: pnpm --filter @fysen/database... build
+      - name: Audit latest Nordic menu snapshots without writes
+        env:
+          DATABASE_URL: ${{ secrets.FYSEN_PRODUCTION_DATABASE_URL }}
+          DATABASE_SSL: verify-full
+          NODE_ENV: production
+        run: |
+          set -euo pipefail
+          test -n "$DATABASE_URL"
+          mkdir -p reports/currency-audit
+          node scripts/production-menu-currency-audit.mjs | tee reports/currency-audit/latest.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fysen-production-currency-audit
+          path: reports/currency-audit/latest.json
+          if-no-files-found: error
+          retention-days: 14
