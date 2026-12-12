@@ -24,6 +24,7 @@ export function HomeSurface({ browseData, archiveCoverage, allowPreviewFetch = t
             </p>
             <DishSearch />
             <a className="homeDishBrowseLink" href={withPublicBasePath("/restauranter")}>Finn restaurant <span aria-hidden="true">→</span></a>
+            {allowPreviewFetch && <a className="homeDishBrowseLink" href={withPublicBasePath("/app")} lang="nb">Last ned appen <span aria-hidden="true">→</span></a>}
             <nav aria-label="Finn retter i en by">
               <a className="homeDishBrowseLink" href={dishBrowseHref("Oslo")}>
                 <LocalizedText message="allDishes" city="Oslo" />

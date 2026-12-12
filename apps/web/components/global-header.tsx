@@ -60,6 +60,7 @@ export function GlobalHeader({
                   <a href={dishBrowseHref(city)}>{t("findDishes")}</a>
                   <a href={withPublicBasePath("/kart")}><MapText message="mapOslo" /></a>
                   {(ahaMinMatPilotEnabled || process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1") ? <a href={withPublicBasePath("/min-mat")}>{t("myFood")}</a> : null}
+                  {process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT !== "1" ? <a href={withPublicBasePath("/app")} lang="nb">Last ned appen</a> : null}
                   <a href={withPublicBasePath("/om")}>{t("about")}</a>
                   <a href={withPublicBasePath("/om") + "#menydata"}>{t("aboutMenus")}</a>
                   <LanguagePreviewSelector />
