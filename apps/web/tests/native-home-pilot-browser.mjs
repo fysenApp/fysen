@@ -33,6 +33,13 @@ try {
       return route.fulfill({ json: { version:1, city:"Oslo", browseData:null, archiveCoverage:{ archiveDate:"2026-12-01", byDish:{} } },
         headers:{ "Access-Control-Allow-Origin":"*", "Cache-Control":"no-store" } });
     });
+    await page.route("https://fysen.vercel.app/api/native/search?**",async route=>{
+      const url=new URL(route.request().url());
+      const city=url.searchParams.get("city"),q=url.searchParams.get("q");
+      assert.equal(city,"København");
+      const archiveMatches=q?[{name:"Ramen",restaurantName:"QA restaurant",restaurantSlug:"qa",address:"QA gate",priceMinor:12900,priceMaxMinor:null,priceKind:"exact",currency:"DKK",sourceUrl:"https://example.com/menu",observedAt:"2026-12-01T10:00:00Z"}]:[];
+      return route.fulfill({json:{version:1,city,q,browseData:null,browseError:null,searchData:null,error:null,searchLimitReached:false,hasArchive:true,archiveMatches,archivedDishes:[],liveDishes:[]},headers:{"Access-Control-Allow-Origin":"*","Cache-Control":"no-store"}});
+    });
     await page.goto(base);
     await page.getByRole("heading", { name:"Hva har du lyst på?" }).waitFor();
     await page.getByText("Menydata er utilgjengelige.", { exact:false }).waitFor();
@@ -44,13 +51,20 @@ try {
     await picker.locator("summary").click();
     assert.equal(await picker.getByRole("link").count(),5);
     await picker.getByRole("link",{ name:"København" }).click();
-    await page.getByText("Denne navigasjonen er ikke flyttet til pilotappen ennå.",{ exact:false }).waitFor();
+    await page.getByRole("heading",{name:"Alle retter i København"}).waitFor();
+    await page.getByRole("searchbox").fill("ramen");
+    await page.getByRole("searchbox").press("Enter");
+    await page.getByText("QA restaurant",{exact:true}).waitFor();
     assert.equal(new URL(page.url()).origin,base);
-    await picker.locator("summary").click();
+    assert.equal(new URL(page.url()).searchParams.get("city"),"København");
+    await page.goBack();
+    await page.getByRole("heading",{name:"Alle retter i København"}).waitFor();
+    await page.goBack();
+    await page.getByRole("heading",{name:"Hva har du lyst på?"}).waitFor();
     await page.locator("details.cuisineBrowseDisclosure summary").click();
     assert.equal(await page.locator(".cuisineBrowseChoice").count(),12);
     if(process.env.FYSEN_QA_OUTPUT_DIR) await page.screenshot({path:path.join(process.env.FYSEN_QA_OUTPUT_DIR,"home-"+viewport.width+".png")});
     await page.close();
   }
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
-console.log("PASS: local home, error/retry, five-city disclosure, 12 cuisines on phone and tablet; fixture evidence only.");
+console.log("PASS: local home, error/retry, five-city selection, archive search, back, 12 cuisines on phone and tablet; fixture evidence only.");

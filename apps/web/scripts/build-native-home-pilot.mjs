@@ -33,7 +33,7 @@ try {
   await writeFile(path.join(stage, "next.config.mjs"),
     'export default { output: "export", trailingSlash: true, images: { unoptimized: true }, reactStrictMode: true };\n');
   const result = spawnSync(process.execPath, [path.join(web, "node_modules/next/dist/bin/next"), "build", "--webpack"], {
-    cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_FYSEN_BASE_PATH: "", NEXT_PUBLIC_FYSEN_API_BASE_URL: "", NEXT_PUBLIC_FYSEN_ENABLE_AHA_MIN_MAT: "false", NEXT_TELEMETRY_DISABLED: "1" },
+    cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_FYSEN_BASE_PATH: "", NEXT_PUBLIC_FYSEN_API_BASE_URL: "", NEXT_PUBLIC_FYSEN_ENABLE_AHA_MIN_MAT: "false", NEXT_PUBLIC_DISABLE_FUNNEL_TRACKING: "1", NEXT_TELEMETRY_DISABLED: "1" },
   });
   if (result.status !== 0) throw new Error("Local Next.js export failed");
   const out = path.join(stage, "out");

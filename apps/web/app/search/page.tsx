@@ -1,8 +1,7 @@
-import type { DishBrowseResponse } from "@fysen/contracts/dish-browse";
-import type { DishSearchResponse, DishSearchSort } from "@fysen/contracts";
+import type { DishSearchSort } from "@fysen/contracts";
 import { DishBrowse } from "../../components/dish-browse";
 import { ArchivedMenuBrowse, ArchivedMenuResults } from "../../components/verified-menu-archive-view";
-import { archiveHasCity, getPublicMenuArchive, searchPublicMenuArchive, reconcileMenuVersions, type ArchivedMenuMatch, type PublicMenuArchive } from "../../lib/verified-menu-archive";
+import { loadSearchData } from "../../lib/search-data";
 import { NordicSearchNotice } from "../../components/nordic-search-notice";
 import { resolveNordicDishQuery } from "../../lib/nordic-dish-search";
 import { PageText } from "../../components/page-text";
@@ -18,7 +17,6 @@ import { DishSearch } from "../../components/dish-search";
 import { GlobalHeader } from "../../components/global-header";
 import { LocationControls } from "../../components/location-controls";
 import { SearchState } from "../../components/search-state";
-import { browseDishes, searchDishes } from "../../lib/fysen-api";
 import { withPublicBasePath } from "../../lib/public-path";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -49,43 +47,6 @@ function searchHref(
   return `${withPublicBasePath("/search")}?${params.toString()}`;
 }
 
-async function loadBrowse(city: string): Promise<{
-  data: DishBrowseResponse | null;
-  error: string | null;
-}> {
-  try {
-    return { data: await browseDishes({ city }), error: null };
-  } catch {
-    return { data: null, error: "Prøv igjen om litt." };
-  }
-}
-
-async function loadResults(
-  q: string,
-  city: string,
-  latitude: number | null,
-  longitude: number | null,
-  sort: DishSearchSort,
-): Promise<{
-  data: DishSearchResponse | null;
-  error: string | null;
-}> {
-  if (q.length < 2) {
-    return { data: null, error: q.length === 0 ? null : "Skriv minst to tegn for å søke." };
-  }
-
-  try {
-    const location = latitude !== null && longitude !== null ? { lat: latitude, lon: longitude } : {};
-    const data = await searchDishes({ q, city, limit: 20, all: "true", sort, ...location });
-    return { data, error: null };
-  } catch {
-    return {
-      data: null,
-      error: "Søket virker ikke akkurat nå.",
-    };
-  }
-}
-
 export default async function SearchPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const q = first(params.q);
@@ -97,37 +58,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
   const hasLocation = latitude !== null && longitude !== null;
   const requestedSort = first(params.sort);
   const sort: DishSearchSort = requestedSort === "distance" && hasLocation ? "distance" : "relevance";
-  const browseState = q.length === 0 ? await loadBrowse(city) : { data: null, error: null };
-  const searchState = q.length === 0
-    ? { data: null, error: null }
-    : await loadResults(q, city, latitude, longitude, sort);
-  const data = searchState.data;
-  const error = searchState.error;
-  let archive: PublicMenuArchive | null = null;
-  let archiveMatches: ArchivedMenuMatch[] = [];
-  let suppressedLiveSlugs = new Set<string>();
-  let suppressedLiveIds = new Set<string>();
-  // Registered menus remain searchable even when the live index has some results.
-  if (q.length !== 1) {
-    try {
-      const stored = await getPublicMenuArchive();
-      if (archiveHasCity(stored, city)) {
-      const versions = q.length === 0 ? browseState.data?.menuVersions : data?.menuVersions;
-      const selected = reconcileMenuVersions(stored, versions ?? []);
-      archive = selected.archive;
-      suppressedLiveSlugs = selected.suppressedLiveSlugs;
-      suppressedLiveIds = selected.suppressedLiveIds;
-      if (q.length >= 2) archiveMatches = searchPublicMenuArchive(archive, q, city, Infinity, expandNordicNames);
-      }
-    } catch {
-      // Preserve the existing clear unavailable state, never invent menu data.
-      archive = null;
-    }
-  }
-  const eligibleLive = (data?.results ?? []).filter((result) => !suppressedLiveSlugs.has(result.restaurant.slug));
-  const primaryResults = eligibleLive.filter((result) => result.match.type !== "fuzzy");
-  const nearResults = eligibleLive.filter((result) => result.match.type === "fuzzy");
-  const countLabel = archive && q.length >= 2
+  const { browseState, data, error, hasArchive, archiveMatches, archivedDishes, liveDishes, eligibleLive, primaryResults, nearResults } = await loadSearchData(q, city, latitude, longitude, sort, expandNordicNames);
+  const countLabel = hasArchive && q.length >= 2
     ? <PageText message="count" values={{ count: archiveMatches.length + primaryResults.length }} />
     : data
     ? primaryResults.length > 0
@@ -178,17 +110,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
       <main className="resultsMain">
         <section className="resultsContent" aria-live="polite">
           {q.length === 0 ? (
-            archive ? (
+            hasArchive ? (
               <ArchivedMenuBrowse
                 city={city}
                 initialCuisineName={first(params.cuisine)}
                 initialFoodTypeName={first(params.mat)}
                 initialAreaName={first(params.region)}
-                archive={archive}
-                liveDishes={(browseState.data?.dishes ?? []).map((dish) => {
-                  const restaurantExamples = dish.restaurantExamples.filter((restaurant) => !suppressedLiveIds.has(restaurant.id));
-                  return { ...dish, restaurantExamples, restaurantCount: restaurantExamples.length };
-                }).filter((dish) => dish.restaurantCount > 0)}
+                archivedDishes={archivedDishes}
+                liveDishes={liveDishes}
               />
             ) : (
               <DishBrowse
@@ -215,20 +144,20 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
 
               {mapView ? (
                 <>
-                  {error && !archive ? <p role="status"><MapText message="unavailable" /></p> : null}
+                  {error && !hasArchive ? <p role="status"><MapText message="unavailable" /></p> : null}
                   {missingMapCount > 0 ? <p><MapText message="missingPosition" values={{ count: missingMapCount }} /></p> : null}
                   <RestaurantMap key={q} rows={mappedRows} dishQuery={q} evidence={mapEvidence} />
                 </>
               ) : null}
 
-              {nordicQuery ? <NordicSearchNotice canonicalQuery={nordicQuery.canonicalQuery} query={q} alternatives={nordicQuery.alternatives} href={searchHref(nordicQuery.canonicalQuery, city, latitude, longitude, sort)} hasArchive={Boolean(archive)} /> : null}
+              {nordicQuery ? <NordicSearchNotice canonicalQuery={nordicQuery.canonicalQuery} query={q} alternatives={nordicQuery.alternatives} href={searchHref(nordicQuery.canonicalQuery, city, latitude, longitude, sort)} hasArchive={hasArchive} /> : null}
               <DishKnowledgeNote query={nordicQuery?.canonicalQuery ?? q} />
 
-              {archive && (archiveMatches.length > 0 || !eligibleLive.length) ? (
+              {hasArchive && (archiveMatches.length > 0 || !eligibleLive.length) ? (
                 <ArchivedMenuResults results={archiveMatches} query={q} city={city} />
               ) : null}
 
-              {error && !archive ? (
+              {error && !hasArchive ? (
                 <SearchState
                   title={<PageText message={q.length === 1 ? "tooShort" : "searchError"} />}
                   body={q.length === 1 ? undefined : <PageText message="retryLater" />}
@@ -241,7 +170,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
                 />
               ) : null}
 
-              {!error && data && data.results.length === 0 && !archive ? (
+              {!error && data && data.results.length === 0 && !hasArchive ? (
                 <SearchState
                   title={<PageText message="noQueryMatches" values={{ query: q }} />}
                   body={<PageText message="tryOther" />}
