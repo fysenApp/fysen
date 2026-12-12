@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Stage four independently checked wave-three menus against an immutable v2 archive.
+Never writes to the input archive or publishes. Finnish sources remain held.
+"""
+import argparse, copy, gzip, hashlib, json, re, unicodedata
+from collections import Counter
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EXPECTED = {"old-iceland": 16, "animo": 18, "aamanns": 43, "prinsen": 27}
+NOTES = {"Bread supplement":"Brødtillegg","Dagens fangst":"Dagens fangst","Kleinur med rabarbrakrem":"Kleinur med rabarbrakrem","To alternative varianter til samme pris":"To alternative varianter til samme pris","Hele bordet må velge menyen":"Hele bordet må velge menyen","Fem stykker":"Fem stykker","Barn under 12 år":"Barn under 12 år","Åtteretters meny; hele bordet må velge den":"Åtteretters meny; hele bordet må velge den","Per stykk":"Per stykk","Til deling med hovedrett":"Til deling med hovedrett"}
+def require(ok, msg):
+    if not ok: raise ValueError(msg)
+def load(p): return json.loads(p.read_text(encoding="utf-8"))
+def sha(b): return hashlib.sha256(b).hexdigest()
+def norm(s): return " ".join(re.sub(r"[\W_]+"," ",unicodedata.normalize("NFKC",s).lower()).split())
+def stamp(s):
+    t=datetime.fromisoformat(s.replace("Z","+00:00"))
+    require(t.tzinfo is not None,"Missing observation timezone")
+    return t
+def key(row):
+    return (row["section"],row["name"],row["priceMinor"],row.get("service","a-la-carte"),row.get("note"),row.get("portion"),row.get("page"),row.get("anchor"))
+def stage(meta,index,identity,reviews,reports,now):
+    require(meta["version"]==index["version"]==2 and meta["archiveDate"]==index["archiveDate"],"Invalid v2 input")
+    for arr,c in (("restaurants","restaurants"),("sources","sources"),("items","dishes")):
+        require(len(index[arr])==meta[c],"Archive count mismatch")
+    require(all(len(x)==9 for x in index["items"]),"Invalid archive rows")
+    out,m=copy.deepcopy(index),copy.deepcopy(meta)
+    proof=[]
+    require(set(reports)==set(reviews)==set(EXPECTED),"All four designated reports required")
+    times=[]
+    for parser,count in EXPECTED.items():
+        review=reviews[parser]; report=reports[parser]
+        slug=review["restaurantSlug"]; r=identity[slug]
+        require(r["publishEligible"] is False and r["source"]==review["source"],"Identity/source review mismatch")
+        require(report["status"]=="reviewed-ordinary-menu-not-published" and report["publication"]=="none","Unapproved report")
+        for field in ("restaurantSlug","city","currency","validFrom","validUntil"):
+            require(review.get(field)==report.get(field),"Report mismatch: "+field)
+        require(report["sourceUrl"]==review["source"] and re.fullmatch(r"[0-9a-f]{64}",report["rawSha256"]),"Invalid source proof")
+        observed=stamp(report["observedAt"]); times.append(observed)
+        require(timedelta(0)<=now-observed<=timedelta(hours=2),"Stale or future proof")
+        # Date-limited menu remains valid on the local calendar day.
+        from zoneinfo import ZoneInfo
+        zone={"DKK":"Europe/Copenhagen","SEK":"Europe/Stockholm","ISK":"Atlantic/Reykjavik"}[review["currency"]]
+        today=now.astimezone(ZoneInfo(zone)).date().isoformat()
+        require(review.get("validFrom","0001-01-01")<=today<=review.get("validUntil","9999-12-31"),"Menu outside validity")
+        require(len(review["items"])==len(report["items"])==count,"Incorrect row count")
+        expected=Counter(key(x) for x in review["items"])
+        require(all(v==1 for v in expected.values()),"Ambiguous reviewed duplicate")
+        require(expected==Counter(key(x) for x in report["items"]),"Changed or missing source rows")
+        require(all(x["publishEligible"] is False and type(x["priceMinor"]) is int and x["priceMinor"]>0 for x in review["items"]),"Invalid reviewed row")
+        require(all(x["publishEligible"] is False and x["currency"]==review["currency"] and x["priceKind"]=="exact" and x.get("priceMaxMinor") is None for x in report["items"]),"Invalid report price kind")
+        require(not any(x[1]==slug or (x[3]==r["city"] and (norm(x[0])==norm(r["name"]) or (x[2] and norm(x[2])==norm(r["address"])))) for x in out["restaurants"]),"Possible existing restaurant, reconcile before append: "+slug)
+        require(not any(x[1]==review["source"] for x in out["sources"]),"Source already in archive")
+        ri=len(out["restaurants"])
+        out["restaurants"].append([r["name"],slug,r["address"],r["city"],""])
+        services=sorted({x.get("service","a-la-carte") for x in review["items"]})
+        for service in services:
+            si=len(out["sources"])
+            out["sources"].append([ri,review["source"],report["observedAt"]])
+            for row in review["items"]:
+                if row.get("service","a-la-carte")!=service: continue
+                labels=[{"lunch":"Lunsjmeny","dinner":"Middagsmeny","a-la-carte":"À la carte"}[service],"Sjekk servering i juleperioden"]
+                if row.get("note"):
+                    require(row["note"] in NOTES,"Unreviewed note")
+                    labels.append(NOTES[row["note"]])
+                if row.get("portion"):
+                    labels.append({"regular":"Vanlig porsjon","stor":"Stor porsjon"}[row["portion"]])
+                if review.get("validUntil"): labels.append("Meny til og med "+review["validUntil"])
+                out["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,"; ".join(labels),"",review["currency"]])
+        proof.append({"slug":slug,"sourceUrl":review["source"],"observedAt":report["observedAt"],"rawSha256":report["rawSha256"],"count":count})
+    require(max(times)-min(times)<=timedelta(minutes=10),"Incoherent source snapshot")
+    for arr,n in (("restaurants",4),("sources",5),("items",104)):
+        require(len(out[arr])==len(index[arr])+n and out[arr][:len(index[arr])]==index[arr],"Append invariant failed")
+    m.update(restaurants=len(out["restaurants"]),sources=len(out["sources"]),dishes=len(out["items"]))
+    return m,out,proof
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("archive",type=Path);p.add_argument("reports",type=Path);p.add_argument("output",type=Path)
+    a=p.parse_args()
+    require(not a.output.exists(),"Output already exists")
+    meta=load(a.archive/"manifest.json"); raw=(a.archive/"index.json.gz").read_bytes()
+    require(len(raw)==meta["bytes"] and sha(raw)==meta["sha256"],"Archive integrity mismatch")
+    files=[load(ROOT/"docs"/("nordic-wave-3-"+n+"-2026-12-01.json")) for n in ("source-review","food-rows","final-rows")]
+    require(all(d["status"]=="manual-source-review-only-not-production" for d in files),"Review status mismatch")
+    identity={r["restaurantSlug"]:r for r in files[0]["restaurants"]}
+    reviews={r["parser"]:r for d in files[1:] for r in d["restaurants"]}
+    reports={k:load(a.reports/(k+".json")) for k in EXPECTED}
+    m,i,proof=stage(meta,json.loads(gzip.decompress(raw)),identity,reviews,reports,datetime.now(timezone.utc))
+    result=gzip.compress(json.dumps(i,ensure_ascii=False,separators=(",",":")).encode(),compresslevel=9,mtime=0)
+    require(len(result)<=4*1024*1024,"Archive reader limit")
+    m.update(bytes=len(result),sha256=sha(result))
+    a.output.mkdir(parents=True,exist_ok=False)
+    (a.output/"index.json.gz").write_bytes(result)
+    for name,obj in (("manifest.json",m),("proof.json",{"status":"reviewed-subset-candidate-not-published","publication":"none","evidence":proof,"held":["kappeli","harald"]})):
+        (a.output/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"stagedOffers":104,"heldOffers":56,"publication":"none"}))
+if __name__=="__main__": main()

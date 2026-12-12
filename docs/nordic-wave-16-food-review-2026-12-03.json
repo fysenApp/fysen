@@ -1,0 +1,1379 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "brass-laugavegur-reykjavik",
+      "name": "Brass Kitchen & Bar",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Laugavegur 66–68, Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "unresolved",
+          "source": "https://www.brass.is/",
+          "items": [
+            {
+              "section": "Index only",
+              "name": "French fries with béarnaise and parmesan",
+              "priceMinor": 215000,
+              "publishEligible": false
+            },
+            {
+              "section": "Index only",
+              "name": "Chicken wings",
+              "priceMinor": 275000,
+              "portion": "10 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Index only",
+              "name": "Chicken wings",
+              "priceMinor": 405000,
+              "portion": "20 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Index only",
+              "name": "Cauliflower wings",
+              "priceMinor": 270000,
+              "portion": "10 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Index only",
+              "name": "Baked camembert",
+              "priceMinor": 335000,
+              "publishEligible": false
+            },
+            {
+              "section": "Index only",
+              "name": "Beef carpaccio",
+              "priceMinor": 335000,
+              "publishEligible": false
+            },
+            {
+              "section": "Index only",
+              "name": "Selection of Icelandic cheeses",
+              "priceMinor": 335000,
+              "publishEligible": false
+            },
+            {
+              "section": "Index only",
+              "name": "Christmas burger Brass",
+              "priceMinor": 499000,
+              "portion": "150 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Index only",
+              "name": "Classic burger",
+              "priceMinor": 435000,
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "index crawled yesterday/today; direct open omitted prices",
+          "scope": "HOLD entire source; Christmas burger indexed with expiry 2027-01-03; no current service confirmed",
+          "corroboratingSource": "https://brass.is/"
+        }
+      ],
+      "notes": [
+        "Nine concordant index observations, not current directly verified prices. No publication."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "lappi-annankatu-helsinki",
+      "name": "Lappi Ravintola",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Annankatu 22, 00100 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://lappires.com/fi/a-la-carte/alkuruoat/",
+          "items": [
+            {
+              "section": "Alkuruoat",
+              "name": "Valikoima Lapin herkkuja",
+              "priceMinor": 5600,
+              "portion": "for two",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Lapin Keisarin salaattia",
+              "priceMinor": 1400,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Lapin Keisarin salaattia",
+              "priceMinor": 1800,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Riimiporoa",
+              "priceMinor": 1800,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Riimiporoa",
+              "priceMinor": 2400,
+              "portion": "main",
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "last month"
+        },
+        {
+          "service": "a-la-carte",
+          "source": "https://lappires.com/fi/keitto/",
+          "items": [
+            {
+              "section": "Keitto",
+              "name": "Torniojokilaakson perinteinen lohikeitto",
+              "priceMinor": 1700,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Keitto",
+              "name": "Torniojokilaakson perinteinen lohikeitto",
+              "priceMinor": 2300,
+              "portion": "main",
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "last month"
+        },
+        {
+          "service": "a-la-carte",
+          "source": "https://lappires.com/fi/paaruoka/",
+          "items": [
+            {
+              "section": "Liharuoat",
+              "name": "Ylikypsää poron entrecôtea ja pariloitua poronfileetä",
+              "priceMinor": 4600,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuoat",
+              "name": "Poronkäristystä",
+              "priceMinor": 3600,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuoat",
+              "name": "Riistalauta",
+              "priceMinor": 7400,
+              "portion": "for two",
+              "note": "Total price",
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuoat",
+              "name": "Poron potkaa",
+              "priceMinor": 3800,
+              "publishEligible": false
+            },
+            {
+              "section": "Kalaruoat",
+              "name": "Savustettua lohta",
+              "priceMinor": 3000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kalaruoat",
+              "name": "Paistetut muikut",
+              "priceMinor": 2300,
+              "note": "Subject to weather and availability",
+              "publishEligible": false
+            },
+            {
+              "section": "Kalaruoat",
+              "name": "Paistettua päivän kalaa",
+              "priceMinor": 3500,
+              "note": "Arctic char or whitefish",
+              "publishEligible": false
+            },
+            {
+              "section": "Kasvisruoka",
+              "name": "Tomaatti-munakoisopaistos",
+              "priceMinor": 3000,
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "three weeks ago"
+        },
+        {
+          "service": "a-la-carte",
+          "source": "https://lappires.com/fi/a-la-carte/jalkiruoat/",
+          "items": [
+            {
+              "section": "Jälkiruoat",
+              "name": "Kanelikermassa haudutettua Lapin leipäjuustoa",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Piimälettu",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Suomalainen juusto",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Kauden jälkiruoka",
+              "priceMinor": 1400,
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "today"
+        }
+      ],
+      "notes": [
+        "Four ordinary food sections; older crawls need refresh. No group or seasonal packages."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "1733-nybrogade-kobenhavn",
+      "name": "Restaurant 1733",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Nybrogade 14, 1203 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://1733.dk/",
+          "items": [
+            {
+              "section": "Sild",
+              "name": "Marineret sild",
+              "priceMinor": 11000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sild",
+              "name": "Hjemmelavet karrysild",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sild",
+              "name": "Hjemmelavet æble-tranebærsild",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sild",
+              "name": "Ruths sild fra Christiansø",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sild",
+              "name": "Hjemmelavet stegt sild",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sild",
+              "name": "4 slags sild",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vegetarisk",
+              "name": "Kartoffelmad",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Vegetarisk",
+              "name": "Avocado",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vegetarisk",
+              "name": "Paneret pandestegt selleri",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vegetarisk",
+              "name": "Hummus",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Æg og håndpillede rejer",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Håndpillede rejer",
+              "priceMinor": 17000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Ferskrøget laks",
+              "priceMinor": 17000,
+              "portion": "røræg",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Ferskrøget laks",
+              "priceMinor": 17000,
+              "portion": "avocado og spejlæg",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Røget hellefisk",
+              "priceMinor": 17000,
+              "portion": "pocheret æg",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Røget hellefisk",
+              "priceMinor": 17000,
+              "portion": "avocado og spejlæg",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Half ‘n’ half",
+              "priceMinor": 17000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Røget ål",
+              "priceMinor": 19000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Rødspættefilet",
+              "priceMinor": 14500,
+              "portion": "remoulade",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Rødspættefilet",
+              "priceMinor": 17500,
+              "portion": "rejer og mayonnaise",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "1733’s fiskefrikadeller",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk & Skaldyr",
+              "name": "Stjerneskud",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Kartoffelmad",
+              "priceMinor": 12500,
+              "portion": "bacon",
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Hønsesalat",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Roastbeef",
+              "priceMinor": 14000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Klassisk tatar",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Rørt tatar",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Kylling",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "1733s store tartelet",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Kalvelever",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Mørbradbøffer",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Pariserbøf",
+              "priceMinor": 20000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Flæskesteg",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Æbleflæsk",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Frikadeller",
+              "priceMinor": 11500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Brandmandens natmad",
+              "priceMinor": 14000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kød",
+              "name": "Bøf Bearnaise",
+              "priceMinor": 16000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://1733.dk/",
+          "items": [
+            {
+              "section": "Forretter",
+              "name": "Ferskrøget laks",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Rejecocktail",
+              "priceMinor": 14000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Røget hellefisk",
+              "priceMinor": 14000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "1733s store tartelet",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Rørt tatar",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Plankebøf eller plankelaks",
+              "priceMinor": 26500,
+              "note": "Veal or salmon",
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Schnitzel",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Gammeldags oksesteg",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Flæskesteg",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Hakkebøf",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Frikadeller",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Pariserbøf",
+              "priceMinor": 20000,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Stegt kalvelever",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Stjerneskud",
+              "priceMinor": 20000,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Fiskefrikadeller",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Pandestegt rødspætte",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Tournedos af kalvemørbrad",
+              "priceMinor": 36000,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Stegt flæsk",
+              "priceMinor": 22500,
+              "note": "Ad libitum",
+              "publishEligible": false
+            },
+            {
+              "section": "Vegetar forretter",
+              "name": "Hummus",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vegetar hovedretter",
+              "name": "Bygotto",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vegetar hovedretter",
+              "name": "Paneret pandestegt selleri",
+              "priceMinor": 22500,
+              "publishEligible": false
+            }
+          ],
+          "localService": "16:30–20:30"
+        },
+        {
+          "service": "lunch-and-dinner",
+          "source": "https://1733.dk/",
+          "items": [
+            {
+              "section": "Anretning",
+              "name": "Anretning i 2 serveringer",
+              "priceMinor": 29900,
+              "note": "Combined menu price",
+              "publishEligible": false
+            },
+            {
+              "section": "Ost",
+              "name": "Mild ost",
+              "priceMinor": 11000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ost",
+              "name": "Kornblomst",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ost",
+              "name": "Ekstra lagret ost",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ost",
+              "name": "3 gode danske oste",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ost",
+              "name": "Pankopaneret brie",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Pandekager",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Gammeldags æblekage",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Rabarbertrifli",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Kiksekage",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Bananasplit",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Vaniljeis",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Kransekage",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Kræmmerhuse",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Petit fours",
+              "priceMinor": 7500,
+              "portion": "3 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Creme Brûlée",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sødt",
+              "name": "Affogato",
+              "priceMinor": 8000,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Identical cheese, dessert and package prices shared between services. Old 2025 holiday headings and expired events omitted."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "riche-birger-jarlsgatan-stockholm",
+      "name": "Riche",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Birger Jarlsgatan 4, 114 34 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://riche.se/meny/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Fransk löksoppa",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Pata Negra Iberico de Bellote Grand reserva",
+              "priceMinor": 29500,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen med löjrom",
+              "priceMinor": 23500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen med löjrom",
+              "priceMinor": 31500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kalixlöjrom",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Matjessill",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Pelle Janzon",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Liten charkuteritallrik",
+              "priceMinor": 20500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Steak tartare",
+              "priceMinor": 21500,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Råbiff Rossini",
+              "priceMinor": 29500,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Anklever au torchon",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 3500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 18000,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 35500,
+              "portion": "12 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Kokt hummer",
+              "priceMinor": 39500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Kokt hummer",
+              "priceMinor": 78500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Parmesan- och vitlöksgratinerad hummer",
+              "priceMinor": 43500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Parmesan- och vitlöksgratinerad hummer",
+              "priceMinor": 82500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Beluga Caviar",
+              "priceMinor": 250000,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Caviar d’Aquitaine PGI",
+              "priceMinor": 59500,
+              "portion": "15 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Caviar d’Aquitaine PGI",
+              "priceMinor": 97500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Caviar d’Aquitaine PGI",
+              "priceMinor": 159500,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Baerii Caviar Vintage",
+              "priceMinor": 105500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Baerii Caviar Vintage",
+              "priceMinor": 172500,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Sardeller L’Escala",
+              "priceMinor": 11500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Valenciamandlar",
+              "priceMinor": 7000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Spanska gröna Gordaloliver",
+              "priceMinor": 8000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad",
+              "name": "Räksallad",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad",
+              "name": "Sallad med Riche-rökt lax",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vegan & vegetarian",
+              "name": "Stekt Spätzle",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Sotad piggvar på bit",
+              "priceMinor": 69500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Gräddstekt marulk",
+              "priceMinor": 44500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Bakad rödingfilé",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Stekt ankbröst",
+              "priceMinor": 38500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Grillad svensk entrecôte",
+              "priceMinor": 66500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Hängmörad svensk T-benstek",
+              "priceMinor": 164500,
+              "portion": "700 g",
+              "note": "Total for two",
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Côte de bœuf",
+              "priceMinor": 195000,
+              "portion": "800 g",
+              "note": "Total for two",
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Oxfilé tournedos",
+              "priceMinor": 64500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Steak tartare",
+              "priceMinor": 31500,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Råbiff Rossini",
+              "priceMinor": 42500,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Biff Rydberg",
+              "priceMinor": 54500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Köttbullar",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Tomat- och löksallad",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Grönsallad",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Mixsallad",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Sauterade brytbönor",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Pommes frites",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Majonnäs",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Aioli",
+              "priceMinor": 4500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Béarnaise",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Rödvinssås",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Pepparsås",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Cookie and ice cream",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gino",
+              "priceMinor": 15500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gino",
+              "priceMinor": 19500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 6000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Baskisk saffranscheesecake",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Riche Gala",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Varma hjortron",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Glasskula / Sorbet",
+              "priceMinor": 4500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Osttallrik",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Dammsugare",
+              "priceMinor": 6500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "weekday-lunch-special",
+          "source": "https://riche.se/meny/",
+          "items": [
+            {
+              "section": "Plat du jour",
+              "name": "Kycklingfricassé",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Plat du jour",
+              "name": "Grillat tonfiskspett",
+              "priceMinor": 31500,
+              "publishEligible": false
+            }
+          ],
+          "localService": "Monday–Friday 11:30–14:00"
+        },
+        {
+          "service": "weekend-brunch",
+          "source": "https://riche.se/meny/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 3500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 18000,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 35500,
+              "portion": "12 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kalixlöjrom",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen med löjrom",
+              "priceMinor": 23500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen med löjrom",
+              "priceMinor": 31500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Ägg Royale",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Ägg Benedict",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Ägg Florentine",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Omelett",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Omelett med parmesan och rökt skinka",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Omelett med lax och spenat",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Richeburgare",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kokt hummer",
+              "priceMinor": 39500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kokt hummer",
+              "priceMinor": 78500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Fish sandwich",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Steak tartare",
+              "priceMinor": 30500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Grillad svensk entrecôte",
+              "priceMinor": 66500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Köttbullar",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Grillad Knäredskyckling",
+              "priceMinor": 31000,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Räksallad",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Sallad med varmrökt lax",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gino",
+              "priceMinor": 15500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gino",
+              "priceMinor": 19500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Cookie and ice cream",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Frasig våffla",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 6000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Dammsugare",
+              "priceMinor": 6500,
+              "publishEligible": false
+            }
+          ],
+          "localService": "Saturday–Sunday until 16:00"
+        }
+      ],
+      "notes": [
+        "Current Swedish HTML. Duplicate numeric tokens counted once. Brunch separately scoped, including steak tartare price. No beverages."
+      ]
+    }
+  ]
+}

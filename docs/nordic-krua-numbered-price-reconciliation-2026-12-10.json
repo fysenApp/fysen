@@ -1,0 +1,463 @@
+{
+  "status": "manual-numbered-price-reconciliation-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-10",
+  "restaurantSlug": "krua-thai-skolavordustigur-reykjavik",
+  "currency": "ISK",
+  "baselinePath": "docs/nordic-wave-13-food-review-2026-12-03.json",
+  "baselineBlobSha": "68266c2fa5ba20fc31fc3b8d791a5fd980caf5fb",
+  "groups": [
+    {
+      "service": "a-la-carte",
+      "source": "https://kruathai.is/en/menu",
+      "rows": [
+        {
+          "sourceNumber": "1",
+          "name": "1 Kaw Pad",
+          "variant": "chicken, shrimp or pork",
+          "historicalPriceMinor": 350000,
+          "observedPriceMinor": 350000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "1",
+          "name": "1 Kaw Pad",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 390000,
+          "observedPriceMinor": 390000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "2",
+          "name": "2 Pad Thai",
+          "variant": "chicken",
+          "historicalPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "2",
+          "name": "2 Pad Thai",
+          "variant": "shrimp",
+          "historicalPriceMinor": 390000,
+          "observedPriceMinor": 390000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "3",
+          "name": "3 Kuayda Pad",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 350000,
+          "observedPriceMinor": 350000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "3",
+          "name": "3 Kuayda Pad",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 390000,
+          "observedPriceMinor": 390000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "4",
+          "name": "4 Keang pad deang",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "4",
+          "name": "4 Keang pad deang",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "5",
+          "name": "5 Keang keao wan",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "5",
+          "name": "5 Keang keao wan",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "6",
+          "name": "6 Panang",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "6",
+          "name": "6 Panang",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "7",
+          "name": "7 Yellow curry",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "7",
+          "name": "7 Yellow curry",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "8",
+          "name": "8 Massamann",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "8",
+          "name": "8 Massamann",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "17",
+          "name": "17 Meat in oyster sauce and ginger",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "17",
+          "name": "17 Meat in oyster sauce and ginger",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "20",
+          "name": "20 Meat in oyster sauce",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "20",
+          "name": "20 Meat in oyster sauce",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "21",
+          "name": "21 Pad Grapow",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "21",
+          "name": "21 Pad Grapow",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "23",
+          "name": "23 Meat in cashew nut",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "23",
+          "name": "23 Meat in cashew nut",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "30",
+          "name": "30 Panang Thai style",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "30",
+          "name": "30 Panang Thai style",
+          "variant": "beef or lamb",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "9",
+          "name": "9 Tom ka gai",
+          "variant": null,
+          "historicalPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "10",
+          "name": "10 Tom yam gung",
+          "variant": null,
+          "historicalPriceMinor": 370000,
+          "observedPriceMinor": 370000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "11",
+          "name": "11 Tom yam gai",
+          "variant": null,
+          "historicalPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "12",
+          "name": "12 Tom yam talay",
+          "variant": null,
+          "historicalPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "13",
+          "name": "13 Spring rolls",
+          "variant": "chicken or vegetables",
+          "historicalPriceMinor": 285000,
+          "observedPriceMinor": 285000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "13a",
+          "name": "13a Gyoza",
+          "variant": "shrimp, chicken or vegetable",
+          "historicalPriceMinor": 285000,
+          "observedPriceMinor": 285000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "15",
+          "name": "15 Deep fried shrimps",
+          "variant": null,
+          "historicalPriceMinor": 315000,
+          "observedPriceMinor": 315000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "16",
+          "name": "16 Sweet & sour sauce",
+          "variant": "chicken or pork",
+          "historicalPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "24",
+          "name": "24 Deep fried fish",
+          "variant": null,
+          "historicalPriceMinor": 345000,
+          "observedPriceMinor": 345000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "24b",
+          "name": "24B Deep fried chicken or pork",
+          "variant": null,
+          "historicalPriceMinor": 345000,
+          "observedPriceMinor": 345000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "25",
+          "name": "25 Health dish",
+          "variant": null,
+          "historicalPriceMinor": 345000,
+          "observedPriceMinor": 345000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "26",
+          "name": "26 Satay special",
+          "variant": null,
+          "historicalPriceMinor": 359000,
+          "observedPriceMinor": 359000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "27",
+          "name": "27 Fried egg noodles",
+          "variant": "chicken and vegetables",
+          "historicalPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "28",
+          "name": "28 Fried egg noodles",
+          "variant": "vegetables and tofu",
+          "historicalPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "31",
+          "name": "31 Chu chii",
+          "variant": null,
+          "historicalPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "32",
+          "name": "32 Pla lad prik kaeng",
+          "variant": null,
+          "historicalPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "36",
+          "name": "36 Nam tok",
+          "variant": "beef or pork",
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "37",
+          "name": "37 Yam nua",
+          "variant": null,
+          "historicalPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "39",
+          "name": "39 Noodle soup",
+          "variant": "beef, pork or chicken",
+          "historicalPriceMinor": 340000,
+          "observedPriceMinor": 340000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "41",
+          "name": "41 Som tam thai",
+          "variant": null,
+          "historicalPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "43",
+          "name": "43 Chicken Thai Style",
+          "variant": null,
+          "historicalPriceMinor": 380000,
+          "observedPriceMinor": 380000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "44",
+          "name": "44 Kraprao + egg",
+          "variant": null,
+          "historicalPriceMinor": 380000,
+          "observedPriceMinor": 380000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "45",
+          "name": "45 Healthy Rice",
+          "variant": null,
+          "historicalPriceMinor": 380000,
+          "observedPriceMinor": 380000,
+          "publishEligible": false
+        }
+      ],
+      "matched": 49
+    },
+    {
+      "service": "children",
+      "source": "https://kruathai.is/en/menu",
+      "rows": [
+        {
+          "sourceNumber": "3",
+          "name": "3 Rice noodle",
+          "variant": null,
+          "historicalPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "27",
+          "name": "27 Yellow noodle",
+          "variant": null,
+          "historicalPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "15",
+          "name": "15 Deep fried shrimp",
+          "variant": null,
+          "historicalPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "publishEligible": false
+        },
+        {
+          "sourceNumber": "24",
+          "name": "24 Deep fried meat/fish",
+          "variant": null,
+          "historicalPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "publishEligible": false
+        }
+      ],
+      "matched": 4
+    }
+  ],
+  "held": [
+    {
+      "service": "a-la-carte",
+      "sourceNumber": "42",
+      "sourceTitle": "Noodles with shrimps",
+      "observedPriceText": "380 0",
+      "reason": "Malformed spacing; not a verified numeric price",
+      "activationAllowed": false
+    }
+  ],
+  "notes": [
+    "Official menu opened 10 December, indexed today. Number, variant and amount checked against the reviewed baseline; source wording variants retained in historical review. Shared two-branch menu still requires branch applicability review. This is manual evidence only; no same-byte reader proof. Worker reported held price changed, so inspect exact flattened block before accepting any parser correction. No new price or publication."
+  ]
+}

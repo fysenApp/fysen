@@ -1,0 +1,354 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-04",
+  "supersedes": "Fiskmarkaðurinn only in nordic-wave-9-food-review-2026-12-01.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "fiskmarkadurinn-adalstraeti-reykjavik",
+      "name": "Fiskmarkaðurinn",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Aðalstræti 12, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "dinner",
+          "source": "https://www.fiskmarkadurinn.is/menu",
+          "items": [
+            {
+              "section": "Set menus",
+              "name": "The Journey",
+              "priceMinor": 1690000,
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "The Experience",
+              "priceMinor": 1990000,
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "Starters and steak",
+              "priceMinor": 1490000,
+              "note": "Per person, entire table, minimum two; repeated listing counted once",
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "Starter platter",
+              "priceMinor": 819000,
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Individual starters",
+              "name": "Salmon tataki",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Individual starters",
+              "name": "Miso eggplant",
+              "priceMinor": 529000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Grilled oyster mushrooms",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Seafood soup",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Beef tataki",
+              "priceMinor": 599000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Edamame",
+              "priceMinor": 199000,
+              "note": "Choice of seasoning",
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Shishito pepper",
+              "priceMinor": 279000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tempura",
+              "name": "Squid tempura",
+              "priceMinor": 479000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tempura",
+              "name": "Mackerel tempura",
+              "priceMinor": 479000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tempura",
+              "name": "Soft-shell crab",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tempura",
+              "name": "King prawn tempura",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Mixed sashimi",
+              "priceMinor": 679000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Smoked salmon sashimi",
+              "priceMinor": 399000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Arctic char sashimi",
+              "priceMinor": 549000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Yellowtail sashimi",
+              "priceMinor": 549000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Arctic char tartare",
+              "priceMinor": 299000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Tuna tartare",
+              "priceMinor": 299000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Yellowtail tartare",
+              "priceMinor": 299000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Tartare platter",
+              "priceMinor": 879000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Redfish crudo",
+              "priceMinor": 469000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Sourdough bread",
+              "priceMinor": 169000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Langoustine maki",
+              "priceMinor": 599000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Vegetable maki",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Soft-shell crab maki",
+              "priceMinor": 589000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Spicy tuna maki",
+              "priceMinor": 589000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Prawn maki",
+              "priceMinor": 559000,
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Fatty salmon nigiri",
+              "priceMinor": 129000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Teriyaki salmon nigiri",
+              "priceMinor": 139000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Flounder nigiri",
+              "priceMinor": 149000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Arctic char nigiri",
+              "priceMinor": 139000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Yellowtail nigiri",
+              "priceMinor": 149000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Tuna nigiri",
+              "priceMinor": 139000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Redfish nigiri",
+              "priceMinor": 149000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Mixed nigiri",
+              "priceMinor": 839000,
+              "portion": "12 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Specials",
+              "name": "Lightly salted cod",
+              "priceMinor": 789000,
+              "publishEligible": false
+            },
+            {
+              "section": "Specials",
+              "name": "Vegetable spring rolls",
+              "priceMinor": 759000,
+              "publishEligible": false
+            },
+            {
+              "section": "Specials",
+              "name": "Miso black cod",
+              "priceMinor": 929000,
+              "publishEligible": false
+            },
+            {
+              "section": "Specials",
+              "name": "Mixed fish plate",
+              "priceMinor": 959000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Halibut steak",
+              "priceMinor": 799000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Beef ribeye",
+              "priceMinor": 1299000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Iberico pork",
+              "priceMinor": 1199000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Salmon",
+              "priceMinor": 799000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Wagyu Angus ribeye",
+              "priceMinor": 1790000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Chocolate cake",
+              "priceMinor": 380000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "White chocolate cheesecake",
+              "priceMinor": 380000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Sorbet selection",
+              "priceMinor": 350000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Yuzu chawan muchi",
+              "priceMinor": 380000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Dessert selection",
+              "priceMinor": 680000,
+              "note": "Shared by 2–3; listed total",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Repeated set-menu headings counted once. Ambiguous standalone scallop entries withheld because they appear inside platter and specials sections without unambiguous individual price association. Separate Christmas menu and omakase not reviewed. Prices scaled by 100 as elsewhere in archive; abbreviated identifiers require exact heading reconciliation.",
+        "2026-12-04: 11 amounts updated, 2 added, beef tataki and bread moved to source sections; old observations preserved in original review. Ambiguous scallop still excluded. New live fetch and seasonal service check required."
+      ]
+    }
+  ]
+}

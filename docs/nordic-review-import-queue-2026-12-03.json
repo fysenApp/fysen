@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "status": "review-queue-not-release-authorization",
+  "created": "2026-12-03",
+  "reportedRows": 2832,
+  "entries": [
+    {
+      "wave": 3,
+      "pr": 1473,
+      "head": "acb5d87de8c2ddc0e05709de504cc1840d751644",
+      "branch": "research/nordic-wave-3-menu-sources-20261201",
+      "reportedRows": 160,
+      "reviewFiles": [
+        "docs/nordic-wave-3-source-review-2026-12-01.json",
+        "docs/nordic-wave-3-food-rows-2026-12-01.json",
+        "docs/nordic-wave-3-finnish-rows-2026-12-01.json",
+        "docs/nordic-wave-3-final-rows-2026-12-01.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 4,
+      "pr": 1474,
+      "head": "c7deb7767cbe3e4b215716aaf179aba375890cb6",
+      "branch": "research/nordic-wave-4-food-review-20261201",
+      "reportedRows": 140,
+      "reviewFiles": [
+        "docs/nordic-wave-4-food-review-2026-12-01.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 5,
+      "pr": 1477,
+      "head": "7e9c3c09594e0cbde5a9588d9cca98ebd16c4bf7",
+      "branch": "research/nordic-wave-5-food-review-20261201",
+      "reportedRows": 173,
+      "reviewFiles": [
+        "docs/nordic-wave-5-food-review-2026-12-01.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 6,
+      "pr": 1479,
+      "head": "91d30670b6966cd81f3be82891e6786df868a6bb",
+      "branch": "research/nordic-wave-6-food-review-20261201",
+      "reportedRows": 172,
+      "reviewFiles": [
+        "docs/nordic-wave-6-food-review-2026-12-01.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 7,
+      "pr": 1480,
+      "head": "275b66d497be6e9d28b1aa94ac47cd48a1507b04",
+      "branch": "research/nordic-wave-7-food-review-20261201",
+      "reportedRows": 158,
+      "reviewFiles": [
+        "docs/nordic-wave-7-food-review-2026-12-01.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 8,
+      "pr": 1484,
+      "head": "0ea795deb34e9d297dc7d3b6022de8edf89db54e",
+      "branch": "research/nordic-wave-8-food-review-20261201",
+      "reportedRows": 132,
+      "reviewFiles": [
+        "docs/nordic-wave-8-food-review-2026-12-01.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 9,
+      "pr": 1486,
+      "head": "0d24b92afe61428d0555e4760282034143da6c2e",
+      "branch": "research/nordic-wave-9-food-review-20261201",
+      "reportedRows": 136,
+      "reviewFiles": [
+        "docs/nordic-wave-9-food-review-2026-12-01.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 10,
+      "pr": 1488,
+      "head": "c53d6a3f9fc0270fdfdddef37bd5c1203534a995",
+      "branch": "research/nordic-wave-10-food-review-20261201",
+      "reportedRows": 188,
+      "reviewFiles": [
+        "docs/nordic-wave-10-food-review-2026-12-01.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 11,
+      "pr": 1490,
+      "head": "cf27f305885c046f419e6df11dc08dae0bbb461b",
+      "branch": "research/nordic-wave-11-food-review-20261203",
+      "reportedRows": 110,
+      "reviewFiles": [
+        "docs/nordic-wave-11-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 12,
+      "pr": 1491,
+      "head": "27dd59ecf7ec65f0e5307695657a30a1775a7b4d",
+      "branch": "research/nordic-wave-12-food-review-20261203",
+      "reportedRows": 142,
+      "reviewFiles": [
+        "docs/nordic-wave-12-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 13,
+      "pr": 1493,
+      "head": "e2e7677b8a0cb974d4cb1966d229d7414c810a15",
+      "branch": "research/nordic-wave-13-food-review-20261203",
+      "reportedRows": 139,
+      "reviewFiles": [
+        "docs/nordic-wave-13-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 14,
+      "pr": 1494,
+      "head": "464d78130740de24d6c3e7e587637f23f4dd6978",
+      "branch": "research/nordic-wave-14-food-review-20261203",
+      "reportedRows": 178,
+      "reviewFiles": [
+        "docs/nordic-wave-14-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 15,
+      "pr": 1495,
+      "head": "d0a869abc436d77ecdfa89b8a2f76108cfb8e0d5",
+      "branch": "research/nordic-wave-15-food-review-20261203",
+      "reportedRows": 46,
+      "reviewFiles": [
+        "docs/nordic-wave-15-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 16,
+      "pr": 1497,
+      "head": "8b420b120f61b0d30cf13eba1fb36335b8d44b05",
+      "branch": "research/nordic-wave-16-food-review-20261203",
+      "reportedRows": 197,
+      "reviewFiles": [
+        "docs/nordic-wave-16-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 17,
+      "pr": 1498,
+      "head": "9650857e7b68cc2f7251952c03652e0cd812a0bd",
+      "branch": "research/nordic-wave-17-food-review-20261203",
+      "reportedRows": 107,
+      "reviewFiles": [
+        "docs/nordic-wave-17-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 18,
+      "pr": 1500,
+      "head": "1d28e77627c6b8748f29c603c641cf7ec5a7efff",
+      "branch": "research/nordic-wave-18-food-review-20261203",
+      "reportedRows": 139,
+      "reviewFiles": [
+        "docs/nordic-wave-18-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 19,
+      "pr": 1503,
+      "head": "1b819467e0aeee9a53395d43e27f4970888b84dc",
+      "branch": "research/nordic-wave-19-food-review-20261203",
+      "reportedRows": 77,
+      "reviewFiles": [
+        "docs/nordic-wave-19-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 20,
+      "pr": 1505,
+      "head": "7c5b2b5795aeb3716d434e3b5f5bef6c69fd774e",
+      "branch": "research/nordic-wave-20-food-review-20261203",
+      "reportedRows": 138,
+      "reviewFiles": [
+        "docs/nordic-wave-20-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 21,
+      "pr": 1507,
+      "head": "adea43df52cacb79876640ed2effcf7bf6796312",
+      "branch": "research/nordic-wave-21-food-review-20261203",
+      "reportedRows": 43,
+      "reviewFiles": [
+        "docs/nordic-wave-21-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 22,
+      "pr": 1509,
+      "head": "788a57798f8771192d3a3748d7ffecef79179173",
+      "branch": "research/nordic-wave-22-food-review-20261203",
+      "reportedRows": 119,
+      "reviewFiles": [
+        "docs/nordic-wave-22-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 23,
+      "pr": 1510,
+      "head": "7f3e2fa7431c7f6ff471d62d271c7dde2a0f6cf2",
+      "branch": "research/nordic-wave-23-food-review-20261203",
+      "reportedRows": 79,
+      "reviewFiles": [
+        "docs/nordic-wave-23-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    },
+    {
+      "wave": 24,
+      "pr": 1512,
+      "head": "5488e75a22b38c38d01aa48bf18228586b373b17",
+      "branch": "research/nordic-wave-24-food-review-20261203",
+      "reportedRows": 59,
+      "reviewFiles": [
+        "docs/nordic-wave-24-food-review-2026-12-03.json"
+      ],
+      "status": "pending-content-audit"
+    }
+  ],
+  "notes": [
+    "Heads retrieved from current open PR list. Paths and reported counts are expectations from earlier review work, not a completed audit of each file. Wave 4 PR title says 87 while prior reported count is 140; reconcile actual file before import. Wave 3 uses a separate schema and requires custom reconciliation. Wave 25 review is included in this commit, not in pinned prior PR entries.",
+    "No row can be promoted from this queue alone. Follow fresh-probe and archive integrity controls in docs/nordic-wave-2-publication.md. Exclude expired, conflicting, index-only, ambiguous service or unconfirmed restaurant price offers until independently resolved."
+  ]
+}

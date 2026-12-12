@@ -1,0 +1,607 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "krost-hlemmur-reykjavik",
+      "name": "Kröst",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Hlemmur Food Hall, Laugavegur 107, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "unresolved",
+          "source": "https://krost.is/wp-content/uploads/2026/10/Enska-Sept-26-DINNER.pdf",
+          "sourcePage": "https://krost.is/en/",
+          "sourceFreshness": "landing page crawled five days ago; PDF crawled yesterday",
+          "scope": "Official menu link labelled Lunch Menu; filename says DINNER. Verify service before import.",
+          "items": [
+            {
+              "section": "Small bites & starters",
+              "name": "Grilled shrimps",
+              "priceMinor": 349000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Small bites & starters",
+              "name": "Smoked Arctic Char",
+              "priceMinor": 269000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Small bites & starters",
+              "name": "Melted White cheese",
+              "priceMinor": 259000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Small bites & starters",
+              "name": "Bistro Fries",
+              "priceMinor": 139000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Main courses",
+              "name": "North Atlantic Cod",
+              "priceMinor": 499000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Main courses",
+              "name": "Steak Frites Special",
+              "priceMinor": 699000,
+              "portion": "260 g",
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Main courses",
+              "name": "Icelandic lamb",
+              "priceMinor": 689000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Main courses",
+              "name": "Duck confit",
+              "priceMinor": 559000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Main courses",
+              "name": "Grilled chicken",
+              "priceMinor": 449000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Burger & Sandwich",
+              "name": "KRÖSTÍ Classic Burger",
+              "priceMinor": 399000,
+              "portion": "160 g",
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Burger & Sandwich",
+              "name": "Club sandwich",
+              "priceMinor": 399000,
+              "publishEligible": false,
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "All 11 food prices matched text and visual page 1. Exclude alcohol offer. Distinct from existing Kröns, Laugavegur 74, confirmed in docs/reykjavik-krons-review.json."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "muru-fredrikinkatu-helsinki",
+      "name": "Ravintola Muru",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Fredrikinkatu 41, 00120 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "dinner-set-menu",
+          "source": "https://murudining.fi/",
+          "sourceFreshness": "today",
+          "items": [
+            {
+              "section": "Päivän menu",
+              "name": "Päivän menu",
+              "priceMinor": 5900,
+              "portion": "4 courses",
+              "note": "Whole daily menu; no individual course prices stated",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Only set-menu total confirmed; daily dishes not identified. Holiday closure Dec 23–Jan 6. Wine bar and Christmas retail bag excluded."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "alsace-ny-ostergade-kobenhavn",
+      "name": "L’Alsace",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Ny Østergade 9, 1101 København K, Denmark",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://alsace.dk/menu/",
+          "sourceFreshness": "today",
+          "items": [
+            {
+              "section": "Forretter",
+              "name": "Tarte flambée Classic",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Josephine østers",
+              "priceMinor": 4000,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Terrine maison",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Cremet græskar suppe",
+              "priceMinor": 10500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Snegle med persille- & hvidløgssmør",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "½ hummer & citron puré",
+              "priceMinor": 21500,
+              "portion": "half",
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Røget laks fra Nyborg røgeri",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Hvidvinsdampede muslinger",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Rieslingdampet pighvar",
+              "priceMinor": 33500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Andebryst & andepølse",
+              "priceMinor": 33500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Tournedos Rossini",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Rib-eye steak m. sauce béarnaise",
+              "priceMinor": 35500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garniture",
+              "name": "Stegte knuste kartofler",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garniture",
+              "name": "Persille kartofler",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garniture",
+              "name": "Grøn salat",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garniture",
+              "name": "Diverse saucer",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Vanilje crème brûlée",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Profiteroles avec sauce au chocolat",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Mousse au chocolat Grand-Père",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Ris a l’amande cheesecake",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Æble streusel",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Modne franske oste",
+              "priceMinor": 15500,
+              "portion": "5 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Is eller sorbet",
+              "priceMinor": 5500,
+              "portion": "2 scoops",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas-dinner",
+          "source": "https://alsace.dk/menu/",
+          "items": [
+            {
+              "section": "Julemenu",
+              "name": "Dansk / fransk aften julemenu",
+              "priceMinor": 51500,
+              "note": "Per person; seasonal dates not stated",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "theatre-preorder",
+          "source": "https://alsace.dk/menu/",
+          "localService": "Monday–Saturday 17:00–18:00",
+          "items": [
+            {
+              "section": "Teatermenu",
+              "name": "Teatermenu",
+              "priceMinor": 40500,
+              "portion": "3 courses",
+              "note": "Per person, advance order, two-hour table",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Unpriced changing blackboard examples excluded. Group and New Year menus not reviewed. Food-only offers, distinct set menu conditions."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "agaton-vasterlanggatan-stockholm",
+      "name": "Agaton",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Västerlånggatan 72, 111 29 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://restaurangagaton.se/sv/meny",
+          "sourceFreshness": "last week",
+          "items": [
+            {
+              "section": "Antipasti",
+              "name": "Carciofi Fritti",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "Antipasti",
+              "name": "Burrata Classica",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Antipasti",
+              "name": "Bruschetta con Prosciutto",
+              "priceMinor": 17000,
+              "publishEligible": false
+            },
+            {
+              "section": "Antipasti",
+              "name": "Arancini con 'Nduja",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Antipasti",
+              "name": "Calamari Fritti",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Antipasti",
+              "name": "Carpaccio di Manzo",
+              "priceMinor": 21900,
+              "publishEligible": false
+            },
+            {
+              "section": "Antipasti",
+              "name": "Antipasto Misto",
+              "priceMinor": 32500,
+              "portion": "2–3 people",
+              "publishEligible": false
+            },
+            {
+              "section": "Risotto & Pasta",
+              "name": "Risotto ai Funghi",
+              "priceMinor": 27500,
+              "publishEligible": false
+            },
+            {
+              "section": "Risotto & Pasta",
+              "name": "Tagliatelle Amatriciana",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Risotto & Pasta",
+              "name": "Linguine alla Carbonara",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Risotto & Pasta",
+              "name": "Sedanini Agaton",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Risotto & Pasta",
+              "name": "Tagliatelle al Aragosta",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Risotto & Pasta",
+              "name": "Arrabbiata con Burrata",
+              "priceMinor": 24500,
+              "note": "Vegan option available",
+              "publishEligible": false
+            },
+            {
+              "section": "Risotto & Pasta",
+              "name": "Linguine agli Scampi",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Risotto & Pasta",
+              "name": "Linguine alle Vongole",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Secondi",
+              "name": "Tonno alla Griglia",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Secondi",
+              "name": "Salmerino",
+              "priceMinor": 35500,
+              "publishEligible": false
+            },
+            {
+              "section": "Secondi",
+              "name": "Filetto di Agnello",
+              "priceMinor": 36500,
+              "publishEligible": false
+            },
+            {
+              "section": "Secondi",
+              "name": "Filetto di Manzo al Pepe",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Secondi",
+              "name": "Tagliata di Manzo",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Secondi",
+              "name": "Insalata al Salmone",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Secondi",
+              "name": "Insalata Caesare",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Capricciosa",
+              "priceMinor": 18800,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Quattro Formaggi",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Bufalino",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Diavola",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Tartufo",
+              "priceMinor": 23500,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Pollo",
+              "priceMinor": 24000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Pescatore",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Vegetariana",
+              "priceMinor": 21500,
+              "note": "Vegan option available",
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Quattro Stagioni",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizza",
+              "name": "Crudo",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dolci",
+              "name": "Tartufo al Cioccolato",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dolci",
+              "name": "Pannacotta al Limone",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dolci",
+              "name": "Tiramisù",
+              "priceMinor": 12800,
+              "publishEligible": false
+            },
+            {
+              "section": "Dolci",
+              "name": "Sorbetto",
+              "priceMinor": 10500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dolci",
+              "name": "Creme Brûlée",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Piatti piccoli",
+              "name": "Pane all’aglio",
+              "priceMinor": 6800,
+              "publishEligible": false
+            },
+            {
+              "section": "Piatti piccoli",
+              "name": "Insalata Pomodoro",
+              "priceMinor": 8500,
+              "publishEligible": false
+            },
+            {
+              "section": "Piatti piccoli",
+              "name": "Olive di Nocellara",
+              "priceMinor": 8500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "40 ordinary food offers, all current retrieved page headings and amounts checked. Week 46 lunch block is expired and excluded. Holiday service applicability not established; no group or New Year menus."
+      ]
+    }
+  ],
+  "heldSources": [
+    {
+      "name": "Forréttabarinn",
+      "reason": "Direct page inaccessible; indexed menus differ. No prices used."
+    },
+    {
+      "name": "Ravintola Base",
+      "reason": "Located in Espoo rather than Helsinki, outside this city scope."
+    },
+    {
+      "name": "Restaurang AG",
+      "reason": "Official dining-room menu widget returned no readable prices."
+    },
+    {
+      "name": "Bistro Pastis",
+      "reason": "Ordinary prices not reviewed from original menu."
+    }
+  ]
+}

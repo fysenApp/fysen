@@ -1,0 +1,45 @@
+name: DIGG order-channel review (read-only)
+on:
+  push:
+    branches:
+      - chore/nordic-next-import-batch-20261204
+    paths:
+      - ".github/workflows/digg-order-review.yml"
+      - "apps/menu-worker/src/digg-order-*.ts"
+      - "docs/digg-order-*.json"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: digg-order-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Build worker dependencies
+        run: pnpm --filter @fysen/menu-worker... build
+      - name: Verify package and individual regression fixtures
+        run: pnpm --filter @fysen/menu-worker exec vitest run src/digg-order-package-review.test.ts src/digg-order-individual-review.test.ts
+      - name: Fetch four branch menus and verify exact reviewed scopes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/digg-review"
+          status=0
+          (cd apps/menu-worker && ./node_modules/.bin/tsx src/digg-order-package-probe.ts) > "$RUNNER_TEMP/digg-review/report.json" || status=$?
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({"status":d.get("status"),"publication":d.get("publication"),"restaurants":[{"restaurantSlug":r.get("restaurantSlug"),"placements":r.get("placements"),"individualOfferCount":r.get("individualOfferCount")} for r in d.get("restaurants",[])],"errors":d.get("errors",[])},ensure_ascii=False))' "$RUNNER_TEMP/digg-review/report.json" || status=1
+          exit "$status"
+      - name: Retain review-only evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digg-order-review-not-published
+          path: ${{ runner.temp }}/digg-review/
+          if-no-files-found: warn
+          retention-days: 14

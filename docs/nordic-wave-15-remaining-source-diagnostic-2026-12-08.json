@@ -1,0 +1,95 @@
+{
+  "status": "diagnostic-only-not-publication",
+  "observationDate": "2026-12-08",
+  "publication": "none",
+  "activationAllowed": false,
+  "restaurantSlug": "reykjavik-rost-old-harbour-reykjavik",
+  "sourceReview": "docs/nordic-wave-15-food-review-2026-12-03.json",
+  "menu": {
+    "url": "https://reykjavikrost.is/food/",
+    "currency": "ISK",
+    "matchedReviewedAmounts": [
+      4290,
+      4190,
+      3790,
+      2290,
+      1990,
+      1890,
+      3390,
+      1890,
+      890,
+      1290,
+      890
+    ],
+    "count": 11,
+    "excludedMixedFoodAndDrink": {
+      "name": "Soup & Beer Offer",
+      "amount": 4490
+    }
+  },
+  "identity": {
+    "officialLocation": "https://reykjavikrost.is/location/",
+    "officialEmbeddedMapPlaceId": "0x48d60b2c9b00076f:0x7eec12f91351afa6",
+    "addressSources": [
+      {
+        "url": "https://www.kandis.is/budir",
+        "street": "Geirsgata 5c",
+        "embeddedMapPlaceId": "0x48d60b2c9b00076f:0x7eec12f91351afa6"
+      },
+      {
+        "url": "https://visitorsguide.is/reykjavik-rost",
+        "street": "Geirsgata 5"
+      },
+      {
+        "url": "https://guidetoiceland.is/reykjavik-guide/cafes-in-iceland",
+        "street": "Geirsgata 5c"
+      }
+    ],
+    "decision": "Same map place ID supports business identity and 5c as candidate, but first-party location omits exact street unit; no canonical address change."
+  },
+  "service": {
+    "officialHours": [
+      {
+        "url": "https://reykjavikrost.is/location/",
+        "days": "Monday–Sunday",
+        "start": "08:00",
+        "end": "18:00"
+      },
+      {
+        "url": "https://reykjavikrost.is/",
+        "days": "Every day",
+        "start": "10:00",
+        "end": "18:00"
+      }
+    ],
+    "decision": "Conflicting hours, no service or activation inference."
+  },
+  "otherRemaining": [
+    {
+      "slug": "brass-laugavegur-reykjavik",
+      "source": "https://brass.is/",
+      "observations": [
+        "Official address Laugavegur 66–68",
+        "Kitchen daily 14:00–22:00",
+        "Food tabs present; prices not returned in rendered web text"
+      ],
+      "heldRows": 9
+    },
+    {
+      "slug": "krost-hlemmur-reykjavik",
+      "source": "https://krost.is/en/",
+      "observations": [
+        "Search results include older February and April 2026 menu PDFs; no current official menu linkage established."
+      ],
+      "heldRows": 11
+    },
+    {
+      "slug": "matarkjallarinn-adalstraeti-reykjavik",
+      "source": "https://matarkjallarinn.is/en/dinner-menu/",
+      "observations": [
+        "Rendered copy crawled three months ago repeats Brie at 4190 ISK with hazelnuts and olives under house specials and desserts. This supports existing deduplication, not a new current price verification."
+      ],
+      "intentionalDuplicateRows": 1
+    }
+  ]
+}

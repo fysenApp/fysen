@@ -1,0 +1,1003 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "laut-nordic-house-reykjavik",
+      "name": "Laut",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Sæmundargata 11, 102 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "bistro",
+          "source": "https://lautrestaurant.is/wp-content/uploads/2026/11/Laut_matsedlar_november_2026.pdf",
+          "items": [
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Laxa smørrebrød",
+              "priceMinor": 169000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Tómata smørrebrød",
+              "priceMinor": 169000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Lambatartar með ristuðum hvítlauk og myntu",
+              "priceMinor": 249000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Grænmetissúpa",
+              "priceMinor": 229000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Salat stundarinnar",
+              "priceMinor": 189000,
+              "note": "Changing salad",
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Bökuð bleikja með seljurót og beurre blanc",
+              "priceMinor": 379000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Nautafillet, sveppakrem & kartöflur",
+              "priceMinor": 499000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Kremað bygg & gljáð grænmeti",
+              "priceMinor": 269000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Hádegisréttur dagsins",
+              "priceMinor": 299000,
+              "note": "Weekdays only; dish changes",
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Steak Friday",
+              "priceMinor": 349000,
+              "note": "Friday only",
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Sætt",
+              "name": "Eftirréttur stundarinnar",
+              "priceMinor": 149000,
+              "note": "Changing dessert",
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Sætt",
+              "name": "Hjónabandssæla",
+              "priceMinor": 69000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Sætt",
+              "name": "Kleina",
+              "priceMinor": 39000,
+              "publishEligible": false,
+              "page": 3
+            }
+          ],
+          "sourcePage": "https://lautrestaurant.is/matur-vin/",
+          "localService": "Tuesday–Sunday 10:00–17:00",
+          "sourceFreshness": "linked PDF crawled four days ago; all three pages visually inspected"
+        },
+        {
+          "service": "children",
+          "source": "https://lautrestaurant.is/wp-content/uploads/2026/11/Laut_matsedlar_november_2026.pdf",
+          "items": [
+            {
+              "section": "Fyrir börn",
+              "name": "Fiskibollur með kartöflumús",
+              "priceMinor": 219000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Fyrir börn",
+              "name": "Samloka með osti og skinku",
+              "priceMinor": 149000,
+              "publishEligible": false,
+              "page": 3
+            }
+          ]
+        },
+        {
+          "service": "dinner-set-menu",
+          "source": "https://lautrestaurant.is/matur-vin/",
+          "items": [
+            {
+              "section": "Smakkseðlar",
+              "name": "Smakkseðill Laut",
+              "priceMinor": 2450000,
+              "note": "Full tasting menu",
+              "publishEligible": false
+            },
+            {
+              "section": "Smakkseðlar",
+              "name": "Styttri smakkseðill",
+              "priceMinor": 1850000,
+              "note": "Shorter tasting menu",
+              "publishEligible": false
+            }
+          ],
+          "localService": "Wednesday–Saturday 17:30–23:00"
+        }
+      ],
+      "notes": [
+        "Use linked combined menu rather than separate unlinked PDF, which lists Arctic char at 3290 instead of 3790 and differs in dishes. Verify live PDF link and price again before promotion. Dinner package totals corroborated by HTML; November-labeled dinner course lists not treated as current December dishes. No drinks."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "taverna-zorbas-brahenkatu-helsinki",
+      "name": "Taverna Zorbas",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Läntinen Brahenkatu 4, 00510 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "online-order",
+          "source": "https://zorbas.fi/order/",
+          "items": [
+            {
+              "section": "ALKURUOAT",
+              "name": "PIKILIA OREKTIKON",
+              "priceMinor": 1650,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "DOLMADES",
+              "priceMinor": 790,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "TIROPITES",
+              "priceMinor": 890,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "TZATZIKI",
+              "priceMinor": 790,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "MELITZANOSALATA",
+              "priceMinor": 990,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "HORIATIKI",
+              "priceMinor": 890,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "MIDIA",
+              "priceMinor": 1290,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "GARIDES TIGANITES",
+              "priceMinor": 1590,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "SAGANAKI",
+              "priceMinor": 1390,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "KALAMARAKIA",
+              "priceMinor": 1590,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "DAKOS",
+              "priceMinor": 890,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "AGINARES",
+              "priceMinor": 790,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "FETA",
+              "priceMinor": 890,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "HALLOUMI",
+              "priceMinor": 890,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "ELIES",
+              "priceMinor": 590,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "PATATES",
+              "priceMinor": 600,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "SKORDO PSOMO",
+              "priceMinor": 690,
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "TOMATOSOUPA",
+              "priceMinor": 890,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "ALKURUOAT",
+              "name": "TOMATOSOUPA",
+              "priceMinor": 1650,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "SALAATIT",
+              "name": "SALATA TOU ZORBA",
+              "priceMinor": 2390,
+              "publishEligible": false
+            },
+            {
+              "section": "SALAATIT",
+              "name": "HORIATIKI",
+              "priceMinor": 1990,
+              "portion": "salad section",
+              "publishEligible": false
+            },
+            {
+              "section": "SALAATIT",
+              "name": "THALASSINI SALATA",
+              "priceMinor": 2490,
+              "publishEligible": false
+            },
+            {
+              "section": "SALAATIT",
+              "name": "HALLOUMI SALATA",
+              "priceMinor": 2290,
+              "publishEligible": false
+            },
+            {
+              "section": "PASTA",
+              "name": "PASTA KOTOPULO",
+              "priceMinor": 2290,
+              "publishEligible": false
+            },
+            {
+              "section": "PASTA",
+              "name": "THALASSINI PASTA",
+              "priceMinor": 2590,
+              "publishEligible": false
+            },
+            {
+              "section": "PASTA",
+              "name": "PASTA LAHANIKON",
+              "priceMinor": 2290,
+              "publishEligible": false
+            },
+            {
+              "section": "KALARUOAT",
+              "name": "PSARIA MIX GRILL",
+              "priceMinor": 4500,
+              "portion": "one person",
+              "publishEligible": false
+            },
+            {
+              "section": "KALARUOAT",
+              "name": "PSARIA MIX GRILL",
+              "priceMinor": 8600,
+              "portion": "two people",
+              "note": "Total price",
+              "publishEligible": false
+            },
+            {
+              "section": "KALARUOAT",
+              "name": "FISH OF THE DAY",
+              "priceMinor": 3500,
+              "note": "Changing fish",
+              "publishEligible": false
+            },
+            {
+              "section": "KALARUOAT",
+              "name": "GARIDES TIGANITES",
+              "priceMinor": 2790,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "KALARUOAT",
+              "name": "SOLOMOS",
+              "priceMinor": 2790,
+              "publishEligible": false
+            },
+            {
+              "section": "KALARUOAT",
+              "name": "SOLOMOS TOU ZORBA",
+              "priceMinor": 2990,
+              "publishEligible": false
+            },
+            {
+              "section": "KASVISRUOAT",
+              "name": "SOUVLAKI LAHANIKON",
+              "priceMinor": 2490,
+              "publishEligible": false
+            },
+            {
+              "section": "KASVISRUOAT",
+              "name": "LAHANIKA TOU ZORBA",
+              "priceMinor": 2690,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "FETA ME MOSHARI",
+              "priceMinor": 3050,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "BRIZOLA",
+              "priceMinor": 2790,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "SOUVLAKI MOSHARI",
+              "priceMinor": 2990,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "MOUSSAKA",
+              "priceMinor": 2590,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "SOUVLAKI KOTOPULO",
+              "priceMinor": 2550,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "KOTOPULO TOU ZORBA",
+              "priceMinor": 2590,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "PAIDAKIA ARNISIA",
+              "priceMinor": 3490,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "ARNAKI KLEFTIKO",
+              "priceMinor": 2890,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "STIFADO",
+              "priceMinor": 2690,
+              "publishEligible": false
+            },
+            {
+              "section": "LIHARUOAT",
+              "name": "BRIZOLA ARNI",
+              "priceMinor": 2990,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "BAKLAVAS",
+              "priceMinor": 990,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "HALVA JÄÄTELÖÄ",
+              "priceMinor": 890,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "PAGOTO",
+              "priceMinor": 890,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "SORBETTO",
+              "priceMinor": 790,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "JAOURTI ME MELI",
+              "priceMinor": 790,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "GLIKO TOMATAKI",
+              "priceMinor": 990,
+              "publishEligible": false
+            }
+          ],
+          "scope": "Official delivery/pickup order menu; dine-in price applicability unconfirmed",
+          "sourceFreshness": "crawled five days ago"
+        }
+      ],
+      "notes": [
+        "All food offers in reviewed ordering menu retained; drinks and unpriced group menus omitted. Preserve starter/main prices and one/two-person mixed grill. Hold for dine-in source confirmation."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "the-modern-sankt-annae-plads-kobenhavn",
+      "name": "The Modern",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Sankt Annæ Plads 19C, 1250 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://www.themodern.dk/menu-frokost.html",
+          "items": [
+            {
+              "section": "3-retters menu",
+              "name": "3-retters menu",
+              "priceMinor": 34900,
+              "note": "Combined menu price",
+              "publishEligible": false
+            },
+            {
+              "section": "Vinterens signaturretter",
+              "name": "Vinterkrondyr",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vinterens signaturretter",
+              "name": "Confiteret and",
+              "priceMinor": 22900,
+              "publishEligible": false
+            },
+            {
+              "section": "Vinterens signaturretter",
+              "name": "Laks en croûte",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vinterens signaturretter",
+              "name": "Laks hollandaise",
+              "priceMinor": 24900,
+              "publishEligible": false
+            },
+            {
+              "section": "Vinterens signaturretter",
+              "name": "Individuel Beef Wellington",
+              "priceMinor": 37500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Fiskefilet",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Roastbeef",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Christiansø-sild",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Avocado",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Kartoffel",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Hønsesalat",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Æg & rejer",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Smørrebrød",
+              "priceMinor": 17900,
+              "portion": "2 pcs",
+              "note": "Combined offer",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Smørrebrød",
+              "priceMinor": 25900,
+              "portion": "3 pcs",
+              "note": "Combined offer",
+              "publishEligible": false
+            },
+            {
+              "section": "Vinterens forretter",
+              "name": "Buffalo-blomkålsvinger",
+              "priceMinor": 8900,
+              "publishEligible": false
+            },
+            {
+              "section": "Vinterens forretter",
+              "name": "Græskarsuppe",
+              "priceMinor": 9300,
+              "publishEligible": false
+            },
+            {
+              "section": "Vinterens forretter",
+              "name": "Burrata, pære & valnødder",
+              "priceMinor": 9900,
+              "publishEligible": false
+            },
+            {
+              "section": "Varme vintersupper",
+              "name": "Fransk løgsuppe",
+              "priceMinor": 9300,
+              "publishEligible": false
+            },
+            {
+              "section": "Varme vintersupper",
+              "name": "Svampesuppe",
+              "priceMinor": 9300,
+              "publishEligible": false
+            },
+            {
+              "section": "Salater",
+              "name": "Cæsarsalat",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Salater",
+              "name": "Chèvre chaud-salat",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Comfort food",
+              "name": "Grilled cheese & suppe",
+              "priceMinor": 13900,
+              "publishEligible": false
+            },
+            {
+              "section": "Comfort food",
+              "name": "Nachos supreme",
+              "priceMinor": 13900,
+              "publishEligible": false
+            },
+            {
+              "section": "Brasseriets klassikere",
+              "name": "Boeuf bourguignon",
+              "priceMinor": 17900,
+              "publishEligible": false
+            },
+            {
+              "section": "Brasseriets klassikere",
+              "name": "Steak frites",
+              "priceMinor": 27900,
+              "publishEligible": false
+            },
+            {
+              "section": "Brasseriets klassikere",
+              "name": "Fish & chips",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Brasseriets klassikere",
+              "name": "Wienerschnitzel",
+              "priceMinor": 24900,
+              "publishEligible": false
+            },
+            {
+              "section": "Brasseriets klassikere",
+              "name": "The Modern Burger",
+              "priceMinor": 17900,
+              "note": "Beef or vegetarian halloumi",
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Grøn risotto",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Svamperisotto",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Spaghetti pomodoro",
+              "priceMinor": 17300,
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Penne alla vodka",
+              "priceMinor": 17300,
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Trøffel-tagliatelle",
+              "priceMinor": 17900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Spaghetti carbonara",
+              "priceMinor": 18300,
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Tenderloin pappardelle",
+              "priceMinor": 22900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Rejespaghetti",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Trøffelravioli",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Pappardelle med andragù",
+              "priceMinor": 22900,
+              "publishEligible": false
+            },
+            {
+              "section": "Sandwiches, clubs & wrap",
+              "name": "Sprød flæskestegssandwich",
+              "priceMinor": 17900,
+              "publishEligible": false
+            },
+            {
+              "section": "Sandwiches, clubs & wrap",
+              "name": "Confit de canard-baguette",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Sandwiches, clubs & wrap",
+              "name": "Chicken club",
+              "priceMinor": 17300,
+              "publishEligible": false
+            },
+            {
+              "section": "Sandwiches, clubs & wrap",
+              "name": "Smoked salmon club",
+              "priceMinor": 17900,
+              "publishEligible": false
+            },
+            {
+              "section": "Sandwiches, clubs & wrap",
+              "name": "Caesar chicken wrap",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Pommes frites",
+              "priceMinor": 4900,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Trøffelfritter",
+              "priceMinor": 7900,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Grøn salat",
+              "priceMinor": 4500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Sæsonens grøntsager",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Kartoffelgratin",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Lunt brød & pisket smør",
+              "priceMinor": 4500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Risalamande",
+              "priceMinor": 8900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 9300,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chocolate fondant",
+              "priceMinor": 9900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Tiramisu",
+              "priceMinor": 7900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Basque cheesecake",
+              "priceMinor": 7900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Affogato",
+              "priceMinor": 7900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Firelags chokoladekage",
+              "priceMinor": 7900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Ostetallerken",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Café gourmand",
+              "priceMinor": 13500,
+              "publishEligible": false
+            }
+          ],
+          "localService": "daily 11:00–17:00",
+          "sourceFreshness": "crawled two days ago"
+        },
+        {
+          "service": "christmas-preorder",
+          "source": "https://www.themodern.dk/menu-frokost.html",
+          "items": [
+            {
+              "section": "Julemenu",
+              "name": "The Moderns juleanretning",
+              "priceMinor": 64900,
+              "note": "Per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Julemenu",
+              "name": "The Moderns luksus juleanretning",
+              "priceMinor": 84900,
+              "note": "Per person",
+              "publishEligible": false
+            }
+          ],
+          "sourceDeclaredPeriod": "1 November–30 December; year not explicit in date heading"
+        }
+      ],
+      "held": [
+        {
+          "name": "Håndhakket oksetatar",
+          "priceMinorOptions": [
+            17500,
+            24500
+          ],
+          "reason": "Unlabeled price variants"
+        },
+        {
+          "name": "Stjerneskud",
+          "supplementMinor": 6900,
+          "reason": "Supplement, not standalone price"
+        }
+      ],
+      "notes": [
+        "Use opened winter menu rather than older lunch search version. No component-price inference from packages. Exclude optional upgrades and beverages. Breakfast/dinner not yet reviewed."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "bla-porten-djurgardsvagen-stockholm",
+      "name": "Blå Porten",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Djurgårdsvägen 64, 115 21 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://blaporten.com/matmeny",
+          "items": [
+            {
+              "section": "Maträtter",
+              "name": "Blå Portens köttbullar",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Maträtter",
+              "name": "Inkokt lax",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Maträtter",
+              "name": "Lammfärsbiffar",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Maträtter",
+              "name": "Quiche (spenat och fetapaj)",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Maträtter",
+              "name": "Gräddbaserad saffransfiskgryta",
+              "priceMinor": 23500,
+              "publishEligible": false
+            },
+            {
+              "section": "Maträtter",
+              "name": "Tomat- och Fetaostsallad",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Maträtter",
+              "name": "Tomatsoppa",
+              "priceMinor": 14200,
+              "publishEligible": false
+            },
+            {
+              "section": "Maträtter",
+              "name": "Marinerad kyckling",
+              "priceMinor": 21200,
+              "publishEligible": false
+            },
+            {
+              "section": "Maträtter",
+              "name": "Stekt fläsk",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Maträtter",
+              "name": "Rimmad oxbringa",
+              "priceMinor": 22800,
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "crawled today"
+        }
+      ],
+      "notes": [
+        "Current official Swedish menu replaces older search snapshot, which listed different fish stew, shrimp salad and Havets Wallenbergare. No old-only dishes retained. Christmas buffet conditions not established."
+      ]
+    }
+  ],
+  "heldSources": [
+    {
+      "name": "Ani",
+      "reason": "Direct official page did not expose menu prices."
+    },
+    {
+      "name": "Couloir",
+      "reason": "Direct menu page returned no readable lines."
+    }
+  ]
+}

@@ -1,0 +1,1096 @@
+{
+  "status": "manual-web-text-comparison-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "reviewed": 111,
+  "matchingAmounts": 111,
+  "groups": [
+    {
+      "slug": "kol-skolavordustigur-reykjavik",
+      "service": "dinner",
+      "source": "https://www.kolrestaurant.is/en/menu",
+      "baselinePath": "docs/nordic-wave-11-food-review-2026-12-03.json",
+      "baselineBlobSha": "f128e873d17ac3b6df8fa16cfde0d64459109c20",
+      "currency": "ISK",
+      "reviewed": 41,
+      "matched": 41,
+      "rows": [
+        {
+          "section": "Small plates · seafood",
+          "name": "Saffron langoustine soup",
+          "priceMinor": 489000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 489000,
+          "observedPriceMinor": 489000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · seafood",
+          "name": "Canadian lobster",
+          "priceMinor": 569000,
+          "portion": "small plate",
+          "publishEligible": false,
+          "reviewedPriceMinor": 569000,
+          "observedPriceMinor": 569000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · seafood",
+          "name": "Birch smoked Arctic char",
+          "priceMinor": 569000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 569000,
+          "observedPriceMinor": 569000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · seafood",
+          "name": "Miso salmon",
+          "priceMinor": 499000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · seafood",
+          "name": "Ceviche of the day",
+          "priceMinor": 419000,
+          "note": "Daily selection",
+          "publishEligible": false,
+          "reviewedPriceMinor": 419000,
+          "observedPriceMinor": 419000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · meat",
+          "name": "Beef carpaccio",
+          "priceMinor": 499000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · meat",
+          "name": "Steak tartar",
+          "priceMinor": 499000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · meat",
+          "name": "Foie gras mousse",
+          "priceMinor": 499000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · meat",
+          "name": "Miso reindeer",
+          "priceMinor": 599000,
+          "portion": "small plate",
+          "publishEligible": false,
+          "reviewedPriceMinor": 599000,
+          "observedPriceMinor": 599000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · meat",
+          "name": "Duck salad",
+          "priceMinor": 449000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · vegetarian",
+          "name": "Mushroom ceviche",
+          "priceMinor": 379000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 379000,
+          "observedPriceMinor": 379000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small plates · vegetarian",
+          "name": "Icelandic burrata cheese",
+          "priceMinor": 429000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 429000,
+          "observedPriceMinor": 429000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Gyoza & Taco",
+          "name": "Smoked lamb taco",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Gyoza & Taco",
+          "name": "Cured salmon taco",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Gyoza & Taco",
+          "name": "Chickpea taco",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Grilled lamb fillet",
+          "priceMinor": 949000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 949000,
+          "observedPriceMinor": 949000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Reindeer fillet",
+          "priceMinor": 1149000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1149000,
+          "observedPriceMinor": 1149000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Canadian lobster",
+          "priceMinor": 1099000,
+          "portion": "3 × 130 g tails",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1099000,
+          "observedPriceMinor": 1099000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Fish of the day",
+          "priceMinor": 669000,
+          "note": "Daily catch",
+          "publishEligible": false,
+          "reviewedPriceMinor": 669000,
+          "observedPriceMinor": 669000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Charred salmon",
+          "priceMinor": 689000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 689000,
+          "observedPriceMinor": 689000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Roasted pumpkin",
+          "priceMinor": 629000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 629000,
+          "observedPriceMinor": 629000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Wagyu A5",
+          "name": "Wagyu",
+          "priceMinor": 1849000,
+          "portion": "200 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1849000,
+          "observedPriceMinor": 1849000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Wagyu A5",
+          "name": "Wagyu",
+          "priceMinor": 949000,
+          "portion": "100 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 949000,
+          "observedPriceMinor": 949000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Wagyu A5",
+          "name": "Wagyu A5 candy",
+          "priceMinor": 499000,
+          "portion": "2 × 20 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Steaks",
+          "name": "Miso reindeer",
+          "priceMinor": 599000,
+          "portion": "100 g steak",
+          "publishEligible": false,
+          "reviewedPriceMinor": 599000,
+          "observedPriceMinor": 599000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Steaks",
+          "name": "Rib eye",
+          "priceMinor": 1199000,
+          "portion": "300 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1199000,
+          "observedPriceMinor": 1199000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Steaks",
+          "name": "Beef tenderloin",
+          "priceMinor": 899000,
+          "portion": "200 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 899000,
+          "observedPriceMinor": 899000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Steaks",
+          "name": "Beef tenderloin",
+          "priceMinor": 499000,
+          "portion": "100 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Truffle Parmesan fries",
+          "priceMinor": 249000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 249000,
+          "observedPriceMinor": 249000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "French fries",
+          "priceMinor": 199000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 199000,
+          "observedPriceMinor": 199000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Chorizo small potatoes",
+          "priceMinor": 239000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 239000,
+          "observedPriceMinor": 239000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Canadian lobster",
+          "priceMinor": 499000,
+          "portion": "130 g side",
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Foie gras steak",
+          "priceMinor": 299000,
+          "portion": "50 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Mushrooms and almonds",
+          "priceMinor": 229000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 229000,
+          "observedPriceMinor": 229000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Grilled asparagus and Iberico ham",
+          "priceMinor": 239000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 239000,
+          "observedPriceMinor": 239000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Ceasar salad",
+          "priceMinor": 179000,
+          "portion": "side",
+          "publishEligible": false,
+          "reviewedPriceMinor": 179000,
+          "observedPriceMinor": 179000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Bearnaise sauce",
+          "priceMinor": 89000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 89000,
+          "observedPriceMinor": 89000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Skyramisu",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Milk chocolate mousse",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Burnt Basque cheesecake",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Chocolate tart",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": [
+        "Official English homepage crawled yesterday links dinner menu crawled today: 41 entries, Skólavörðustígur 40. Older redirected English menu crawled five months ago declares 40 entries, different dish identities, address 28, and different rib eye and asparagus prices. Do not use older version as price proof.",
+        "Source portions: lobster mains three 130g tails; Wagyu 200g, 100g and two 20g bites; rib eye 300g; tenderloin 200g and 100g; side lobster 130g and foie gras 50g. Seasonal applicability remains unverified."
+      ]
+    },
+    {
+      "slug": "zinnkeller-meritullinkatu-helsinki",
+      "service": "a-la-carte",
+      "source": "https://www.zinnkeller.fi/our-menu/",
+      "baselinePath": "docs/nordic-wave-10-food-review-2026-12-01.json",
+      "baselineBlobSha": "c31a4b801799e9828b48610dde0beaf75980d2ea",
+      "currency": "EUR",
+      "reviewed": 40,
+      "matched": 40,
+      "rows": [
+        {
+          "section": "Alkuruoat",
+          "name": "Brezel ja tuorejuustolevite",
+          "priceMinor": 450,
+          "publishEligible": false,
+          "reviewedPriceMinor": 450,
+          "observedPriceMinor": 450,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Melonia ja Schwarzwaldinkinkkua",
+          "priceMinor": 1050,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1050,
+          "observedPriceMinor": 1050,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Punajuuricarpaccio ja appelsiinia",
+          "priceMinor": 1050,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1050,
+          "observedPriceMinor": 1050,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Gratinoidut etanat",
+          "priceMinor": 1150,
+          "portion": "6 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1150,
+          "observedPriceMinor": 1150,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Jättikatkarapuja chili-valkosipuliöljyssä",
+          "priceMinor": 1260,
+          "portion": "6 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1260,
+          "observedPriceMinor": 1260,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Unkarilainen gulassikeitto",
+          "priceMinor": 950,
+          "publishEligible": false,
+          "reviewedPriceMinor": 950,
+          "observedPriceMinor": 950,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Bayrischer Vesperteller",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Flammkuchen",
+          "name": "Original",
+          "priceMinor": 1450,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1450,
+          "observedPriceMinor": 1450,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Flammkuchen",
+          "name": "Pekoni & purjo",
+          "priceMinor": 1450,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1450,
+          "observedPriceMinor": 1450,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Flammkuchen",
+          "name": "Lohi",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Flammkuchen",
+          "name": "Schwarzwald",
+          "priceMinor": 1450,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1450,
+          "observedPriceMinor": 1450,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Flammkuchen",
+          "name": "Vegetarian",
+          "priceMinor": 1550,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1550,
+          "observedPriceMinor": 1550,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Flammkuchen",
+          "name": "Savuporo",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Wieninleike ja paistetut perunat",
+          "priceMinor": 2000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2000,
+          "observedPriceMinor": 2000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Saksanhirvenfileetä pekonissa",
+          "priceMinor": 2800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2800,
+          "observedPriceMinor": 2800,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Valkosipulihärkä",
+          "priceMinor": 2800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2800,
+          "observedPriceMinor": 2800,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Hanhenpaistia ja punakaalia",
+          "priceMinor": 3000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3000,
+          "observedPriceMinor": 3000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Fasaaninrintaa pekonissa",
+          "priceMinor": 2800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2800,
+          "observedPriceMinor": 2800,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Voissa paistettua karpinfileetä",
+          "priceMinor": 2700,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2700,
+          "observedPriceMinor": 2700,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Metsästäjänleipä",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Currybratwurst & ranskalaiset",
+          "priceMinor": 1550,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1550,
+          "observedPriceMinor": 1550,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Vegetarian",
+          "name": "Perunarösti & herkkusienikastike",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Vegetarian",
+          "name": "Linssi-vihannespihvi",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Vegetarian",
+          "name": "Spätzle kasvis-juustokastikkeella",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Saksan erikoisuuksia",
+          "name": "Berlin",
+          "priceMinor": 2000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2000,
+          "observedPriceMinor": 2000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Saksan erikoisuuksia",
+          "name": "Schleswig-Holstein",
+          "priceMinor": 2000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2000,
+          "observedPriceMinor": 2000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Saksan erikoisuuksia",
+          "name": "Hamburg",
+          "priceMinor": 2800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2800,
+          "observedPriceMinor": 2800,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Saksan erikoisuuksia",
+          "name": "München",
+          "priceMinor": 2200,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2200,
+          "observedPriceMinor": 2200,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Saksan erikoisuuksia",
+          "name": "Niedersachsen",
+          "priceMinor": 2500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2500,
+          "observedPriceMinor": 2500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Saksan erikoisuuksia",
+          "name": "Bayern",
+          "priceMinor": 2400,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2400,
+          "observedPriceMinor": 2400,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Saksan erikoisuuksia",
+          "name": "Hessen",
+          "priceMinor": 2300,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2300,
+          "observedPriceMinor": 2300,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Saksan erikoisuuksia",
+          "name": "Thüringen",
+          "priceMinor": 1500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1500,
+          "observedPriceMinor": 1500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Omenastrudel & vaniljakastike",
+          "priceMinor": 980,
+          "publishEligible": false,
+          "reviewedPriceMinor": 980,
+          "observedPriceMinor": 980,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Creme Brulee",
+          "priceMinor": 950,
+          "publishEligible": false,
+          "reviewedPriceMinor": 950,
+          "observedPriceMinor": 950,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Lettu",
+          "priceMinor": 1080,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1080,
+          "observedPriceMinor": 1080,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Vaniljajäätelöpallo",
+          "priceMinor": 550,
+          "publishEligible": false,
+          "reviewedPriceMinor": 550,
+          "observedPriceMinor": 550,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Vadelma-mansikkasorbet",
+          "priceMinor": 600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 600,
+          "observedPriceMinor": 600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lisukkeet",
+          "name": "Kinuskikastike",
+          "priceMinor": 80,
+          "publishEligible": false,
+          "reviewedPriceMinor": 80,
+          "observedPriceMinor": 80,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lisukkeet",
+          "name": "Suklaakastike",
+          "priceMinor": 80,
+          "publishEligible": false,
+          "reviewedPriceMinor": 80,
+          "observedPriceMinor": 80,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lisukkeet",
+          "name": "Mansikkahillo",
+          "priceMinor": 80,
+          "publishEligible": false,
+          "reviewedPriceMinor": 80,
+          "observedPriceMinor": 80,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": [
+        "Official Finnish menu crawled today. Ordinary dine-in prices only; 10% takeaway discount excluded. Source also lists Perunarösti kylmäsavulohella / tomaatti & mozzarella with EUR 10.50 / 16.50; no promotion until precise variant pairing reviewed. Alcohol excluded. Two 6-piece starter portions present."
+      ],
+      "additionalHeld": [
+        {
+          "name": "Perunarösti kylmäsavulohella / tomaatti & mozzarella",
+          "listedPricesMinor": [
+            1050,
+            1650
+          ],
+          "publishEligible": false,
+          "reason": "variant pairing requires explicit review"
+        }
+      ]
+    },
+    {
+      "slug": "salve-hietalahdenranta-helsinki",
+      "service": "a-la-carte",
+      "source": "https://www.raflaamo.fi/fi/ravintola/helsinki/salve/menu/10965/ruokalista",
+      "baselinePath": "docs/nordic-wave-5-food-review-2026-12-01.json",
+      "baselineBlobSha": "553849124de831dacdc19abfc00a8ff612c6be6f",
+      "currency": "EUR",
+      "reviewed": 30,
+      "matched": 30,
+      "rows": [
+        {
+          "section": "Alkuruoat",
+          "name": "Vihersalaatti",
+          "priceMinor": 500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 500,
+          "observedPriceMinor": 500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Salven vorschmack",
+          "priceMinor": 990,
+          "portion": "pieni",
+          "publishEligible": false,
+          "reviewedPriceMinor": 990,
+          "observedPriceMinor": 990,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Kermainen lohikeitto",
+          "priceMinor": 1640,
+          "portion": "pieni",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1640,
+          "observedPriceMinor": 1640,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Valkosipulietanat",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Jääkellarin lohta",
+          "priceMinor": 1250,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1250,
+          "observedPriceMinor": 1250,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Salven skagen",
+          "priceMinor": 1250,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1250,
+          "observedPriceMinor": 1250,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Merimiehen snackit",
+          "name": "Suolakurkut",
+          "priceMinor": 550,
+          "publishEligible": false,
+          "reviewedPriceMinor": 550,
+          "observedPriceMinor": 550,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Merimiehen snackit",
+          "name": "Valkosipuli-ruistikut",
+          "priceMinor": 550,
+          "publishEligible": false,
+          "reviewedPriceMinor": 550,
+          "observedPriceMinor": 550,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Merimiehen snackit",
+          "name": "Kasviskroketti",
+          "priceMinor": 550,
+          "publishEligible": false,
+          "reviewedPriceMinor": 550,
+          "observedPriceMinor": 550,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Kermainen lohikeitto",
+          "priceMinor": 2200,
+          "portion": "iso",
+          "publishEligible": false,
+          "reviewedPriceMinor": 2200,
+          "observedPriceMinor": 2200,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Merellinen pyttipannu",
+          "priceMinor": 2990,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2990,
+          "observedPriceMinor": 2990,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Salven silakat",
+          "priceMinor": 1610,
+          "portion": "pieni",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1610,
+          "observedPriceMinor": 1610,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Salven silakat",
+          "priceMinor": 2250,
+          "portion": "suuri",
+          "publishEligible": false,
+          "reviewedPriceMinor": 2250,
+          "observedPriceMinor": 2250,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Paistettua siikaa",
+          "priceMinor": 3390,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3390,
+          "observedPriceMinor": 3390,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Wieninleike",
+          "priceMinor": 2200,
+          "portion": "pieni",
+          "publishEligible": false,
+          "reviewedPriceMinor": 2200,
+          "observedPriceMinor": 2200,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Wieninleike",
+          "priceMinor": 3220,
+          "portion": "suuri",
+          "publishEligible": false,
+          "reviewedPriceMinor": 3220,
+          "observedPriceMinor": 3220,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Sipulipihvi",
+          "priceMinor": 3490,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3490,
+          "observedPriceMinor": 3490,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Paistettua kananrintaa",
+          "priceMinor": 2970,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2970,
+          "observedPriceMinor": 2970,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Bellmannin pannu",
+          "priceMinor": 2590,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2590,
+          "observedPriceMinor": 2590,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Salven vorschmack",
+          "priceMinor": 2250,
+          "portion": "iso",
+          "publishEligible": false,
+          "reviewedPriceMinor": 2250,
+          "observedPriceMinor": 2250,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Salven naudanlihapullat",
+          "priceMinor": 2350,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2350,
+          "observedPriceMinor": 2350,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Pariloitua naudanmaksaa",
+          "priceMinor": 3100,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3100,
+          "observedPriceMinor": 3100,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Salven salaatti",
+          "priceMinor": 2190,
+          "note": "Choice of three toppings at same price",
+          "publishEligible": false,
+          "reviewedPriceMinor": 2190,
+          "observedPriceMinor": 2190,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Salven kasvispullat",
+          "priceMinor": 2100,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2100,
+          "observedPriceMinor": 2100,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Perinteistä poronkäristystä",
+          "priceMinor": 2800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2800,
+          "observedPriceMinor": 2800,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruoat",
+          "name": "Salven pannu",
+          "priceMinor": 2600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2600,
+          "observedPriceMinor": 2600,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menu",
+          "name": "Salven menu",
+          "priceMinor": 4100,
+          "note": "Three-course set, not separately priced components",
+          "publishEligible": false,
+          "reviewedPriceMinor": 4100,
+          "observedPriceMinor": 4100,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Räiskäle",
+          "priceMinor": 900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 900,
+          "observedPriceMinor": 900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Jäätelöannos",
+          "priceMinor": 650,
+          "publishEligible": false,
+          "reviewedPriceMinor": 650,
+          "observedPriceMinor": 650,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Karamellisoitua kaura-omenapaistosta",
+          "priceMinor": 970,
+          "publishEligible": false,
+          "reviewedPriceMinor": 970,
+          "observedPriceMinor": 970,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": [
+        "Official Raflaamo source crawled two days ago. Salven menu consists of Salven skagen, Salven silakat and Räiskäle for EUR 41 total; price not attributed to individual components. Standard prices, not member discounts. Portion labels and salad choice remain distinct. Separate Christmas and blini menus excluded."
+      ]
+    }
+  ],
+  "notes": [
+    "Manually transcribed official web menu amounts compared programmatically to reviewed blobs. No raw HTTP hash or reader run asserted. No canonical price changes or scope additions."
+  ]
+}

@@ -1,0 +1,94 @@
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {hommageRevisionRows} from "./nordic-hommage-revision.js";
+import {load} from "cheerio";
+import {hommageOfferMatches} from "./nordic-hommage-label.js";
+import {HttpMenuClient} from "./http-client.js";
+import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
+type Row={section:string;name:string;priceMinor:number;portion?:string;publishEligible:false};
+type Menu={source:string;service:string;items:Row[]};
+const slug="hommage-stockholm",source="https://hommage.se/meny/",identity="https://hommage.se/hitta-hit/";
+const hold="holiday-closure-and-service-review-required";
+const norm=(s:string)=>s.normalize("NFKC").replace(/[’‘]/gu,"'").replace(/[“”"]/gu,"").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
+function need(v:unknown,m:string):asserts v{if(!v)throw Error(m);}
+const ordinary=(r:Row)=>norm(r.name+" "+r.priceMinor/100+" kr");
+function reconcile(html:string,rows:Row[],closureNotice="24 December through 2 January"){
+ need(rows.length===20&&rows.every(r=>r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0),"Invalid review rows");
+ const $=load(stripExplicitlyHiddenHtmlContent(html));
+ $("script,style,template,noscript,svg,[hidden],[aria-hidden='true']").remove();
+ const sections=["Hors d'oeuvres","Les Entrées","Les Plats Principaux","Les Desserts"];
+ const blocks=new Map<string,string[]>();
+ let section="",inside=false,ended=false;
+ // Restrict to the explicit food headings, not beverage or party menus.
+ $("h2,h3,li").each((_,e)=>{
+  const t=norm($(e).text()),tag=e.tagName.toLowerCase();
+  if(tag==="h2"){if(t==="à la carte"){need(!inside&&!ended,"Duplicate food panel");inside=true;}else if(inside){inside=false;ended=true;}return;}
+  if(!inside)return;
+  if(tag==="h3"){
+   need(sections.includes($(e).text().trim())||sections.some(s=>norm(s)===t),"Unexpected food section");
+   need(!blocks.has(t),"Repeated section");section=t;blocks.set(t,[]);
+  }else if(section&&!$(e).find("li").length){blocks.get(section)!.push(t);}
+ });
+ need(blocks.size===4&&ended,"Incomplete food panel");
+ const expected=rows.map(r=>{
+  const p=r.priceMinor/100;
+  if(r.name==="Tre sorters charcuterier"||r.name==="Tête-à-tête"){need(r.portion==="per person","Invalid person scope");return norm(r.name+" "+p+"/pp");}
+  if(r.name==="Ostron Fine de Claire"){
+   const group=rows.filter(x=>x.name===r.name);
+   need(group.length===2&&group.some(x=>x.portion==="1 pc"&&x.priceMinor===4000)&&group.some(x=>x.portion==="3 pcs"&&x.priceMinor===10500),"Changed oyster review");
+   return "ostron - fine de claire 40/st - 105/för 3st";
+  }
+  if(r.name==="Gratinerade ostron"){need(r.portion==="per piece","Missing oyster portion");return norm("Gratinerade ostron - Café de Paris"+p+"/st");}
+  if(r.name==="Frangipane")return norm("Frangipane, körsbärskompott, vaniljglass "+p+" kr");
+  if(r.name==="Meringue suisse")return norm("Meringue suisse med kolasås "+p+" kr");
+  if(r.name==="Ost"){need(r.portion==="1 piece","Missing cheese portion");return norm("1 bit ost, äppelkompott "+p+" kr");}
+  return ordinary(r);
+ });
+ // A heading may be followed by a description inside the same list item.
+ // Match the complete label+price prefix, never a price alone.
+ const match=hommageOfferMatches;
+ for(const sec of sections){
+  const lines=blocks.get(norm(sec))!;
+  const wanted=[...new Set(rows.flatMap((r,i)=>r.section===sec?[expected[i]!]:[]))];
+  const consumed=new Set<number>();
+  for(const label of wanted){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Missing or ambiguous offer: "+JSON.stringify({section:sec,expected:label,matchingCount:hits.length,observedSection:lines.slice(0,20).map(v=>v.slice(0,220))}));consumed.add(hits[0]!);}
+  const exclusions=sec==="Les Plats Principaux"?["canard se tavla","poisson se tavla"]:sec==="Les Desserts"?["ktc - kaffe, tryffel, cognac 160 kr"]:[];
+  for(const label of exclusions){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Changed excluded offer");consumed.add(hits[0]!);}
+  need(consumed.size===lines.length,"Unreviewed food row: "+sec);
+ }
+ return rows.map(r=>({...r,priceScope:r.portion==="per person"?"per-person":r.portion==="1 pc"||r.portion==="per piece"?"per-piece":r.portion?"portion-specific":"individual",activationBlocked:hold,closureNotice}));
+}
+async function main(){
+ const d=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-24-food-review-2026-12-03.json",import.meta.url),"utf8")) as {status:string;restaurants:{restaurantSlugCandidate:string;city:string;currency:string;address:string;addressSource:string;menus:Menu[]}[]};
+ const r=d.restaurants.find(x=>x.restaurantSlugCandidate===slug);
+ need(d.status==="manual-source-review-only-not-production"&&r&&r.currency==="SEK"&&r.addressSource===identity&&r.menus.length===1,"Invalid identity");
+ const m=r.menus[0]!;need(m.source===source&&m.service==="a-la-carte","Invalid source");
+ const client=new HttpMenuClient();
+ const get=async(url:string)=>{const q=await client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:5*1024*1024});need(q.kind==="content","Source unavailable: "+url);return q;};
+ const page=await get(source),id=await get(identity);
+ const t=norm(extractHtmlVisibleText(id.body));
+ const menuText=norm(extractHtmlVisibleText(page.body));
+ const closure=(text:string)=>[...new Set(text.match(/stängt\s+\d{1,2}\s+december\s+till\s+och\s+med\s+\d{1,2}\s+januari/gu)??[])];
+ const identityClosures=closure(t),menuClosures=closure(menuText);
+ const expectedClosure="stängt 24 december till och med 2 januari";
+ const addressMatches=t.includes("krukmakargatan 22")&&t.includes("118 51 stockholm");
+ const revisedClosure="stängt 24 december till och med 4 januari";
+ const agrees=(value:string)=>addressMatches&&identityClosures.length===1&&identityClosures[0]===value&&menuClosures.length===1&&menuClosures[0]===value;
+ if(agrees(revisedClosure)){
+  // Test the explicitly reviewed replacement separately. Never return it as
+  // successful evidence for the historical Légumes row or grant activation.
+  const baseline=readFileSync(new URL("../../../docs/nordic-wave-24-food-review-2026-12-03.json",import.meta.url));
+  const digest=createHash("sha1").update("blob "+baseline.length+"\0").update(baseline).digest("hex");
+  const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-09-islenski-hommage.json",import.meta.url),"utf8"));
+  const revised=hommageRevisionRows(report,m.items,digest);
+  const observed=reconcile(page.body,revised,"24 December through 4 January");
+  console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",activationAllowed:false,restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:"Revised menu identity and closure require baseline revision"}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityRawSha256:id.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,revisionEvidence:{status:"revision-candidate-not-historical-reader-proof",candidateOffers:observed.length,matchingHistoricalOffers:observed.length-1,identityChanges:1,sourceMatchesCandidate:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0},observedCount:observed.length,observations:observed,identityChange:{previous:"Légumes",observed:"Tartiflette",priceMinor:29500},closureNotice:"24 December through 4 January"}]},null,2));
+  process.exitCode=1;
+  return;
+ }
+ need(addressMatches&&identityClosures.length===1&&identityClosures[0]===expectedClosure&&menuClosures.length===1&&menuClosures[0]===expectedClosure,
+  "Address or closure changed: "+JSON.stringify({addressMatches,expectedClosure,identityClosures,menuClosures,identityRawSha256:id.rawSha256,menuRawSha256:page.rawSha256}));
+ const items=reconcile(page.body,m.items);
+ console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityProof:{url:identity,observedAt:id.fetchedAt,rawSha256:id.rawSha256},items}],errors:[]},null,2));
+}
+void main().catch((e:unknown)=>{console.error(e instanceof Error?e.message:String(e));process.exitCode=1;});

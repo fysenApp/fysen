@@ -1,0 +1,328 @@
+{
+  "status": "historical-reader-delta-not-publication",
+  "publication": "none",
+  "activationAllowed": false,
+  "previous": {
+    "run": 48580010349,
+    "job": 149270861529,
+    "head": "340278cd0d07830f367a788960241a411d712b5a",
+    "reader": {
+      "legacyVerified": 208,
+      "aggregateExpandedVerified": 2086,
+      "isolatedExpandedVerified": 135,
+      "restaurantVerified": 2429,
+      "unresolvedPlannedRestaurant": 338,
+      "unresolvedRestaurantGroups": 12
+    }
+  },
+  "current": {
+    "run": 48588765404,
+    "job": 149302486252,
+    "head": "34e36c4f1ecdcbdb992318b2e8aa678f2719cb72",
+    "reader": {
+      "legacyVerified": 208,
+      "aggregateExpandedVerified": 2086,
+      "isolatedExpandedVerified": 135,
+      "restaurantVerified": 2429,
+      "unresolvedPlannedRestaurant": 338,
+      "unresolvedRestaurantGroups": 12
+    }
+  },
+  "inventory": {
+    "reviewed": 2898,
+    "plannedRestaurant": 2767,
+    "calendarOnly": 33,
+    "orderChannelOnly": 50,
+    "outsidePlans": 48
+  },
+  "changes": [],
+  "gainedReaderOffers": 0,
+  "lostReaderOffers": 0,
+  "netReaderOffers": 0,
+  "priorityQueue": [
+    {
+      "wave": 9,
+      "restaurantSlug": "fiskmarkadurinn-adalstraeti-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 52,
+      "services": [
+        "dinner"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"dinner\", \"sourceUrl\": \"https://www.fiskmarkadurinn.is/menu\", \"offers\": 52, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 6,
+      "restaurantSlug": "sturehof-stureplan-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 51,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://sturehof.com/meny/\", \"offers\": 51, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 10,
+      "restaurantSlug": "islenski-barinn-ingolfsstraeti-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 48,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://islenskibarinn.is/\", \"offers\": 48, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 22,
+      "restaurantSlug": "trattorian-norr-malarstrand-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 45,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://rzoojrkfcqrmvkvu.public.blob.vercel-storage.com/Trattorian_Huvudmeny%202026%20(2).pdf\", \"offers\": 45, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 12,
+      "restaurantSlug": "bastard-brew-food-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 29,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.bastard.is/en/menu\", \"offers\": 29, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 8,
+      "restaurantSlug": "kopar-geirsgata-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 27,
+      "services": [
+        "a-la-carte-and-set-menus"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte-and-set-menus\", \"sourceUrl\": \"https://koparrestaurant.is/en/menus\", \"offers\": 27, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 7,
+      "restaurantSlug": "messinn-laekjargata-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 22,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf\", \"offers\": 22, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 12,
+      "restaurantSlug": "bistro-bestick-bryggargatan-stockholm",
+      "readerVerifiedOffers": 15,
+      "unresolvedReaderOffers": 21,
+      "services": [
+        "a-la-carte",
+        "lunch-classics",
+        "weekday-lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "a-la-carte",
+          "sourceUrl": "https://bistrobestick.se/a-la-carte",
+          "offers": 21,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "restaurantSlug": "borgmastarn-stora-nygatan-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 20,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.borgmastarn.se/\", \"offers\": 20, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 24,
+      "restaurantSlug": "hommage-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 20,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://hommage.se/meny/\", \"offers\": 20, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 16,
+      "restaurantSlug": "riche-birger-jarlsgatan-stockholm",
+      "readerVerifiedOffers": 101,
+      "unresolvedReaderOffers": 2,
+      "services": [
+        "a-la-carte",
+        "weekday-lunch-special",
+        "weekend-brunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "weekday-lunch-special",
+          "sourceUrl": "https://riche.se/meny/",
+          "offers": 2,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 13,
+      "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+      "readerVerifiedOffers": 19,
+      "unresolvedReaderOffers": 1,
+      "services": [
+        "lunch",
+        "sunday-set-menu",
+        "weekly-lunch",
+        "dated-lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "dated-lunch",
+          "sourceUrl": "https://konstnarsbaren.se/lunch/",
+          "offers": 1,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    }
+  ],
+  "heldRevisionEvidence": {
+    "status": "held-revision-summary-not-reader-proof",
+    "publication": "none",
+    "activationAllowed": false,
+    "readerVerifiedAdded": 0,
+    "diagnosticCount": 7,
+    "diagnostics": [
+      {
+        "file": "diagnostic-wave-10-probe-1.json",
+        "restaurantSlug": "islenski-barinn-ingolfsstraeti-reykjavik",
+        "service": "a-la-carte",
+        "sourceUrl": "https://islenskibarinn.is/",
+        "observedAt": "2026-12-10T16:11:21.844Z",
+        "rawSha256": "d1da2f008f373aec6c36243a8f6c95aef415fcddb8258a385f99ee7dfcfa5aaf",
+        "status": "revision-candidate-not-historical-reader-proof",
+        "sourceMatchesCandidate": true,
+        "counts": {
+          "candidateOffers": 48,
+          "matchingHistoricalOffers": 31,
+          "priceChanges": 15,
+          "identityChanges": 2
+        },
+        "publication": "none",
+        "activationAllowed": false,
+        "readerVerifiedAdded": 0
+      },
+      {
+        "file": "diagnostic-wave-12-probe-2.json",
+        "restaurantSlug": "bistro-bestick-bryggargatan-stockholm",
+        "service": "a-la-carte",
+        "sourceUrl": "https://bistrobestick.se/a-la-carte",
+        "observedAt": "2026-12-10T16:12:12.217Z",
+        "rawSha256": "307861c66b5b1b64c07476c34818c118dbdfdaa434fa9cb700cc20ffaa8bb2ae",
+        "status": "revision-candidate-not-historical-reader-proof",
+        "sourceMatchesCandidate": true,
+        "counts": {
+          "candidateOffers": 21,
+          "matchingHistoricalOffers": 20,
+          "identityChanges": 1
+        },
+        "publication": "none",
+        "activationAllowed": false,
+        "readerVerifiedAdded": 0
+      },
+      {
+        "file": "diagnostic-wave-16-probe-2.json",
+        "restaurantSlug": "riche-birger-jarlsgatan-stockholm",
+        "service": "weekday-lunch-special",
+        "sourceUrl": "https://riche.se/meny/",
+        "observedAt": "2026-12-10T16:13:21.927Z",
+        "rawSha256": "16300af3c7d0ee6f10e7c9303ab8362cc648b56f3889a5fbc4291c30c3935a48",
+        "status": "revision-held",
+        "sourceMatchesCandidate": false,
+        "counts": {},
+        "error": "Revised lunch did not match source: [{\"restaurantSlug\":\"riche-birger-jarlsgatan-stockholm\",\"service\":\"weekday-lunch-special\",\"error\":\"Changed dish heading: Viltwallenbergare på kronhjort\"}]",
+        "publication": "none",
+        "activationAllowed": false,
+        "readerVerifiedAdded": 0
+      },
+      {
+        "file": "diagnostic-wave-5-probe-2.json",
+        "restaurantSlug": "borgmastarn-stora-nygatan-stockholm",
+        "service": "a-la-carte",
+        "sourceUrl": "https://borgmastarn.se/sv/meny",
+        "observedAt": "2026-12-10T16:10:24.028Z",
+        "rawSha256": "cbc6fb4d9f609400afbe5b1885473413a78939da8152f8202f0a40759d1874d3",
+        "status": "diagnostic-only",
+        "sourceMatchesCandidate": false,
+        "counts": {
+          "observedCurrentRows": 22,
+          "ordinaryMatches": 20,
+          "unresolvedUnitRows": 2,
+          "absentSecondAmounts": 2
+        },
+        "publication": "none",
+        "activationAllowed": false,
+        "readerVerifiedAdded": 0
+      },
+      {
+        "file": "diagnostic-wave-6-probe-3.json",
+        "restaurantSlug": "sturehof-stureplan-stockholm",
+        "service": "a-la-carte",
+        "sourceUrl": "https://sturehof.com/meny/",
+        "observedAt": "2026-12-10T16:10:35.488Z",
+        "rawSha256": "4d9fb6304d6d0b8e3624cdc30095835bab70ac1af19816e1a86cc84841a4ad31",
+        "status": "dated-candidate-matches-source-not-published",
+        "sourceMatchesCandidate": false,
+        "counts": {
+          "ordinaryCandidates": 52,
+          "matchingHistoricalOffers": 46,
+          "newOffers": 6,
+          "absentOffers": 5,
+          "heldEveningOffers": 1
+        },
+        "publication": "none",
+        "activationAllowed": false,
+        "readerVerifiedAdded": 0
+      },
+      {
+        "file": "diagnostic-wave-8-probe-3.json",
+        "restaurantSlug": "kopar-geirsgata-reykjavik",
+        "service": "a-la-carte-and-set-menus",
+        "sourceUrl": "https://koparrestaurant.is/en/menus",
+        "observedAt": "2026-12-10T16:11:01.830Z",
+        "rawSha256": "129ebe40e326735d3d4648cf78a040387ed10f21c5d061857d6e2a4323ec671c",
+        "status": "diagnostic-only",
+        "sourceMatchesCandidate": false,
+        "counts": {
+          "candidateRows": 28
+        },
+        "publication": "none",
+        "activationAllowed": false,
+        "readerVerifiedAdded": 0
+      },
+      {
+        "file": "diagnostic-wave-9-probe-1.json",
+        "restaurantSlug": "fiskmarkadurinn-adalstraeti-reykjavik",
+        "service": "dinner",
+        "sourceUrl": "https://www.fiskmarkadurinn.is/menu",
+        "observedAt": "2026-12-10T16:11:10.634Z",
+        "rawSha256": "086a294f573e4a0af32e6071de9cff3680140642bf6973a579e523e9bd06ef12",
+        "status": "candidate-matches-machine-diagnostic-not-published",
+        "sourceMatchesCandidate": false,
+        "counts": {
+          "matchingAmounts": 51,
+          "changedAmounts": 1
+        },
+        "publication": "none",
+        "activationAllowed": false,
+        "readerVerifiedAdded": 0
+      }
+    ]
+  },
+  "notes": [
+    "Exact completed workflow evidence only; historical count unchanged. Seven held revision diagnostics retained, not counted as ordinary reader proof. Trattorian progressed beyond address identity to missing piccolo evidence; no activation."
+  ]
+}

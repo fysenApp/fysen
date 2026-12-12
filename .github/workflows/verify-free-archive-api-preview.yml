@@ -73,7 +73,7 @@ jobs:
             echo "${name}: HTTP ${status}, body bytes $(wc -c < "$body")"
             if [[ "$status" != "200" ]] || ! grep -iq '^content-type:.*application/json' "$headers"; then
               echo "::error::${name}: expected HTTP 200 application/json"
-              grep -iE '^(content-type|x-vercel-error):' "$headers" || true
+              grep -iE '^(content-type|x-vercel-error|x-vercel-id):' "$headers" || true
               return 1
             fi
             if ! python3 -m json.tool "$body" > /dev/null; then

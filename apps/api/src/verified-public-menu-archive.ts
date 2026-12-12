@@ -7,7 +7,7 @@ const maximumUncompressedBytes = 32 * 1024 * 1024;
 const cacheDurationMs = 120_000;
 
 type RestaurantRow = readonly [string, string, string, string, string];
-type SourceRow = readonly [number, string, string];
+type SourceRow = readonly [number, string, string, string?];
 type ItemRow = readonly [number, string, string, number | null, "exact" | "from" | "multiple", number | null, string, string, NordicCurrency?];
 
 type NordicCurrency = "NOK" | "DKK" | "SEK" | "EUR" | "ISK";
@@ -99,9 +99,16 @@ export function normalizeArchiveDishName(value: string): string {
 }
 
 /** Fail closed: no archived rows without matching manifest and valid quarantine. */
-export function parseVerifiedPublicArchive(manifestValue: unknown, indexValue: unknown): VerifiedPublicArchive {
+export function parseVerifiedPublicArchive(manifestValue: unknown, indexValue: unknown, mode?: "isolated-revision-test"): VerifiedPublicArchive {
   const manifest = record(manifestValue);
   const index = record(indexValue);
+  // Revision test snapshots are never admissible through ordinary public loading.
+  const isolated = manifest.archivePurpose !== undefined || index.archivePurpose !== undefined;
+  if (isolated || mode !== undefined) {
+    if (mode !== "isolated-revision-test" || manifest.archivePurpose !== "isolated-revision-test" || index.archivePurpose !== "isolated-revision-test") {
+      throw new Error("Isolated revision archive is not public");
+    }
+  }
   if ((manifest.version !== 1 && manifest.version !== 2) || index.version !== manifest.version ||
       !date(manifest.archiveDate) || manifest.archiveDate !== index.archiveDate ||
       !Array.isArray(index.restaurants) || !Array.isArray(index.sources) ||
@@ -122,7 +129,8 @@ export function parseVerifiedPublicArchive(manifestValue: unknown, indexValue: u
   }
   if (!sources.every((r) => Array.isArray(r) && r.length >= 3 &&
       Number.isInteger(r[0]) && r[0] >= 0 && r[0] < restaurants.length &&
-      httpUrl(r[1]) && date(r[2]))) {
+      httpUrl(r[1]) && date(r[2]) &&
+      (r.length === 3 || (manifest.version === 2 && r.length === 4 && typeof r[3] === "string" && /^[a-f0-9]{64}$/u.test(r[3]))))) {
     throw new Error("Invalid verified public archive sources");
   }
   if (!items.every((r) => Array.isArray(r) && r.length >= 8 &&
@@ -287,12 +295,13 @@ export function archivedPublicSearch(
   const perRestaurant = new Map<string, number>();
   const seen = new Set<string>();
   for (const { row, source, restaurant } of matches) {
-    const key = restaurant[1] + ":" + row[2] + ":" + (row[3] ?? "unknown");
+    const currency = itemCurrency(archive.version ?? 1, restaurant[3], row);
+    if (!currency) continue;
+    const key = JSON.stringify([restaurant[1], row[2], row[3],
+      ...(currency !== "NOK" ? [row[4], row[5], row[6]] : [])]);
     if (seen.has(key) || (offset === undefined && (perRestaurant.get(restaurant[1]) ?? 0) >= 2)) continue;
     seen.add(key);
     perRestaurant.set(restaurant[1], (perRestaurant.get(restaurant[1]) ?? 0) + 1);
-    const currency = itemCurrency(archive.version ?? 1, restaurant[3], row);
-    if (!currency) continue;
     results.push({
       name: row[1],
       normalizedName: row[2],
@@ -369,7 +378,6 @@ export function archivedPublicBrowse(archive: VerifiedPublicArchive, city: strin
     ...(offset === undefined ? {} : { nextOffset: offset + page.length < dishes.length ? offset + page.length : null }),
   };
 }
-
 
 /** Registered menu rows for exactly one verified restaurant identity.
  * This is not a live menu, nor a guarantee of complete restaurant coverage.

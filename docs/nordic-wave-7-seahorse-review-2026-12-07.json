@@ -1,0 +1,287 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-07",
+  "supersedes": "docs/nordic-wave-7-food-review-2026-12-01.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "sea-horse-kapteeninkatu-helsinki",
+      "name": "Sea Horse",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Kapteeninkatu 11, 00140 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "starters",
+          "source": "https://www.seahorse.fi/menu/",
+          "scope": "Ordinary food menu observed during Christmas lunch period; availability unverified",
+          "items": [
+            {
+              "section": "Alkuruoat",
+              "name": "Suolakurkkua",
+              "priceMinor": 800,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Metsäsienikeitto",
+              "priceMinor": 1000,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Salaatti siemenmyslillä",
+              "priceMinor": 900,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Katkarapuleipä",
+              "priceMinor": 1600,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Kalalautanen",
+              "priceMinor": 1800,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Kermainen lohikeitto",
+              "priceMinor": 1600,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Härkätartar",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Valkosipulietanat",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Maa-artisokka etanat",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Vorschmack",
+              "priceMinor": 1600,
+              "portion": "starter",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "ordinary-main-courses",
+          "source": "https://www.seahorse.fi/menu/",
+          "scope": "Ordinary food menu observed during Christmas lunch period; availability unverified",
+          "items": [
+            {
+              "section": "Pääruoat",
+              "name": "Katkarapuleipä",
+              "priceMinor": 2400,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Maalaissalaatti",
+              "priceMinor": 2400,
+              "note": "Arctic char or shrimp",
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Kuha Mannerheim",
+              "priceMinor": 3300,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Paistetut silakat",
+              "priceMinor": 2400,
+              "note": "Vendace substituted when herring unavailable",
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Metsästäjänleipä",
+              "priceMinor": 2900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Wienerleike",
+              "priceMinor": 3000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Lihapyörykät",
+              "priceMinor": 2400,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Sea Horsen Sipulipihvi",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Pippuripihvi",
+              "priceMinor": 3800,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Pariloitua maksaa",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Poronkäristystä",
+              "priceMinor": 3300,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "side-dishes",
+          "source": "https://www.seahorse.fi/menu/",
+          "scope": "Ordinary food menu observed during Christmas lunch period; availability unverified",
+          "items": [
+            {
+              "section": "Lisukkeet",
+              "name": "Sivusalaatti",
+              "priceMinor": 400,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisukkeet",
+              "name": "Ranskalaiset",
+              "priceMinor": 600,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "desserts",
+          "source": "https://www.seahorse.fi/menu/",
+          "scope": "Ordinary food menu observed during Christmas lunch period; availability unverified",
+          "items": [
+            {
+              "section": "Jälkiruoat",
+              "name": "Leipäjuusto",
+              "priceMinor": 1300,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Jääkarpaloita",
+              "priceMinor": 1000,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Lettuja",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Jäätelö tai sorbetti",
+              "priceMinor": 700,
+              "portion": "1 scoop",
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Everstin malja",
+              "priceMinor": 1300,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Suklaamakeiset",
+              "priceMinor": 1000,
+              "portion": "3 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Valkosuklaapannacotta",
+              "priceMinor": 1300,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "set-menu",
+          "source": "https://www.seahorse.fi/menu/",
+          "scope": "Ordinary food menu observed during Christmas lunch period; availability unverified",
+          "items": [
+            {
+              "section": "Menu Sea Horse",
+              "name": "Menu Sea Horse",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Menu Sea Horse",
+              "name": "Menu Sea Horse",
+              "priceMinor": 5000,
+              "portion": "vegetarian starter and main",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Kermainen lohikeitto",
+          "portion": "main",
+          "conflictingPriceMinor": [
+            2400,
+            2500
+          ]
+        },
+        {
+          "name": "Vorschmack",
+          "portion": "main",
+          "conflictingPriceMinor": [
+            2500,
+            2400
+          ]
+        },
+        {
+          "name": "Hiillostettua nieriää",
+          "reason": "No explicit current food price"
+        },
+        {
+          "name": "Perunagnoccheja",
+          "reason": "No explicit current food price"
+        },
+        {
+          "name": "Kuningasosterivinokas schnitzel",
+          "reason": "Absent from current ordinary menu"
+        }
+      ],
+      "notes": [
+        "Official page declares menu replacement 7 Dec and Christmas lunch 7–23 Dec 12–16. Conflicting main prices excluded; shrimp sandwich main repeated at same price counted once. No drinks or wine pairings.",
+        "2026-12-07: official Finnish menu observed, original expired snapshot preserved. Nokkoskeitto replaced by Metsäsienikeitto at EUR 10; omit previously priced char and mushroom schnitzel. Two conflicting main-course prices remain held; starter prices 16 EUR each distinct. Gnocchi and char lack explicit food prices. Christmas lunch weekdays 12–16, 7–23 Dec; no claim of ordinary availability or year printed in notice. All 32 reviewed price rows held from activation. Wine recommendations, schnapps and coffee excluded."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-07",
+  "supersedes": "docs/nordic-wave-10-food-review-2026-12-01.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "grodan-grev-ture-stockholm",
+      "name": "Grodan Grev Ture",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Grev Turegatan 16, Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.grodan.se/grevture/menyer",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Kalix Löjrom",
+              "priceMinor": 33500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kalix Löjrom",
+              "priceMinor": 42500,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Svensk störkaviar",
+              "priceMinor": 45500,
+              "portion": "20 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Gratinerade sniglar",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Burrata",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Klassisk Biff Tartar",
+              "priceMinor": 21500,
+              "portion": "without fries",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Klassisk Biff Tartar",
+              "priceMinor": 31500,
+              "portion": "with fries",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "S.O.S",
+              "priceMinor": 21500,
+              "note": "Evening only",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Färska räkor",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Tonfisk crudo",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ostron",
+              "name": "Chironfils nr 4",
+              "priceMinor": 3500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Ostron",
+              "name": "Chironfils nr 4",
+              "priceMinor": 19500,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Ostron",
+              "name": "Super Chironfils nr 3",
+              "priceMinor": 5000,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Ostron",
+              "name": "Super Chironfils nr 3",
+              "priceMinor": 28500,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'œuvre",
+              "name": "Marconamandlar",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'œuvre",
+              "name": "Pimiento de Padron",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'œuvre",
+              "name": "Txistorra",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'œuvre",
+              "name": "Oliver",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'œuvre",
+              "name": "Chips med Kalix löjrom",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Biff Rydberg",
+              "priceMinor": 47500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Entrecôte",
+              "priceMinor": 54500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Kryddstekt hjortytterfilé",
+              "priceMinor": 44500,
+              "note": "Evening only",
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Köttbullar",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Alltid på Grodan",
+              "name": "Klassisk raggmunk",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Alltid på Grodan",
+              "name": "Lövbiff",
+              "priceMinor": 27500,
+              "publishEligible": false
+            },
+            {
+              "section": "Alltid på Grodan",
+              "name": "Kalvlever",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Alltid på Grodan",
+              "name": "Fiskgryta",
+              "priceMinor": 30500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Hjälmargös",
+              "priceMinor": 42500,
+              "note": "Evening only",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Bakad fjällröding",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Raggmunk med Kalix löjrom",
+              "priceMinor": 36500,
+              "portion": "30 g roe",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Raggmunk med Kalix löjrom",
+              "priceMinor": 43500,
+              "portion": "50 g roe",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Grodans skaldjurspasta",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Moules marinière",
+              "priceMinor": 19500,
+              "portion": "without fries",
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Moules marinière",
+              "priceMinor": 28500,
+              "portion": "with fries",
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad & Vego",
+              "name": "Caesarsallad",
+              "priceMinor": 25500,
+              "portion": "chicken",
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad & Vego",
+              "name": "Caesarsallad",
+              "priceMinor": 27500,
+              "portion": "shrimp",
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad & Vego",
+              "name": "Gröna raggmunken",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad & Vego",
+              "name": "Kroppkakor",
+              "priceMinor": 29500,
+              "note": "Evening only",
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Pavlova",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Crème brûlée",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Glass coupe",
+              "priceMinor": 9000,
+              "portion": "2 scoops",
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Glass",
+              "priceMinor": 5000,
+              "portion": "per scoop",
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Rårörda hjortron",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Osttallrik",
+              "priceMinor": 18000,
+              "publishEligible": false
+            },
+            {
+              "section": "Garnityr",
+              "name": "Tomat- och löksallad",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garnityr",
+              "name": "Grönsallad",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garnityr",
+              "name": "Mixsallad",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garnityr",
+              "name": "Caesarsallad",
+              "priceMinor": 7500,
+              "portion": "side",
+              "publishEligible": false
+            },
+            {
+              "section": "Garnityr",
+              "name": "Ångade grönsaker",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garnityr",
+              "name": "Pommes frites",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garnityr",
+              "name": "Vitlöksbröd",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Garnityr",
+              "name": "Bearnaisesås",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Garnityr",
+              "name": "Rödvinssås",
+              "priceMinor": 6500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "lunch",
+          "source": "https://www.grodan.se/grevture/menyer",
+          "sourceDeclaredWeek": 50,
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-11",
+          "localService": "weekdays 11:00–14:00",
+          "items": [
+            {
+              "section": "Lunch v. 50",
+              "name": "Kryddbakad kycklingfilé",
+              "priceMinor": 19500,
+              "portion": "Monday",
+              "note": "Daily lunch",
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Urbenad fläskkotlett",
+              "priceMinor": 19500,
+              "portion": "Tuesday",
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Friterad sej",
+              "priceMinor": 19500,
+              "portion": "Wednesday",
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Kalvjärpar",
+              "priceMinor": 19500,
+              "portion": "Thursday",
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Boeuf Bourguignon",
+              "priceMinor": 22500,
+              "portion": "Friday",
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Gnocchi",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Ångad kolja",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Räksallad",
+              "priceMinor": 29500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Toast Skagen",
+          "priceMinorOptions": [
+            23500,
+            34500
+          ],
+          "reason": "Portion labels missing."
+        },
+        {
+          "name": "Tryffel",
+          "priceMinorOptions": [
+            4500,
+            5500
+          ],
+          "reason": "Verify pairing of flavor and price."
+        }
+      ],
+      "notes": [
+        "Only Grev Ture location. Repeated Biff Tartar counted once by price variant. Friday lunch exception preserved; weekdays inferred from ISO week and service note. Holiday event applicability not reviewed.",
+        "2026-12-07: Official Grev Ture menu explicitly Lunch v. 50. 195 SEK shared Mon–Thu, 225 SEK Friday, weekly vegetarian/fish/salad 225/265/295 SEK. Weekdays 11–14. Calendar dates inferred from ISO week, not guaranteed availability. Preserve previous lunch snapshot and ordinary menu; weekly rows held."
+      ]
+    }
+  ]
+}

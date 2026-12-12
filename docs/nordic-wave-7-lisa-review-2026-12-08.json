@@ -1,0 +1,726 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-08",
+  "supersedes": "docs/nordic-wave-7-food-review-2026-12-01.json",
+  "sourceEvidence": {
+    "workflowRun": 48033754543,
+    "artifactId": 16156082398,
+    "rawSha256": "279617e56de3e75a4fa3a66bf911d06fd569b3e4a66fa8a12cca3d4a033b5f54",
+    "observedAt": "2026-12-08T09:58:13.909236+00:00",
+    "pageCount": 18,
+    "bytes": 941642,
+    "visualPages": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "lisa-elmqvist-nybrogatan-stockholm",
+      "name": "Lisa Elmqvist",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Nybrogatan 31, 114 46 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.lisaelmqvist.se/files/restaurang/matochvinmeny.pdf",
+          "sourcePage": "https://www.lisaelmqvist.se/restaurang/restaurangmeny",
+          "items": [
+            {
+              "section": "För och mellanrätter",
+              "name": "Silltallrik",
+              "priceMinor": 16500,
+              "portion": "3 varieties",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Silltallrik",
+              "priceMinor": 24500,
+              "portion": "5 varieties",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Toast Skagen med forellrom",
+              "priceMinor": 23500,
+              "portion": "100 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Toast Skagen med forellrom",
+              "priceMinor": 36500,
+              "portion": "200 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Toast Skagen med Kalixlöjrom",
+              "priceMinor": 27500,
+              "portion": "100 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Toast Skagen med Kalixlöjrom",
+              "priceMinor": 41500,
+              "portion": "200 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Kökets val av delikatesser",
+              "priceMinor": 24500,
+              "portion": "3",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Kökets val av delikatesser",
+              "priceMinor": 37500,
+              "portion": "5",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Räksmörgås",
+              "priceMinor": 27500,
+              "portion": "120 g shrimp",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "Rom",
+              "name": "Forellrom med rostat bröd",
+              "priceMinor": 26500,
+              "portion": "40 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "Rom",
+              "name": "Forellrom med Västerbottensostpaj",
+              "priceMinor": 29500,
+              "portion": "40 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "Rom",
+              "name": "Kalix löjrom med rostat bröd",
+              "priceMinor": 32500,
+              "portion": "40 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "Rom",
+              "name": "Kalix löjrom med Västerbottensostpaj",
+              "priceMinor": 36500,
+              "portion": "40 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "Rom",
+              "name": "Baeri",
+              "priceMinor": 85000,
+              "portion": "25 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "Rom",
+              "name": "Oscietra",
+              "priceMinor": 89500,
+              "portion": "30 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "Rom",
+              "name": "Beluga",
+              "priceMinor": 249500,
+              "portion": "50 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "Rom",
+              "name": "Lisa Elmqvist Oscietra",
+              "priceMinor": 129000,
+              "portion": "57 g",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Dill- och fänkålssotad lax",
+              "priceMinor": 27500,
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisas laxar",
+              "name": "Laxtartar",
+              "priceMinor": 19500,
+              "portion": "75 g",
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisas laxar",
+              "name": "Laxtartar",
+              "priceMinor": 29500,
+              "portion": "150 g",
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisas laxar",
+              "name": "Rimmad lax",
+              "priceMinor": 34500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisas laxar",
+              "name": "Färskrökt lax med äggröra",
+              "priceMinor": 34500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisas laxar",
+              "name": "Färskrökt lax med svampsås",
+              "priceMinor": 36500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad",
+              "name": "Lisas räksallad",
+              "priceMinor": 32500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad",
+              "name": "Muskösallad",
+              "priceMinor": 42500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad",
+              "name": "Chèvre chaud sallad",
+              "priceMinor": 27500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Forellrom",
+              "priceMinor": 6000,
+              "portion": "15 g",
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Löjrom",
+              "priceMinor": 10000,
+              "portion": "15 g",
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Västerbottensost",
+              "priceMinor": 4000,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Skiva gravad lax",
+              "priceMinor": 9000,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Vitlöksbröd",
+              "priceMinor": 3000,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Smörstekt bröd",
+              "priceMinor": 3000,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Pommes frites",
+              "priceMinor": 5500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Dillstuvad potatis",
+              "priceMinor": 6500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Varma grönsaker",
+              "priceMinor": 7500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Majonnäs",
+              "priceMinor": 3000,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Aioli",
+              "priceMinor": 3000,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Side orders",
+              "name": "Mixsallad",
+              "priceMinor": 6500,
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Skaldjursplatå",
+              "priceMinor": 99500,
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Skaldjursplatå",
+              "priceMinor": 209500,
+              "portion": "2 persons",
+              "note": "Total",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Gratinerad hummer",
+              "priceMinor": 42500,
+              "portion": "1/2",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Kokta havskräftor",
+              "priceMinor": 49500,
+              "portion": "300 g",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Färska räkor från Smögen",
+              "priceMinor": 28500,
+              "portion": "200 g",
+              "note": "Not Mondays",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Rökta räkor",
+              "priceMinor": 23500,
+              "portion": "200 g",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Fine de Claire",
+              "priceMinor": 3400,
+              "portion": "1 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Fine de Claire",
+              "priceMinor": 10200,
+              "portion": "3 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Fine de Claire",
+              "priceMinor": 20400,
+              "portion": "6 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Fine de Claire",
+              "priceMinor": 40800,
+              "portion": "12 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Speciale de Claire",
+              "priceMinor": 4900,
+              "portion": "1 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Speciale de Claire",
+              "priceMinor": 14700,
+              "portion": "3 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Speciale de Claire",
+              "priceMinor": 29400,
+              "portion": "6 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Speciale de Claire",
+              "priceMinor": 58800,
+              "portion": "12 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Gillardeau",
+              "priceMinor": 6600,
+              "portion": "1 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Gillardeau",
+              "priceMinor": 19800,
+              "portion": "3 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Gillardeau",
+              "priceMinor": 39600,
+              "portion": "6 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Gillardeau",
+              "priceMinor": 79200,
+              "portion": "12 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostronplatå",
+              "priceMinor": 28600,
+              "portion": "6 pcs",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Husets klara fisksoppa",
+              "priceMinor": 33500,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Smörstekt gösfilé",
+              "priceMinor": 42500,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Sjötunga meunière",
+              "priceMinor": 87000,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Helstekt rödtunga Grenoble",
+              "priceMinor": 48500,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Ångad torskrygg",
+              "priceMinor": 48500,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Skaldjursrisotto",
+              "priceMinor": 42500,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Fish and chips",
+              "priceMinor": 33500,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Grillad entrecôte",
+              "priceMinor": 65000,
+              "portion": "200 g",
+              "note": "From 17:00",
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Ugnsbakad rödingfilé",
+              "priceMinor": 44500,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Ångad hälleflundra",
+              "priceMinor": 56500,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Lutfisk",
+              "priceMinor": 38500,
+              "page": 5,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassiska varmrätter",
+              "name": "Stekt salt sill",
+              "priceMinor": 23500,
+              "page": 5,
+              "publishEligible": false,
+              "note": "Monday–Friday 11:00–17:00"
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 12500,
+              "page": 6,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtårta",
+              "priceMinor": 13500,
+              "page": 6,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Liten kaka",
+              "priceMinor": 4500,
+              "page": 6,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Lisas kolapaj",
+              "priceMinor": 13500,
+              "page": 6,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Varm saffransfondant med vit choklad",
+              "priceMinor": 14500,
+              "page": 6,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Inga-Märta",
+              "priceMinor": 12500,
+              "page": 6,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Hemgjord glass eller sorbet",
+              "priceMinor": 6500,
+              "page": 6,
+              "publishEligible": false,
+              "portion": "1 scoop"
+            },
+            {
+              "section": "Desserter",
+              "name": "Hemgjord glass eller sorbet",
+              "priceMinor": 11000,
+              "page": 6,
+              "publishEligible": false,
+              "portion": "2 scoops"
+            }
+          ]
+        },
+        {
+          "service": "unresolved",
+          "source": "https://www.lisaelmqvist.se/files/restaurang/matochvinmeny.pdf",
+          "sourcePage": "https://www.lisaelmqvist.se/restaurang/restaurangmeny",
+          "scope": "HOLD unlabelled double prices; no portion inference",
+          "items": [
+            {
+              "section": "För och mellanrätter",
+              "name": "Matjessill",
+              "priceMinor": 17500,
+              "portion": "first listed price",
+              "note": "Portion label not stated; hold",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Matjessill",
+              "priceMinor": 25500,
+              "portion": "second listed price",
+              "note": "Portion label not stated; hold",
+              "page": 2,
+              "publishEligible": false
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Lisas hummersoppa",
+              "priceMinor": 22500,
+              "page": 2,
+              "publishEligible": false,
+              "portion": "first listed price",
+              "note": "Portion label not stated; hold"
+            },
+            {
+              "section": "För och mellanrätter",
+              "name": "Lisas hummersoppa",
+              "priceMinor": 36500,
+              "page": 2,
+              "publishEligible": false,
+              "portion": "second listed price",
+              "note": "Portion label not stated; hold"
+            },
+            {
+              "section": "Lisas laxar",
+              "name": "Gravad lax",
+              "priceMinor": 19500,
+              "portion": "first listed price",
+              "note": "Portion label not stated; hold",
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisas laxar",
+              "name": "Gravad lax",
+              "priceMinor": 34500,
+              "portion": "second listed price",
+              "note": "Portion label not stated; hold",
+              "page": 3,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Kanadensisk hummer",
+              "priceMinor": 36500,
+              "portion": "first listed price",
+              "note": "Portion label not stated; hold",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Kanadensisk hummer",
+              "priceMinor": 59500,
+              "portion": "second listed price",
+              "note": "Portion label not stated; hold",
+              "page": 4,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Husets tryfflar",
+              "priceMinor": 4800,
+              "page": 6,
+              "publishEligible": false,
+              "portion": "first listed price",
+              "note": "Portion label not stated; hold"
+            },
+            {
+              "section": "Desserter",
+              "name": "Husets tryfflar",
+              "priceMinor": 8500,
+              "page": 6,
+              "publishEligible": false,
+              "portion": "second listed price",
+              "note": "Portion label not stated; hold"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The rendered PDF differs materially from the text extraction (different dishes and prices on several pages). Keep entire source on hold until one fresh PDF digest is extracted and visually reviewed consistently. Do not merge versions. Shellfish seasonal/subject to availability; unlabeled double prices unresolved. Excluded all conflicting or version-specific items, market prices, beverages and unspecified daily lunch.",
+        "2026-12-08: original PDF from run 48033754543, artifact 16156082398, observed 09:58:13Z. SHA-256 279617e56de3e75a4fa3a66bf911d06fd569b3e4a66fa8a12cca3d4a033b5f54. Pages 2–6 visually compared to same-byte text; current silltallrik 165/245, gösfilé 425, torskrygg 485. Moules marinières absent. 77 identified numeric food offers; ten unlabelled paired prices retained separately. Daily lunch placeholders 255/295 not counted as identified dishes; market-price Irish lobster and daily dessert, all beverages excluded. Shellfish subject to availability/season; fresh Smögen shrimp not Mondays; stekt salt sill weekdays 11–17; entrecôte from 17. All source observations historical-only; exact digest and fresh landing identity required before staging."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "status": "conflicting-source-versions-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "reviewDate": "2026-12-10",
+  "restaurantSlug": "kopar-geirsgata-reykjavik",
+  "currency": "ISK",
+  "source": "https://koparrestaurant.is/en/menus",
+  "baselinePath": "docs/nordic-wave-8-food-review-2026-12-01.json",
+  "baselineBlobSha": "d651e395f8a201f604e7359d945800e75726f327",
+  "seasonalCandidatePath": "docs/nordic-kopar-seasonal-revision-2026-12-10.json",
+  "seasonalCandidateBlobSha": "df3b3eb8120cb1fc4b746f984ef48b93d984a6f2",
+  "ordinaryWebObservation": {
+    "source": "https://koparrestaurant.is/en/menus",
+    "pageDeclaredModified": "2026-09-25T10:44:49+00:00",
+    "retrieval": "web text crawled today, not raw worker bytes",
+    "matchingHistoricalOffers": 27,
+    "rows": [
+      {
+        "section": "Set menus",
+        "name": "Adventure menu",
+        "portion": "6 courses",
+        "historicalPriceMinor": 1299000,
+        "observedTitle": "Adventure menu",
+        "observedPriceMinor": 1299000,
+        "publishEligible": false
+      },
+      {
+        "section": "Set menus",
+        "name": "Vegan adventure menu",
+        "portion": "6 courses",
+        "historicalPriceMinor": 1139000,
+        "observedTitle": "Vegan adventure menu",
+        "observedPriceMinor": 1139000,
+        "publishEligible": false
+      },
+      {
+        "section": "Set menus",
+        "name": "Seafood adventure",
+        "portion": "3 courses",
+        "historicalPriceMinor": 1079000,
+        "observedTitle": "Seafood adventure",
+        "observedPriceMinor": 1079000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Rock crab soup",
+        "portion": null,
+        "historicalPriceMinor": 389000,
+        "observedTitle": "Rock crab soup",
+        "observedPriceMinor": 389000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Butternut pumpkin soup",
+        "portion": null,
+        "historicalPriceMinor": 359000,
+        "observedTitle": "Butternut pumpkin soup",
+        "observedPriceMinor": 359000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Smoked arctic char",
+        "portion": null,
+        "historicalPriceMinor": 379000,
+        "observedTitle": "Smoked arctic char",
+        "observedPriceMinor": 379000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Tuna tiradito",
+        "portion": null,
+        "historicalPriceMinor": 419000,
+        "observedTitle": "Tuna tiradito",
+        "observedPriceMinor": 419000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Coconut shrimp",
+        "portion": null,
+        "historicalPriceMinor": 389000,
+        "observedTitle": "Coconut shrimp",
+        "observedPriceMinor": 389000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Winter salad",
+        "portion": null,
+        "historicalPriceMinor": 339000,
+        "observedTitle": "Winter salad",
+        "observedPriceMinor": 339000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Broccolini tempura",
+        "portion": null,
+        "historicalPriceMinor": 349000,
+        "observedTitle": "Broccolini tempura",
+        "observedPriceMinor": 349000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Crab cakes",
+        "portion": null,
+        "historicalPriceMinor": 419000,
+        "observedTitle": "Crab cakes",
+        "observedPriceMinor": 419000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Lobster wontons",
+        "portion": null,
+        "historicalPriceMinor": 389000,
+        "observedTitle": "Lobster wontons",
+        "observedPriceMinor": 389000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Charred scallops",
+        "portion": null,
+        "historicalPriceMinor": 379000,
+        "observedTitle": "Charred scallops",
+        "observedPriceMinor": 379000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Deep fried camembert",
+        "portion": null,
+        "historicalPriceMinor": 339000,
+        "observedTitle": "Deep fried camenbert",
+        "observedPriceMinor": 339000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Waffle fries",
+        "portion": null,
+        "historicalPriceMinor": 189000,
+        "observedTitle": "Waffle fries",
+        "observedPriceMinor": 189000,
+        "publishEligible": false
+      },
+      {
+        "section": "Starters",
+        "name": "Focaccia bread",
+        "portion": null,
+        "historicalPriceMinor": 189000,
+        "observedTitle": "Focaccia bread",
+        "observedPriceMinor": 189000,
+        "publishEligible": false
+      },
+      {
+        "section": "Main Courses",
+        "name": "Catch of the day",
+        "portion": null,
+        "historicalPriceMinor": 599000,
+        "observedTitle": "Catch of the day",
+        "observedPriceMinor": 599000,
+        "publishEligible": false
+      },
+      {
+        "section": "Main Courses",
+        "name": "Lightly salted cod",
+        "portion": null,
+        "historicalPriceMinor": 679000,
+        "observedTitle": "Lightly salted cod",
+        "observedPriceMinor": 679000,
+        "publishEligible": false
+      },
+      {
+        "section": "Main Courses",
+        "name": "Shellfish risotto",
+        "portion": null,
+        "historicalPriceMinor": 719000,
+        "observedTitle": "Shellfish risotto",
+        "observedPriceMinor": 719000,
+        "publishEligible": false
+      },
+      {
+        "section": "Main Courses",
+        "name": "Black garlic beef tenderloin",
+        "portion": null,
+        "historicalPriceMinor": 929000,
+        "observedTitle": "Black garlic beef tenderloin",
+        "observedPriceMinor": 929000,
+        "publishEligible": false
+      },
+      {
+        "section": "Main Courses",
+        "name": "Rack of lamb",
+        "portion": null,
+        "historicalPriceMinor": 899000,
+        "observedTitle": "Rack of lamb",
+        "observedPriceMinor": 899000,
+        "publishEligible": false
+      },
+      {
+        "section": "Main Courses",
+        "name": "Mushroom Wellington",
+        "portion": null,
+        "historicalPriceMinor": 599000,
+        "observedTitle": "Mushroom Wellington",
+        "observedPriceMinor": 599000,
+        "publishEligible": false
+      },
+      {
+        "section": "Desserts",
+        "name": "Caramel skyr mousse",
+        "portion": null,
+        "historicalPriceMinor": 329000,
+        "observedTitle": "Caramel skyr mousse",
+        "observedPriceMinor": 329000,
+        "publishEligible": false
+      },
+      {
+        "section": "Desserts",
+        "name": "Orange brownie",
+        "portion": null,
+        "historicalPriceMinor": 319000,
+        "observedTitle": "Orange brownie",
+        "observedPriceMinor": 319000,
+        "publishEligible": false
+      },
+      {
+        "section": "Desserts",
+        "name": "Blueberry tart",
+        "portion": null,
+        "historicalPriceMinor": 369000,
+        "observedTitle": "Blueberry tart",
+        "observedPriceMinor": 369000,
+        "publishEligible": false
+      },
+      {
+        "section": "Desserts",
+        "name": "Chef's ice cream selection",
+        "portion": null,
+        "historicalPriceMinor": 329000,
+        "observedTitle": "Chef’s ice cream selection",
+        "observedPriceMinor": 329000,
+        "publishEligible": false
+      },
+      {
+        "section": "Desserts",
+        "name": "Dessert delight",
+        "portion": null,
+        "historicalPriceMinor": 659000,
+        "observedTitle": "Dessert delight",
+        "observedPriceMinor": 659000,
+        "publishEligible": false
+      }
+    ]
+  },
+  "workerObservation": {
+    "run": 48547672492,
+    "job": 149156028342,
+    "missingHeadings": [
+      "adventure menu",
+      "vegan adventure menu",
+      "seafood tasting adventure"
+    ],
+    "observedHeadings": [
+      "christmas adventure menu",
+      "vegan christmas adventure menu",
+      "christmas tasting adventure"
+    ],
+    "heldHistoricalOffers": 27
+  },
+  "separateChristmasPage": {
+    "url": "https://koparrestaurant.is/en/jol-2026/",
+    "declaredPeriod": {
+      "from": "2026-11-11",
+      "through": "2026-12-23"
+    },
+    "packages": [
+      {
+        "name": "Christmas four-course menu",
+        "priceMinor": 1249000,
+        "scope": "includes alcoholic drink; exclude"
+      },
+      {
+        "name": "Christmas six-course adventure",
+        "priceMinor": 1399000,
+        "scope": "seasonal only; separate source"
+      },
+      {
+        "name": "Christmas brunch without drinks",
+        "priceMinor": 799000,
+        "scope": "Saturday/Sunday 12:00–15:00; separate source"
+      }
+    ]
+  },
+  "notes": [
+    "The same ordinary menu URL yielded inconsistent visible versions across retrieval channels. Do not conclude that either is universally current. Preserve both observations and the prior seasonal candidate. Only a fresh successful worker capture with source digest can prove the specific version used by the import.",
+    "Do not merge the separate Christmas page offers into the ordinary service, or count matching web text as reader evidence."
+  ]
+}

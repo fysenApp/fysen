@@ -1,0 +1,233 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-01",
+  "restaurants": [
+    {
+      "restaurantSlug": "old-iceland-laugavegur-reykjavik",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "source": "https://www.oldiceland.is/menu",
+      "parser": "old-iceland",
+      "items": [
+        {
+          "section": "Starters / Forréttir",
+          "name": "Wild mushroom soup",
+          "priceMinor": 339000,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters / Forréttir",
+          "name": "Creamy shellfish soup",
+          "priceMinor": 359000,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters / Forréttir",
+          "name": "Cured salmon",
+          "priceMinor": 349000,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters / Forréttir",
+          "name": "Ceviche",
+          "priceMinor": 339000,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters / Forréttir",
+          "name": "Mussels’ salad",
+          "priceMinor": 329000,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters / Forréttir",
+          "name": "Cured lamb",
+          "priceMinor": 379000,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters / Forréttir",
+          "name": "Extra bucket of bread",
+          "priceMinor": 65000,
+          "note": "Bread supplement",
+          "publishEligible": false
+        },
+        {
+          "section": "Main courses / Aðalréttir",
+          "name": "Pan fried Arctic char",
+          "priceMinor": 619000,
+          "publishEligible": false
+        },
+        {
+          "section": "Main courses / Aðalréttir",
+          "name": "Fish of the day",
+          "priceMinor": 609000,
+          "note": "Dagens fangst",
+          "publishEligible": false
+        },
+        {
+          "section": "Main courses / Aðalréttir",
+          "name": "Fillet of cod",
+          "priceMinor": 629000,
+          "publishEligible": false
+        },
+        {
+          "section": "Main courses / Aðalréttir",
+          "name": "Beef cheek",
+          "priceMinor": 699000,
+          "publishEligible": false
+        },
+        {
+          "section": "Main courses / Aðalréttir",
+          "name": "Lamb ribeye",
+          "priceMinor": 729000,
+          "publishEligible": false
+        },
+        {
+          "section": "Main courses / Aðalréttir",
+          "name": "Baked cauliflower",
+          "priceMinor": 569000,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserts / Eftirréttir",
+          "name": "Rhubarb & oats",
+          "priceMinor": 299000,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserts / Eftirréttir",
+          "name": "1947",
+          "priceMinor": 299000,
+          "note": "Kleinur med rabarbrakrem",
+          "publishEligible": false
+        },
+        {
+          "section": "Desserts / Eftirréttir",
+          "name": "Skyr & blueberries",
+          "priceMinor": 299000,
+          "publishEligible": false
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "animo-kungstensgatan-stockholm",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "source": "https://www.animorestaurant.se/",
+      "parser": "animo",
+      "items": [
+        {
+          "section": "Snacks",
+          "name": "Ostron",
+          "priceMinor": 12500,
+          "publishEligible": false
+        },
+        {
+          "section": "Snacks",
+          "name": "Löjrom",
+          "priceMinor": 13500,
+          "publishEligible": false
+        },
+        {
+          "section": "Snacks",
+          "name": "Brytbröd",
+          "priceMinor": 9500,
+          "publishEligible": false
+        },
+        {
+          "section": "Snacks",
+          "name": "Caviar Huso Gold Imperial 30g",
+          "priceMinor": 59500,
+          "publishEligible": false
+        },
+        {
+          "section": "För rätt",
+          "name": "Matjessill",
+          "priceMinor": 19500,
+          "publishEligible": false
+        },
+        {
+          "section": "För rätt",
+          "name": "Tartar på oxe eller saltbakad beta",
+          "priceMinor": 24500,
+          "note": "To alternative varianter til samme pris",
+          "publishEligible": false
+        },
+        {
+          "section": "För rätt",
+          "name": "Citrusgravad kammussla",
+          "priceMinor": 23500,
+          "publishEligible": false
+        },
+        {
+          "section": "För rätt",
+          "name": "Sotad hummer",
+          "priceMinor": 31500,
+          "publishEligible": false
+        },
+        {
+          "section": "För rätt",
+          "name": "Grilled cheese",
+          "priceMinor": 28500,
+          "publishEligible": false
+        },
+        {
+          "section": "Varm rätt",
+          "name": "VM-Anka",
+          "priceMinor": 32500,
+          "publishEligible": false
+        },
+        {
+          "section": "Varm rätt",
+          "name": "Glaserad fläsksida",
+          "priceMinor": 34500,
+          "publishEligible": false
+        },
+        {
+          "section": "Varm rätt",
+          "name": "Bakad röding",
+          "priceMinor": 38500,
+          "publishEligible": false
+        },
+        {
+          "section": "Varm rätt",
+          "name": "Pepparstekt oxfilé",
+          "priceMinor": 41500,
+          "publishEligible": false
+        },
+        {
+          "section": "Varm rätt",
+          "name": "Kroppkaka",
+          "priceMinor": 29500,
+          "publishEligible": false
+        },
+        {
+          "section": "Dessert",
+          "name": "Örtsorbet",
+          "priceMinor": 14500,
+          "publishEligible": false
+        },
+        {
+          "section": "Dessert",
+          "name": "Svarta vinbär",
+          "priceMinor": 16500,
+          "publishEligible": false
+        },
+        {
+          "section": "Dessert",
+          "name": "Espresso brûlée",
+          "priceMinor": 16500,
+          "publishEligible": false
+        },
+        {
+          "section": "Dessert",
+          "name": "Tre utvalda ostar från Arla Unika",
+          "priceMinor": 19500,
+          "publishEligible": false
+        }
+      ]
+    }
+  ]
+}

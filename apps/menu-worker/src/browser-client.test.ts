@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   accountBrowserRequest,
   browserRequestDecision,
+  bastardCloudRunRequestFamily,
   normalizedBrowserReadinessTexts,
   type BrowserRequestBudget,
   type BrowserRequestDecision,
@@ -171,4 +172,70 @@ describe("browser request budget", () => {
     });
     expect(overflow.budget.networkRequests).toBe(0);
   });
+});
+
+describe("exact Google collection endpoint policy",()=>{
+ const sourceOrigin="https://www.bastard.is";
+ it("blocks only the known measurement endpoint non-fatally, not other /g/ routes",()=>{
+  for(const resourceType of ["fetch","xhr"]){
+   expect(browserRequestDecision({sourceOrigin,requestUrl:"https://www.google.com/g/collect?v=2",resourceType})).toMatchObject({action:"block",fatal:false});
+   for(const path of ["/g/other","/g/collect/extra","/g/collective","/recaptcha/api/siteverify","/maps/embed"]){
+    expect(browserRequestDecision({sourceOrigin,requestUrl:"https://www.google.com"+path,resourceType})).toMatchObject({action:"block",fatal:true});
+   }
+  }
+  expect(browserRequestDecision({sourceOrigin,requestUrl:"https://www.google.com/g/collect",resourceType:"document"})).toMatchObject({action:"block",fatal:true});
+  expect(browserRequestDecision({sourceOrigin,requestUrl:"https://other.example/g/collect",resourceType:"fetch"})).toMatchObject({action:"block",fatal:true});
+ });
+});
+
+describe("Bastard read-only event request isolation",()=>{
+ const host="https://fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws";
+ const base={sourceOrigin:"https://www.bastard.is",requestUrl:host+"/events",requestMethod:"POST",resourceType:"fetch"};
+ it("blocks exact event POST without forwarding it",()=>{
+  expect(browserRequestDecision(base)).toMatchObject({action:"block",fatal:false});
+  expect(browserRequestDecision({...base,resourceType:"xhr"})).toMatchObject({action:"block",fatal:false});
+ });
+ it("preserves fatal cross-origin blocks for changed source, method, path or resource",()=>{
+  for(const patch of [{sourceOrigin:"https://example.org"},{requestMethod:"GET"},{requestMethod:"PUT"},{requestMethod:undefined},{requestUrl:host+"/events/extra"},{requestUrl:host+"/menu"},{requestUrl:host+"/eventstream"},{requestUrl:"https://other.example/events"},{resourceType:"document"}]){
+   expect(browserRequestDecision({...base,...patch} as Parameters<typeof browserRequestDecision>[0])).toMatchObject({action:"block",fatal:true});
+  }
+ });
+});
+
+describe("Bastard Cloud Run blocked request diagnostics",()=>{
+ const sourceOrigin="https://www.bastard.is",host="https://cvw425zxroht.cloud.run";
+ it("classifies known path families without exposing query or path parameters",()=>{
+  expect(bastardCloudRunRequestFamily(sourceOrigin,host+"/api/private-id?token=secret","GET")).toBe("; request family=/api; method=GET");
+ });
+ it("retains a fatal block for every undeclared Cloud Run data request",()=>{
+  for(const resourceType of ["document","xhr","fetch"])for(const requestMethod of ["GET","POST"]){
+   expect(browserRequestDecision({sourceOrigin,requestUrl:host+"/menu",resourceType,requestMethod})).toMatchObject({action:"block",fatal:true});
+  }
+ });
+ it("does not classify unrelated origins or venues",()=>{
+  expect(bastardCloudRunRequestFamily("https://example.com",host+"/api","GET")).toBe("");
+  expect(bastardCloudRunRequestFamily(sourceOrigin,"https://other.cloud.run/api","GET")).toBe("");
+ });
+ it("handles unknown paths and methods without exposing arbitrary strings",()=>{
+  expect(bastardCloudRunRequestFamily(sourceOrigin,host+"/private-id","INVALID")).toBe("; request family=unclassified; method=OTHER");
+  expect(bastardCloudRunRequestFamily(sourceOrigin,host+"/","POST")).toBe("; request family=/; method=POST");
+  expect(bastardCloudRunRequestFamily(sourceOrigin,"invalid","GET")).toBe("");
+ });
+});
+
+describe("Bastard exact Cloud Run event isolation",()=>{
+ const host="https://cvw425zxroht.cloud.run";
+ const base={sourceOrigin:"https://www.bastard.is",requestUrl:host+"/events",requestMethod:"POST",resourceType:"fetch"};
+ it("blocks the exact event POST non-fatally, never forwarding it",()=>{
+  for(const resourceType of ["fetch","xhr"])expect(browserRequestDecision({...base,resourceType})).toEqual({action:"block",reason:"blocked external Bastard Cloud Run event POST",fatal:false});
+ });
+ it("keeps all other cross-origin data requests fatal",()=>{
+  for(const patch of [{sourceOrigin:"https://example.org"},{requestMethod:"GET"},{requestMethod:"PUT"},{requestMethod:undefined},{requestUrl:host+"/events/extra"},{requestUrl:host+"/menu"},{requestUrl:host+"/eventstream"},{requestUrl:"https://other.cloud.run/events"},{resourceType:"document"}]){
+   expect(browserRequestDecision({...base,...patch} as Parameters<typeof browserRequestDecision>[0])).toMatchObject({action:"block",fatal:true});
+  }
+ });
+ it("does not count blocked event traffic as allowed network requests",()=>{
+  const result=accountBrowserRequest({routeEvents:10,networkRequests:5},browserRequestDecision(base));
+  expect(result).toEqual({budget:{routeEvents:11,networkRequests:5},violation:null});
+ });
 });

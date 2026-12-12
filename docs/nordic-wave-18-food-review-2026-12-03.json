@@ -1,0 +1,1000 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "bar-blasieholmsgatan-stockholm",
+      "name": "B.A.R. Blasieholmens Akvarium & Restaurang",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Blasieholmsgatan 4A, 111 48 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "lunch-and-dinner",
+          "source": "https://restaurangbar.se/sv/meny",
+          "items": [
+            {
+              "section": "Skaldjur",
+              "name": "Baby boudeuse nr 5",
+              "priceMinor": 4200,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Fine de claire Dousset nr 3",
+              "priceMinor": 3800,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Laugier spéciale nr 2",
+              "priceMinor": 4800,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Royale nr 3",
+              "priceMinor": 5400,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Smögenräkor",
+              "priceMinor": 17500,
+              "portion": "200 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "B.A.R:s egenrökta räkor",
+              "priceMinor": 15000,
+              "portion": "200 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Havskräfta",
+              "priceMinor": 5500,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Krabba",
+              "priceMinor": 19500,
+              "portion": "half",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Hummer",
+              "priceMinor": 32500,
+              "portion": "half",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "B.A.R:s skaldjursfat royal",
+              "priceMinor": 82500,
+              "portion": "half",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "B.A.R:s skaldjursfat royal",
+              "priceMinor": 165000,
+              "portion": "whole",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "B.A.R:s lilla skaldjursfat",
+              "priceMinor": 52500,
+              "portion": "half",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "B.A.R:s lilla skaldjursfat",
+              "priceMinor": 105000,
+              "portion": "whole",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostronfat prestige",
+              "priceMinor": 34500,
+              "portion": "half",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostronfat prestige",
+              "priceMinor": 68000,
+              "portion": "whole",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Gratinerade kammusslor",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Tomatsallad",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Pommes frites",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Bladsallad",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Pommes aligot",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Grillad broccoli",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Avokadosallad",
+              "priceMinor": 6900,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Tryffelrostad potatis",
+              "priceMinor": 6900,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Risotto",
+              "priceMinor": 6900,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Grillad spetskål",
+              "priceMinor": 6900,
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "Brynt smör & pepparrot",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "Sauce béarnaise",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "B.A.R:s romsås",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "Örtkryddad sandefjordsås",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "Rostad chilimajonnäs",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "Jalapeñosmörsås",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "Mild vitlökskräm",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "Chimichurri",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "Café de Paris-smör",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Crème brûlée",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Chokladpralin",
+              "priceMinor": 3000,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Citruspavlova",
+              "priceMinor": 14000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://restaurangbar.se/sv/meny",
+          "items": [
+            {
+              "section": "Skaldjur",
+              "name": "Grillat spéciale ostron",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kalixlöjrom",
+              "priceMinor": 29000,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Spisgrillad bifftartar",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Tonfisktostada",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Grillad svensk bläckfisk",
+              "priceMinor": 20500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "B.A.R:s toast Skagen",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Wontons",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Gratinerade Smögen havskräftor",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Rostade kronärtskockor",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "B.A.R:s tre assietter",
+              "priceMinor": 25000,
+              "publishEligible": false
+            },
+            {
+              "section": "Huvudrätter",
+              "name": "Fisk och skaldjurs mixed grill",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Huvudrätter",
+              "name": "Kantarellrisotto",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Huvudrätter",
+              "name": "Marulk au poivre",
+              "priceMinor": 42500,
+              "publishEligible": false
+            },
+            {
+              "section": "Huvudrätter",
+              "name": "Fish n’ chips",
+              "priceMinor": 26000,
+              "publishEligible": false
+            },
+            {
+              "section": "Huvudrätter",
+              "name": "Moules frites",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Frasfriterade lökringar",
+              "priceMinor": 6900,
+              "note": "Dinner garnish differs from lunch",
+              "publishEligible": false
+            },
+            {
+              "section": "Såser",
+              "name": "Grillat hummersmör",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Chokladmousse coupe",
+              "priceMinor": 10500,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Hallon & pistage",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Profiterole",
+              "priceMinor": 11000,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Blåbärspannkaka",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Glass / sorbet",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Chokladboll",
+              "priceMinor": 4500,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Chokladsås",
+              "priceMinor": 3500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "lunch",
+          "source": "https://restaurangbar.se/sv/meny",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen",
+              "priceMinor": 17500,
+              "portion": "half",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen",
+              "priceMinor": 26500,
+              "portion": "whole",
+              "publishEligible": false
+            },
+            {
+              "section": "Tillbehör",
+              "name": "Frasfriterade lökringar",
+              "priceMinor": 6900,
+              "note": "Lunch garnish differs from dinner",
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Fish n’ chips",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Fiskgryta",
+              "priceMinor": 23500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kantarellrisotto",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Chokladboll",
+              "priceMinor": 3000,
+              "publishEligible": false
+            },
+            {
+              "section": "Efterrätter",
+              "name": "Citronsorbet",
+              "priceMinor": 6500,
+              "publishEligible": false
+            }
+          ],
+          "localService": "Wednesday–Friday from 11:30"
+        },
+        {
+          "service": "weekly-lunch",
+          "source": "https://restaurangbar.se/sv/meny",
+          "items": [
+            {
+              "section": "Veckans rätter",
+              "name": "Schnitzel",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Veckans rätter",
+              "name": "Asiatisk nudelsallad",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Veckans rätter",
+              "name": "Grillad tonfisk",
+              "priceMinor": 26500,
+              "publishEligible": false
+            }
+          ],
+          "localService": "Wednesday–Friday from 11:30",
+          "sourceFreshness": "Page crawled five days before review; exact weekly dates not stated. HOLD until refreshed."
+        }
+      ],
+      "notes": [
+        "Direct Swedish menu page, crawled five days ago, differs from older index; use only opened page. Shared identical food offers grouped; garnishes differing between service retained separately. Ostron individual sizes not explicitly priced per piece except havskräfta; no inferred quantity for individual oyster listings. Takeaway and daily market prices excluded. Verify Christmas service restrictions before import."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "luzette-centralplan-stockholm",
+      "name": "Luzette",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Centralplan 25, 111 20 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "lunch-and-dinner",
+          "source": "https://luzette.se/meny/",
+          "items": [
+            {
+              "section": "Snacks",
+              "name": "Ostron",
+              "priceMinor": 4500,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks",
+              "name": "Rosette de Lyon",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Ravioli med Karljohansvamp och ricotta",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Steak tartar",
+              "priceMinor": 19500,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Paté maison",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Sotad tonfisk",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kokta havskräftor",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Pasta cavatelli",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Helstekt vaktel",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Pocherad gös",
+              "priceMinor": 43500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Steak frites",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Panerad kalvschnitzel",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Steak tartar",
+              "priceMinor": 29500,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gateau au chocolat",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Glace au four",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gateau aux pommes",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Glass eller sorbet",
+              "priceMinor": 5000,
+              "portion": "1 scoop",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Madeleinekakor",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Ostar",
+              "priceMinor": 6500,
+              "portion": "1 piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Ostar",
+              "priceMinor": 17500,
+              "portion": "3 pieces",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "lunch",
+          "source": "https://luzette.se/meny/",
+          "items": [
+            {
+              "section": "Varmrätter",
+              "name": "Omelett",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Tryffel",
+              "priceMinor": 9500,
+              "note": "Optional omelette supplement",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Café gourmand",
+              "priceMinor": 11000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://luzette.se/meny/",
+          "items": [
+            {
+              "section": "Snacks",
+              "name": "Friterade ostron",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Soupe à l’oignon",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Omelett",
+              "priceMinor": 23500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Piggvar grillé",
+              "priceMinor": 49500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Café gourmand",
+              "priceMinor": 12000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "breakfast",
+          "source": "https://luzette.se/meny/",
+          "items": [
+            {
+              "section": "Frukostmeny",
+              "name": "Levainbröd",
+              "priceMinor": 6000,
+              "portion": "prästost",
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Levainbröd",
+              "priceMinor": 7000,
+              "portion": "prästost och rökt skinka",
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Croissant",
+              "priceMinor": 9000,
+              "portion": "Bayonneskinka och gruyère",
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Croissant",
+              "priceMinor": 10500,
+              "portion": "äggröra och bacon",
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Rågbröd",
+              "priceMinor": 10000,
+              "portion": "avokado",
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Rågbröd",
+              "priceMinor": 12000,
+              "portion": "avokado och ägg",
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Pain au chocolat",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Kokt ägg med kaviar",
+              "priceMinor": 4500,
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Yoghurt",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Over night oat",
+              "priceMinor": 11500,
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Äggröra",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Omelett",
+              "priceMinor": 17500,
+              "portion": "champinjoner",
+              "publishEligible": false
+            },
+            {
+              "section": "Frukostmeny",
+              "name": "Omelett",
+              "priceMinor": 19500,
+              "portion": "Bayonneskinka",
+              "publishEligible": false
+            }
+          ],
+          "localService": "Monday–Friday 07:30–10:00"
+        },
+        {
+          "service": "weekly-lunch",
+          "source": "https://luzette.se/meny/",
+          "items": [
+            {
+              "section": "Veckans rätt",
+              "name": "Soupe à l’oignon",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Plat du jour v. 49",
+              "name": "Vildsvinsragu",
+              "priceMinor": 23500,
+              "portion": "Monday",
+              "publishEligible": false,
+              "validFrom": "2026-11-30",
+              "validUntil": "2026-11-30"
+            },
+            {
+              "section": "Plat du jour v. 49",
+              "name": "Coq au vin",
+              "priceMinor": 23500,
+              "portion": "Tuesday",
+              "publishEligible": false,
+              "validFrom": "2026-12-01",
+              "validUntil": "2026-12-01"
+            },
+            {
+              "section": "Plat du jour v. 49",
+              "name": "Dagens fångst",
+              "priceMinor": 23500,
+              "portion": "Wednesday",
+              "publishEligible": false,
+              "validFrom": "2026-12-02",
+              "validUntil": "2026-12-02"
+            },
+            {
+              "section": "Plat du jour v. 49",
+              "name": "Rôtigrillad porchetta",
+              "priceMinor": 23500,
+              "portion": "Thursday",
+              "publishEligible": false,
+              "validFrom": "2026-12-03",
+              "validUntil": "2026-12-03"
+            },
+            {
+              "section": "Plat du jour v. 49",
+              "name": "Grillad pluma",
+              "priceMinor": 25500,
+              "portion": "Friday",
+              "publishEligible": false,
+              "validFrom": "2026-12-04",
+              "validUntil": "2026-12-04"
+            },
+            {
+              "section": "Plat du jour v. 49",
+              "name": "Halv rôtigrillad kyckling",
+              "priceMinor": 27500,
+              "portion": "Saturday",
+              "publishEligible": false,
+              "validFrom": "2026-12-05",
+              "validUntil": "2026-12-05"
+            },
+            {
+              "section": "Plat du jour v. 49",
+              "name": "Croque monsieur",
+              "priceMinor": 22500,
+              "portion": "Sunday",
+              "publishEligible": false,
+              "validFrom": "2026-12-06",
+              "validUntil": "2026-12-06"
+            }
+          ],
+          "sourceDeclaredWeek": 49,
+          "validFrom": "2026-11-30",
+          "validUntil": "2026-12-06"
+        }
+      ],
+      "notes": [
+        "Swedish page crawled yesterday and week 49 corroborated by current booking landing page. Older Swedish and English snapshots excluded. Individual daily rows retain calendar dates inferred from ISO week. Expired daily rows historical only; never current availability. Omelette and Café gourmand have different service prices. Tryffel is a supplement only. Verify holiday availability."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "kryp-in-prastgatan-stockholm",
+      "name": "Kryp In Gamla stan",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Prästgatan 17, 111 29 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "dinner",
+          "source": "https://gamlastan.restaurangkrypin.se/meny",
+          "items": [
+            {
+              "section": "Trerätters",
+              "name": "Trerätters",
+              "priceMinor": 58000,
+              "note": "Fixed three-course menu; not individual price",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Skagentoast",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kalix löjrom",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Blomkålssoppa",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "3 sorters sill",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Råbiff",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kryp In's fisk-och skaldjursgryta",
+              "priceMinor": 30500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Torskrygg",
+              "priceMinor": 32000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Hjortinnanlår",
+              "priceMinor": 33000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Pumpa",
+              "priceMinor": 26000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Köttbullar",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Ryggbiff",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Bärpannacotta",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladmousse",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Lingon- chokladtryffel",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "En bit Wrångebäcksost",
+              "priceMinor": 8000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Vaniljglass eller Sorbet",
+              "priceMinor": 7000,
+              "publishEligible": false
+            }
+          ],
+          "localService": "Monday–Friday 17:00–23:00; Saturday–Sunday 16:00–23:00"
+        }
+      ],
+      "notes": [
+        "Official Swedish page crawled yesterday. Fixed three-course price separate from individual courses. Only Gamla stan location. Older third-party prices excluded."
+      ]
+    }
+  ]
+}

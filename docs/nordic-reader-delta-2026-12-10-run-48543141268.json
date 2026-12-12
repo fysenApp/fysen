@@ -1,0 +1,297 @@
+{
+  "status": "historical-reader-delta-not-publication",
+  "publication": "none",
+  "activationAllowed": false,
+  "previous": {
+    "run": 48536360367,
+    "job": 149116639021,
+    "head": "80f5e111fcc98ea1e5b9f47ea0873862c1e1a836",
+    "reader": {
+      "legacyVerified": 208,
+      "aggregateExpandedVerified": 1929,
+      "isolatedExpandedVerified": 139,
+      "restaurantVerified": 2276,
+      "unresolvedPlannedRestaurant": 491,
+      "unresolvedRestaurantGroups": 17
+    }
+  },
+  "current": {
+    "run": 48543141268,
+    "job": 149140181249,
+    "head": "ca56dceaacbb9d951f582091968754100ad6c3c7",
+    "reader": {
+      "legacyVerified": 181,
+      "aggregateExpandedVerified": 1975,
+      "isolatedExpandedVerified": 139,
+      "restaurantVerified": 2295,
+      "unresolvedPlannedRestaurant": 472,
+      "unresolvedRestaurantGroups": 16
+    }
+  },
+  "inventory": {
+    "reviewed": 2898,
+    "plannedRestaurant": 2767,
+    "calendarOnly": 33,
+    "orderChannelOnly": 50,
+    "outsidePlans": 48
+  },
+  "changes": [
+    {
+      "slug": "bistro-ego-korkeavuorenkatu-helsinki",
+      "previousUnresolved": 17,
+      "currentUnresolved": 0,
+      "readerDelta": 17
+    },
+    {
+      "slug": "tennstopet-dalagatan-stockholm",
+      "previousUnresolved": 0,
+      "currentUnresolved": 27,
+      "readerDelta": -27
+    },
+    {
+      "slug": "vita-store-kongensgade-kobenhavn",
+      "previousUnresolved": 29,
+      "currentUnresolved": 0,
+      "readerDelta": 29
+    }
+  ],
+  "gainedReaderOffers": 46,
+  "lostReaderOffers": 27,
+  "netReaderOffers": 19,
+  "priorityQueue": [
+    {
+      "wave": 9,
+      "restaurantSlug": "fiskmarkadurinn-adalstraeti-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 52,
+      "services": [
+        "dinner"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"dinner\", \"sourceUrl\": \"https://www.fiskmarkadurinn.is/menu\", \"offers\": 52, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 6,
+      "restaurantSlug": "sturehof-stureplan-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 51,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://sturehof.com/meny/\", \"offers\": 51, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 13,
+      "restaurantSlug": "krua-thai-skolavordustigur-reykjavik",
+      "readerVerifiedOffers": 4,
+      "unresolvedReaderOffers": 49,
+      "services": [
+        "children",
+        "a-la-carte"
+      ],
+      "omittedServices": [
+        {
+          "service": "a-la-carte",
+          "sourceUrl": "https://kruathai.is/en/menu",
+          "offers": 49,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 10,
+      "restaurantSlug": "islenski-barinn-ingolfsstraeti-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 48,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://islenskibarinn.is/\", \"offers\": 48, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 5,
+      "restaurantSlug": "saeta-svinid-hafnarstraeti-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 45,
+      "services": [
+        "dinner"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"dinner\", \"sourceUrl\": \"https://saetasvinid.is/en/food/kvold/\", \"offers\": 45, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 22,
+      "restaurantSlug": "trattorian-norr-malarstrand-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 45,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://rzoojrkfcqrmvkvu.public.blob.vercel-storage.com/Trattorian_Huvudmeny%202026%20(2).pdf\", \"offers\": 45, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 12,
+      "restaurantSlug": "bastard-brew-food-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 29,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.bastard.is/en/menu\", \"offers\": 29, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 8,
+      "restaurantSlug": "kopar-geirsgata-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 27,
+      "services": [
+        "a-la-carte-and-set-menus"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte-and-set-menus\", \"sourceUrl\": \"https://koparrestaurant.is/en/menus\", \"offers\": 27, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 4,
+      "restaurantSlug": "tennstopet-dalagatan-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 27,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "Legacy staging group wave4-tennstopet held; missing wave-4-probe-4.json after source fetch failed",
+      "evidenceTrack": "legacy"
+    },
+    {
+      "wave": 7,
+      "restaurantSlug": "messinn-laekjargata-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 22,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf\", \"offers\": 22, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 12,
+      "restaurantSlug": "bistro-bestick-bryggargatan-stockholm",
+      "readerVerifiedOffers": 15,
+      "unresolvedReaderOffers": 21,
+      "services": [
+        "a-la-carte",
+        "lunch-classics",
+        "weekday-lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "a-la-carte",
+          "sourceUrl": "https://bistrobestick.se/a-la-carte",
+          "offers": 21,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "restaurantSlug": "borgmastarn-stora-nygatan-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 20,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.borgmastarn.se/\", \"offers\": 20, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 24,
+      "restaurantSlug": "hommage-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 20,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://hommage.se/meny/\", \"offers\": 20, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 15,
+      "restaurantSlug": "kajsas-fisk-hotorgshallen-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 13,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://kajsasfisk.se/meny/\", \"offers\": 13, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 16,
+      "restaurantSlug": "riche-birger-jarlsgatan-stockholm",
+      "readerVerifiedOffers": 101,
+      "unresolvedReaderOffers": 2,
+      "services": [
+        "a-la-carte",
+        "weekday-lunch-special",
+        "weekend-brunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "weekday-lunch-special",
+          "sourceUrl": "https://riche.se/meny/",
+          "offers": 2,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 13,
+      "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+      "readerVerifiedOffers": 19,
+      "unresolvedReaderOffers": 1,
+      "services": [
+        "lunch",
+        "sunday-set-menu",
+        "weekly-lunch",
+        "dated-lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "dated-lunch",
+          "sourceUrl": "https://konstnarsbaren.se/lunch/",
+          "offers": 1,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    }
+  ],
+  "legacyEvidence": {
+    "expectedOffers": 208,
+    "stagedOffers": 181,
+    "heldOffers": 27,
+    "groups": [
+      {
+        "group": "wave3",
+        "expectedOffers": 104,
+        "status": "staged-reader-verified-not-published",
+        "candidate": "wave3",
+        "verification": "{\"status\":\"reviewed-subset-verified-not-published\",\"newOffers\":104,\"preservedExistingDishes\":47744}"
+      },
+      {
+        "group": "wave4-matarkjallarinn",
+        "expectedOffers": 38,
+        "status": "staged-reader-verified-not-published",
+        "candidate": "wave4-matarkjallarinn",
+        "verification": "{\"status\":\"staged-subset-verified-not-published\",\"newOffers\":38}"
+      },
+      {
+        "group": "wave4-tennstopet",
+        "expectedOffers": 27,
+        "status": "held",
+        "reason": "[Errno 2] No such file or directory: '/home/runner/work/_temp/nordic-review/evidence/wave-4-probe-4.json'"
+      },
+      {
+        "group": "wave4-kolme",
+        "expectedOffers": 39,
+        "status": "staged-reader-verified-not-published",
+        "candidate": "wave4-kolme",
+        "verification": "{\"status\":\"staged-subset-verified-not-published\",\"newOffers\":39,\"preservedExistingDishes\":47886}"
+      }
+    ]
+  },
+  "notes": [
+    "Exact completed workflow evidence only. Expanded reader recovered Vita 29 and Bistro Ego 17; legacy staging lost Tennstopet 27 following network failure. Legacy hold is included in queue and totals, not assumed verified. No publication."
+  ]
+}

@@ -1,0 +1,23 @@
+import {describe,it,expect} from "vitest";
+import {hommageOfferMatches} from "./nordic-hommage-label.js";
+const cases=[["manzanillaoliver65 kr","manzanillaoliver 65 kr",true],["manzanillaoliver 65 kr","manzanillaoliver 65 kr",true],["manzanillaoliver 650 kr","manzanillaoliver 65 kr",false],["manzanillaoliver65 kr extra","manzanillaoliver 65 kr",true],["tre sorters charcuterier75/pp","tre sorters charcuterier 75/pp",true],["tre sorters charcuterier75/st","tre sorters charcuterier 75/pp",false],["ostron - fine de claire40/st - 105/för 3st","ostron - fine de claire 40/st - 105/för 3st",true],["ostron - fine de claire40/st - 105/för 4st","ostron - fine de claire 40/st - 105/för 3st",false],["gratinerade ostron - café de paris 50/st","gratinerade ostron - café de paris50/st",true],["tête à tête350/pp","tête-à-tête 350/pp",true],["tartiflette295 kr","légumes 295 kr",false],["1 bit ost, äppelkompott70 kr","1 bit ost, äppelkompott 70 kr",true],["ktc - kaffe, tryffel, cognac160 kr","ktc - kaffe, tryffel, cognac 160 kr",true],["canard se tavla","canard se tavla",true],["canard 295 kr","canard se tavla",false],["manzanillaoliver65 krx","manzanillaoliver 65 kr",false]] as const;
+describe("Hommage exact label and price boundary",()=>{for(const [actual,expected,result] of cases)it(actual+" / "+expected,()=>expect(hommageOfferMatches(actual,expected)).toBe(result));});
+
+describe("Hommage exact joined description evidence",()=>{const cases=[["tartare165 krpetit tartare parisienne","tartare 165 kr",true],["brandade205 krlöjrom, lättrökt torsk, potatiskräm, brynt smör","brandade 205 kr",true],["bisque195 krhummersoppa, krabba, räkor, krutonger","bisque 195 kr",true],["oeuf180 krostronskivling, bakat ägg, jordärtskocka","oeuf 180 kr",true],["rillettes145 krmörbakade ankvingar och svensk gårdsgris","rillettes 145 kr",true],["fromage de la maison135 krkronärtskockshjärta, husets färskost, grillad paprika","fromage de la maison 135 kr",true],["tartare166 krpetit tartare parisienne","tartare 165 kr",false],["tartare165 krpetit tartare parisienne 50 kr","tartare 165 kr",false],["tartare165 krpetit tartare parisienneextra","tartare 165 kr",false],["tartare165 krunknown","tartare 165 kr",false],["tartare165 krpetit tartare parisienne","brandade 165 kr",false],["manzanillaoliver65 krx","manzanillaoliver 65 kr",false]] as const;for(const [actual,expected,result] of cases)it(actual+" / "+expected,()=>expect(hommageOfferMatches(actual,expected)).toBe(result));});
+
+describe("Hommage observed main courses and unpriced board",()=>{const cases=[["tartiflette295 krgräddstekt potatis och rotselleri, champinjoner","tartiflette 295 kr",true],["tartare295 krparisienne, sallad, rostad baguette","tartare 295 kr",true],["bavette350 krsteak au poivre, grönpepparsås","bavette 350 kr",true],["entrecôte455 krsvensk hängmörad, rödvinssås","entrecôte 455 kr",true],["canardse tavlafransk anka, puylinser","canard se tavla",true],["poissonse tavlakvällens fisk, inlagd citron","poisson se tavla",true],["tartiflette295 krgräddstekt potatis och rotselleri, champinjoner","légumes 295 kr",false],["tartare295 krparisienne, sallad","tartare 165 kr",false],["canardse tavlafransk anka, 295 kr","canard se tavla",false],["bavette351 krsteak au poivre, grönpepparsås","bavette 350 kr",false],["poissonse tavlakvällens fisk, 250 kr","poisson se tavla",false],["tartiflette295 krgräddstekt potatis och rotselleriextra","tartiflette 295 kr",false]] as const;for(const [actual,expected,result] of cases)it(actual+" / "+expected,()=>expect(hommageOfferMatches(actual,expected)).toBe(result));});
+
+describe("Hommage price-bearing description tails",()=>{
+ const cases=[
+  ["manzanillaoliver 65 kr extra 20 kr","manzanillaoliver 65 kr",false],
+  ["manzanillaoliver65 kr extra 20 sek","manzanillaoliver 65 kr",false],
+  ["tre sorters charcuterier75/pp extra 25/pp","tre sorters charcuterier 75/pp",false],
+  ["ostron - fine de claire40/st - 105/för 3st extra 45/st","ostron - fine de claire 40/st - 105/för 3st",false],
+  ["canard se tavla 295 kr","canard se tavla",false],
+  ["poissonse tavlakvällens fisk, 250/pp","poisson se tavla",false],
+  ["tartare165 krpetit tartare parisienne, 50/pp","tartare 165 kr",false],
+  ["manzanillaoliver65 kr extra","manzanillaoliver 65 kr",true],
+  ["manzanillaoliver 65 kr 3 sorters oliver","manzanillaoliver 65 kr",true]
+ ] as const;
+ for(const [actual,expected,result] of cases)it(actual,()=>expect(hommageOfferMatches(actual,expected)).toBe(result));
+});

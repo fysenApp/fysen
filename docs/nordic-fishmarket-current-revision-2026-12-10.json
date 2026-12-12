@@ -1,0 +1,545 @@
+{
+  "status": "manual-web-text-comparison-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "restaurantSlug": "fiskmarkadurinn-adalstraeti-reykjavik",
+  "source": "https://www.fiskmarkadurinn.is/menu",
+  "service": "dinner",
+  "currency": "ISK",
+  "reviewDate": "2026-12-10",
+  "baselinePath": "docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",
+  "baselineBlobSha": "02d1e3b65ebdfb37aef06ded2147cfd0d2e934e3",
+  "baselineOffers": 52,
+  "observedReviewedOffers": 52,
+  "amountMatches": 51,
+  "amountChanges": 1,
+  "readerVerifiedAdded": 0,
+  "rows": [
+    {
+      "section": "Set menus",
+      "name": "The Journey",
+      "portion": null,
+      "note": "Per person, minimum two",
+      "reviewedPriceMinor": 1690000,
+      "observedPriceMinor": 1690000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Set menus",
+      "name": "The Experience",
+      "portion": null,
+      "note": "Per person, minimum two",
+      "reviewedPriceMinor": 1990000,
+      "observedPriceMinor": 1990000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Set menus",
+      "name": "Starters and steak",
+      "portion": null,
+      "note": "Per person, entire table, minimum two; repeated listing counted once",
+      "reviewedPriceMinor": 1490000,
+      "observedPriceMinor": 1490000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Set menus",
+      "name": "Starter platter",
+      "portion": null,
+      "note": "Per person, minimum two",
+      "reviewedPriceMinor": 819000,
+      "observedPriceMinor": 819000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Individual starters",
+      "name": "Salmon tataki",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 499000,
+      "observedPriceMinor": 499000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Individual starters",
+      "name": "Miso eggplant",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 529000,
+      "observedPriceMinor": 529000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Starters, soup and sides",
+      "name": "Grilled oyster mushrooms",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 499000,
+      "observedPriceMinor": 499000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Starters, soup and sides",
+      "name": "Seafood soup",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 499000,
+      "observedPriceMinor": 499000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Starters, soup and sides",
+      "name": "Beef tataki",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 599000,
+      "observedPriceMinor": 599000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Starters, soup and sides",
+      "name": "Edamame",
+      "portion": null,
+      "note": "Choice of seasoning",
+      "reviewedPriceMinor": 199000,
+      "observedPriceMinor": 199000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Starters, soup and sides",
+      "name": "Shishito pepper",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 279000,
+      "observedPriceMinor": 279000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Tempura",
+      "name": "Squid tempura",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 479000,
+      "observedPriceMinor": 479000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Tempura",
+      "name": "Mackerel tempura",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 479000,
+      "observedPriceMinor": 479000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Tempura",
+      "name": "Soft-shell crab",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 499000,
+      "observedPriceMinor": 499000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Tempura",
+      "name": "King prawn tempura",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 499000,
+      "observedPriceMinor": 499000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Mixed sashimi",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 679000,
+      "observedPriceMinor": 679000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Smoked salmon sashimi",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 399000,
+      "observedPriceMinor": 399000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Arctic char sashimi",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 549000,
+      "observedPriceMinor": 549000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Yellowtail sashimi",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 549000,
+      "observedPriceMinor": 549000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Arctic char tartare",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 299000,
+      "observedPriceMinor": 299000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Tuna tartare",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 299000,
+      "observedPriceMinor": 299000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Yellowtail tartare",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 299000,
+      "observedPriceMinor": 299000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Tartare platter",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 879000,
+      "observedPriceMinor": 879000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Redfish crudo",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 469000,
+      "observedPriceMinor": 529000,
+      "status": "price-revision-candidate",
+      "publishEligible": false
+    },
+    {
+      "section": "Sashimi tartar",
+      "name": "Sourdough bread",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 169000,
+      "observedPriceMinor": 169000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Maki",
+      "name": "Langoustine maki",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 599000,
+      "observedPriceMinor": 599000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Maki",
+      "name": "Vegetable maki",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 499000,
+      "observedPriceMinor": 499000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Maki",
+      "name": "Soft-shell crab maki",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 589000,
+      "observedPriceMinor": 589000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Maki",
+      "name": "Spicy tuna maki",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 589000,
+      "observedPriceMinor": 589000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Maki",
+      "name": "Prawn maki",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 559000,
+      "observedPriceMinor": 559000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Nigiri",
+      "name": "Fatty salmon nigiri",
+      "portion": "2 pieces",
+      "note": null,
+      "reviewedPriceMinor": 129000,
+      "observedPriceMinor": 129000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Nigiri",
+      "name": "Teriyaki salmon nigiri",
+      "portion": "2 pieces",
+      "note": null,
+      "reviewedPriceMinor": 139000,
+      "observedPriceMinor": 139000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Nigiri",
+      "name": "Flounder nigiri",
+      "portion": "2 pieces",
+      "note": null,
+      "reviewedPriceMinor": 149000,
+      "observedPriceMinor": 149000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Nigiri",
+      "name": "Arctic char nigiri",
+      "portion": "2 pieces",
+      "note": null,
+      "reviewedPriceMinor": 139000,
+      "observedPriceMinor": 139000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Nigiri",
+      "name": "Yellowtail nigiri",
+      "portion": "2 pieces",
+      "note": null,
+      "reviewedPriceMinor": 149000,
+      "observedPriceMinor": 149000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Nigiri",
+      "name": "Tuna nigiri",
+      "portion": "2 pieces",
+      "note": null,
+      "reviewedPriceMinor": 139000,
+      "observedPriceMinor": 139000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Nigiri",
+      "name": "Redfish nigiri",
+      "portion": "2 pieces",
+      "note": null,
+      "reviewedPriceMinor": 149000,
+      "observedPriceMinor": 149000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Nigiri",
+      "name": "Mixed nigiri",
+      "portion": "12 pieces",
+      "note": null,
+      "reviewedPriceMinor": 839000,
+      "observedPriceMinor": 839000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Specials",
+      "name": "Lightly salted cod",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 789000,
+      "observedPriceMinor": 789000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Specials",
+      "name": "Vegetable spring rolls",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 759000,
+      "observedPriceMinor": 759000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Specials",
+      "name": "Miso black cod",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 929000,
+      "observedPriceMinor": 929000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Specials",
+      "name": "Mixed fish plate",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 959000,
+      "observedPriceMinor": 959000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Robata grill",
+      "name": "Halibut steak",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 799000,
+      "observedPriceMinor": 799000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Robata grill",
+      "name": "Beef ribeye",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 1299000,
+      "observedPriceMinor": 1299000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Robata grill",
+      "name": "Iberico pork",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 1199000,
+      "observedPriceMinor": 1199000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Robata grill",
+      "name": "Salmon",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 799000,
+      "observedPriceMinor": 799000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Robata grill",
+      "name": "Wagyu Angus ribeye",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 1790000,
+      "observedPriceMinor": 1790000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "name": "Chocolate cake",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 380000,
+      "observedPriceMinor": 380000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "name": "White chocolate cheesecake",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 380000,
+      "observedPriceMinor": 380000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "name": "Sorbet selection",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 350000,
+      "observedPriceMinor": 350000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "name": "Yuzu chawan muchi",
+      "portion": null,
+      "note": null,
+      "reviewedPriceMinor": 380000,
+      "observedPriceMinor": 380000,
+      "status": "amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "name": "Dessert selection",
+      "portion": null,
+      "note": "Shared by 2–3; listed total",
+      "reviewedPriceMinor": 680000,
+      "observedPriceMinor": 680000,
+      "status": "amount-matches",
+      "publishEligible": false
+    }
+  ],
+  "notes": [
+    "Current English menu was inspected as web text, not raw same-byte machine reader evidence.",
+    "Compare against revised 4 December baseline rather than original 1 December menu. Several apparent changes against the earlier baseline are already accounted for.",
+    "The scallop appears within the starter platter and without an independent price in the specials block; do not create or assign an extra individual offer.",
+    "The listed nigiri amounts are scoped to two pieces, except the 12-piece mix. Shared set prices retain per-person/minimum-party conditions. No archive writes or current service approval."
+  ]
+}

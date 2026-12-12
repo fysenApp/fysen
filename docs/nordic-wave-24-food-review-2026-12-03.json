@@ -1,0 +1,429 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "fjallkonan-hafnarstraeti-reykjavik",
+      "name": "Fjallkonan",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Hafnarstræti 1–3, Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "lunch-and-dinner",
+          "source": "https://fjallkona.is/matsedill/",
+          "corroboratingSource": "https://fjallkona.is/hadegissedill/",
+          "sourceFreshness": "Dinner crawled two days ago, lunch last week",
+          "localService": "Lunch 11:30–14:30; dinner menu heading 17:00–23:00; footer says kitchen closes at 22:00 Sunday–Thursday",
+          "items": [
+            {
+              "section": "Snakk",
+              "name": "Brauðkarfa",
+              "priceMinor": 149000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snakk",
+              "name": "Spicy rósmarín hnetumix",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snakk",
+              "name": "Blandaðar marineraðar ólífur",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snakk",
+              "name": "Trufflaðar franskar",
+              "priceMinor": 259000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snakk",
+              "name": "Franskar",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snakk",
+              "name": "Harissa franskar",
+              "priceMinor": 199000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snakk",
+              "name": "Stökkt blómkál",
+              "priceMinor": 299000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snakk",
+              "name": "Hummus turn",
+              "priceMinor": 399000,
+              "note": "Sharing",
+              "publishEligible": false
+            },
+            {
+              "section": "Smáréttir",
+              "name": "Íslensk kjötsúpa",
+              "priceMinor": 289000,
+              "publishEligible": false
+            },
+            {
+              "section": "Smáréttir",
+              "name": "Kjúklingastrimlar Buffalo",
+              "priceMinor": 399000,
+              "publishEligible": false
+            },
+            {
+              "section": "Smáréttir",
+              "name": "Lamb & hveitikökur",
+              "priceMinor": 449000,
+              "publishEligible": false
+            },
+            {
+              "section": "Smáréttir",
+              "name": "Bleikja & lummur",
+              "priceMinor": 439000,
+              "publishEligible": false
+            },
+            {
+              "section": "Smáréttir",
+              "name": "Humar tempura",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Smáréttir",
+              "name": "Nauta carpaccio",
+              "priceMinor": 429000,
+              "publishEligible": false
+            },
+            {
+              "section": "Grænmeti",
+              "name": "Vegan krispí tófú",
+              "priceMinor": 439000,
+              "publishEligible": false
+            },
+            {
+              "section": "Grænmeti",
+              "name": "Grænmetisborgari",
+              "priceMinor": 489000,
+              "publishEligible": false
+            },
+            {
+              "section": "Grænmeti",
+              "name": "Vegan blómkáls rib eye steik",
+              "priceMinor": 449000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sjávarréttir",
+              "name": "Fiskur dagsins",
+              "priceMinor": 549000,
+              "note": "Ask staff for current fish",
+              "publishEligible": false
+            },
+            {
+              "section": "Sjávarréttir",
+              "name": "Grillaður lax",
+              "priceMinor": 729000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sjávarréttir",
+              "name": "Smálúða",
+              "priceMinor": 699000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sjávarréttir",
+              "name": "Þorskhnakki",
+              "priceMinor": 729000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kjötréttir",
+              "name": "Kjúklingasalat",
+              "priceMinor": 589000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kjötréttir",
+              "name": "Lambaborgari",
+              "priceMinor": 529000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kjötréttir",
+              "name": "Naut & Bernaise steikarloka",
+              "priceMinor": 569000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kjötréttir",
+              "name": "Lamba Charmoula",
+              "priceMinor": 899000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kjötréttir",
+              "name": "½ kjúklingur Piri Piri",
+              "priceMinor": 769000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kjötréttir",
+              "name": "Confit andalæri",
+              "priceMinor": 699000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kjötréttir",
+              "name": "Nautalund",
+              "priceMinor": 989000,
+              "portion": "200 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kjötréttir",
+              "name": "Grillað rib eye",
+              "priceMinor": 1189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Kjötréttir",
+              "name": "Lambakóróna",
+              "priceMinor": 989000,
+              "publishEligible": false
+            },
+            {
+              "section": "Eftirréttur",
+              "name": "Djúpsteikt brownie",
+              "priceMinor": 349000,
+              "publishEligible": false
+            },
+            {
+              "section": "Eftirréttur",
+              "name": "Djúpsteikt Oreo",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Eftirréttur",
+              "name": "Snickers-marengsterta",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Eftirréttur",
+              "name": "Eton Mess skyr ostakaka",
+              "priceMinor": 329000,
+              "publishEligible": false
+            },
+            {
+              "section": "Eftirréttur",
+              "name": "Bollakökur",
+              "priceMinor": 199000,
+              "portion": "2 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Eftirréttur",
+              "name": "Þrista-súkkulaðiterta",
+              "priceMinor": 319000,
+              "publishEligible": false
+            },
+            {
+              "section": "Eftirréttur",
+              "name": "Kókosbolluterta",
+              "priceMinor": 369000,
+              "publishEligible": false
+            },
+            {
+              "section": "Eftirréttur",
+              "name": "Íslensk pönnukaka",
+              "priceMinor": 139000,
+              "portion": "per piece",
+              "note": "Choice of four fillings",
+              "publishEligible": false
+            },
+            {
+              "section": "Eftirréttur",
+              "name": "Sætinda Parísarhjólið",
+              "priceMinor": 499000,
+              "note": "Sharing",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Identical Icelandic lunch and dinner listings and prices recorded once. Older English search version contains outdated prices and an extra tuna tartar; excluded. Christmas menus linked separately; holiday applicability unresolved."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "hommage-stockholm",
+      "name": "Hommage",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://hommage.se/meny/",
+          "sourceFreshness": "Official search index crawled two days ago; direct page challenged today",
+          "scope": "HOLD entire menu until directly retrieved and reconciled",
+          "items": [
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Manzanillaoliver",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Tre sorters charcuterier",
+              "priceMinor": 7500,
+              "portion": "per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Ostron Fine de Claire",
+              "priceMinor": 4000,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Ostron Fine de Claire",
+              "priceMinor": 10500,
+              "portion": "3 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Gratinerade ostron",
+              "priceMinor": 5000,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Tartare",
+              "priceMinor": 16500,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Brandade",
+              "priceMinor": 20500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Bisque",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Oeuf",
+              "priceMinor": 18000,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Rillettes",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Fromage de la maison",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Plats Principaux",
+              "name": "Légumes",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Plats Principaux",
+              "name": "Tartare",
+              "priceMinor": 29500,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Les Plats Principaux",
+              "name": "Bavette",
+              "priceMinor": 35000,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Plats Principaux",
+              "name": "Entrecôte",
+              "priceMinor": 45500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Plats Principaux",
+              "name": "Tête-à-tête",
+              "priceMinor": 35000,
+              "portion": "per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Les Desserts",
+              "name": "Crème brûlée",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Desserts",
+              "name": "Frangipane",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Desserts",
+              "name": "Meringue suisse",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Desserts",
+              "name": "Ost",
+              "priceMinor": 7000,
+              "portion": "1 piece",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Indexed food prices only; not a direct current menu verification. Unpriced changing duck and fish specials and alcohol-inclusive KTC excluded. Confirm street address and canonical registry match.",
+        "2026-12-06: official contact page confirms address and seasonal closure; web menu agrees with 20 reviewed prices. Preserve original review scope; fresh hash and archive deduplication required.",
+        "2026-12-07: official menu https://hommage.se/meny/ now lists Tartiflette 295 SEK instead of Légumes 295 SEK; 19 other reviewed price/variant identities agree (Tête à tête spelling variant). Menu footer states closed 24 December through 4 January, while https://hommage.se/hitta-hit/ states through 2 January. Keep original observations intact and entire candidate on hold; do not infer equivalent dishes or choose one closure end without reconciliation."
+      ],
+      "address": "Krukmakargatan 22, 118 51 Stockholm, Sweden",
+      "addressSource": "https://hommage.se/hitta-hit/"
+    }
+  ],
+  "heldSources": [
+    {
+      "name": "Fem Små Hus",
+      "city": "Stockholm",
+      "reason": "Former domain now unrelated casino content; no prices taken."
+    }
+  ]
+}

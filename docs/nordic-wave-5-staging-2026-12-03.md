@@ -1,0 +1,3 @@
+# Wave 5 first staging subset
+
+December 3 official HTML review: Sæta svínið dinner https://saetasvinid.is/en/food/kvold/ (45 reviewed offers, three burger extras excluded, service starts 17:00), Salve https://www.raflaamo.fi/fi/ravintola/helsinki/salve/menu/10965/ruokalista (30 ordinary public offers; member discounts excluded). All reviewed prices unchanged. Preserve portion and flavor labels; Salve's 41 EUR set is one offer. Separate holiday menus not reviewed; confirm holiday service before release. Borgmästar’n (24 observations) direct page blocked; Karla (74 observations) expires December 22 in pinned review; both held. New probe and stage are fail-closed, read-only and untested in CI. No release authorization or archive changes. Existing review data unchanged.

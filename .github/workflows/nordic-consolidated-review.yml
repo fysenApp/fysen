@@ -1,0 +1,174 @@
+name: Nordic consolidated review (read-only)
+
+on:
+  pull_request:
+    paths:
+      - "scripts/nordic-wave-validation-index.mjs"
+      - "scripts/nordic-scoped-evidence*.mjs"
+      - "scripts/nordic-priority-*.mjs"
+      - "scripts/nordic-reader-backlog-reconciliation.mjs"
+      - "scripts/nordic-source-revision-audit.mjs"
+      - "scripts/nordic-stage-menu-revisions*.mjs"
+      - "scripts/nordic-revision-reader-compatibility*.mjs"
+      - "docs/nordic-*-review-packet-*.json"
+      - "scripts/nordic-held-revision-summary*.mjs"
+      - "scripts/nordic-islenski-held-diagnostic-audit.mjs"
+      - "docs/islenski-barinn-price-diagnostic-*.json"
+      - "apps/menu-worker/src/nordic-grodan-*.ts"
+      - "apps/menu-worker/src/nordic-kol-dinner-count*.ts"
+      - "apps/menu-worker/src/nordic-palaegade-held-cake*.ts"
+      - "scripts/nordic-reader-delta-audit.mjs"
+      - "docs/nordic-reader-delta-*.json"
+      - "docs/nordic-source-revision-candidates-*.json"
+      - "scripts/nordic-pdf-price-pair-diagnostics*.mjs"
+      - "docs/nordic-reader-priority-source-review-*.json"
+      - ".github/workflows/nordic-consolidated-review.yml"
+      - "scripts/stage-fysen-nordic-reviewed-subsets.py"
+      - "scripts/stage-fysen-nordic-wave7-10.py"
+      - "scripts/audit-fysen-nordic-stage-plan.py"
+      - "scripts/audit-fysen-nordic-coverage.py"
+      - "scripts/collect-fysen-lisa-pdf-evidence.py"
+      - "scripts/test-fysen-lisa-pdf-evidence.py"
+      - "scripts/audit-fysen-nordic-dated-schedules.py"
+      - "scripts/audit-fysen-nordic-order-channel.py"
+      - "scripts/test-fysen-nordic-dated-schedules.py"
+      - "scripts/test-fysen-nordic-nyhavn-calendar.py"
+      - "scripts/test-fysen-nordic-review-metadata.py"
+      - "scripts/verify-fysen-nordic-staged-menu.mjs"
+      - "apps/menu-worker/src/nordic-wave-*-probe.ts"
+      - "apps/menu-worker/src/nordic-wave-3-food-finnish.ts"
+      - "apps/menu-worker/src/nordic-reviewed-menu-continuation.ts"
+      - "apps/menu-worker/src/nordic-kolme-tab.ts"
+      - "apps/menu-worker/src/nordic-price-layout*.ts"
+      - "apps/menu-worker/src/nordic-visible-price-layout*.ts"
+      - "apps/menu-worker/src/nordic-service-layout*.ts"
+      - "apps/menu-worker/src/nordic-bar-layout*.ts"
+      - "apps/menu-worker/src/nordic-riche-layout*.ts"
+      - "apps/menu-worker/src/nordic-nyhavn-menu*.ts"
+      - "apps/menu-worker/src/nordic-sturehof-daily*.ts"
+      - "apps/menu-worker/src/nordic-seahorse-menu*.ts"
+      - "apps/menu-worker/src/nordic-sorgenfri-christmas*.ts"
+      - "docs/nordic-wave-*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nordic-consolidated-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Reconcile review inventory
+        id: inventory
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/nordic-review"
+          status=0
+          report_dir="$RUNNER_TEMP/nordic-review"
+          run_inventory() {
+            local file="$1"; shift
+            if "$@" > "$report_dir/$file"; then
+              echo "Inventory check passed: $file"
+            else
+              echo "::error::Inventory check failed: $file"
+              python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({k:d[k] for k in ("status","issues","errors") if k in d},ensure_ascii=False))' "$report_dir/$file" || true
+              status=1
+            fi
+          }
+          run_inventory inventory.json node scripts/nordic-wave-validation-index.mjs
+          run_inventory stage-plan-inventory.json python3 scripts/audit-fysen-nordic-stage-plan.py
+          run_inventory coverage.json python3 scripts/audit-fysen-nordic-coverage.py
+          python3 scripts/test-fysen-nordic-dated-schedules.py || status=1
+          python3 scripts/test-fysen-nordic-nyhavn-calendar.py || status=1
+          python3 scripts/test-fysen-nordic-review-metadata.py || status=1
+          python3 scripts/test-fysen-lisa-pdf-evidence.py || status=1
+          python3 scripts/audit-fysen-nordic-order-channel.py --self-test || status=1
+          node --test scripts/nordic-scoped-evidence.test.mjs || status=1
+          node --test scripts/nordic-priority-source-review-audit.test.mjs scripts/nordic-pdf-price-pair-diagnostics.test.mjs || status=1
+          node scripts/nordic-priority-combined-accounting.mjs --self-test || status=1
+          run_inventory manual-priority-accounting.json node scripts/nordic-priority-combined-accounting.mjs
+          node scripts/nordic-reader-backlog-reconciliation.mjs --self-test || status=1
+          run_inventory manual-reader-backlog.json node scripts/nordic-reader-backlog-reconciliation.mjs
+          node scripts/nordic-source-revision-audit.mjs --self-test || status=1
+          node --test scripts/nordic-held-revision-summary.test.mjs || status=1
+          run_inventory source-revision-audit.json node scripts/nordic-source-revision-audit.mjs
+          node scripts/nordic-islenski-held-diagnostic-audit.mjs --self-test || status=1
+          run_inventory islenski-held-diagnostic.json node scripts/nordic-islenski-held-diagnostic-audit.mjs
+          node scripts/nordic-reader-delta-audit.mjs --self-test || status=1
+          run_inventory reader-delta-audit.json node scripts/nordic-reader-delta-audit.mjs
+          exit "$status"
+      - name: Build worker dependencies once
+        run: pnpm --filter @fysen/menu-worker... build
+      - name: Validate current sources and retain evidence
+        id: sources
+        env:
+          NORDIC_EVIDENCE_DIR: ${{ runner.temp }}/nordic-review/evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/nordic-wave-validation-index.mjs --run > "$RUNNER_TEMP/nordic-review/report.json"
+      - name: Summarize held menu revisions without activation
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: node scripts/nordic-held-revision-summary.mjs "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/held-revisions.json"
+      - name: Stage separate reviewed revision candidates (no publication)
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: node scripts/nordic-stage-menu-revisions.mjs "$RUNNER_TEMP/nordic-review/held-revisions.json" "$RUNNER_TEMP/nordic-review/revision-staging.json"
+      - name: Reconcile dated price schedules separately from ordinary offers
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: python3 scripts/audit-fysen-nordic-dated-schedules.py "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/dated-schedules.json"
+      - name: Reconcile order channel separately from ordinary offers
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: python3 scripts/audit-fysen-nordic-order-channel.py "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/order-channel.json"
+      - name: Collect same-byte Lisa PDF evidence (diagnostic only)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          if ! command -v pdfinfo >/dev/null || ! command -v pdftotext >/dev/null || ! command -v pdftoppm >/dev/null; then
+            sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils || echo "::warning::Poppler installation failed; retaining raw PDF if accessible"
+          fi
+          python3 scripts/collect-fysen-lisa-pdf-evidence.py "$RUNNER_TEMP/nordic-review/lisa-pdf-diagnostic"
+      - name: Checkout public archive read-only
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        uses: actions/checkout@v4
+        with:
+          ref: fysen-free-public-index
+          path: public-index
+          persist-credentials: false
+      - name: Test isolated revision candidates against archive readers
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: node scripts/nordic-revision-reader-compatibility.mjs public-index "$RUNNER_TEMP/nordic-review/revision-staging.json" "$RUNNER_TEMP/nordic-review/revision-reader-compatibility"
+      - name: Stage approved subsets and verify actual readers
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: python3 scripts/stage-fysen-nordic-reviewed-subsets.py public-index "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/staging"
+      - name: Stage explicitly scoped historical menu candidates
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=public-index
+          summary="$RUNNER_TEMP/nordic-review/staging/summary.json"
+          if [[ -f "$summary" ]]; then
+            candidate="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["finalCandidate"] or "")' "$summary")"
+            if [[ -n "$candidate" ]]; then base="$RUNNER_TEMP/nordic-review/staging/$candidate"; fi
+          fi
+          python3 scripts/stage-fysen-nordic-wave7-10.py "$base" "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/staging-wave7-10"
+      - name: Enforce static inventory gate after evidence collection
+        if: ${{ !cancelled() && steps.inventory.outcome == 'failure' }}
+        run: exit 1
+      - name: Upload review-only evidence even when probes fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nordic-consolidated-review-not-published
+          path: ${{ runner.temp }}/nordic-review/
+          retention-days: 14
+          if-no-files-found: error

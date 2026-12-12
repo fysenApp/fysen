@@ -1,0 +1,181 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-08",
+  "supersedes": "docs/nordic-wave-13-kb-review-2026-12-07.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "konstnarsbaren-smalandsgatan-stockholm",
+      "name": "Konstnärsbaren",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Smålandsgatan 7, 111 46 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://konstnarsbaren.se/lunch/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Gammaldags matjessill",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Råbiff",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Svamp",
+              "priceMinor": 20500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Röding",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Isterband",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Wallenbergare",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Fläskschnitzel",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Råbiff",
+              "priceMinor": 32500,
+              "variant": "1/1 with fries",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtarte",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Bakat äpple",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Citrus & champagne",
+              "priceMinor": 11000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 11500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "En kula glass eller sorbet",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 5500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "weekly-lunch",
+          "source": "https://konstnarsbaren.se/lunch/",
+          "scope": "Weekly block; exact validity not stated, recheck before use",
+          "items": [
+            {
+              "section": "Veckans",
+              "name": "Oklassisk Wallenbergare",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Veckans",
+              "name": "Räksallad",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Veckans",
+              "name": "Lax",
+              "priceMinor": 33500,
+              "publishEligible": false
+            },
+            {
+              "section": "Veckans",
+              "name": "Råbiff special",
+              "priceMinor": 32500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dated-lunch",
+          "source": "https://konstnarsbaren.se/lunch/",
+          "validFrom": "2026-12-08",
+          "validUntil": "2026-12-08",
+          "items": [
+            {
+              "section": "Dagens rätt",
+              "name": "Kolja",
+              "priceMinor": 22500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "sunday-set-menu",
+          "source": "https://konstnarsbaren.se/sondagsklassiker/",
+          "items": [
+            {
+              "section": "Söndagsklassiker",
+              "name": "Toast Skagen och Wallenbergare",
+              "priceMinor": 39500,
+              "note": "Combined two-course menu price",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Toast Skagen",
+          "priceMinorOptions": [
+            24500,
+            33500
+          ],
+          "reason": "Portion labels absent."
+        }
+      ],
+      "notes": [
+        "Daily entries for earlier dates excluded; current dated special is historical after today. Weekly block exact dates not established. Classic dishes duplicated on page counted once per variant. Dinner menu not readable; Sunday package separate.",
+        "2026-12-07: official Swedish lunch page includes a dated Monday 7 December special and four weekly dishes: Oklassisk Wallenbergare 295, Räksallad 325, Lax 335, Råbiff special 325 SEK. Lax source price is written 335- (no colon). Weekly exact validity not stated; activation held. Historical dated lunch 3 December retained; 7 December Gåskorv 225 recorded here as contextual observation only, not added to scope.",
+        "2026-12-08: Swedish lunch page explicitly lists Tisdag 8 december, Kolja 225 SEK. Swedish title retained (English description says saithe, not used for fish identity). Oklassisk Wallenbergare now 325 SEK; other weekly price rows remain 325/335/325. Weekly exact validity not stated. Prior review snapshots remain immutable. Dated observation requires same local observation date and stays historical-only; no assertion of current service availability."
+      ]
+    }
+  ]
+}

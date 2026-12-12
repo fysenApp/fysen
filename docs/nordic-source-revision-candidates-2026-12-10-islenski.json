@@ -1,0 +1,519 @@
+{
+  "status": "manual-revision-candidates-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-10",
+  "historicalRun": 48488189875,
+  "supersedes": {
+    "path": "docs/nordic-source-revision-candidates-2026-12-09-islenski-hommage.json",
+    "blobSha": "87ff3c3f1868da3a5c6b4842f97a10c023c43318",
+    "scope": "islenski-barinn-ingolfsstraeti-reykjavik"
+  },
+  "groups": [
+    {
+      "slug": "islenski-barinn-ingolfsstraeti-reykjavik",
+      "currency": "ISK",
+      "source": "https://islenskibarinn.is/",
+      "service": "a-la-carte",
+      "baselinePath": "docs/nordic-wave-10-food-review-2026-12-01.json",
+      "baselineBlobSha": "c31a4b801799e9828b48610dde0beaf75980d2ea",
+      "rows": [
+        {
+          "section": "Minni réttir",
+          "name": "Flatkaka með hangikjöti",
+          "priceMinor": 285000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 285000,
+          "observedPriceMinor": 295000,
+          "observedName": "Tartalettur með hangikjöti",
+          "status": "identity-or-title-review-required"
+        },
+        {
+          "section": "Minni réttir",
+          "name": "Lundi",
+          "priceMinor": 345000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 345000,
+          "observedPriceMinor": 345000,
+          "observedName": "Lundi",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Minni réttir",
+          "name": "Skonsa með langreyði",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 295000,
+          "observedPriceMinor": 295000,
+          "observedName": "Skonsa með langreyði",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Minni réttir",
+          "name": "Rúgbrauð með taðreyktum laxi",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 295000,
+          "observedPriceMinor": 295000,
+          "observedName": "Rúgbrauð með taðreyktum laxi",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Minni réttir",
+          "name": "Súpuskál",
+          "priceMinor": 265000,
+          "note": "Daily soup; ask staff",
+          "publishEligible": false,
+          "reviewedPriceMinor": 265000,
+          "observedPriceMinor": 265000,
+          "observedName": "Súpuskál",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Minni réttir",
+          "name": "Rjómalöguð sveppasúpa",
+          "priceMinor": 285000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 285000,
+          "observedPriceMinor": 285000,
+          "observedName": "Rjómalöguð sveppasúpa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Minni réttir",
+          "name": "Sjávarréttasúpa",
+          "priceMinor": 365000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "observedName": "Sjávarréttasúpa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Minni réttir",
+          "name": "Íslensk kjötsúpa",
+          "priceMinor": 355000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 355000,
+          "observedPriceMinor": 355000,
+          "observedName": "Íslensk kjötsúpa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pylsur",
+          "name": "Lambapylsa",
+          "priceMinor": 255000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 255000,
+          "observedPriceMinor": 255000,
+          "observedName": "Lambapylsa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pylsur",
+          "name": "Humarpylsa",
+          "priceMinor": 315000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 315000,
+          "observedPriceMinor": 315000,
+          "observedName": "Humarpylsa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pylsur",
+          "name": "Hreindýrapylsa",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 295000,
+          "observedPriceMinor": 295000,
+          "observedName": "Hreindýrapylsa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Salöt",
+          "name": "Kjúklingasalat",
+          "priceMinor": 435000,
+          "note": "Vegan alternative available",
+          "publishEligible": false,
+          "reviewedPriceMinor": 435000,
+          "observedPriceMinor": 445000,
+          "observedName": "Kjúklingasalat",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Salöt",
+          "name": "Humar- og ostasalat",
+          "priceMinor": 485000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 485000,
+          "observedPriceMinor": 495000,
+          "observedName": "Humar- og ostasalat",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Salöt",
+          "name": "Laxasalat",
+          "priceMinor": 445000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 445000,
+          "observedPriceMinor": 455000,
+          "observedName": "Laxasalat",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Borgarar",
+          "name": "Íslandsborgari",
+          "priceMinor": 385000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 385000,
+          "observedPriceMinor": 395000,
+          "observedName": "Íslandsborgari",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Borgarar",
+          "name": "Lambaborgari",
+          "priceMinor": 415000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 415000,
+          "observedPriceMinor": 425000,
+          "observedName": "Lambaborgari",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Borgarar",
+          "name": "Sigguborgari",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 395000,
+          "observedPriceMinor": 405000,
+          "observedName": "Sigguborgari",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Borgarar",
+          "name": "Kjúklingaborgari",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 395000,
+          "observedPriceMinor": 405000,
+          "observedName": "Kjúklingaborgari",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Borgarar",
+          "name": "Hreindýraborgari",
+          "priceMinor": 485000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 485000,
+          "observedPriceMinor": 495000,
+          "observedName": "Hreindýraborgari",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Borgarar",
+          "name": "Veganborgari",
+          "priceMinor": 385000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 385000,
+          "observedPriceMinor": 385000,
+          "observedName": "Veganborgari",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Borgarar",
+          "name": "Haf og hagi",
+          "priceMinor": 485000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 485000,
+          "observedPriceMinor": 495000,
+          "observedName": "Haf og hagi",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Aðalréttir",
+          "name": "Fiskur dagsins",
+          "priceMinor": 475000,
+          "note": "Daily catch; ask staff",
+          "publishEligible": false,
+          "reviewedPriceMinor": 475000,
+          "observedPriceMinor": 485000,
+          "observedName": "Fiskur dagsins",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Aðalréttir",
+          "name": "Fiskur og franskar",
+          "priceMinor": 425000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 425000,
+          "observedPriceMinor": 435000,
+          "observedName": "Fiskur og franskar",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Aðalréttir",
+          "name": "Gratineraður plokkfiskur",
+          "priceMinor": 415000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 415000,
+          "observedPriceMinor": 425000,
+          "observedName": "Gratineraður plokkfiskur",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Aðalréttir",
+          "name": "Grilluð langreyðarsteik",
+          "priceMinor": 555000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 555000,
+          "observedPriceMinor": 565000,
+          "observedName": "Grilluð langreyðarsteik",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Aðalréttir",
+          "name": "Hægeldaður lambaskanki",
+          "priceMinor": 585000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 585000,
+          "observedPriceMinor": 595000,
+          "observedName": "Hægeldaður lambaskanki",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Aðalréttir",
+          "name": "Sviðakjammi",
+          "priceMinor": 445000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 445000,
+          "observedPriceMinor": 455000,
+          "observedName": "Sviðakjammi",
+          "status": "amount-changed"
+        },
+        {
+          "section": "Meðlæti og snarl",
+          "name": "Gratineraðir laukhringir",
+          "priceMinor": 165000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 165000,
+          "observedPriceMinor": 165000,
+          "observedName": "Gratineraðir laukhringir með eldpiparostasósu og Feyki osti",
+          "status": "identity-or-title-review-required"
+        },
+        {
+          "section": "Meðlæti og snarl",
+          "name": "Poppað þorskroð",
+          "priceMinor": 165000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 165000,
+          "observedPriceMinor": 165000,
+          "observedName": "Poppað þorskroð",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meðlæti og snarl",
+          "name": "BBQ kjúklingavængir",
+          "priceMinor": 245000,
+          "portion": "8 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 245000,
+          "observedPriceMinor": 245000,
+          "observedName": "BBQ kjúklingavængir",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meðlæti og snarl",
+          "name": "Laukhringir",
+          "priceMinor": 135000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 135000,
+          "observedPriceMinor": 135000,
+          "observedName": "Laukhringir",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meðlæti og snarl",
+          "name": "Brauðkarfa & smjör",
+          "priceMinor": 105000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 105000,
+          "observedPriceMinor": 105000,
+          "observedName": "Brauðkarfa & smjör",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meðlæti og snarl",
+          "name": "Hliðarsalat",
+          "priceMinor": 135000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 135000,
+          "observedPriceMinor": 135000,
+          "observedName": "Hliðarsalat",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meðlæti og snarl",
+          "name": "Vöfflufranskar",
+          "priceMinor": 125000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 125000,
+          "observedPriceMinor": 125000,
+          "observedName": "Vöfflufranskar",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meðlæti og snarl",
+          "name": "Sætkartöflufranskar",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 145000,
+          "observedPriceMinor": 145000,
+          "observedName": "Sætkartöflufranskar",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Piparostasósa",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Piparostasósa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Tartarsósa",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Tartarsósa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Hvítlauksmæjónes",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Hvítlauksmæjónes",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Sterkt Gunnars mæjónes",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Sterkt Gunnars mæjónes",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Vegan mæjónes",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Vegan mæjónes",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Eldpiparostasósa",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Eldpiparostasósa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Kokteilsósa",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Kokteilsósa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Béarnaisesósa",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Béarnaisesósa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Norðlensk sjoppusósa",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Norðlensk sjoppusósa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sauces",
+          "name": "Gunnars majónes",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "observedName": "Gunnars majónes",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lítið og sætt",
+          "name": "Íslenskar pönnukökur",
+          "priceMinor": 255000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 255000,
+          "observedPriceMinor": 255000,
+          "observedName": "Íslenskar pönnukökur",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lítið og sætt",
+          "name": "Þristamús",
+          "priceMinor": 255000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 255000,
+          "observedPriceMinor": 255000,
+          "observedName": "Þristamús",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lítið og sætt",
+          "name": "Skyr",
+          "priceMinor": 255000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 255000,
+          "observedPriceMinor": 255000,
+          "observedName": "Skyr",
+          "status": "amount-matches"
+        }
+      ],
+      "reviewed": 48,
+      "matching": 31,
+      "priceChanged": 15,
+      "identityReview": 2,
+      "notes": [
+        "2026-12-10 official menu directly indexed today: 48 historical placements reviewed; 31 unchanged amount/name, 15 price-only changes, two changed identities. The Christmas tartlet is not equivalent to the historic flatbread. Its observed 2950 ISK is not a price change to the old dish. The onion-ring title is expanded to identify the sauce and cheese; separate identity review. Direct worker run 48488189875 reported 15 price issues and 17 unaccepted rows; the match in totals does not prove same-byte agreement on the two missing names. Fresh worker validation of the revision is required. Source has separate conflicting shark offers and Christmas platter; not in historical 48-row scope."
+      ]
+    }
+  ],
+  "reviewed": 48,
+  "matching": 31,
+  "priceChanged": 15,
+  "identityReview": 2
+}

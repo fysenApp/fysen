@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Regression checks for shared, scope-specific inventory and staging metadata."""
+import runpy
+import contextlib
+import io
+import json
+import unittest
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]
+stage=runpy.run_path(str(ROOT/"scripts/stage-fysen-nordic-wave7-10.py"))
+fields=stage["review_metadata_fields"]
+
+class ReviewMetadataTests(unittest.TestCase):
+    def test_every_scope_has_service_label(self):
+        for wave,slug,service,count,*source in stage["SCOPE"]:
+            with self.subTest(slug=slug,service=service):
+                self.assertIn(service,stage["LABEL"])
+        self.assertEqual(stage["LABEL"]["weekday-lunch"],"Lunsj på hverdager")
+
+    def test_daily_menu_metadata_is_scoped(self):
+        menu,row=fields("sturehof-stureplan-stockholm","a-la-carte")
+        self.assertIn("sourceDeclaredMenuDate",menu)
+        self.assertNotIn("sourceDeclaredMenuDate",fields("sturehof-stureplan-stockholm","lunch")[0])
+        self.assertNotIn("sourceDeclaredMenuDate",fields("other","a-la-carte")[0])
+        self.assertNotIn("validFrom",row)
+
+    def test_weekly_row_dates_are_scoped(self):
+        menu,row=fields("luzette-centralplan-stockholm","weekly-lunch")
+        self.assertTrue({"validFrom","validUntil"}<=row)
+        self.assertNotIn("validFrom",fields("luzette-centralplan-stockholm","dinner")[1])
+        self.assertNotIn("validFrom",fields("other","weekly-lunch")[1])
+        self.assertNotIn("sourceDeclaredMenuDate",menu)
+
+    def test_current_review_metadata_is_accepted(self):
+        for wave,slug,service in [(6,"sturehof-stureplan-stockholm","a-la-carte"),
+                                  (12,"bistro-bestick-bryggargatan-stockholm","weekday-lunch"),
+                                  (18,"luzette-centralplan-stockholm","weekly-lunch")]:
+            _,menu,_=stage["review"](wave,slug,service)
+            menu_fields,row_fields=fields(slug,service)
+            self.assertTrue(set(menu)<=menu_fields)
+            self.assertTrue(all(set(row)<=row_fields for row in menu["items"]))
+
+    def test_seahorse_scopes_pass_exact_proof_and_reject_drift(self):
+        slug="sea-horse-kapteeninkatu-helsinki"
+        for service,count in (("starters",10),("ordinary-main-courses",11),("side-dishes",2),("desserts",7),("set-menu",2)):
+            _,menu,_=stage["review"](7,slug,service)
+            unit="three-course-total" if service=="set-menu" else "supplement" if service=="side-dishes" else "individual"
+            proof={"restaurantSlug":slug,"items":[dict(r,activationBlocked="christmas-lunch-ordinary-service-unverified",seasonalLunchException="7–23 December, weekdays 12:00–16:00; year not explicit",priceScope=unit) for r in menu["items"]]}
+            self.assertEqual(stage["compare"](menu,proof,count),menu["items"])
+            with self.assertRaises(ValueError):
+                stage["compare"](dict(menu,scope="unknown"),proof,count)
+            with self.assertRaises(ValueError):
+                stage["compare"](menu,dict(proof,items=[dict(r,activationBlocked="") for r in proof["items"]]),count)
+
+    def test_sturehof_scope_remains_same_day_only(self):
+        slug="sturehof-stureplan-stockholm"
+        _,menu,_=stage["review"](6,slug,"a-la-carte")
+        day=menu["sourceDeclaredMenuDate"]
+        proof={"restaurantSlug":slug,"observedAt":day+"T12:00:00Z","sourceDeclaredMenuDate":day,"items":[dict(r,sourceDeclaredMenuDate=day,validFrom=day,validUntil=day,activationBlocked="daily-menu-snapshot-not-current-availability") for r in menu["items"]]}
+        self.assertEqual(stage["compare"](menu,proof,len(menu["items"])),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](dict(menu,scope="unknown"),proof,len(menu["items"]))
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,observedAt="2026-12-08T12:00:00Z"),len(menu["items"]))
+
+    def test_kb_weekly_scope_is_not_generic_child_scope(self):
+        slug="konstnarsbaren-smalandsgatan-stockholm"
+        _,menu,_=stage["review"](13,slug,"weekly-lunch")
+        proof={"restaurantSlug":slug,"items":[dict(r,validity="weekly-exact-dates-not-stated",activationBlocked="confirm-week-and-service") for r in menu["items"]]}
+        self.assertEqual(stage["compare"](menu,proof,4),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](dict(menu,scope="unknown"),proof,4)
+
+    def test_kb_dated_lunch_requires_same_day_and_hold(self):
+        slug="konstnarsbaren-smalandsgatan-stockholm"
+        _,menu,_=stage["review"](13,slug,"dated-lunch")
+        day=menu["validFrom"]
+        proof={"restaurantSlug":slug,"observedAt":day+"T12:00:00Z","items":[dict(r,validFrom=day,validUntil=day,activationBlocked="daily-special-observation-not-current-availability") for r in menu["items"]]}
+        self.assertEqual(stage["compare"](menu,proof,1),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,observedAt="2026-12-09T12:00:00Z"),1)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,items=[dict(proof["items"][0],activationBlocked="")]),1)
+
+    def test_sorgenfri_does_not_assign_elf_period_to_santa(self):
+        slug="cafe-sorgenfri-brolaeggerstraede-kobenhavn"
+        _,menu,_=stage["review"](7,slug,"christmas")
+        self.assertNotIn("validFrom",menu)
+        self.assertNotIn("validUntil",menu)
+        override={"from":"2026-11-20","through":"2026-12-19","days":[5,6],"start":"14:30","timezone":"Europe/Copenhagen","exclusiveMenu":"santa-christmas-menu"}
+        rows=[]
+        for r in menu["items"]:
+            item=dict(r,activationBlocked="christmas-price-observation-service-conflict",elfServiceConflict=True,elfDeclaredPeriod="2026-11-13/2026-12-30",santaValidity="not-explicit",preorderRequired=True,cancellationHours=24,seasonalOverride=override,closureNotice="23-27/12;31/12;1/1")
+            if "portion" in r:
+                item.update(priceScope="per-person-set-menu",minimumPersons=2,quotedDayBand=r["portion"])
+            else:
+                item.update(priceScope="platter-supplement-per-person",packageOnly=True)
+            rows.append(item)
+        proof={"restaurantSlug":slug,"items":rows}
+        self.assertEqual(stage["compare"](menu,proof,5),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](dict(menu,validFrom="2026-11-13",validUntil="2026-12-30"),proof,5)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,items=[dict(r,santaValidity="2026-11-13/2026-12-30") for r in rows]),5)
+
+    def test_lisa_requires_exact_digest_and_service_holds(self):
+        slug="lisa-elmqvist-nybrogatan-stockholm"
+        _,menu,_=stage["review"](7,slug,"a-la-carte")
+        digest="279617e56de3e75a4fa3a66bf911d06fd569b3e4a66fa8a12cca3d4a033b5f54"
+        rows=[]
+        for r in menu["items"]:
+            item=dict(r,activationBlocked="digest-reviewed-pdf-service-availability-unverified",
+                      priceScope="supplement" if r["section"]=="Side orders" else "total-for-two" if r.get("note")=="Total" else "portion-specific" if r.get("portion") else "individual")
+            if r["section"]=="Skaldjur": item["seasonalAvailability"]="subject-to-availability-and-season"
+            if r.get("note")=="Not Mondays": item["serviceDays"]=[2,3,4,5,6,7]
+            if r.get("note")=="Monday–Friday 11:00–17:00": item["localService"]={"days":[1,2,3,4,5],"start":"11:00","end":"17:00","timezone":"Europe/Stockholm"}
+            if r.get("note")=="From 17:00": item["localService"]={"start":"17:00","timezone":"Europe/Stockholm"}
+            rows.append(item)
+        proof={"restaurantSlug":slug,"visualReviewDigest":digest,"items":rows}
+        self.assertEqual(stage["compare"](menu,proof,77),menu["items"])
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,visualReviewDigest="0"*64),77)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,items=[dict(rows[0],activationBlocked="")]+rows[1:]),77)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,items=[dict(rows[0],priceMinor=1)]+rows[1:]),77)
+        _,unresolved,_=stage["review"](7,slug,"unresolved")
+        self.assertEqual(len(unresolved["items"]),10)
+        self.assertTrue(all("Portion label not stated" in r["note"] for r in unresolved["items"]))
+
+    def test_reader_progress_does_not_count_isolated_offers_as_unverified(self):
+        progress=stage["reader_progress"]
+        groups=[
+            {"wave":7,"restaurantSlug":"full","services":["lunch"],"expectedOffers":77,"status":"staged-reader-verified-not-published"},
+            {"wave":7,"restaurantSlug":"partial","services":["starters","set-menu"],"expectedOffers":32,"status":"partial-reader-verified-isolated-not-published","partialOffers":30,"omittedServices":[{"service":"set-menu","offers":2}]},
+            {"wave":10,"restaurantSlug":"held","services":["lunch","dinner"],"expectedOffers":61,"status":"held","reason":"Source changed"},
+        ]
+        result=progress(groups,170,77,30)
+        self.assertEqual(result["readerVerifiedOffers"],107)
+        self.assertEqual(result["unresolvedReaderOffers"],63)
+        self.assertEqual(result["readerVerifiedInAggregate"],77)
+        self.assertEqual(result["readerVerifiedInIsolation"],30)
+        self.assertEqual(result["unresolvedRestaurantGroups"],2)
+        self.assertEqual([r["restaurantSlug"] for r in result["readerPriorityQueue"]],["held","partial"])
+        for expected,staged,isolated in [(171,77,30),(170,78,30),(170,77,31)]:
+            with self.assertRaises(ValueError):
+                progress(groups,expected,staged,isolated)
+        with self.assertRaises(ValueError):
+            progress(groups+[groups[0]],247,154,30)
+        with self.assertRaises(ValueError):
+            progress([groups[0],dict(groups[1],partialOffers=32),groups[2]],170,77,32)
+        with self.assertRaises(ValueError):
+            progress([groups[0],dict(groups[1],omittedServices=[{"service":"set-menu","offers":1}]),groups[2]],170,77,30)
+        with self.assertRaises(ValueError):
+            progress([groups[0],groups[1],dict(groups[2],status="published")],170,77,30)
+
+    def test_outside_three_scopes_report_reconciles_exact_held_rows(self):
+        output=io.StringIO()
+        with contextlib.redirect_stdout(output):
+            runpy.run_path(str(ROOT/"scripts/audit-fysen-nordic-coverage.py"),run_name="__main__")
+        report=json.loads(output.getvalue())
+        groups=report["outsideAllThreePlansGroups"]
+        self.assertEqual(sum(g["offers"] for g in groups),report["outsideAllThreePlans"])
+        self.assertEqual(sum(g["offers"] for g in groups if g["disposition"]=="hold-pending-source-review"),report["unresolvedOutsideAllThreePlans"])
+        self.assertEqual(sum(g["offers"] for g in groups if g["disposition"]=="intentional-exclusion"),report["intentionallyExcludedDuplicateRows"])
+        self.assertFalse(report["activationAllowed"])
+        self.assertEqual(report["publication"],"none")
+        reasons={}
+        for group in groups:
+            self.assertEqual(group["offers"],len(group["rows"]))
+            self.assertTrue(all(row["publishEligible"] is False for row in group["rows"]))
+            self.assertNotEqual(group["service"],"online-order")
+            self.assertNotEqual(group["slug"],"stadshuskallaren-hantverkargatan-stockholm")
+            reasons[group["reason"]]=reasons.get(group["reason"],0)+group["offers"]
+        self.assertEqual(reasons,report["outsideAllThreePlansByReason"])
+
+    def test_manual_hold_snapshot_preserves_distinction_between_index_and_reader(self):
+        snapshot=json.loads((ROOT/"docs/nordic-outside-three-plans-review-2026-12-08.json").read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["status"],"manual-hold-reconciliation-not-production")
+        self.assertEqual(snapshot["publication"],"none")
+        self.assertIs(snapshot["activationAllowed"],False)
+        groups=snapshot["groups"]
+        inv=snapshot["inventory"]
+        keys=[(g["wave"],g["slug"],g["service"],g["source"]) for g in groups]
+        self.assertEqual(len(keys),len(set(keys)))
+        self.assertEqual(sum(g["offers"] for g in groups),inv["outsideAllThreePlans"])
+        self.assertEqual(inv["reviewed"],inv["coveredByThreePlans"]+inv["outsideAllThreePlans"])
+        excluded=[g for g in groups if g.get("disposition")=="intentional-exclusion"]
+        self.assertEqual(sum(g["offers"] for g in excluded),inv["intentionalExclusion"])
+        self.assertEqual(inv["unresolved"],inv["outsideAllThreePlans"]-inv["intentionalExclusion"])
+        self.assertTrue(all(g["hold"] for g in groups))
+        brass=next(g for g in groups if g["slug"]=="brass-laugavegur-reykjavik")
+        self.assertEqual(brass["indexedTextPriceMatches"],brass["offers"])
+        self.assertEqual(brass["directReaderPriceMatches"],0)
+        self.assertIn("indexed-price-evidence-not-direct-reader-proof",brass["hold"])
+
+if __name__=="__main__":
+    unittest.main()

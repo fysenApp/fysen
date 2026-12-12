@@ -1,0 +1,810 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "kaffi-loki-reykjavik",
+      "name": "Kaffi Loki",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://loki.is/menu",
+          "sourceFreshness": "crawled today",
+          "items": [
+            {
+              "section": "Icelandic plates",
+              "name": "Icelandic plate Loki",
+              "priceMinor": 555000,
+              "publishEligible": false
+            },
+            {
+              "section": "Icelandic plates",
+              "name": "Icelandic plate Baldur",
+              "priceMinor": 510000,
+              "publishEligible": false
+            },
+            {
+              "section": "Icelandic plates",
+              "name": "Icelandic plate Þór",
+              "priceMinor": 520000,
+              "publishEligible": false
+            },
+            {
+              "section": "Icelandic plates",
+              "name": "Icelandic plate Freyja",
+              "priceMinor": 535000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main dishes",
+              "name": "Steamd Cod",
+              "priceMinor": 515000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main dishes",
+              "name": "Icelandic Lamb",
+              "priceMinor": 615000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main dishes",
+              "name": "Gratinated mashed fish",
+              "priceMinor": 525000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main dishes",
+              "name": "Meat soup",
+              "priceMinor": 485000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main dishes",
+              "name": "Loki’s vegetarian plate",
+              "priceMinor": 485000,
+              "publishEligible": false
+            },
+            {
+              "section": "Homemade rye bread",
+              "name": "Rye bread with eggs and herring",
+              "priceMinor": 280000,
+              "publishEligible": false
+            },
+            {
+              "section": "Homemade rye bread",
+              "name": "Rye bread with smoked trout and cottage cheese",
+              "priceMinor": 270000,
+              "publishEligible": false
+            },
+            {
+              "section": "Homemade rye bread",
+              "name": "Rye bread with plokkfiskur",
+              "priceMinor": 280000,
+              "publishEligible": false
+            },
+            {
+              "section": "Homemade rye bread",
+              "name": "Rye bread with lamb pate",
+              "priceMinor": 165000,
+              "publishEligible": false
+            },
+            {
+              "section": "Homemade flatbread",
+              "name": "Flatbread with smoked lamb",
+              "priceMinor": 280000,
+              "publishEligible": false
+            },
+            {
+              "section": "Homemade flatbread",
+              "name": "Flatbread with smoked trout and cottage cheese",
+              "priceMinor": 350000,
+              "publishEligible": false
+            },
+            {
+              "section": "Homemade flatbread",
+              "name": "Flatbread with sheep-head jelly",
+              "priceMinor": 350000,
+              "publishEligible": false
+            },
+            {
+              "section": "Bagel",
+              "name": "Bagel with cheese and jam",
+              "priceMinor": 195000,
+              "publishEligible": false
+            },
+            {
+              "section": "Bagel",
+              "name": "Bagel with smoked trout",
+              "priceMinor": 315000,
+              "publishEligible": false
+            },
+            {
+              "section": "Bagel",
+              "name": "Bagel with ham, cheese and eggs",
+              "priceMinor": 315000,
+              "publishEligible": false
+            },
+            {
+              "section": "Bagel",
+              "name": "Bagel with cream and cheese",
+              "priceMinor": 195000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Rye bread ice cream",
+              "priceMinor": 160000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Pancake with sugar",
+              "priceMinor": 55000,
+              "portion": "1",
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Pancake with sugar",
+              "priceMinor": 80000,
+              "portion": "2",
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Pancake with cream and jam",
+              "priceMinor": 130000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Pancake with skyr and caramel sauce",
+              "priceMinor": 145000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Pancake plate",
+              "priceMinor": 235000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Carrot cake",
+              "priceMinor": 230000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Skyr cake",
+              "priceMinor": 230000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Chocolate cake",
+              "priceMinor": 240000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Healthy cake",
+              "priceMinor": 195000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ice cream and pastry",
+              "name": "Skyr with cream and sugar",
+              "priceMinor": 195000,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Official English menu reviewed directly. Alcohol-inclusive tasting offers excluded. Original heading Steamd Cod retained; sandwich titles factually expanded with bread type. Confirm address and canonical archive identity.",
+        "2026-12-04 address candidate confirmed on official contact page; fresh hashed identity proof and archive deduplication required."
+      ],
+      "address": "Lokastígur 28, 101 Reykjavík, Iceland",
+      "addressSource": "https://loki.is/"
+    },
+    {
+      "restaurantSlugCandidate": "elite-etelainen-hesperiankatu-helsinki",
+      "name": "Ravintola Elite",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Eteläinen Hesperiankatu 22, 00100 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://elite.fi/a-la-carte/",
+          "validFrom": "2026-09-10",
+          "validUntil": "2027-01-04",
+          "items": [
+            {
+              "section": "Menut",
+              "name": "Taiteilijamenu",
+              "priceMinor": 5800,
+              "note": "Three-course total",
+              "publishEligible": false
+            },
+            {
+              "section": "Menut",
+              "name": "Kasvismenu",
+              "priceMinor": 5000,
+              "note": "Three-course total, vegan option available",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Voileipäkakku graavilohella ja katkaravuilla",
+              "priceMinor": 1800,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Linnunmaksamousse",
+              "priceMinor": 1700,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Vihreä salaatti",
+              "priceMinor": 700,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Etanoita",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Herkkutattiversio",
+              "priceMinor": 1400,
+              "note": "Vegetarian or vegan alternative to snails",
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Munakoisoa ja ricottaa",
+              "priceMinor": 2400,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Kuhaa",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Kampasimpukoita",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Pippuripihvi",
+              "priceMinor": 4100,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Naudanmaksaa",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Iberico-porsaanposkea",
+              "priceMinor": 2900,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikot",
+              "name": "Paistettuja silakoita",
+              "priceMinor": 2300,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikot",
+              "name": "Tauno Palon kermasipulipihvi",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikot",
+              "name": "Lallukan lammaspullat",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Crème brûlée",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Suklaaganache",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Affogato",
+              "priceMinor": 1000,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Mustikkapaistos",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Flickan – Tyttö seinältä",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Kotimaisia juustoja",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Suklaakonvehdit",
+              "priceMinor": 800,
+              "portion": "3 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Jäätelö / sorbetti",
+              "priceMinor": 600,
+              "portion": "per scoop",
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Jäätelö / sorbettiannos",
+              "priceMinor": 900,
+              "portion": "2 scoops",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "children",
+          "source": "https://elite.fi/a-la-carte/",
+          "validFrom": "2026-09-10",
+          "validUntil": "2027-01-04",
+          "items": [
+            {
+              "section": "Lasten menu",
+              "name": "Lohikeitto",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten menu",
+              "name": "Päivän kalasaalis",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten menu",
+              "name": "Lasten lehtipihvi",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten menu",
+              "name": "Lallukan lammaspullat",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten menu",
+              "name": "Lisäperunat",
+              "priceMinor": 500,
+              "note": "Supplement",
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten menu",
+              "name": "Jäätelöpallo",
+              "priceMinor": 600,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Fenkolikeitto",
+          "priceMinorOptions": [
+            1500,
+            1900
+          ]
+        },
+        {
+          "name": "Lohikeitto Jaren suosikki",
+          "priceMinorOptions": [
+            1600,
+            2200
+          ]
+        },
+        {
+          "name": "Vovan Vorschmack",
+          "priceMinorOptions": [
+            1700,
+            2300
+          ]
+        }
+      ],
+      "notes": [
+        "Current page body declares expiry 4 January 2027, superseding older search heading 8 January. Unlabeled dual prices held; upgrade and alcohol supplements excluded. Separate Christmas lunch December 7–18 needs service review. Children's age range not specified."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "cafe-oscar-bredgade-kobenhavn",
+      "name": "Café Oscar",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Bredgade 58, 1260 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch-and-dinner",
+          "source": "https://www.cafeoscar.dk/frokost",
+          "corroboratingSource": "https://www.cafeoscar.dk/aften-menu",
+          "items": [
+            {
+              "section": "Smørrebrød",
+              "name": "Roastbeef",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Fiskefilet",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Æg og rejer",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Karrysild",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Kartoffel",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Avokado",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Hønsesalat",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Smørrebrød",
+              "priceMinor": 21900,
+              "portion": "2 pcs",
+              "note": "Combined offer cannot be shared; no individual allocation",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Smørrebrødsfad",
+              "priceMinor": 58500,
+              "portion": "6 pcs",
+              "note": "Combined sharing platter",
+              "publishEligible": false
+            },
+            {
+              "section": "Salater",
+              "name": "Gedeost salat",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Salater",
+              "name": "Cæsar salat",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Burgere",
+              "name": "Original Oscarburger",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Burgere",
+              "name": "Oscars Crispy Fried Chicken Burger",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Burgere",
+              "name": "Oscars Favoritburger",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Burgere",
+              "name": "Oscars BBQ-Burger",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Burgere",
+              "name": "Oscars Veggie-Burger",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Favoritter",
+              "name": "Pariserbøf",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Favoritter",
+              "name": "Fish and Chips",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Favoritter",
+              "name": "Skaldyrshotdog",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Favoritter",
+              "name": "Crepe Kylling",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Favoritter",
+              "name": "Rørt Tartar",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Cremet hummus",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Pommes frites",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Sweet potato fries",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Lille cæsarsalat",
+              "priceMinor": 8500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Oliven",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Friskbagt landbrød",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Hjemmelavet falafel",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Burrata",
+              "priceMinor": 10500,
+              "publishEligible": false
+            },
+            {
+              "section": "Børn",
+              "name": "Børneburger",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Børn",
+              "name": "Børnefiskefilet",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Pandekager",
+              "priceMinor": 7900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Hjemmelavet æbletærte",
+              "priceMinor": 7900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Lun rabarbercrumble",
+              "priceMinor": 8900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Tiramisu",
+              "priceMinor": 8900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gateau Marcel",
+              "priceMinor": 8900,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "lunch",
+          "source": "https://www.cafeoscar.dk/frokost",
+          "localService": "from 12:00",
+          "items": [
+            {
+              "section": "Focaccia Sandwich",
+              "name": "Mortadella",
+              "priceMinor": 13900,
+              "publishEligible": false
+            },
+            {
+              "section": "Focaccia Sandwich",
+              "name": "Røget laks",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Favoritter",
+              "name": "Crepe Laks",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Favoritter",
+              "name": "Oscars Suppe",
+              "priceMinor": 11000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://www.cafeoscar.dk/aften-menu",
+          "localService": "16:00–22:00",
+          "items": [
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Ribeye",
+              "priceMinor": 34900,
+              "portion": "200 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Rigatoni Vodka Pasta",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Oscar Gryde",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Grillet laks",
+              "priceMinor": 20900,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Oksecarpaccio",
+              "priceMinor": 13500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Identical dishes and prices recorded once with both services. Two-piece smørrebrød price recorded as one combined offer rather than as seven duplicate individual offers. Optional upgrades and alcohol supplements excluded. Brunch and Christmas menu not reviewed."
+      ]
+    }
+  ],
+  "heldSources": [
+    {
+      "name": "Ångbåtsbryggan",
+      "city": "Stockholm",
+      "source": "https://angbatsbryggan.com/lunchmeny/",
+      "reason": "Ordinary menu displays week 39; restaurant states Christmas buffet November 25–December 19. Not current ordinary prices."
+    },
+    {
+      "name": "Meatballs For The People",
+      "city": "Stockholm",
+      "source": "https://meatball.se/menu",
+      "reason": "Official page search result contains no priced menu text; third-party prices not used."
+    },
+    {
+      "name": "Nytorget 6",
+      "city": "Stockholm",
+      "source": "https://nytorget6.se/",
+      "reason": "Directly opened homepage lacks priced menu."
+    },
+    {
+      "name": "Hamborgarafabrikkan",
+      "city": "Reykjavík",
+      "source": "https://www.fabrikkan.is/",
+      "reason": "Direct page has no readable lines."
+    },
+    {
+      "name": "Café Gammeltorv",
+      "city": "København",
+      "source": "https://cafegammeltorv.dk/menu",
+      "reason": "Verification challenge."
+    }
+  ]
+}
