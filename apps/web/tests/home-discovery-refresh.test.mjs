@@ -10,7 +10,7 @@ import { fileURLToPath, URL } from "node:url";
 const web = path.resolve(fileURLToPath(new URL("..", import.meta.url)));
 const read = (file) => readFileSync(path.join(web, file), "utf8");
 
-const home = read("app/page.tsx");
+const home = read("components/home-surface.tsx");
 const explorer = read("components/cuisine-explorer.tsx");
 const gallery = read("components/dish-photo-gallery.tsx");
 const editorialImage = read("components/dish-editorial-image.tsx");

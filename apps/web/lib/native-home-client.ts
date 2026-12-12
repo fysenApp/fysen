@@ -1,0 +1,35 @@
+import { dishBrowseResponseSchema } from "@fysen/contracts/dish-browse";
+import type { HomeData } from "./home-data";
+import type { ArchivedMatlystCoverage } from "./archived-matlyst-coverage";
+
+export const nativeHomeEndpoint = "https://fysen.vercel.app/api/native/home";
+
+function record(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+function safeHttps(value: unknown): boolean {
+  if (typeof value !== "string") return false;
+  try { return new URL(value).protocol === "https:"; } catch { return false; }
+}
+function coverage(value: unknown): value is ArchivedMatlystCoverage {
+  if (!record(value) || typeof value.archiveDate !== "string" || !Number.isFinite(Date.parse(value.archiveDate)) || !record(value.byDish)) return false;
+  return Object.values(value.byDish).every((entry) => {
+    if (!record(entry) || typeof entry.restaurantCount !== "number" || !Number.isSafeInteger(entry.restaurantCount) ||
+        entry.restaurantCount < 0 || !Array.isArray(entry.restaurantExamples) || entry.restaurantCount !== entry.restaurantExamples.length) return false;
+    return entry.restaurantExamples.every((row: unknown) => record(row) &&
+      typeof row.id === "string" && typeof row.name === "string" && typeof row.address === "string" &&
+      safeHttps(row.sourceUrl) && typeof row.observedAt === "string" && Number.isFinite(Date.parse(row.observedAt)));
+  });
+}
+export function parseNativeHomeData(value: unknown): HomeData {
+  if (!record(value) || value.version !== 1 || value.city !== "Oslo") throw new Error("Unknown home response");
+  const browseData = value.browseData === null ? null : dishBrowseResponseSchema.parse(value.browseData);
+  if (value.archiveCoverage !== null && !coverage(value.archiveCoverage)) throw new Error("Invalid menu evidence");
+  return { browseData, archiveCoverage: value.archiveCoverage };
+}
+export async function fetchNativeHomeData(signal: AbortSignal): Promise<HomeData> {
+  const response = await fetch(nativeHomeEndpoint, { signal, credentials: "omit", cache: "no-store",
+    redirect: "error", headers: { Accept: "application/json" } });
+  if (!response.ok) throw new Error("Fysen home unavailable");
+  return parseNativeHomeData(await response.json());
+}

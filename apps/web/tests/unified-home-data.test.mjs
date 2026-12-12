@@ -11,7 +11,8 @@ test("one server-side loader supplies the existing web home and local-app API", 
   const route = read("../app/api/native/home/route.ts");
   const loader = read("../lib/home-data.ts");
   assert.match(page, /await loadHomeData\(\)/);
-  assert.match(page, /<CuisineExplorer browseData=\{browseData\} archiveCoverage=\{archiveCoverage\}/);
+  assert.match(page, /<HomeSurface \{\.\.\.data\} \/>/);
+  assert.match(read("../components/home-surface.tsx"), /<CuisineExplorer browseData=\{browseData\} archiveCoverage=\{archiveCoverage\}/);
   assert.match(route, /await loadHomeData\(\)/);
   assert.match(route, /version: 1, city: "Oslo", \.\.\.data/);
   assert.match(loader, /reconcileMenuVersions\(stored, browseData\?\.menuVersions/);
