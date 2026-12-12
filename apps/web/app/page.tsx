@@ -1,43 +1,14 @@
-import type { DishBrowseResponse } from "@fysen/contracts/dish-browse";
 import { CuisineExplorer } from "../components/cuisine-explorer";
 import { DishLearningSection } from "../components/dish-learning-section";
 import { DishSearch } from "../components/dish-search";
 import { LocalizedText } from "../components/language-preview";
 import { GlobalHeader } from "../components/global-header";
-import { browseDishes } from "../lib/fysen-api";
-import { getPublicMenuArchive, reconcileMenuVersions } from "../lib/verified-menu-archive";
-import { summarizeArchivedMatlyst, type ArchivedMatlystCoverage } from "../lib/archived-matlyst-coverage";
-import { homeCuisines } from "../components/cuisine-explorer-data";
 import { dishBrowseHref, withPublicBasePath } from "../lib/public-path";
 
-export default async function HomePage() {
-  let browseData: DishBrowseResponse | null = null;
-  try {
-    browseData = await browseDishes({ city: "Oslo" });
-    // A successful but empty live index should still expose the verified archive.
-    if (browseData.dishes.length === 0 && !browseData.menuVersions) browseData = null;
-  } catch {
-    browseData = null;
-  }
+import { loadHomeData } from "../lib/home-data";
 
-  let archiveCoverage: ArchivedMatlystCoverage | null = null;
-  {
-    try {
-      const stored = await getPublicMenuArchive();
-      const { archive, suppressedLiveIds } = reconcileMenuVersions(stored, browseData?.menuVersions ?? []);
-      if (browseData) {
-        const filtered = browseData.dishes.map((dish) => {
-          const restaurantExamples = dish.restaurantExamples.filter((restaurant) => !suppressedLiveIds.has(restaurant.id));
-          return { ...dish, restaurantExamples, restaurantCount: restaurantExamples.length };
-        }).filter((dish) => dish.restaurantCount > 0);
-        browseData = { ...browseData, dishes: filtered, count: filtered.length };
-      }
-      const dishes = homeCuisines.flatMap((cuisine) => cuisine.areas.flatMap((area) => area.dishes));
-      archiveCoverage = summarizeArchivedMatlyst(archive, dishes);
-    } catch {
-      // Show normal unavailable state when even the verified archive is down.
-    }
-  }
+export default async function HomePage() {
+  const { browseData, archiveCoverage } = await loadHomeData();
 
   return (
     <div className="homePage">
