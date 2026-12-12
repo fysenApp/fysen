@@ -9,6 +9,7 @@ import { NativeMapPilot } from "./native-map-pilot";
 import { LocalFoodPilot } from "./local-food-pilot";
 import { openDeviceBrowser,registerDeviceBack } from "../lib/platform-actions";
 import { NativeBottomNav,type NativeTab } from "./native-bottom-nav";
+import { canonicalCity,restoreCity,homeCityHref,nativeCityKey } from "../lib/native-city";
 import { homeTab,backTarget,nextPilotState } from "../lib/native-shell-navigation";
 import { nativeExternalUrl } from "../lib/native-external-url";
 import { parseNativeMapRoute,nativeMapParams,type NativeMapRoute } from "../lib/native-map-navigation";
@@ -25,9 +26,14 @@ export function NativeHomePilot() {
   const [mapRoute,setMapRoute]=useState<NativeMapRoute|null>(null);
   const [minMat,setMinMat]=useState(false);
   const [homeSection,setHomeSection]=useState<NativeTab>("search");
+  const [city,setCity]=useState("Oslo");
+  const [dataCity,setDataCity]=useState("Oslo");
+  function selectCity(value:string){const valid=canonicalCity(value);if(!valid)return;setCity(valid);try{window.localStorage.setItem(nativeCityKey,valid);}catch{/* optional preference */}}
   useEffect(()=>{
     function restore(){
       const params=new URLSearchParams(window.location.search);
+      let stored:string|null=null;try{stored=window.localStorage.getItem(nativeCityKey);}catch{/* optional preference */}
+      selectCity(restoreCity(params,stored));
       setSearch(params.get("screen")==="search"?parseNativeSearchQuery(params):null);
       setMapRoute(parseNativeMapRoute(params));setMinMat(params.get("screen")==="min-mat");
       setHomeSection(homeTab(window.location.hash));setNotice(false);
@@ -38,10 +44,10 @@ export function NativeHomePilot() {
   useEffect(()=>registerDeviceBack(()=>{
     const dialog=document.querySelector<HTMLDialogElement>("dialog[open]");
     const disclosure=document.querySelector<HTMLDetailsElement>("details.cityMenu[open],details.siteMenu[open]");
-    const target=backTarget(window.history.state,Boolean(dialog||disclosure),window.location.pathname==="/"&&!window.location.search&&!window.location.hash);
+    const target=backTarget(window.history.state,Boolean(dialog||disclosure),window.location.pathname==="/"&&!new URLSearchParams(window.location.search).has("screen")&&!window.location.hash);
     if(target==="overlay"){if(dialog){const allowed=dialog.dispatchEvent(new Event("cancel",{cancelable:true}));if(allowed&&dialog.open)dialog.close();}else if(disclosure)disclosure.open=false;return;}
     if(target==="history"){window.history.back();return;}
-    if(target==="home"){window.history.replaceState({fysenPilotDepth:0},"","/");window.dispatchEvent(new PopStateEvent("popstate"));window.scrollTo(0,0);}
+    if(target==="home"){window.history.replaceState({fysenPilotDepth:0},"",homeCityHref(restoreCity(new URLSearchParams(window.location.search),window.localStorage.getItem(nativeCityKey))));window.dispatchEvent(new PopStateEvent("popstate"));window.scrollTo(0,0);}
   }),[]);
   useEffect(()=>{
     if(search||mapRoute||minMat||homeSection==="search")return;
@@ -51,7 +57,8 @@ export function NativeHomePilot() {
   function navigate(query:NativeSearchQuery|null,hash=""){
     const params=query?nativeSearchParams(query):null;
     if(params)params.set("screen","search");
-    window.history.pushState(nextPilotState(window.history.state),"",params?"?"+params.toString():"/"+hash);
+    window.history.pushState(nextPilotState(window.history.state),"",params?"?"+params.toString():homeCityHref(city,hash));
+    if(query)selectCity(query.city);
     setSearch(query);setMapRoute(null);setMinMat(false);setHomeSection(homeTab(hash));setNotice(false);window.scrollTo(0,0);
   }
   function navigateMap(route:NativeMapRoute){
@@ -62,7 +69,8 @@ export function NativeHomePilot() {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 30_000);
     let active = true;
-    void fetchNativeHomeData(controller.signal).then((next) => {
+    setStatus("loading");setData(empty);setDataCity(city);
+    void fetchNativeHomeData(controller.signal,city).then((next) => {
       if (!active) return;
       setData(next);
       setStatus(next.browseData || next.archiveCoverage ? "ready" : "error");
@@ -70,7 +78,7 @@ export function NativeHomePilot() {
       if (active) { setData(empty); setStatus("error"); }
     }).finally(() => window.clearTimeout(timeout));
     return () => { active = false; controller.abort(); window.clearTimeout(timeout); };
-  }, [attempt]);
+  }, [attempt,city]);
   function retry() { setData(empty); setStatus("loading"); setAttempt((old) => old + 1); }
 
   function onClick(event: MouseEvent<HTMLDivElement>) {
@@ -87,9 +95,11 @@ export function NativeHomePilot() {
       const route=parseNativeMapRoute(params);if(route)navigateMap(route);return;
     }
     if(url.origin===window.location.origin&&url.pathname==="/search"){
-      event.preventDefault();navigate(parseNativeSearchQuery(url.searchParams));return;
+      event.preventDefault();const params=new URLSearchParams(url.searchParams);
+      const query=parseNativeSearchQuery(params);
+      navigate(query);return;
     }
-    if(url.origin===window.location.origin&&url.pathname==="/"&&!url.search){
+    if(url.origin===window.location.origin&&url.pathname==="/"&&(!url.search||canonicalCity(url.searchParams.get("city"))!==null)){
       if(!search&&!mapRoute&&!minMat&&url.hash.startsWith("#learn-"))return;
       event.preventDefault();navigate(null,url.hash);return;
     }
@@ -119,8 +129,8 @@ export function NativeHomePilot() {
         {status === "error" ? <button type="button" onClick={retry}>Prøv igjen</button> : null}
         {notice ? <span> · Denne navigasjonen er ikke flyttet til pilotappen ennå.</span> : null}
       </aside>
-      {minMat?<LocalFoodPilot/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface {...data} allowPreviewFetch={false} />}
-      <NativeBottomNav active={minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={search?.city??"Oslo"}/>
+      {minMat?<LocalFoodPilot/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} />}
+      <NativeBottomNav active={minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={city}/>
     </div>
   );
 }
