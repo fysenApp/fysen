@@ -1,0 +1,8 @@
+# Platform acceptance gate
+
+The QA app remains separate from the installed Fysen app. Android and iOS build jobs package the same static Next.js output. The iOS simulator app is unsigned and is not an IPA for an iPhone.
+
+- GPS: only after tapping Nær meg / the existing discovery location action. Grant approximate location, deny, retry after changing permissions, disable location; verify list remains usable. No background tracking, stored coordinates, or coordinates sent to the map iframe.
+- External menu, restaurant, booking and directions URLs: open with Capacitor Browser, not in the Fysen WebView. Close and confirm previous screen and local data remain. Reject unsupported schemes, credentials and local app URLs. Phone and email links remain unsupported in this candidate.
+- Verify a real Android device and a real iPhone before release. The current browser proof and unsigned simulator build do not establish real-device permissions or store readiness.
+- Plugin dependency ranges are limited to major version 8; lock the resolved versions before production distribution. Do not uninstall the existing app; export and verify private data first.
