@@ -8,6 +8,8 @@ on:
       - "scripts/nordic-priority-*.mjs"
       - "scripts/nordic-reader-backlog-reconciliation.mjs"
       - "scripts/nordic-source-revision-audit.mjs"
+      - "scripts/nordic-stage-menu-revisions*.mjs"
+      - "docs/nordic-*-review-packet-*.json"
       - "scripts/nordic-held-revision-summary*.mjs"
       - "scripts/nordic-islenski-held-diagnostic-audit.mjs"
       - "docs/islenski-barinn-price-diagnostic-*.json"
@@ -116,6 +118,9 @@ jobs:
       - name: Summarize held menu revisions without activation
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         run: node scripts/nordic-held-revision-summary.mjs "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/held-revisions.json"
+      - name: Stage separate reviewed revision candidates (no publication)
+        if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
+        run: node scripts/nordic-stage-menu-revisions.mjs "$RUNNER_TEMP/nordic-review/held-revisions.json" "$RUNNER_TEMP/nordic-review/revision-staging.json"
       - name: Reconcile dated price schedules separately from ordinary offers
         if: ${{ !cancelled() && (steps.sources.outcome == 'success' || steps.sources.outcome == 'failure') }}
         run: python3 scripts/audit-fysen-nordic-dated-schedules.py "$RUNNER_TEMP/nordic-review/evidence" "$RUNNER_TEMP/nordic-review/dated-schedules.json"
