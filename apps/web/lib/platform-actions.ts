@@ -3,4 +3,4 @@ export function requestDevicePosition(success:PositionCallback,failure:()=>void,
   if(typeof navigator==="undefined"||!navigator.geolocation){failure();return;}
   navigator.geolocation.getCurrentPosition(success,failure,options);
 }
-export async function openDeviceBrowser(_url:string):Promise<boolean>{return false;}
+export async function openDeviceBrowser(url:string):Promise<boolean>{void url;return false;}
