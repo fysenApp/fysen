@@ -60,6 +60,7 @@ export function GlobalHeader({
                   <a href={dishBrowseHref(city)}>{t("findDishes")}</a>
                   <a href={withPublicBasePath("/kart")}><MapText message="mapOslo" /></a>
                   {ahaMinMatPilotEnabled ? <a href={withPublicBasePath("/min-mat")}>{t("myFood")}</a> : null}
+                  <a href={withPublicBasePath("/app")} lang="nb">Last ned appen</a>
                   <a href={withPublicBasePath("/om")}>{t("about")}</a>
                   <a href={withPublicBasePath("/om") + "#menydata"}>{t("aboutMenus")}</a>
                   <LanguagePreviewSelector />
