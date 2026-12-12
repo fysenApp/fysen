@@ -1,3 +1,4 @@
+import console from "node:console";
 import assert from "node:assert/strict";
 import { cp, mkdtemp, mkdir, readFile, rm, symlink, writeFile, rename } from "node:fs/promises";
 import { spawnSync } from "node:child_process";

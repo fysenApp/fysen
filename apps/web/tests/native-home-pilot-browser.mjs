@@ -1,3 +1,4 @@
+import console from "node:console";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { createServer } from "node:http";
