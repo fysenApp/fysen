@@ -1078,7 +1078,7 @@ function NativeFysen() {
       </View>
       <Modal visible={cityMenuOpen} transparent animationType="fade" onRequestClose={()=>setCityMenuOpen(false)}>
         <SafeAreaView style={styles.cityMenuOverlay} edges={["top","left","right","bottom"]}>
-          <Pressable style={StyleSheet.absoluteFillObject} accessibilityRole="button"
+          <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button"
             accessibilityLabel="Lukk stedsvelger" onPress={()=>setCityMenuOpen(false)}/>
           <View style={styles.cityMenuPanel} accessibilityViewIsModal>
             <Text style={styles.cityMenuHeading}>Velg by</Text>
