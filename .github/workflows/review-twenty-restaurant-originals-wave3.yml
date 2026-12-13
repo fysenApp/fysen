@@ -1,0 +1,106 @@
+name: Collect candidate originals for twenty further restaurant entries
+on:
+  push:
+    branches: [fysen-twenty-logo-intake-wave3-20261204]
+    paths: ['.github/workflows/review-twenty-restaurant-originals-wave3.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Inspect official image references and preserve unmodified candidate bytes
+        run: |
+          python - <<'PY'
+          import hashlib, html, json, re, urllib.request
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin,urlsplit
+          cfg=json.loads(r'''[{"brand":"aina-poke","page":"https://www.ainapoke.com/home","hosts":["www.ainapoke.com","ainapoke.com","static.wixstatic.com","images.squarespace-cdn.com"],"rows":[{"slug":"aina-poke-radhusgata-oslo","name":"Aina Poké","address":"Rådhusgata 20, 0151 Oslo","status":"Street and number match; verify postal code"}],"evidence":["https://www.ainapoke.com/home"]},{"brand":"albertino","page":"https://www.albertino.no/","hosts":["www.albertino.no","albertino.no"],"rows":[{"slug":"albertino-nydalen-oslo","name":"Albertino","address":"Sandakerveien 106, 0484 Oslo","status":"Exact address"}],"evidence":["https://www.albertino.no/"]},{"brand":"beibei","page":"https://www.beibei.no/beibeioslo","hosts":["www.beibei.no","beibei.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"beibei-helgesens-gate-oslo","name":"BeiBei","address":"Helgesens gate 12, 0553 Oslo","status":"Exact address"}],"evidence":["https://www.beibei.no/beibeioslo"]},{"brand":"brisket-boyz","page":"https://www.brisketboyz.no/","hosts":["www.brisketboyz.no","brisketboyz.no"],"rows":[{"slug":"brisket-boyz-frogner-oslo","name":"Brisket Boyz","address":"Skovveien 8, 0257 Oslo","status":"Address corroborated by branded order site"}],"evidence":["https://www.brisketboyz.no/","https://brisketboyz.appmafia.no/contact/"]},{"brand":"curry-ketchup","page":"https://curryandketchup.no/contact-us","hosts":["curryandketchup.no","www.curryandketchup.no"],"rows":[{"slug":"curry-ketchup-majorstuen-oslo","name":"Curry and Ketchup","address":"Kirkeveien 51, 0368 Oslo","status":"Exact address; use Curry and Ketchup artwork only"}],"evidence":["https://curryandketchup.no/contact-us"]},{"brand":"det-gronne-kjokken","page":"https://www.detgronnekjokken.no/","hosts":["www.detgronnekjokken.no","detgronnekjokken.no"],"rows":[{"slug":"det-gronne-kjokken-sentrum-oslo","name":"Det Grønne Kjøkken","address":"Kongens gate 4, 0153 Oslo","status":"Exact address"}],"evidence":["https://www.detgronnekjokken.no/","https://www.detgronnekjokken.no/kontakt"]},{"brand":"em-oi","page":"https://www.emoicafe.no/","hosts":["www.emoicafe.no","emoicafe.no"],"rows":[{"slug":"em-oi-brugata-oslo","name":"Em Oi","address":"Brugata 15, 0186 Oslo","status":"Exact address"}],"evidence":["https://www.emoicafe.no/"]},{"brand":"feniqia","page":"https://www.feniqia.no/oslo","hosts":["www.feniqia.no","feniqia.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"feniqia-oslo","name":"Feniqia Oslo","address":"Rostockgata 66, 0194 Oslo","status":"Street spelling variant, number and postal code match"}],"evidence":["https://www.feniqia.no/oslo","https://oslobukta.no/butikker/feniqia-oslo/"]},{"brand":"fukuya","page":"https://www.fukuya.no/","hosts":["www.fukuya.no","fukuya.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"fukuya-frogner-oslo","name":"Fukuya","address":"Frognerveien 58, 0266 Oslo","status":"Exact address"}],"evidence":["https://www.fukuya.no/"]},{"brand":"hrimnir","page":"https://www.hrimnir-ramen.no/","hosts":["www.hrimnir-ramen.no","hrimnir-ramen.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"hrimnir-ramen-storgata","name":"Hrimnir Ramen Storgata","address":"Storgata 37","status":"Storgata 37 confirmed; catalog lacks postcode"}],"evidence":["https://www.hrimnir-ramen.no/"]},{"brand":"spice-bazaar","page":"https://spicebazaar.no/","hosts":["spicebazaar.no","www.spicebazaar.no"],"rows":[{"slug":"spice-bazaar-oslo","name":"Spice Bazaar","address":"Maridalsveien 154A, 0461 Oslo","status":"Exact address, spacing variant"}],"evidence":["https://spicebazaar.no/"]},{"brand":"katla","page":"https://www.katlaoslo.no/","hosts":["www.katlaoslo.no","katlaoslo.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"katla-oslo","name":"Katla","address":"Universitetsgata 12, 0164 Oslo","status":"Exact address"}],"evidence":["https://www.katlaoslo.no/"]},{"brand":"indique","page":"https://indiqueflavours.no/","hosts":["indiqueflavours.no","www.indiqueflavours.no"],"rows":[{"slug":"indique-flavours-oslo","name":"Indique Flavours","address":"Tore Hals Mejdells vei 5, 0751 Oslo","status":"Exact address"}],"evidence":["https://indiqueflavours.no/"]},{"brand":"nepal-house","page":"https://nepalhouse.no/","hosts":["nepalhouse.no","www.nepalhouse.no"],"rows":[{"slug":"nepal-house-grunerlokka-oslo","name":"Nepal House","address":"Toftes gate 19B, 0556 Oslo","status":"Exact address"}],"evidence":["https://nepalhouse.no/"]},{"brand":"madonna","page":"https://www.madonnaoslo.no/","hosts":["www.madonnaoslo.no","madonnaoslo.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"madonna-oslo","name":"Madonna","address":"Operagata 17, 0194 Oslo","status":"Exact street and number, postcode corroborated"}],"evidence":["https://www.madonnaoslo.no/","https://oslobukta.no/butikker/madonna/"]},{"brand":"kain","page":"https://www.kain-oslo.com/","hosts":["www.kain-oslo.com","kain-oslo.com","static.wixstatic.com"],"rows":[{"slug":"kain-neo-filipino-bistro-oslo","name":"Kain Neo-Filipino Bistro","address":"Hammersborggata 9, 0181 Oslo","status":"Exact street and number, postcode corroborated"}],"evidence":["https://www.kain-oslo.com/","https://www.visitoslo.com/eat/kain-neo-filipino-bistro"]},{"brand":"oslo-sandwich-shop","page":"https://www.oslosandwichshop.no/","hosts":["www.oslosandwichshop.no","oslosandwichshop.no"],"rows":[{"slug":"oslo-sandwich-shop-maridalsveien-oslo","name":"Oslo Sandwich Shop","address":"Maridalsveien 21, 0178 Oslo","status":"Exact address corroborated by landlord and register"}],"evidence":["https://www.oslosandwichshop.no/","https://vulkanoslo.no/no/oslo-sandwich-shop/","https://virksomhet.brreg.no/nb/oppslag/underenheter/937624336"]},{"brand":"gate-of-india","page":"https://gateofindia.no/?a=i2m0p5l6i6c1a7t9e8s1p5","hosts":["gateofindia.no","www.gateofindia.no"],"rows":[{"slug":"gate-of-india-majorstuen-oslo","name":"Gate of India","address":"Bogstadveien 66A, 0366 Oslo","status":"Exact address corroborated by register"}],"evidence":["https://gateofindia.no/?a=i2m0p5l6i6c1a7t9e8s1p5","https://virksomhet.brreg.no/nb/oppslag/underenheter/972352225"]},{"brand":"momo-ghar","page":"https://www.momoghar.no/","hosts":["www.momoghar.no","momoghar.no"],"rows":[{"slug":"momo-ghar-bislett-oslo","name":"MoMo Ghar","address":"Pilestredet 63C, 0350 Oslo","status":"Exact address"}],"evidence":["https://www.momoghar.no/"]},{"brand":"drama-masala","page":null,"hosts":[],"rows":[{"slug":"drama-masala-oslo","name":"Drama Masala","address":"Folketeaterpassasjen, 0160 Oslo","status":"Hold: landlord confirms venue; no first-party artwork URL established"}],"evidence":["https://folketeaterpassasjen.no/mat-og-drikke/"]}]''')
+          out=Path('original-review')
+          out.mkdir()
+          def fetch(url,hosts,limit):
+              u=urlsplit(url)
+              assert u.scheme=='https' and u.hostname in hosts and not u.username and not u.password
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              class AllowedRedirect(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self,req,fp,code,msg,headers,newurl):
+                      target=urlsplit(newurl)
+                      if target.scheme!='https' or target.hostname not in hosts or target.username or target.password:
+                          raise ValueError('Redirect outside approved HTTPS hosts')
+                      return super().redirect_request(req,fp,code,msg,headers,newurl)
+              with urllib.request.build_opener(AllowedRedirect()).open(req,timeout=15) as r:
+                  assert urlsplit(r.geturl()).scheme=='https' and urlsplit(r.geturl()).hostname in hosts
+                  raw=r.read(limit+1)
+                  assert 0<len(raw)<=limit
+                  return raw,r.headers.get('Content-Type','')
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag not in {'img','source','link'}: return
+                  hint=' '.join(str(a.get(k,'')) for k in ('class','id','alt','title','src','href','rel','data-src','data-image-info'))
+                  if not re.search(r'logo|wordmark|brandmark',hint,re.I): return
+                  for k in ('src','data-src','href','data-original'):
+                      if a.get(k): self.links.append((a[k],hint[:200]))
+                  for k in ('srcset','data-srcset'):
+                      for v in (a.get(k) or '').split(','):
+                          if v.strip(): self.links.append((v.strip().split()[0],hint[:200]))
+          report=[]
+          for g in cfg:
+              rec=dict(g)
+              rec['files']=[]
+              rec['errors']=[]
+              seen=set()
+              if not g['page']:
+                  rec['errors'].append({'error':'First-party artwork source not established; no download attempted'})
+                  report.append(rec)
+                  continue
+              try:
+                  raw,ct=fetch(g['page'],g['hosts'],6000000)
+                  doc=raw.decode('utf-8','replace')
+                  p=Images()
+                  p.feed(doc)
+                  def save(data,source,hint):
+                      sha=hashlib.sha256(data).hexdigest()
+                      if sha in seen: return
+                      if data.startswith(b'\x89PNG\r\n\x1a\n'): fmt='png'
+                      elif data[:3]==b'\xff\xd8\xff': fmt='jpg'
+                      elif data[:4]==b'RIFF' and data[8:12]==b'WEBP': fmt='webp'
+                      elif re.search(rb'<svg\b',data[:10000],re.I): fmt='svg'
+                      else: return
+                      seen.add(sha)
+                      # No execution or rendering. Exact source bytes are inert review files.
+                      name=g['brand']+'-'+str(len(rec['files'])+1)+'.'+fmt+'.bin'
+                      (out/name).write_bytes(data)
+                      assert hashlib.sha256((out/name).read_bytes()).hexdigest()==sha
+                      rec['files'].append({'file':name,'source':source,'hint':hint,'bytes':len(data),'sha256':sha,'format':fmt,'status':'candidate only; safety, identity, appearance and rights review pending'})
+                  for n,m in enumerate(re.finditer(r'<svg\b[\s\S]*?</svg\s*>',doc,re.I)):
+                      if n>=80: break
+                      hint=doc[max(0,m.start()-250):m.start()]+m.group()[:250]
+                      if re.search(r'logo|wordmark|brandmark',hint,re.I):
+                          data=m.group().encode('utf-8')
+                          if data not in raw: continue
+                          if len(data)<=500000: save(data,g['page']+'#embedded-svg-'+str(n),hint[:200])
+                  links={}
+                  for url,hint in p.links:
+                      url=urljoin(g['page'],html.unescape(url))
+                      if urlsplit(url).hostname in g['hosts'] and urlsplit(url).scheme=='https': links[url]=hint
+                  for url,hint in list(links.items())[:8]:
+                      try:
+                          data,ct=fetch(url,g['hosts'],2000000)
+                          save(data,url,hint)
+                      except Exception as e: rec['errors'].append({'source':url,'error':str(e)[:200]})
+              except Exception as e: rec['errors'].append({'source':g['page'],'error':str(e)[:200]})
+              report.append(rec)
+              print(g['brand'],len(rec['files']),'candidate files')
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: twenty-restaurant-originals-wave3-review
+          path: original-review/
+          retention-days: 30
