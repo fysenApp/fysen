@@ -3,7 +3,15 @@
 export const fysenMapFrame = `<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
-<style>html,body,#map{height:100%;width:100%;margin:0;background:#faf9f7}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:46px;height:30px;padding:3px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin:has(img[src$="/restaurants/delicatessen/logo.svg"],img[src$="/restaurants/olivia/logo.svg"],img[src$="/restaurants/frognerseteren/logo.png"]){background:#242424}button.fysen-logo-pin[data-backing="dark"]{background:#242424}button.fysen-logo-pin[data-backing="light"]{background:#f5f4ed}.fysen-logo-pin[hidden]{display:none}.fysen-logo-pin:focus-visible{outline:3px solid #31583a;outline-offset:2px}.fysen-home-control button{width:32px;height:32px;font:22px system-ui;color:#24352c;background:#fff}.fysen-home-control button:focus-visible{outline:2px solid #31583a;outline-offset:-3px}</style>
+<style>html,body,#map{height:100%;width:100%;margin:0;background:#faf9f7}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:46px;height:30px;padding:3px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin:has(img[src$="/restaurants/delicatessen/logo.svg"],img[src$="/restaurants/olivia/logo.svg"],img[src$="/restaurants/frognerseteren/logo.png"]){background:#242424}button.fysen-logo-pin[data-backing="dark"]{background:#242424}button.fysen-logo-pin[data-backing="light"]{background:#f5f4ed}.fysen-logo-pin[hidden]{display:none}.fysen-logo-pin:focus-visible{outline:3px solid #31583a;outline-offset:2px}.fysen-home-control button{width:32px;height:32px;font:22px system-ui;color:#24352c;background:#fff}.fysen-home-control button:focus-visible{outline:2px solid #31583a;outline-offset:-3px}
+@media (max-width:720px){
+  #map .maplibregl-ctrl-group {border-radius:22px;box-shadow:0 2px 8px #17371e35}
+  #map .maplibregl-ctrl-group button {width:44px;height:44px;color:#31583a}
+}
+@media (max-width:720px) and (min-height:440px){
+  #map .maplibregl-ctrl-top-right {top:120px}
+}
+</style>
 </head><body><div id="map" aria-label="Restaurantkart over Oslo"></div><div id="status" role="status">Laster kart…</div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 <script>
