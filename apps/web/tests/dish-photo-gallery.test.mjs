@@ -958,7 +958,11 @@ test("Reused 15 dish photos retain exact identity, separate 512px thumbnails and
 });
 
 test("New image slots use canonical identities, registered thumbnails and verified image sources", () => {
-  const catalogIds = new Set([...catalog.matchAll(/(?:\bid|"id")\s*:\s*"([^"]+)"/gu)].map(match => match[1]));
+  const discoveryCatalog = readFileSync(path.join(web, "content/food-knowledge/discovery-catalog.ts"), "utf8");
+  const catalogIds = new Set(
+    [catalog, discoveryCatalog].flatMap((source) =>
+      [...source.matchAll(/(?:\bid|"id")\s*:\s*"([^"]+)"/gu)].map((match) => match[1])),
+  );
   assert.match(gallery, /image\.catalogId === dishId && image\.id === dishId/u);
   assert.match(gallery, /additional\.atlas/u);
   assert.match(css, /\.dishPhotoSmall\.dishPhotoRegistered/u);
@@ -966,7 +970,7 @@ test("New image slots use canonical identities, registered thumbnails and verifi
     assert.equal(image.index, index);
     if (index < 44) continue;
     assert.equal(image.id, image.catalogId);
-    assert.ok(catalogIds.has(image.id));
+    assert.ok(catalogIds.has(image.id), `Matlyst image has no canonical dish: ${image.id}`);
     assert.equal(image.surface, "Matlyst");
     const bytes = readFileSync(path.join(web, "public/dish-images", image.atlas));
     if (image.thumbnailSha256 && image.largeViewEnabled === false) {
