@@ -1,0 +1,1398 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "snaps-bistro-thorsgata-reykjavik",
+      "name": "Snaps Bistro",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Þórsgata 1, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "dinner",
+          "source": "https://www.snaps.is/en/dinner",
+          "items": [
+            {
+              "section": "Small dishes",
+              "name": "French fries",
+              "priceMinor": 159000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small dishes",
+              "name": "French onion soup",
+              "priceMinor": 329000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small dishes",
+              "name": "Tomato soup",
+              "priceMinor": 329000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small dishes",
+              "name": "Mushroom pâté",
+              "priceMinor": 298000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small dishes",
+              "name": "Goat cheese",
+              "priceMinor": 349000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small dishes",
+              "name": "Tuna tartar",
+              "priceMinor": 379000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small dishes",
+              "name": "Carpaccio",
+              "priceMinor": 379000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small dishes",
+              "name": "Snaps escargots",
+              "priceMinor": 369000,
+              "publishEligible": false
+            },
+            {
+              "section": "Salads & sandwiches",
+              "name": "Snaps bistro salad",
+              "priceMinor": 420000,
+              "publishEligible": false
+            },
+            {
+              "section": "Salads & sandwiches",
+              "name": "Caesar salad",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Salads & sandwiches",
+              "name": "Duck salad",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Salads & sandwiches",
+              "name": "Croque Madame / Monsieur",
+              "priceMinor": 399000,
+              "note": "Shared price",
+              "publishEligible": false
+            },
+            {
+              "section": "Salads & sandwiches",
+              "name": "Club sandwich",
+              "priceMinor": 449000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Fish of the day",
+              "priceMinor": 649000,
+              "note": "Ask waiter",
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Boeuf bourguignon",
+              "priceMinor": 749000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Confit de canard",
+              "priceMinor": 799000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Snaps hamburger",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Vegan hamburger",
+              "priceMinor": 449000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Ratatouille",
+              "priceMinor": 449000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Chicken breast",
+              "priceMinor": 549000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Lamb chops",
+              "priceMinor": 898000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Beef tenderloin",
+              "priceMinor": 898000,
+              "portion": "180 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Beef ribeye",
+              "priceMinor": 998000,
+              "portion": "300 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Set menu",
+              "name": "Three course menu",
+              "priceMinor": 1290000,
+              "note": "Total for three courses; choices included",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Crème brûlée",
+              "priceMinor": 249000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Tiramisu",
+              "priceMinor": 249000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Tarte au citron",
+              "priceMinor": 249000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "French chocolate cake",
+              "priceMinor": 249000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Date cake",
+              "priceMinor": 249000,
+              "publishEligible": false
+            }
+          ],
+          "localService": "16:00–22:00",
+          "sourceFreshness": "crawled yesterday"
+        },
+        {
+          "service": "brunch",
+          "source": "https://www.snaps.is/en/brunch",
+          "items": [
+            {
+              "section": "Snaps brunch",
+              "name": "Snaps brunch platter",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snaps brunch",
+              "name": "Egg Benedict",
+              "priceMinor": 368000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snaps brunch",
+              "name": "Egg Norwegian",
+              "priceMinor": 368000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snaps brunch",
+              "name": "Avocado toast",
+              "priceMinor": 368000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snaps brunch",
+              "name": "Club sandwich",
+              "priceMinor": 449000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snaps brunch",
+              "name": "Pancakes",
+              "priceMinor": 259000,
+              "note": "Three listed choices at one price",
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "French fries",
+              "priceMinor": 159000,
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "French onion soup",
+              "priceMinor": 329000,
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "Goat cheese",
+              "priceMinor": 359000,
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "Croque Madame / Monsieur",
+              "priceMinor": 399000,
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "Snaps bistro salad",
+              "priceMinor": 420000,
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "Fish of the day",
+              "priceMinor": 448000,
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "Snaps hamburger",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "Duck salad",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "Caesar salad",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Classics",
+              "name": "Vegan hamburger",
+              "priceMinor": 449000,
+              "publishEligible": false
+            }
+          ],
+          "localService": "11:30–16:00",
+          "sourceFreshness": "crawled today"
+        }
+      ],
+      "notes": [
+        "Brunch tomato soup unpriced; excluded. Separate Christmas events and breakfast not reviewed. Do not use ordinary offers when exclusive event service applies."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "manala-dagmarinkatu-helsinki",
+      "name": "Manala",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Dagmarinkatu 2, Helsinki, Finland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.manala.fi/fi/menu/alkuruuat-ja-salaatit/",
+          "items": [
+            {
+              "section": "Alkuruuat",
+              "name": "Pieni vihreä salaatti",
+              "priceMinor": 800,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruuat",
+              "name": "Punajuuricarpaccio",
+              "priceMinor": 1250,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruuat",
+              "name": "Sienibriossi",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruuat",
+              "name": "Misograavattua lohta",
+              "priceMinor": 1550,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruuat",
+              "name": "Tartar",
+              "priceMinor": 1450,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruuat",
+              "name": "Ylikypsää savustettua ankkaa",
+              "priceMinor": 1550,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruuat",
+              "name": "Kermainen lohikeitto",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruuat",
+              "name": "Etanat",
+              "priceMinor": 1450,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruuat",
+              "name": "Talon caesarsalaatti",
+              "priceMinor": 1350,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruuat",
+              "name": "Ranch salaatti",
+              "priceMinor": 1400,
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "cached approximately one month; refresh required"
+        },
+        {
+          "service": "a-la-carte",
+          "source": "https://www.manala.fi/menu/main-courses/",
+          "items": [
+            {
+              "section": "Main Courses",
+              "name": "Pumpkin gnocchi",
+              "priceMinor": 2400,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Pan fried fish",
+              "priceMinor": 3100,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Chicken & bacon terrine",
+              "priceMinor": 2800,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Flank steak",
+              "priceMinor": 3600,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Traditional pan fried liver",
+              "priceMinor": 2900,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Sautéed reindeer",
+              "priceMinor": 2950,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Vegan burger",
+              "priceMinor": 2150,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Manala’s burger",
+              "priceMinor": 2150,
+              "note": "Beef or chicken",
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Girl Dinner",
+              "priceMinor": 1900,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Salmon soup à la Manala",
+              "priceMinor": 2000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Snails",
+              "priceMinor": 2250,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Caesar salad à la Manala",
+              "priceMinor": 1950,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Ranch salad",
+              "priceMinor": 2000,
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "crawled today"
+        },
+        {
+          "service": "pizza",
+          "source": "https://www.manala.fi/fi/menu/pizzat/",
+          "items": [
+            {
+              "section": "Pizzat",
+              "name": "Margherita",
+              "priceMinor": 1720,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Pollo",
+              "priceMinor": 1780,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Nero",
+              "priceMinor": 1780,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Quattro",
+              "priceMinor": 1780,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Paradise",
+              "priceMinor": 1820,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Bolognese à la Manala",
+              "priceMinor": 1750,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Muikku",
+              "priceMinor": 1890,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Verde",
+              "priceMinor": 1820,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Vegan Verde",
+              "priceMinor": 1790,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Terra",
+              "priceMinor": 1920,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Pepperoni",
+              "priceMinor": 1750,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Tonno e gamberetti",
+              "priceMinor": 1850,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Renna",
+              "priceMinor": 1920,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Manala",
+              "priceMinor": 1920,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "What Ever 2",
+              "priceMinor": 1790,
+              "portion": "2 toppings",
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "What Ever 4",
+              "priceMinor": 1940,
+              "portion": "4 toppings",
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Elliott",
+              "priceMinor": 1900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Kata",
+              "priceMinor": 1900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Sanna",
+              "priceMinor": 1900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Iida",
+              "priceMinor": 1900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Allan",
+              "priceMinor": 1900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pizzat",
+              "name": "Jerome",
+              "priceMinor": 1900,
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "crawled today"
+        },
+        {
+          "service": "dessert",
+          "source": "https://www.manala.fi/fi/menu/jalkiruoat/",
+          "items": [
+            {
+              "section": "Jälkiruoat",
+              "name": "Mutakakku",
+              "priceMinor": 1300,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Puolukkaparfait",
+              "priceMinor": 1200,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Jäätelöpallo ja kastike",
+              "priceMinor": 750,
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "cached three weeks; refresh required"
+        },
+        {
+          "service": "children",
+          "source": "https://www.manala.fi/fi/menu/lapset/",
+          "items": [
+            {
+              "section": "Lapset",
+              "name": "Kermainen lohikeitto",
+              "priceMinor": 1050,
+              "publishEligible": false
+            },
+            {
+              "section": "Lapset",
+              "name": "Poronkäristys",
+              "priceMinor": 1050,
+              "publishEligible": false
+            },
+            {
+              "section": "Lapset",
+              "name": "Kanahampurilainen ja ranskalaisia",
+              "priceMinor": 1050,
+              "publishEligible": false
+            },
+            {
+              "section": "Lapset",
+              "name": "Nakit ja muusi",
+              "priceMinor": 1050,
+              "publishEligible": false
+            },
+            {
+              "section": "Lapset",
+              "name": "Pizza",
+              "priceMinor": 1050,
+              "portion": "2 toppings",
+              "publishEligible": false
+            },
+            {
+              "section": "Lapset",
+              "name": "Jätskipallo + kastike",
+              "priceMinor": 500,
+              "publishEligible": false
+            }
+          ],
+          "scope": "Under 12"
+        },
+        {
+          "service": "set-menu",
+          "source": "https://www.manala.fi/fi/menu/manalan-menu/",
+          "items": [
+            {
+              "section": "Chef’s Menu",
+              "name": "Chef’s Menu",
+              "priceMinor": 4950,
+              "note": "Three-course total",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Weekdays ordinary menu from 14:00; weekends all day during service. Exclude supplements and alcohol desserts; no lunch or Christmas lunch reviewed. Mixed source languages and differing crawl dates require reconciliation."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "zeleste-store-strandstraede-kobenhavn",
+      "name": "Zeleste",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Store Strandstræde 6, København, Denmark",
+      "menus": [
+        {
+          "service": "lunch-and-dinner",
+          "source": "https://tholstrup.dk/zeleste/",
+          "items": [
+            {
+              "section": "Østers",
+              "name": "Amulette",
+              "priceMinor": 16500,
+              "portion": "3 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Østers",
+              "name": "Amulette",
+              "priceMinor": 28500,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Østers",
+              "name": "Fine de Clair",
+              "priceMinor": 13500,
+              "portion": "3 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Østers",
+              "name": "Fine de Clair",
+              "priceMinor": 24500,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldyrsfad",
+              "name": "Klassisk skaldyrsfad",
+              "priceMinor": 45000,
+              "note": "Per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldyrsfad",
+              "name": "Klassisk med hummer",
+              "priceMinor": 75000,
+              "note": "Per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Hummer",
+              "name": "Halv hummer",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hummer",
+              "name": "Hel hummer",
+              "priceMinor": 59500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks",
+              "name": "Kroketter",
+              "priceMinor": 9500,
+              "portion": "3 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks",
+              "name": "Crustader",
+              "priceMinor": 8500,
+              "portion": "3 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks",
+              "name": "Sojaristede mandler",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks",
+              "name": "Grønne Lucques oliven",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Risalamande",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Cheesecake",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Ostetallerken",
+              "priceMinor": 11500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Petit fours",
+              "priceMinor": 7500,
+              "portion": "3 pcs",
+              "publishEligible": false
+            }
+          ],
+          "sourceFreshness": "crawled six days ago"
+        },
+        {
+          "service": "lunch",
+          "source": "https://tholstrup.dk/zeleste/",
+          "items": [
+            {
+              "section": "Smørrebrød",
+              "name": "Brændt",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Røget",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Skagen",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Sild",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Roast",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Okse",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Svampe",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Smørrebrød – 3 stk.",
+              "priceMinor": 27500,
+              "portion": "3 pcs",
+              "note": "Combined price; do not assign to individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Varme retter",
+              "name": "Moules frites",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varme retter",
+              "name": "Fish & chips",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Julefrokost",
+              "name": "Julefrokosttallerken",
+              "priceMinor": 39500,
+              "note": "Per person, two servings",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://tholstrup.dk/zeleste/",
+          "items": [
+            {
+              "section": "Julemenu",
+              "name": "Julemenu",
+              "priceMinor": 67500,
+              "note": "Per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Julemenu",
+              "name": "Vegetarmenu",
+              "priceMinor": 67500,
+              "note": "Per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Brændt laks",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Løjrom",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Kammuslinger",
+              "priceMinor": 21500,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Pil selv rejer",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Tatar",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Confiteret andelår",
+              "priceMinor": 36500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Moules frites",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Linguini frutti di mare",
+              "priceMinor": 30500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Gnocchi",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Salat verde",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Kartoffelmos",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Broccolini",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Pommes frites",
+              "priceMinor": 7500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "theatre",
+          "source": "https://tholstrup.dk/zeleste/",
+          "items": [
+            {
+              "section": "Teatermenu",
+              "name": "To retter",
+              "priceMinor": 37500,
+              "note": "Per person, online booking and payment; arrival 16:30–17:30, two hours",
+              "publishEligible": false
+            },
+            {
+              "section": "Teatermenu",
+              "name": "Cheesecake",
+              "priceMinor": 7000,
+              "note": "Theatre add-on",
+              "publishEligible": false
+            },
+            {
+              "section": "Teatermenu",
+              "name": "Halv hummer i stedet for løjrom",
+              "priceMinor": 13000,
+              "note": "Substitution add-on",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Use operator’s newer menu rather than older zeleste.dk language pages. Shared dishes counted once where both scopes supported; market-price fish and oyster caviar supplement excluded. Christmas end date unknown."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "stadshuskallaren-hantverkargatan-stockholm",
+      "name": "Stadshuskällaren",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Hantverkargatan 1, 105 35 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "christmas-buffet",
+          "source": "https://stadshuskallarensthlm.se/sv/julbord_stockholm/",
+          "items": [
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 89500,
+              "service": "lunch",
+              "validFrom": "2026-12-04",
+              "validUntil": "2026-12-04",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 132000,
+              "service": "dinner",
+              "validFrom": "2026-12-04",
+              "validUntil": "2026-12-04",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 109500,
+              "service": "lunch",
+              "validFrom": "2026-12-05",
+              "validUntil": "2026-12-05",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 129500,
+              "service": "dinner",
+              "validFrom": "2026-12-05",
+              "validUntil": "2026-12-05",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 99500,
+              "service": "brunch",
+              "validFrom": "2026-12-06",
+              "validUntil": "2026-12-06",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 119500,
+              "service": "lunch",
+              "validFrom": "2026-12-07",
+              "validUntil": "2026-12-07",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 132000,
+              "service": "dinner",
+              "validFrom": "2026-12-07",
+              "validUntil": "2026-12-07",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 119500,
+              "service": "lunch",
+              "validFrom": "2026-12-08",
+              "validUntil": "2026-12-08",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 139500,
+              "service": "dinner",
+              "validFrom": "2026-12-08",
+              "validUntil": "2026-12-08",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 119500,
+              "service": "lunch",
+              "validFrom": "2026-12-09",
+              "validUntil": "2026-12-09",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 139500,
+              "service": "dinner",
+              "validFrom": "2026-12-09",
+              "validUntil": "2026-12-09",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 119500,
+              "service": "lunch",
+              "validFrom": "2026-12-11",
+              "validUntil": "2026-12-11",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 132000,
+              "service": "dinner",
+              "validFrom": "2026-12-11",
+              "validUntil": "2026-12-11",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 109500,
+              "service": "lunch",
+              "validFrom": "2026-12-12",
+              "validUntil": "2026-12-12",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 129500,
+              "service": "dinner",
+              "validFrom": "2026-12-12",
+              "validUntil": "2026-12-12",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 99500,
+              "service": "brunch",
+              "validFrom": "2026-12-13",
+              "validUntil": "2026-12-13",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 109500,
+              "service": "lunch",
+              "validFrom": "2026-12-14",
+              "validUntil": "2026-12-14",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 129500,
+              "service": "dinner",
+              "validFrom": "2026-12-14",
+              "validUntil": "2026-12-14",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 109500,
+              "service": "lunch",
+              "validFrom": "2026-12-15",
+              "validUntil": "2026-12-15",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 135000,
+              "service": "dinner",
+              "validFrom": "2026-12-15",
+              "validUntil": "2026-12-15",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 109500,
+              "service": "lunch",
+              "validFrom": "2026-12-16",
+              "validUntil": "2026-12-16",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 135000,
+              "service": "dinner",
+              "validFrom": "2026-12-16",
+              "validUntil": "2026-12-16",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 119500,
+              "service": "lunch",
+              "validFrom": "2026-12-17",
+              "validUntil": "2026-12-17",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 139500,
+              "service": "dinner",
+              "validFrom": "2026-12-17",
+              "validUntil": "2026-12-17",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 119500,
+              "service": "lunch",
+              "validFrom": "2026-12-18",
+              "validUntil": "2026-12-18",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 129500,
+              "service": "dinner",
+              "validFrom": "2026-12-18",
+              "validUntil": "2026-12-18",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 109500,
+              "service": "lunch",
+              "validFrom": "2026-12-19",
+              "validUntil": "2026-12-19",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 129500,
+              "service": "dinner",
+              "validFrom": "2026-12-19",
+              "validUntil": "2026-12-19",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 99500,
+              "service": "brunch",
+              "validFrom": "2026-12-20",
+              "validUntil": "2026-12-20",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 69500,
+              "service": "lunch",
+              "validFrom": "2026-12-21",
+              "validUntil": "2026-12-21",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 109500,
+              "service": "dinner",
+              "validFrom": "2026-12-21",
+              "validUntil": "2026-12-21",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 89500,
+              "service": "lunch",
+              "validFrom": "2026-12-22",
+              "validUntil": "2026-12-22",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord 2026",
+              "name": "Julbord",
+              "priceMinor": 109500,
+              "service": "dinner",
+              "validFrom": "2026-12-22",
+              "validUntil": "2026-12-22",
+              "note": "Adult buffet price per person; 2.5-hour seating; not individual dishes",
+              "publishEligible": false
+            }
+          ],
+          "scope": "Adult prices for future dates Dec 4–22 only; no service Dec 10. Weekday lunch starts 12:00–13:00 and dinner 17:00–19:00; Saturday lunch 13:00–14:30 dinner 18:00–19:30; Sunday brunch 13:30–15:00. Children age 0–3 free, 4–12 pay SEK 40 per year of age, adult from 13; not expanded into separate rows."
+        }
+      ],
+      "notes": [
+        "Official ordinary-menu page says only Christmas buffet Nov 17–Dec 22; ordinary menus return January 2027, dinner tasting menu Jan 13. Do not import ordinary dishes as current. Exclude past dates and today's already elapsed seating start times. Closed Dec 23–Jan 7. Dated rows describe price schedule, not booking availability."
+      ]
+    }
+  ],
+  "heldSources": [
+    {
+      "name": "101 Reykjavik Street Food",
+      "reason": "Already handled in PR #1324; excluded from new batch."
+    },
+    {
+      "name": "Sjávargrillið",
+      "reason": "Direct menu inaccessible."
+    },
+    {
+      "name": "Ulla Winbladh",
+      "reason": "Verification challenge and older index; no prices used."
+    }
+  ]
+}
