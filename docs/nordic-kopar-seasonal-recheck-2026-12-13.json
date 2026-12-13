@@ -1,0 +1,318 @@
+{
+  "status": "seasonal-web-text-recheck-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "reviewDate": "2026-12-13",
+  "restaurantSlug": "kopar-geirsgata-reykjavik",
+  "currency": "ISK",
+  "source": "https://koparrestaurant.is/en/menus",
+  "sourcePageUpdatedAt": "2026-12-05T11:40:56+00:00",
+  "candidatePath": "docs/nordic-kopar-seasonal-revision-2026-12-10.json",
+  "candidateBlobSha": "df3b3eb8120cb1fc4b746f984ef48b93d984a6f2",
+  "baselinePath": "docs/nordic-wave-8-food-review-2026-12-01.json",
+  "baselineBlobSha": "d651e395f8a201f604e7359d945800e75726f327",
+  "evidenceHead": "f4895efbcff5e12a573723f856fed66adf5efc7d",
+  "counts": {
+    "historical": 27,
+    "current": 28,
+    "matchingCandidate": 28,
+    "matchingHistorical": 13,
+    "absentHistorical": 14,
+    "newTitles": 15
+  },
+  "rows": [
+    {
+      "section": "Set menus",
+      "name": "Christmas adventure menu",
+      "priceMinor": 1399000,
+      "portion": "6 courses",
+      "publishEligible": false,
+      "observedPriceMinor": 1399000
+    },
+    {
+      "section": "Set menus",
+      "name": "Vegan Christmas adventure menu",
+      "priceMinor": 1239000,
+      "portion": "6 courses",
+      "publishEligible": false,
+      "observedPriceMinor": 1239000
+    },
+    {
+      "section": "Set menus",
+      "name": "Seafood adventure",
+      "priceMinor": 1079000,
+      "portion": "3 courses",
+      "publishEligible": false,
+      "observedPriceMinor": 1079000
+    },
+    {
+      "section": "Starters",
+      "name": "Rock crab soup",
+      "priceMinor": 389000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 389000
+    },
+    {
+      "section": "Starters",
+      "name": "Beef roll",
+      "priceMinor": 389000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 389000
+    },
+    {
+      "section": "Starters",
+      "name": "Cured arctic char",
+      "priceMinor": 379000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 379000
+    },
+    {
+      "section": "Starters",
+      "name": "Tuna Tataki",
+      "priceMinor": 419000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 419000
+    },
+    {
+      "section": "Starters",
+      "name": "Christmas salad",
+      "priceMinor": 339000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 339000
+    },
+    {
+      "section": "Starters",
+      "name": "Butternut pumpkin soup",
+      "priceMinor": 359000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 359000
+    },
+    {
+      "section": "Starters",
+      "name": "Spring roll",
+      "priceMinor": 349000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 349000
+    },
+    {
+      "section": "Starters",
+      "name": "Crab cakes",
+      "priceMinor": 419000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 419000
+    },
+    {
+      "section": "Starters",
+      "name": "Lobster wontons",
+      "priceMinor": 389000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 389000
+    },
+    {
+      "section": "Starters",
+      "name": "Smoked goose",
+      "priceMinor": 379000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 379000
+    },
+    {
+      "section": "Starters",
+      "name": "Deep fried Camembert",
+      "priceMinor": 339000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 339000
+    },
+    {
+      "section": "Starters",
+      "name": "Waffle fries",
+      "priceMinor": 189000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 189000
+    },
+    {
+      "section": "Starters",
+      "name": "Japanese Milkbun",
+      "priceMinor": 189000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 189000
+    },
+    {
+      "section": "Main Courses",
+      "name": "Catch of the day",
+      "priceMinor": 599000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 599000
+    },
+    {
+      "section": "Main Courses",
+      "name": "Lightly salted cod",
+      "priceMinor": 679000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 679000
+    },
+    {
+      "section": "Main Courses",
+      "name": "Shellfish risotto",
+      "priceMinor": 719000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 719000
+    },
+    {
+      "section": "Main Courses",
+      "name": "Black garlic beef tenderloin",
+      "priceMinor": 929000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 929000
+    },
+    {
+      "section": "Main Courses",
+      "name": "Smoked rack of lamb",
+      "priceMinor": 899000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 899000
+    },
+    {
+      "section": "Main Courses",
+      "name": "Duck breast",
+      "priceMinor": 719000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 719000
+    },
+    {
+      "section": "Main Courses",
+      "name": "Beetroot Wellington",
+      "priceMinor": 599000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 599000
+    },
+    {
+      "section": "Desserts",
+      "name": "Skyr mousse",
+      "priceMinor": 329000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 329000
+    },
+    {
+      "section": "Desserts",
+      "name": "Avocado chocolate mousse",
+      "priceMinor": 319000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 319000
+    },
+    {
+      "section": "Desserts",
+      "name": "White chocolate brownie",
+      "priceMinor": 369000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 369000
+    },
+    {
+      "section": "Desserts",
+      "name": "Chef’s ice cream selection",
+      "priceMinor": 329000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 329000
+    },
+    {
+      "section": "Desserts",
+      "name": "Dessert delight",
+      "priceMinor": 659000,
+      "portion": null,
+      "publishEligible": false,
+      "observedPriceMinor": 659000
+    }
+  ],
+  "seasonalSource": {
+    "source": "https://koparrestaurant.is/en/jol-2026/",
+    "declaredPeriod": {
+      "from": "2026-11-11",
+      "through": "2026-12-23",
+      "timezone": "Atlantic/Reykjavik"
+    },
+    "packages": [
+      {
+        "name": "Christmas six-course adventure",
+        "priceMinor": 1399000,
+        "scope": "same seasonal package corroboration; do not add duplicate",
+        "publishEligible": false
+      },
+      {
+        "name": "Christmas brunch without drinks",
+        "priceMinor": 799000,
+        "weekdays": [
+          "Saturday",
+          "Sunday"
+        ],
+        "start": "12:00",
+        "end": "15:00",
+        "groupCondition": "Groups of 8 or more choose same menu option for entire table",
+        "scope": "separate service; not included in 28 rows",
+        "publishEligible": false
+      },
+      {
+        "name": "Christmas four-course menu",
+        "priceMinor": 1249000,
+        "scope": "includes Prosecco; excluded from ordinary food inventory",
+        "publishEligible": false
+      },
+      {
+        "name": "Christmas brunch with bottomless drinks",
+        "priceMinor": 999000,
+        "scope": "mixed drinks package; excluded from ordinary food inventory",
+        "publishEligible": false
+      }
+    ]
+  },
+  "mainMenuConditions": {
+    "sixCourseMenus": "Per person; whole table; at least one hour before kitchen closes",
+    "seafoodAdventure": "Three courses; per person",
+    "dessertDelight": "Shared total; serves 2–3"
+  },
+  "excluded": [
+    {
+      "name": "Christmas tasting adventure",
+      "priceMinor": 719000,
+      "reason": "Includes apéritif and glass of red wine; mixed alcohol/food package not ordinary food price"
+    },
+    {
+      "name": "Christmas adventure menu with wine pairing",
+      "priceMinor": 2169000,
+      "reason": "Wine pairing"
+    },
+    {
+      "name": "Vegan Christmas adventure menu with wine pairing",
+      "priceMinor": 2009000,
+      "reason": "Wine pairing"
+    }
+  ],
+  "notes": [
+    "Fresh official English web text returned the Christmas version dated 5 December, matching the existing seasonal candidate. Preserve conflicting earlier observations; this is not raw-byte worker proof.",
+    "The festive period is explicitly declared on the separate Christmas page; do not infer that each individual dish on the main menu has the same validity interval. Recheck source after 23 December, no automatic ordinary-menu restoration.",
+    "The six-course price is corroborated on the Christmas page, not counted twice. Separate brunch service is held pending independent source and reader validation. No production changes."
+  ]
+}
