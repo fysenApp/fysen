@@ -379,3 +379,47 @@
     height: calc(100dvh - 70px); border: none; border-radius: 0;
   }
 }
+
+/* Restaurant sheet stays inside the map so the page and directory keep their layout. */
+.workspace .shell .layout[data-mode="map"] .selected[data-expanded] {
+  inset: auto auto 24px 12px; width: min(448px, calc(100% - 24px));
+  max-height: min(calc(100% - 36px), clamp(274px, 44%, 340px)); grid-template-columns: minmax(0,1fr);
+  padding: 0 16px 18px; gap: 12px; border-radius: 24px;
+  box-shadow: 0 4px 24px #12271c45; scroll-padding-top: 64px;
+}
+.workspace .shell .layout[data-mode="map"] .selected[data-expanded="true"] {
+  max-height: calc(100% - 36px);
+}
+.selected .sheetBar {
+  grid-column: 1 / -1; display: flex; align-items: center; gap: 6px;
+  position: sticky; top: 0; z-index: 4; padding: 5px 0;
+  background: #111411; border-bottom: 1px solid var(--map-border);
+}
+.selected .sheetBar button {
+  width: 44px; height: 44px; border-radius: 50%; font-size: 24px;
+}
+.selected .sheetBar .grip {
+  flex: 1; min-width: 0; background: none; border: 0; border-radius: 12px; color: var(--map-muted);
+  flex-direction: column; gap: 5px; font-size: 13px; cursor: ns-resize; touch-action: none;
+}
+.grip::before { content: ""; width: 44px; height: 5px; border-radius: 4px; background: var(--color-brand); }
+.layout[data-mode="map"] .cardIdentity h2 { font-size: 1.4rem; }
+.layout[data-mode="map"] .cardIdentity p { margin: 3px 0 0; color: #cfdbce; }
+.sheetActions {
+  display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1 / -1;
+}
+.selected .sheetActions button, .selected .sheetActions a {
+  display: inline-flex; align-items: center; justify-content: center; flex: 1 0 auto;
+  min-height: 44px; padding: 6px 7px; font-size: .82rem; border-radius: 24px;
+  background: #24372a; border: 1px solid #395642; color: #efffef; text-decoration: none;
+}
+.selected .sheetActions button:first-child, .selected .sheetActions button[aria-pressed="true"] {
+  background: var(--color-brand); color: #12271c; font-weight: 700;
+}
+.cardMenu { grid-column: 1 / -1; min-width: 0; }
+@media (max-width: 720px) {
+  .workspace .shell .layout[data-mode="map"] .selected[data-expanded] {
+    left: 0; width: 100%; bottom: max(24px, env(safe-area-inset-bottom));
+    padding-inline: 12px; border-radius: 24px 24px 10px 10px;
+  }
+}
