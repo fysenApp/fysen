@@ -22,7 +22,7 @@ on:
         required: true
         type: string
       sign:
-        description: 'Sign with existing Play upload key (after migration acceptance)'
+        description: 'Sign for manual internal testing only (after pre-signing acceptance)'
         type: boolean
         default: false
 permissions:
@@ -120,7 +120,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Require explicit release approval before accessing signing secrets
+      - name: Require explicit internal-test approval before accessing signing secrets
+        env:
+          FYSEN_VERSION_CODE: ${{ inputs.version_code }}
         run: node native-pilot/store/check-approval.mjs
       - run: node scripts/native-unified-release-proof.mjs --public
       - name: Sign using the approved existing upload key
@@ -131,12 +133,14 @@ jobs:
           KEY_ALIAS: ${{ secrets.FYSEN_PLAY_UPLOAD_KEY_ALIAS }}
           EXPECTED_CERT: ${{ vars.FYSEN_PLAY_UPLOAD_CERT_SHA256 }}
           APPROVED_SHA: ${{ inputs.approved_sha }}
+          FYSEN_VERSION_CODE: ${{ inputs.version_code }}
+          FYSEN_VERSION_NAME: ${{ inputs.version_name }}
         shell: bash
         run: |
           set -euo pipefail
           test -n "$KEYSTORE_B64" && test -n "$STORE_PASSWORD" && test -n "$KEY_PASSWORD" && test -n "$KEY_ALIAS" && test -n "$EXPECTED_CERT"
           test "$APPROVED_SHA" = "$GITHUB_SHA"
-          python -c 'import hashlib,json,os,pathlib; p=json.load(open("candidate/release-proof.json")); assert p["sourceCommit"]==os.environ["APPROVED_SHA"]; assert hashlib.file_digest(open("candidate/Fysen-unsigned.aab","rb"),"sha256").hexdigest()==p["sha256"]'
+          python -c 'import hashlib,json,os,pathlib; p=json.load(open("candidate/release-proof.json")); assert p["sourceCommit"]==os.environ["APPROVED_SHA"]; assert p["versionCode"]==int(os.environ["FYSEN_VERSION_CODE"]); assert p["versionName"]==os.environ["FYSEN_VERSION_NAME"]; assert hashlib.file_digest(open("candidate/Fysen-unsigned.aab","rb"),"sha256").hexdigest()==p["sha256"]'
           umask 077
           key="$RUNNER_TEMP/fysen-upload.keystore"
           trap 'rm -f "$key"' EXIT
@@ -151,6 +155,7 @@ jobs:
           keytool -printcert -jarfile signed/Fysen.aab > "$RUNNER_TEMP/fysen-cert.txt"
           grep -F 'SHA256:' "$RUNNER_TEMP/fysen-cert.txt" | head -n1 | cut -d: -f2- | tr -d ':[:space:]' | grep -Fx "$expected"
           cp candidate/release-proof.json signed/unsigned-release-proof.json
+          printf '%s\n' 'INTERNAL TEST ONLY. No production rollout approval. Verify signed upgrade and all store declarations before release.' > signed/DISTRIBUTION-SCOPE.txt
           (cd signed && sha256sum Fysen.aab > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
