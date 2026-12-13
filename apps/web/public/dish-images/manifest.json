@@ -1585,6 +1585,45 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "98320316ea511578ad2499e89a9007c94677bca2ed5075894e2253bd92dc77ba"
+    },
+    {
+      "id": "banh-canh-cua",
+      "label": "Bánh canh cua",
+      "query": "banh canh cua",
+      "index": 79,
+      "atlas": "banh-canh-cua-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "banh-canh-cua",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e4ff327f08d79b6258f3726b84562a9e32b1a93f4dbddb5137b26a4bc4dc335a"
+    },
+    {
+      "id": "banh-com",
+      "label": "Bánh cốm",
+      "query": "banh com",
+      "index": 80,
+      "atlas": "banh-com-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "banh-com",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7eb1e66dbae91400ac6a580b6ec83576bcc1ba7457f28ec630ccc8f436b1b570"
+    },
+    {
+      "id": "bun-moc",
+      "label": "Bún mọc",
+      "query": "bun moc",
+      "index": 81,
+      "atlas": "bun-moc-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bun-moc",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "19eefba2da1d2d0b16120cf640cba7a056aa5e04e798560b86f08b47785a9734"
     }
   ]
 }
