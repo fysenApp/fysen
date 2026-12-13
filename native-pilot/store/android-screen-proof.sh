@@ -4,7 +4,8 @@ out="$PWD/android-proof"
 mkdir -p "$out"
 trap 'adb exec-out screencap -p > "$out/last-screen-diagnostic.png" || true; adb logcat -d -t 1000 > "$out/logcat.txt" || true' EXIT
 adb shell wm size 1080x1920
-adb shell wm density 420
+adb shell wm density 300
+adb shell settings put secure anr_show_background 0
 adb shell input keyevent 82
 # Fresh hosted emulator only; never overwrite a real user's install.
 if adb shell pm list packages | grep -Fx 'package:no.fysen.app'; then
@@ -18,6 +19,30 @@ dump(){
   adb shell uiautomator dump /sdcard/fysen-proof.xml >/dev/null 2>&1 &&
   adb pull /sdcard/fysen-proof.xml "$out/current.xml" >/dev/null 2>&1
 }
+dismiss_launcher_anr(){
+  local xy
+  xy="$(python3 - "$out/current.xml" <<'PY'
+import sys,re,xml.etree.ElementTree as ET
+nodes=list(ET.parse(sys.argv[1]).iter("node"))
+titles={"Pixel Launcher isn't responding","Launcher3 isn't responding","Quickstep isn't responding"}
+if not any(n.get("package")=="android" and n.get("text") in titles for n in nodes):
+    sys.exit(1)
+for n in nodes:
+    if n.get("package")=="android" and n.get("resource-id")=="android:id/aerr_close":
+        x1,y1,x2,y2=map(int,re.findall(r"\d+",n.get("bounds","")))
+        print((x1+x2)//2,(y1+y2)//2)
+        break
+else: sys.exit(1)
+PY
+)" || return 1
+  read -r x y <<< "$xy"
+  echo "Closing confirmed unrelated launcher ANR" >> "$out/launcher-recovery.txt"
+  cp "$out/current.xml" "$out/launcher-anr.xml"
+  adb shell input tap "$x" "$y"
+  adb shell am force-stop com.google.android.apps.nexuslauncher || true
+  adb shell am force-stop com.android.launcher3 || true
+  adb shell am start -W -n "$activity"
+}
 wait_text(){
   local needle="$1"
   for i in $(seq 1 24); do
@@ -27,6 +52,7 @@ nodes=list(ET.parse(sys.argv[1]).iter("node"))
 assert any(n.get("package")=="no.fysen.app" and sys.argv[2] in (n.get("text","")+" "+n.get("content-desc","")) for n in nodes)
 PY
     then return 0; fi
+    if [ -s "$out/current.xml" ]; then dismiss_launcher_anr || true; fi
     sleep 3
   done
   echo "Expected app text missing: $needle" >&2; return 1
