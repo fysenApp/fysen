@@ -1,0 +1,93 @@
+name: Identify current JONK original and prepare four reviewed branches
+on:
+  push:
+    branches: [fysen-jonk-original-release-20261203]
+    paths: ['.github/workflows/prepare-jonk-original-release.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: remaining-chain-logo-originals-review
+          run-id: 46643353852
+          github-token: ${{ github.token }}
+          path: originals
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Match named current footer image to exact archived original
+        run: |
+          python - <<'PY'
+          import hashlib,html,json,re,unicodedata,urllib.request
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          cfg=json.loads(r'''{"entries":[{"slug":"jonk-colosseum-senter-oslo","name":"Jønk Colosseum Senter","address":"Sørkedalsveien 10, 0369 Oslo","normalizedName":"jønk colosseum senter","pattern":"^sørkedalsveien 10(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"slug":"jonk-gronland-oslo","name":"Jønk Grønland","address":"Smalgangen 43, 0188 Oslo","normalizedName":"jønk grønland","pattern":"^smalgangen 43(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"slug":"jonk-holmlia-oslo","name":"Jønk Holmlia","address":"Holmlia Senter vei 9, 1255 Oslo","normalizedName":"jønk holmlia","pattern":"^holmlia senter vei 9(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"},{"slug":"jonk-roa-oslo","name":"Jønk Røa","address":"Tore Hals Mejdells vei 5, 0752 Oslo","normalizedName":"jønk røa","pattern":"^tore hals mejdells vei 5(?:$| (?:\\d{4}(?: oslo)?|oslo)$)"}],"candidates":[{"file":"jonk-1.png","media":"93244b_7059e4e616f740ac900d3ef192b339b6~mv2.png","sha256":"f5f9629e3e05127fbfe6ad0b08dae40f992f37e7714b020c1e238603612a664f"},{"file":"jonk-2.png","media":"93244b_ef31899d9bc544bd9030ddfec4e6ba1e~mv2.png","sha256":"a313481b978ae8db35578085ab8673abbf83d3b946e410c18dbaa115609cf879"}],"binding":"  if (([\n    [\"jønk colosseum senter\", /^sørkedalsveien 10(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"jønk grønland\", /^smalgangen 43(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"jønk holmlia\", /^holmlia senter vei 9(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u],\n    [\"jønk røa\", /^tore hals mejdells vei 5(?:$| (?:\\d{4}(?: oslo)?|oslo)$)/u]\n  ] as const).some(([branch, street]) => name === branch && street.test(address))) return jonkLogo;","test":"\ntest(\"JØNK uses the exact current footer original only for reviewed branches\", () => {\n  for (const e of [{\"name\":\"Jønk Colosseum Senter\",\"address\":\"Sørkedalsveien 10, 0369 Oslo\"},{\"name\":\"Jønk Grønland\",\"address\":\"Smalgangen 43, 0188 Oslo\"},{\"name\":\"Jønk Holmlia\",\"address\":\"Holmlia Senter vei 9, 1255 Oslo\"},{\"name\":\"Jønk Røa\",\"address\":\"Tore Hals Mejdells vei 5, 0752 Oslo\"}]) {\n    const v=restaurantVisuals({name:e.name,address:e.address});\n    assert.equal(v?.logo,\"/restaurants/jonk/logo.png\");\n    assert.equal(v.exterior,null);\n    assert.equal(v.interior,null);\n    assert.equal(restaurantMarkerArtwork(v),null);\n    assert.equal(restaurantVisuals({name:e.name,address:e.address.split(\",\")[0]+\"0\"}),null);\n    assert.equal(restaurantVisuals({name:\"Unrelated restaurant\",address:e.address}),null);\n  }\n});\n"}''')
+          def norm(s):
+              return unicodedata.normalize('NFKC',html.unescape(s)).casefold()
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.matches=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='img' and norm(a.get('alt') or '').strip()=='jønk 3d logo.png':
+                      self.matches.append(a)
+          found=[]
+          for page in ('https://www.jonkburger.no/','https://www.jonkburger.no/blank'):
+              try:
+                  req=urllib.request.Request(page,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+                  with urllib.request.urlopen(req,timeout=20) as r:
+                      assert urlsplit(r.geturl()).scheme=='https' and urlsplit(r.geturl()).hostname in {'jonkburger.no','www.jonkburger.no'}
+                      raw=r.read(8000001)
+                  assert len(raw)<=8000000
+                  parser=Images()
+                  parser.feed(raw.decode('utf-8','replace'))
+                  for a in parser.matches:
+                      values=' '.join(str(v) for v in a.values())
+                      matches=[c for c in cfg['candidates'] if c['media'] in values]
+                      if len(matches)==1:
+                          found.append({'page':page,'candidate':matches[0],'alt':a.get('alt')})
+              except Exception as e:
+                  print('Source unavailable:',page,str(e)[:200])
+          assert found,'Named current image not resolved to a known original; do not activate either candidate'
+          assert len({x['candidate']['sha256'] for x in found})==1,'Conflicting logo identities'
+          selected=found[0]['candidate']
+          matches=[p for p in Path('originals').rglob(selected['file']) if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==selected['sha256']]
+          assert len(matches)==1
+          raw=matches[0].read_bytes()
+          assert raw.startswith(b'\x89PNG\r\n\x1a\n')
+          for e in cfg['entries']:
+              r=json.loads(Path('apps/menu-worker/catalog/'+e['slug']+'.json').read_text())['restaurant']
+              assert r['name']==e['name'] and r['address']==e['address'],e['slug']
+          p=Path('apps/web/public/restaurants/jonk/logo.png')
+          assert not p.exists()
+          p.parent.mkdir(parents=True,exist_ok=True)
+          p.write_bytes(raw)
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==selected['sha256']
+          p=Path('apps/web/lib/restaurant-visuals.ts')
+          src=p.read_text()
+          a='function normalized(value: string): string {'
+          assert src.count(a)==1 and 'const jonkLogo =' not in src
+          defs='const jonkLogo = {\n  logo: "/restaurants/jonk/logo.png",\n  markerLogo: null,\n  exterior: null,\n  interior: null,\n  sourceUrl: "https://www.jonkburger.no/",\n  logoSourceUrl: '+json.dumps('https://static.wixstatic.com/media/'+selected['media'])+',\n} as const;\n\n'
+          src=src.replace(a,defs+a)
+          a='  const name = normalized(restaurant.name);'
+          assert src.count(a)==1
+          p.write_text(src.replace(a,a+'\n'+cfg['binding']))
+          with Path('apps/web/tests/restaurant-visuals.test.mjs').open('a') as f:
+              f.write(cfg['test'])
+          Path('docs/restaurant-logo-jonk-release-candidate-20261203.json').write_text(json.dumps({'selected':selected,'sourceEvidence':found,'entries':cfg['entries'],'status':'candidate only; copyright permission not established','originalPolicy':'Copy exact archived bytes without conversion. Plain map dot pending small-scale visual review.','excluded':'Fredensborg, Frysja and Grorud address discrepancies; Mortensrud and Triaden require intake.'},ensure_ascii=False,indent=2)+'\n')
+          PY
+          node --experimental-strip-types --test apps/web/tests/restaurant-visuals.test.mjs
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apps/web/public/restaurants/jonk apps/web/lib/restaurant-visuals.ts apps/web/tests/restaurant-visuals.test.mjs docs/restaurant-logo-jonk-release-candidate-20261203.json
+          git commit -m "Stage exact identified JONK original for four locations"
+          git push origin HEAD:fysen-jonk-original-release-20261203
