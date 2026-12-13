@@ -385,7 +385,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = emptyEvidence, 
               onClick={() => resizeCard(!expandedCard)}>
               {expandedCard ? "Vis mer kart" : "Vis hele kortet"}
             </button>
-            <button type="button" onClick={closeRestaurant} aria-label="Lukk restaurantkort">×</button>
+            <button type="button" onClick={closeRestaurant} aria-label="Lukk restaurantsiden">×</button>
           </div>}
           <div className={styles.cardIdentity}><span className={styles.profileEyebrow}>{facts?.cuisine ?? "Restaurant"} · Oslo</span><h2 id="restaurant-page-title">{current.properties.name}</h2><p>{current.properties.address}</p></div>
           {mode !== "map" && <button className={styles.cardClose} type="button" onClick={closeRestaurant} aria-label={directory ? "Til alle restauranter" : "Lukk restaurantsiden"}>{directory ? "Alle restauranter" : "Lukk"}</button>}
