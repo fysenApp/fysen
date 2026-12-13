@@ -1624,6 +1624,32 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "19eefba2da1d2d0b16120cf640cba7a056aa5e04e798560b86f08b47785a9734"
+    },
+    {
+      "id": "xoi-xeo",
+      "label": "Xôi xéo",
+      "query": "xoi xeo",
+      "index": 82,
+      "atlas": "xoi-xeo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "xoi-xeo",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "983d63d70f15761829e83a72a4d5c069ca888e0c6f4792c93e63889a088f176f"
+    },
+    {
+      "id": "banh-it",
+      "label": "Bánh ít",
+      "query": "banh it",
+      "index": 83,
+      "atlas": "banh-it-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "banh-it",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2022bc8d8529bc193c2934d7f5046d1b2acb13163b3febefd69dcad2e2e562e8"
     }
   ]
 }

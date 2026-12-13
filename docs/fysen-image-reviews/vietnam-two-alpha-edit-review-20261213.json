@@ -1,0 +1,26 @@
+{
+  "records": [
+    {
+      "id": "xoi-xeo",
+      "original": "assets/fysen-image-candidates/xoi-xeo/recovered-20261209/xoi-xeo-original.png",
+      "originalSha256": "fcbc5268e36b2dc3ef8edaf9443b1ea29b84c3f75766135ead82bc7e6d09cb6c",
+      "editedSha256": "0ebde65065a40e5025dee408a2736ebe5a45e5cd534f3e03769cda84c22760be",
+      "thumbnailSha256": "983d63d70f15761829e83a72a4d5c069ca888e0c6f4792c93e63889a088f176f",
+      "nativeDimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "banh-it",
+      "original": "assets/fysen-image-candidates/banh-it/recovered-20261209/banh-it-original.png",
+      "originalSha256": "4308528135f9d5176366434f6b59e3b48a0ef18f43530b098d96687999d28d46",
+      "editedSha256": "db2486b8c1fa5dda52cfbee9573b3c2074ae8da6e128bcf01b57f25ff82b6d73",
+      "thumbnailSha256": "2022bc8d8529bc193c2934d7f5046d1b2acb13163b3febefd69dcad2e2e562e8",
+      "nativeDimensions": [
+        1254,
+        1254
+      ]
+    }
+  ]
+}
