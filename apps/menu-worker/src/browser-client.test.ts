@@ -244,15 +244,18 @@ describe("Bastard exact Cloud Run event isolation",()=>{
 
 describe("Bastard Facebook tracking document isolation",()=>{
  const base={sourceOrigin:"https://www.bastard.is",requestUrl:"https://www.facebook.com/tr/?id=example",resourceType:"document",requestMethod:"GET",documentFrame:"subframe" as const};
- it("blocks the exact known tracking child frame without aborting menu capture",()=>{
-  expect(browserRequestDecision(base)).toEqual({action:"block",reason:"blocked Bastard Facebook tracking subframe",fatal:false});
+ it.each(["GET","POST"])("blocks the exact known %s tracking child frame without aborting menu capture",requestMethod=>{
+  const decision=browserRequestDecision({...base,requestMethod});
+  expect(decision).toEqual({action:"block",reason:"blocked Bastard Facebook tracking subframe",fatal:false});
+  expect(accountBrowserRequest({routeEvents:10,networkRequests:5},decision)).toEqual({budget:{routeEvents:11,networkRequests:5},violation:null});
  });
  it("keeps other frames, methods, sources, origins and paths fatal",()=>{
   for(const changed of [
    {...base,documentFrame:"main" as const},
    {...base,documentFrame:"unknown" as const},
    {sourceOrigin:base.sourceOrigin,requestUrl:base.requestUrl,resourceType:base.resourceType,requestMethod:base.requestMethod},
-   {...base,requestMethod:"POST"},
+   {...base,requestMethod:"PUT"},
+   {...base,requestMethod:"HEAD"},
    {...base,sourceOrigin:"https://example.com"},
    {...base,requestUrl:"https://www.facebook.com/plugins/page.php"},
    {...base,requestUrl:"https://www.facebook.com/tr/other"},
@@ -264,11 +267,23 @@ describe("Bastard Facebook tracking document isolation",()=>{
 });
 
 
+describe("Bastard exact POST tracking isolation boundaries",()=>{
+ const base={sourceOrigin:"https://www.bastard.is",requestUrl:"https://www.facebook.com/tr/",resourceType:"document",requestMethod:"POST",documentFrame:"subframe" as const};
+ it.each([
+ {...base,documentFrame:"main" as const},
+ {...base,documentFrame:"unknown" as const},
+ {...base,requestUrl:"https://www.facebook.com/tr/private"},
+ {...base,requestUrl:"https://facebook.com/tr/"},
+ {...base,sourceOrigin:"https://example.com"},
+ {...base,requestMethod:"DELETE"}
+ ])("keeps non-matching POST boundaries fatal",input=>expect(browserRequestDecision(input)).toMatchObject({action:"block",fatal:true}));
+});
+
 describe("Bastard Facebook exact policy mismatch diagnostics",()=>{
  const base={sourceOrigin:"https://www.bastard.is",requestUrl:"https://www.facebook.com/tr/?id=secret",resourceType:"document",requestMethod:"POST",documentFrame:"subframe" as const};
- it("distinguishes a blocked POST at the exact tracking endpoint without logging the query",()=>{
+ it("reports the exact POST tracking endpoint without logging the query",()=>{
   expect(bastardFacebookDocumentDiagnostic(base)).toBe("; request family=/tr/; frame=subframe; method=POST; exact tracking path=yes");
-  expect(browserRequestDecision(base)).toMatchObject({action:"block",fatal:true});
+  expect(browserRequestDecision(base)).toMatchObject({action:"block",fatal:false});
  });
  it("distinguishes the broader path family from the exact endpoint",()=>{
   const input={...base,requestMethod:"GET",requestUrl:"https://www.facebook.com/tr/private-id?token=secret"};
