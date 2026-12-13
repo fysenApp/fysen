@@ -1,0 +1,106 @@
+name: Collect candidate originals for twenty restaurant entries wave 4
+on:
+  push:
+    branches: [fysen-twenty-logo-intake-wave4-20261204]
+    paths: ['.github/workflows/review-twenty-restaurant-originals-wave4.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Inspect official image references and preserve unmodified candidate bytes
+        run: |
+          python - <<'PY'
+          import hashlib, html, json, re, urllib.request
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin,urlsplit
+          cfg=json.loads(r'''[{"brand":"175c-k-fried","page":"https://www.175k-fried.no/","hosts":["www.175k-fried.no","175k-fried.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"175c-k-fried-vulkan-oslo","name":"175C K-Fried","address":"Vulkan 7, 0178 Oslo","status":"Exact address"}],"evidence":["https://www.175k-fried.no/"]},{"brand":"al-shahba","page":"https://alshahba.no/","hosts":["alshahba.no","www.alshahba.no"],"rows":[{"slug":"al-shahba-gronland-oslo","name":"Al-Shahba","address":"Grønlandsleiret 37, 0190 Oslo","status":"Exact address"}],"evidence":["https://alshahba.no/"]},{"brand":"afghan-house","page":"https://afghanhouse.winorder.no/","hosts":["afghanhouse.winorder.no","www.afghanhouse.winorder.no"],"rows":[{"slug":"afghan-house-gronland-oslo","name":"Afghan House","address":"Grønland 18, 0188 Oslo","status":"Exact address; branded order site"}],"evidence":["https://afghanhouse.winorder.no/"]},{"brand":"bella-bistro","page":"https://www.bellabistro.no/","hosts":["www.bellabistro.no","bellabistro.no"],"rows":[{"slug":"bella-bistro-grefsen-oslo","name":"Bella Bistro","address":"Grefsenveien 94A, 0492 Oslo","status":"Hold: official 94 vs catalog 94A"}],"evidence":["https://www.bellabistro.no/"]},{"brand":"buteco","page":"https://buteco.no/","hosts":["buteco.no","www.buteco.no"],"rows":[{"slug":"buteco-ipanema-storgata-oslo","name":"Buteco Ipanema","address":"Storgata 13, 0155 Oslo","status":"Street and number match; official page identifies logo"}],"evidence":["https://buteco.no/"]},{"brand":"casbar","page":"https://www.casbar.no/no/","hosts":["www.casbar.no","casbar.no"],"rows":[{"slug":"casbar-olav-vs-gate-oslo","name":"Casbar","address":"Olav Vs gate 2, 0161 Oslo","status":"Exact address"}],"evidence":["https://www.casbar.no/no/"]},{"brand":"emmas-bagels","page":"https://www.emmasbagels.no/","hosts":["www.emmasbagels.no","emmasbagels.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"emmas-bagels-oslo","name":"Emmas Bagels","address":"Waldemar Thranes gate 84B, 0175 Oslo","status":"Exact address"}],"evidence":["https://www.emmasbagels.no/"]},{"brand":"folkets-kebab","page":"https://kebab.folkets.no/","hosts":["kebab.folkets.no","www.kebab.folkets.no"],"rows":[{"slug":"folkets-kebab-alnabru-oslo","name":"Folkets Kebab Alnabru","address":"Arvesetveien 2-4, 0668 Oslo","status":"Hold branch-specific address verification"}],"evidence":["https://kebab.folkets.no/"]},{"brand":"falafel-n-juice","page":"https://falafelnjuice.no/","hosts":["falafelnjuice.no","www.falafelnjuice.no"],"rows":[{"slug":"falafel-n-juice-majorstuen-oslo","name":"FALAFEL n' JUICE Majorstuen","address":"Bogstadveien 51, 0366 Oslo","status":"Hold: verify Majorstuen branch; official site lists Oslo City"}],"evidence":["https://falafelnjuice.no/"]},{"brand":"colletts","page":"https://collettsparkservering.com/","hosts":["collettsparkservering.com","www.collettsparkservering.com"],"rows":[{"slug":"colletts-parkservering-oslo","name":"Collett's Parkservering","address":"Colletts gate 33, 0169 Oslo","status":"Exact address"}],"evidence":["https://collettsparkservering.com/"]},{"brand":"frysja-sushi","page":"https://order.ninito.com/no/group/frysja-sushi/frysja","hosts":["order.ninito.com","www.order.ninito.com"],"rows":[{"slug":"frysja-sushi-oslo","name":"Frysja Sushi","address":"Frysjaveien 42A, 0884 OSLO","status":"Branded ordering page; verify physical address"}],"evidence":["https://order.ninito.com/no/group/frysja-sushi/frysja"]},{"brand":"linns-sushi","page":"https://www.linnsushi.no/","hosts":["www.linnsushi.no","linnsushi.no"],"rows":[{"slug":"linns-sushi-frogner-oslo","name":"Linns Sushi","address":"Bygdøy allé 62A, 0265 Oslo","status":"Exact address"}],"evidence":["https://www.linnsushi.no/"]},{"brand":"district4","page":null,"hosts":[],"rows":[{"slug":"district4-sagene-oslo","name":"District 4","address":"Kristiansands gate 1, 0463 Oslo","status":"Hold: catalog Kristiansands gate 1 vs current listing Arendalsgata 8"}],"evidence":["https://oslo-collective.com/nb/places/district-4"]},{"brand":"67grill","page":null,"hosts":[],"rows":[{"slug":"67grill-oslo","name":"67Grill","address":"Thorvald Meyers gate 73, 0552 Oslo","status":"Hold: first-party artwork missing; register 73A vs catalog 73"}],"evidence":["https://virksomhet.brreg.no/nb/oppslag/enheter/938934312"]},{"brand":"rice-bowl","page":"https://www.ricebowl.no/","hosts":["www.ricebowl.no","ricebowl.no"],"rows":[{"slug":"rice-bowl-kirkegata-oslo","name":"Rice Bowl Thai Café","address":"Kirkegata 20, 0153 Oslo","status":"Official address exact; tourism listing differs"}],"evidence":["https://www.ricebowl.no/"]},{"brand":"vintage-kitchen","page":"https://www.vintagekitchen.no/","hosts":["www.vintagekitchen.no","vintagekitchen.no","static.wixstatic.com"],"rows":[{"slug":"vintage-kitchen-oslo","name":"Vintage Kitchen","address":"Lakkegata 55, 0187 Oslo","status":"Exact address"}],"evidence":["https://www.vintagekitchen.no/"]},{"brand":"rolis-bodega","page":"https://www.rolis-bodega.no/","hosts":["www.rolis-bodega.no","rolis-bodega.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"rolis-bodega-nordstrand-oslo","name":"Rolis Bodega","address":"Nordstrandveien 32, 1163 Oslo","status":"Exact address"}],"evidence":["https://www.rolis-bodega.no/"]},{"brand":"tomodomo","page":"https://tomodomo.no/","hosts":["tomodomo.no","www.tomodomo.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"tomodomo-oslo","name":"Tomodomo","address":"Pilestredet 24, 0165 Oslo","status":"Oslo venue confirmed; verify street"}],"evidence":["https://tomodomo.no/"]},{"brand":"viet-kitchen","page":"https://www.vietkitchen.no/","hosts":["www.vietkitchen.no","vietkitchen.no","static.wixstatic.com"],"rows":[{"slug":"viet-kitchen-bjolsen-oslo","name":"Viet Kitchen","address":"Sarpsborggata 12C, 0468 Oslo","status":"Exact address"}],"evidence":["https://www.vietkitchen.no/"]},{"brand":"pancetta","page":"https://pancettapizza.no/","hosts":["pancettapizza.no","www.pancettapizza.no"],"rows":[{"slug":"pizza-pancetta-valerenga-oslo","name":"Pizza Pancetta Vålerenga","address":"Østerdalsgata 2A, 0658 Oslo","status":"Hold: verify Vålerenga branch against official locations"}],"evidence":["https://pancettapizza.no/"]}]''')
+          out=Path('original-review')
+          out.mkdir()
+          def fetch(url,hosts,limit):
+              u=urlsplit(url)
+              assert u.scheme=='https' and u.hostname in hosts and not u.username and not u.password
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              class AllowedRedirect(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self,req,fp,code,msg,headers,newurl):
+                      target=urlsplit(newurl)
+                      if target.scheme!='https' or target.hostname not in hosts or target.username or target.password:
+                          raise ValueError('Redirect outside approved HTTPS hosts')
+                      return super().redirect_request(req,fp,code,msg,headers,newurl)
+              with urllib.request.build_opener(AllowedRedirect()).open(req,timeout=15) as r:
+                  assert urlsplit(r.geturl()).scheme=='https' and urlsplit(r.geturl()).hostname in hosts
+                  raw=r.read(limit+1)
+                  assert 0<len(raw)<=limit
+                  return raw,r.headers.get('Content-Type','')
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag not in {'img','source','link'}: return
+                  hint=' '.join(str(a.get(k,'')) for k in ('class','id','alt','title','src','href','rel','data-src','data-image-info'))
+                  if not re.search(r'logo|wordmark|brandmark',hint,re.I): return
+                  for k in ('src','data-src','href','data-original'):
+                      if a.get(k): self.links.append((a[k],hint[:200]))
+                  for k in ('srcset','data-srcset'):
+                      for v in (a.get(k) or '').split(','):
+                          if v.strip(): self.links.append((v.strip().split()[0],hint[:200]))
+          report=[]
+          for g in cfg:
+              rec=dict(g)
+              rec['files']=[]
+              rec['errors']=[]
+              seen=set()
+              if not g['page']:
+                  rec['errors'].append({'error':'First-party artwork source not established; no download attempted'})
+                  report.append(rec)
+                  continue
+              try:
+                  raw,ct=fetch(g['page'],g['hosts'],6000000)
+                  doc=raw.decode('utf-8','replace')
+                  p=Images()
+                  p.feed(doc)
+                  def save(data,source,hint):
+                      sha=hashlib.sha256(data).hexdigest()
+                      if sha in seen: return
+                      if data.startswith(b'\x89PNG\r\n\x1a\n'): fmt='png'
+                      elif data[:3]==b'\xff\xd8\xff': fmt='jpg'
+                      elif data[:4]==b'RIFF' and data[8:12]==b'WEBP': fmt='webp'
+                      elif re.search(rb'<svg\b',data[:10000],re.I): fmt='svg'
+                      else: return
+                      seen.add(sha)
+                      # No execution or rendering. Exact source bytes are inert review files.
+                      name=g['brand']+'-'+str(len(rec['files'])+1)+'.'+fmt+'.bin'
+                      (out/name).write_bytes(data)
+                      assert hashlib.sha256((out/name).read_bytes()).hexdigest()==sha
+                      rec['files'].append({'file':name,'source':source,'hint':hint,'bytes':len(data),'sha256':sha,'format':fmt,'status':'candidate only; safety, identity, appearance and rights review pending'})
+                  for n,m in enumerate(re.finditer(r'<svg\b[\s\S]*?</svg\s*>',doc,re.I)):
+                      if n>=80: break
+                      hint=doc[max(0,m.start()-250):m.start()]+m.group()[:250]
+                      if re.search(r'logo|wordmark|brandmark',hint,re.I):
+                          data=m.group().encode('utf-8')
+                          if data not in raw: continue
+                          if len(data)<=500000: save(data,g['page']+'#embedded-svg-'+str(n),hint[:200])
+                  links={}
+                  for url,hint in p.links:
+                      url=urljoin(g['page'],html.unescape(url))
+                      if urlsplit(url).hostname in g['hosts'] and urlsplit(url).scheme=='https': links[url]=hint
+                  for url,hint in list(links.items())[:8]:
+                      try:
+                          data,ct=fetch(url,g['hosts'],2000000)
+                          save(data,url,hint)
+                      except Exception as e: rec['errors'].append({'source':url,'error':str(e)[:200]})
+              except Exception as e: rec['errors'].append({'source':g['page'],'error':str(e)[:200]})
+              report.append(rec)
+              print(g['brand'],len(rec['files']),'candidate files')
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: twenty-restaurant-originals-wave4-review
+          path: original-review/
+          retention-days: 30
