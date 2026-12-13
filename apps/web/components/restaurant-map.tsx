@@ -374,8 +374,9 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = emptyEvidence, 
               onTouchEnd={event => {
                 const start = dragStart.current;
                 dragStart.current = null;
-                if (start === null || !event.changedTouches.length) return;
-                const delta = event.changedTouches[0].clientY - start;
+                const end = event.changedTouches[0];
+                if (start === null || !end) return;
+                const delta = end.clientY - start;
                 if (Math.abs(delta) > 24) {
                   event.preventDefault();
                   resizeCard(delta < 0);
