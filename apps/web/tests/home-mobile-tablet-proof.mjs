@@ -22,6 +22,22 @@ if (output) mkdirSync(output, { recursive: true });
 
 const browser = await chromium.launch({ channel: "chrome", headless: true, chromiumSandbox: true });
 try {
+  // Isolated, read-only production check. No cookies or local fixtures.
+  if (output && process.env.GITHUB_ACTIONS === "true") {
+    const live = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: "nb-NO" });
+    try {
+      const response = await live.goto("https://fysen.vercel.app/kart", {waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(), 200);
+      const map = live.frameLocator('iframe[title="Fysens restaurantkart"]');
+      await map.locator("#status[hidden]").waitFor({state:"attached",timeout:25000});
+      await map.locator("canvas.maplibregl-canvas").waitFor({state:"visible"});
+      await live.waitForLoadState("networkidle", {timeout:10000}).catch(() => {});
+      process.stdout.write("Public map ready at " + live.url() + "\n");
+    } finally {
+      await live.screenshot({path:path.join(output,"public-fysen-kart.png"),animations:"disabled"});
+      await live.close();
+    }
+  }
   for (const viewport of viewports) {
     const context = await browser.newContext({
       viewport: { width: viewport.width, height: viewport.height },
