@@ -75,7 +75,6 @@ export const fysenMapFrame = `<!doctype html>
     if (!ctx || typeof Path2D === "undefined") return false;
     ctx.scale(2,2);
     ctx.lineCap = ctx.lineJoin = "round";
-    ctx.strokeStyle = "white";
     for (const [name,path] of Object.entries({
       food:"M8 8V13Q11 16 14 13V8 M11 8V22 M20 22V8Q17 9 17 16H20",
       coffee:"M7 10H20V15Q20 20 14 20H13Q7 20 7 15Z M20 11Q26 11 22 15H20 M9 23H19 M11 6V7 M16 6V7",
@@ -84,9 +83,13 @@ export const fysenMapFrame = `<!doctype html>
       ctx.clearRect(0,0,30,30);
       ctx.beginPath();
       ctx.arc(15,15,13,0,Math.PI*2);
-      ctx.fillStyle = "#ec731d";
+      ctx.fillStyle = "#93e586";
       ctx.fill();
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.strokeStyle = "#174a30";
+      ctx.lineWidth = 0.9;
       ctx.stroke();
       ctx.lineWidth = 1.7;
       ctx.stroke(new Path2D(path));
@@ -143,9 +146,9 @@ export const fysenMapFrame = `<!doctype html>
       map.on("load", () => {
         try {
           map.addSource("fysen",{type:"geojson",data,cluster:false});
-          map.addLayer({id:"fysen-points",type:"circle",source:"fysen",paint:{"circle-color":"#ec731d","circle-radius":["interpolate",["linear"],["zoom"],9,2,12,4,17,6],"circle-stroke-width":1.2,"circle-stroke-color":"#ffffff"}});
+          map.addLayer({id:"fysen-points",type:"circle",source:"fysen",paint:{"circle-color":"#93e586","circle-radius":["interpolate",["linear"],["zoom"],9,2,12,4,17,6],"circle-stroke-width":1,"circle-stroke-color":"#28734b"}});
           const hasIcons = addVenueIcons();
-          map.addLayer({id:"fysen-selected",type:"circle",source:"fysen",filter:["==",["get","slug"],""],paint:{"circle-radius":17,"circle-color":"#a83718","circle-stroke-color":"#ffffff","circle-stroke-width":3}});
+          map.addLayer({id:"fysen-selected",type:"circle",source:"fysen",filter:["==",["get","slug"],""],paint:{"circle-radius":17,"circle-color":"#14633b","circle-stroke-color":"#ffffff","circle-stroke-width":3}});
           map.addLayer({id:"fysen-names",type:"symbol",source:"fysen",minzoom:14,
             layout:{
               ...(hasIcons ? {"icon-image":["get","venue"], "icon-padding":2, "icon-optional":false} : {}),
@@ -153,7 +156,7 @@ export const fysenMapFrame = `<!doctype html>
               "text-padding":4,"text-font":font,"text-variable-anchor":["left","right","top"],
               "text-radial-offset":1.35,"text-justify":"auto","text-max-width":11,
               "text-optional":true,"text-allow-overlap":false
-            },paint:{"text-color":"#a3450a","text-halo-color":"#ffffff","text-halo-width":2}});
+            },paint:{"text-color":"#185437","text-halo-color":"#ffffff","text-halo-width":2}});
           // Prefer the exact label or point tapped. Otherwise allow a small
           // touch target around the dot, choosing the nearest real marker.
           map.on("click", e => {
