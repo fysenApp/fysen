@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fysen – Hybrid V1 designpilot</title>
+<style>
+:root{color-scheme:dark;--canvas:#060706;--panel:#181b19;--paper:#f6f5f1;--ink:#17191c;--muted:#515751;--line:#d5d8d1;--brand:#79c987;--focus:#23652f}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:#f1f4ef;font:16px/1.55 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:24px clamp(16px,4vw,40px) 48px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #343a34;padding:0 0 14px}header strong{font-size:30px;letter-spacing:-.05em;color:var(--brand)}header span{color:#abb3aa}h1{font-size:clamp(30px,5vw,44px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}h2{font-size:24px;line-height:1.2;margin:0 0 12px}p{margin:0 0 12px}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.hero{padding:32px 0 20px}.hero p{color:#abb3aa}.paper{color-scheme:light;background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(18px,4vw,30px);margin:0 0 18px}.paper .eyebrow,.paper .muted{color:var(--muted)}.facts{margin:0}.facts div{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}.facts dt{font-weight:650}.facts dd{margin:0;text-align:right;color:var(--muted)}.action{display:block;width:100%;margin-top:18px;padding:13px 16px;background:var(--brand);color:#101b12;border:0;border-radius:12px;text-align:center;font:inherit;font-weight:700;min-height:48px}.action:focus-visible,details summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}details summary{cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center}details p{color:var(--muted)}.dark-panel{background:var(--panel);border-radius:18px;padding:18px;margin-top:20px}.dark-panel p{color:#abb3aa}.swatches{display:flex;gap:8px;flex-wrap:wrap}.swatches span{display:inline-flex;align-items:center;gap:6px;font-size:13px}.swatches i{width:22px;height:22px;border-radius:5px;border:1px solid #777;display:inline-block}.note{font-size:13px;color:#abb3aa;margin-top:24px}
+@media(max-width:340px){.facts div{grid-template-columns:1fr;gap:4px}.facts dd{text-align:left}}
+</style>
+</head>
+<body><main>
+<header><strong>fysen</strong><span>Oslo · Designpilot</span></header>
+<section class="hero"><p class="eyebrow">Hybrid V1</p><h1>Et lysere møte med maten.</h1><p>Mørk ramme, rolige leseflater og grønn signalfarge.</p></section>
+<section class="paper" aria-labelledby="restaurant"><p class="eyebrow">Eksempel · ikke restaurantdata</p><h2 id="restaurant">Restaurantinformasjon</h2><p class="muted">Prøveflate for kontakt, åpningstider og meny.</p>
+<dl class="facts"><div><dt>Adresse</dt><dd>Ikke angitt</dd></div><div><dt>Åpningstider</dt><dd>Ikke angitt</dd></div><div><dt>Telefon</dt><dd>Ikke angitt</dd></div></dl>
+<details><summary>Meny og priser</summary><p>Her vises kun restaurantens dokumenterte menyopplysninger i en eventuell produksjonsvariant.</p></details>
+<div class="action" aria-hidden="true">Eksempel på primærknapp</div></section>
+<section class="paper"><p class="eyebrow">Generell matkunnskap · ikke menybevis</p><h2>Lær om retten</h2><p>En sammenhengende, lys leseflate for matkunnskap, ingredienser, teknikk og kilder. Restaurantspesifikke opplysninger holdes adskilt.</p></section>
+<section class="dark-panel"><h2>Matlyst beholder mørket</h2><p>Matfoto, kart, navigasjon og visuelle opplevelser skal fortsatt ha Fysens mørke identitet. Ingen eksisterende bilder endres.</p><div class="swatches"><span><i style="background:#060706"></i>#060706</span><span><i style="background:#f6f5f1"></i>#F6F5F1</span><span><i style="background:#79c987"></i>#79C987</span></div></section>
+<p class="note">Isolert HTML-prototype. Ingen nettverkskall, ingen produksjonsdata, ingen endring av eksisterende app. Før integrering: kontrastkontroll, tastatur, 320–1024 px, fysisk iPad/Safari og kontroll av bildedata og menybevis.</p>
+</main></body></html>
