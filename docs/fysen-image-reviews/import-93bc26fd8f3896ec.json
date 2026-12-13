@@ -1,0 +1,420 @@
+{
+  "zipSha256": "93bc26fd8f3896ecddac69ac96504307782ab4b16d41f83c1b2aff5e80a58935",
+  "status": "imported on candidate branch; production not verified",
+  "records": [
+    {
+      "id": "nem-nuong",
+      "largeViewEnabled": false,
+      "files": [
+        {
+          "source": "assets/fysen-dish-originals/nem-nuong.png",
+          "paths": [
+            "assets/fysen-dish-originals/nem-nuong-original.png"
+          ],
+          "sha256": "9bb8ee48bffdadc45e2c84ec8d529261196502ccde784cad44b1b1e8d8cf9864",
+          "gitBlobSha1": "48cf61cf40a9f73d7f0e75239552f83bf5d768b4",
+          "bytes": 2416896,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/nem-nuong-master-1254.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/nem-nuong-master-1254.avif"
+          ],
+          "sha256": "bc64bdf25ca9f392ad571b4a3f8569a479066cc7296fd6aa6d3127a342c2449a",
+          "gitBlobSha1": "10f11924b7c15efe27bd309d3e51be2ae9d2640d",
+          "bytes": 344863,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/nem-nuong-thumb-512.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/nem-nuong-thumb-512.avif",
+            "apps/web/public/dish-images/nem-nuong-thumb-512.avif"
+          ],
+          "sha256": "73cd7c89b01229011f510acf7e4f9d36748761880e89a419ec9fd3f75fed64d5",
+          "gitBlobSha1": "c881ebde92b59f8c81269a08dd5dfac7bd4940db",
+          "bytes": 63794,
+          "nativeDimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xoi-ga",
+      "largeViewEnabled": false,
+      "files": [
+        {
+          "source": "assets/fysen-dish-originals/xoi-ga.png",
+          "paths": [
+            "assets/fysen-dish-originals/xoi-ga-original.png"
+          ],
+          "sha256": "6220cb46e105f8624ebb0fb6dbe1ce6884d6296a2ebf087dcceb72bb2876ef0c",
+          "gitBlobSha1": "eff762a8796014e0b4e1800c7d4f09ad6e89260f",
+          "bytes": 2455928,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/xoi-ga-master-1254.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/xoi-ga-master-1254.avif"
+          ],
+          "sha256": "c191f844fa6880390dd225f4e9592a85651b14c4dc218c1743bc2450b29ffcbe",
+          "gitBlobSha1": "db39fce222d8626318008529f202505fedfc12ee",
+          "bytes": 332906,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/xoi-ga-thumb-512.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/xoi-ga-thumb-512.avif",
+            "apps/web/public/dish-images/xoi-ga-thumb-512.avif"
+          ],
+          "sha256": "5c84f95916f60e37996f11c6b1f3f4e0dfea1b2512730affe42098032592707f",
+          "gitBlobSha1": "328a99da30cc4a3dfd17902385ae64cfd83d43c7",
+          "bytes": 60047,
+          "nativeDimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "che-chuoi",
+      "largeViewEnabled": false,
+      "files": [
+        {
+          "source": "assets/fysen-dish-originals/che-chuoi.png",
+          "paths": [
+            "assets/fysen-dish-originals/che-chuoi-original.png"
+          ],
+          "sha256": "0ec8da5948673db87195fbba537fe1aab246a954c05f60306ffbbf2d270b93c6",
+          "gitBlobSha1": "98db6876fdb3084c3413aabc0498794245eb36b5",
+          "bytes": 1973310,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/che-chuoi-master-1254.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/che-chuoi-master-1254.avif"
+          ],
+          "sha256": "58f4d797dc9df7cb6258742c1a922d04a5c4ac0aa0d05c3f54573739f70cb615",
+          "gitBlobSha1": "990c55d4e3ee152bc6a808f76efb7ca48a7154d6",
+          "bytes": 231717,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/che-chuoi-thumb-512.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/che-chuoi-thumb-512.avif",
+            "apps/web/public/dish-images/che-chuoi-thumb-512.avif"
+          ],
+          "sha256": "ebd636a475b8490862f76521316449bb17e8e034c768cd28c28746b4a7121c25",
+          "gitBlobSha1": "f497d254b616737984f1fbb7067082a301e0713c",
+          "bytes": 42515,
+          "nativeDimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canh-chua-ca",
+      "largeViewEnabled": false,
+      "files": [
+        {
+          "source": "assets/fysen-dish-originals/canh-chua-ca.png",
+          "paths": [
+            "assets/fysen-dish-originals/canh-chua-ca-original.png"
+          ],
+          "sha256": "df4a0f5ead7a0fedaf403b50c96bdcbb23407a98be6487ab5649ad6b55960cf5",
+          "gitBlobSha1": "11d3e49b6007b1647c94bbe2b448ab3d292bff68",
+          "bytes": 2306112,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/canh-chua-ca-master-1254.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/canh-chua-ca-master-1254.avif"
+          ],
+          "sha256": "bd8b57e1dfcc1ce39f9e2f47c3e74afa5c066047e900a5e251e543ebe9a71b82",
+          "gitBlobSha1": "6567a3d81b91633da6807277190b78260269ce55",
+          "bytes": 351543,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/canh-chua-ca-thumb-512.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/canh-chua-ca-thumb-512.avif",
+            "apps/web/public/dish-images/canh-chua-ca-thumb-512.avif"
+          ],
+          "sha256": "f4be4dad6afb1462fa72dc1608dcb02141d3dd8fa480fae653c0b5a9d4204746",
+          "gitBlobSha1": "5e86e32408feff9cff077771eb8d768b73c96197",
+          "bytes": 61277,
+          "nativeDimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "che-bap",
+      "largeViewEnabled": false,
+      "files": [
+        {
+          "source": "assets/fysen-dish-originals/che-bap.png",
+          "paths": [
+            "assets/fysen-dish-originals/che-bap-original.png"
+          ],
+          "sha256": "efa324fccb068fa32a9133c4f1c491d50da229bd769e07ea0e572dd0ae9af36a",
+          "gitBlobSha1": "eec2351b0843ffaf09d84bc486f9038710f9fcbe",
+          "bytes": 2112116,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/che-bap-master-1254.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/che-bap-master-1254.avif"
+          ],
+          "sha256": "03f780e3cb6f856ff24c42084390f003a0741bb74e247b44b78f8290e89861e1",
+          "gitBlobSha1": "c38fe9d8ca83ecaac39f5f0702954406231d5277",
+          "bytes": 277134,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/che-bap-thumb-512.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/che-bap-thumb-512.avif",
+            "apps/web/public/dish-images/che-bap-thumb-512.avif"
+          ],
+          "sha256": "e450472e8e055e13eafc594b62342126dc155a59e215cdc95ddce254a3a6cf36",
+          "gitBlobSha1": "d57647345c64385312123465ba51df5a1f51e932",
+          "bytes": 50888,
+          "nativeDimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bo-luc-lac",
+      "largeViewEnabled": false,
+      "files": [
+        {
+          "source": "assets/fysen-dish-originals/bo-luc-lac.png",
+          "paths": [
+            "assets/fysen-dish-originals/bo-luc-lac-original.png"
+          ],
+          "sha256": "0181cb5b09b198bf477b3076bcdb98d13e4b0dd0d04e7dd51dd4595f8f1f3755",
+          "gitBlobSha1": "47a1aec3ff019b66e521a818f500184b5b6d54d7",
+          "bytes": 1708067,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/bo-luc-lac-master-1254.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/bo-luc-lac-master-1254.avif"
+          ],
+          "sha256": "284dc4ebcaa5ef11859c4d46778e628ab7e8975ccdfd7f1f6760a1a747f72d07",
+          "gitBlobSha1": "f9023aca8419753c3bb09516e41fc29dcf53ed97",
+          "bytes": 214336,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/bo-luc-lac-thumb-512.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/bo-luc-lac-thumb-512.avif",
+            "apps/web/public/dish-images/bo-luc-lac-thumb-512.avif"
+          ],
+          "sha256": "ac42a8d3831345dfb119483236975ac2114384226730a6dbda14b4e7f314dd51",
+          "gitBlobSha1": "7c8055171e611294c4954bcb323ab5c6c453e243",
+          "bytes": 54058,
+          "nativeDimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ca-kho-to",
+      "largeViewEnabled": false,
+      "files": [
+        {
+          "source": "assets/fysen-dish-originals/ca-kho-to.png",
+          "paths": [
+            "assets/fysen-dish-originals/ca-kho-to-original.png"
+          ],
+          "sha256": "468f5e9e469483916a3aa8ed6df76b1dfc2e2a4f0268e0bd1feece8f6cd96fe3",
+          "gitBlobSha1": "7f2185f8db79a3979edae38b21c9ba7915e7ffc3",
+          "bytes": 2274545,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/ca-kho-to-master-1254.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/ca-kho-to-master-1254.avif"
+          ],
+          "sha256": "04ac6456663626d9dc4f13f3896c94cf47639fc59f1633a51002a730015f6afc",
+          "gitBlobSha1": "8578c22a7f372580f3f88cb80f6d5c4fbd3008ed",
+          "bytes": 322608,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/ca-kho-to-thumb-512.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/ca-kho-to-thumb-512.avif",
+            "apps/web/public/dish-images/ca-kho-to-thumb-512.avif"
+          ],
+          "sha256": "1a26adad9f1230a448b589c63986914c5fcd6df3a0f7a1876a9642bd174ca7d9",
+          "gitBlobSha1": "e2b192c38719337c5e8fce09c8318075fbe33260",
+          "bytes": 62313,
+          "nativeDimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bun-thang",
+      "largeViewEnabled": false,
+      "files": [
+        {
+          "source": "assets/fysen-dish-originals/bun-thang.png",
+          "paths": [
+            "assets/fysen-dish-originals/bun-thang-original.png"
+          ],
+          "sha256": "22eb7b8c23b7eb4fdbec48e4015da50ad0a48644828d2e34803f851a020c5c1c",
+          "gitBlobSha1": "a2a3582d51f23bffdb84aee06f2ff8eef0dec2c5",
+          "bytes": 2205154,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/bun-thang-master-1254.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/bun-thang-master-1254.avif"
+          ],
+          "sha256": "a11a652d5023f03043960f5ba9eae93a6a7a7c901f2d6991edda98c0ab39bd5d",
+          "gitBlobSha1": "6beec19d3b769f244a80e2ef1d3117400c0903c9",
+          "bytes": 264179,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/bun-thang-thumb-512.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/bun-thang-thumb-512.avif",
+            "apps/web/public/dish-images/bun-thang-thumb-512.avif"
+          ],
+          "sha256": "a970566704468c5fe71195e10e46f6bb9d87e4c1bdad171cb72a5c7dc2f93359",
+          "gitBlobSha1": "01b9afd97d23bb6d69a64633e04b7f4395afa0ad",
+          "bytes": 61985,
+          "nativeDimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bun-mam",
+      "largeViewEnabled": false,
+      "files": [
+        {
+          "source": "assets/fysen-dish-originals/bun-mam.png",
+          "paths": [
+            "assets/fysen-dish-originals/bun-mam-original.png"
+          ],
+          "sha256": "e9058127350274bde27ccb4e1382585287aefe20f272373b94e43702fd8f371d",
+          "gitBlobSha1": "e9530c175ce6fcb8c56467e6c41b953cfeebdc80",
+          "bytes": 2522247,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/bun-mam-master-1254.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/bun-mam-master-1254.avif"
+          ],
+          "sha256": "2454c39d5a9ae4397c1f6b8d09bef843de0585ace2f7a1c1ac03259584b16e13",
+          "gitBlobSha1": "afa387b2e31a14ca8bc61dbe18225ac56e4aede6",
+          "bytes": 335270,
+          "nativeDimensions": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "source": "apps/web/public/dish-images/bun-mam-thumb-512.avif",
+          "paths": [
+            "assets/fysen-dish-derivatives/bun-mam-thumb-512.avif",
+            "apps/web/public/dish-images/bun-mam-thumb-512.avif"
+          ],
+          "sha256": "98320316ea511578ad2499e89a9007c94677bca2ed5075894e2253bd92dc77ba",
+          "gitBlobSha1": "ce01918dd449ac568806323aa1feb20762a9242a",
+          "bytes": 70099,
+          "nativeDimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  ]
+}
