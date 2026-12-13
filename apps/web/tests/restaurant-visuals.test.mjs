@@ -208,15 +208,15 @@ test('Lorry retains its photo and logo while inaccurate illustration is withheld
  assert.equal(p.logo,'/restaurants/lorry/logo.png');
 });
 
-test('Kaffistova uses its official identity and verified building or entrance address', () => {
+test('Kaffistova keeps its logo and both verified addresses without photos', () => {
  const make=address=>restaurantVisuals({name:'Kaffistova',address});
  const p=make("Rosenkrantz' gate 8, 0159 Oslo");
  assert.ok(p);
  assert.equal(p.exterior,null);
  assert.equal(p.logo,'/restaurants/kaffistova/logo.png');
- assert.equal(p.interior,'/restaurants/kaffistova/interior-photo.jpg');
- assert.equal(p.interiorPhoto.photoDate,null);
- assert.equal(p.interiorPhoto.sourceName,'Kaffistova / Hotell Bondeheimen');
+ assert.equal(p.interior,null);
+ assert.equal(p.interiorPhoto,undefined);
+ assert.equal(restaurantMarkerArtwork(p)?.logo,'/restaurants/kaffistova/logo.png');
  assert.deepEqual(make('Kristian IVs gate 2'),p);
  assert.equal(make("Rosenkrantz' gate 80"),null);
  assert.equal(make('Kristian IVs gate 20'),null);
