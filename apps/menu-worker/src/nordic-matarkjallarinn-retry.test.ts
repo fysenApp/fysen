@@ -5,18 +5,18 @@ import {retryMatarkjallarinnNetwork} from "./nordic-matarkjallarinn-retry.js";
 describe("Matarkjallarinn bounded same-source transport retry",()=>{
  const network=()=>new MenuFetchError("NETWORK_ERROR","Network request failed");
  it("does not repeat a successful capture",async()=>{
-  const fetch=vi.fn(async()=>({rawSha256:"first"})),wait=vi.fn(async(_ms:number)=>{});
+  const fetch=vi.fn(async()=>({rawSha256:"first"})),wait=vi.fn<(ms:number)=>Promise<void>>().mockResolvedValue(undefined);
   expect(await retryMatarkjallarinnNetwork(fetch,wait)).toEqual({rawSha256:"first"});
   expect(fetch).toHaveBeenCalledTimes(1);expect(wait).not.toHaveBeenCalled();
  });
  it("retries once after five seconds and returns only the fresh capture",async()=>{
   const fetch=vi.fn<()=>Promise<{rawSha256:string}>>().mockRejectedValueOnce(network()).mockResolvedValueOnce({rawSha256:"second"});
-  const wait=vi.fn(async(_ms:number)=>{});
+  const wait=vi.fn<(ms:number)=>Promise<void>>().mockResolvedValue(undefined);
   expect(await retryMatarkjallarinnNetwork(fetch,wait)).toEqual({rawSha256:"second"});
-  expect(fetch).toHaveBeenCalledTimes(2);expect(wait).toHaveBeenCalledExactlyOnceWith(5000);
+  expect(fetch).toHaveBeenCalledTimes(2);expect(wait).toHaveBeenCalledTimes(1);expect(wait).toHaveBeenCalledWith(5000);
  });
  it("propagates a second failure without further attempts",async()=>{
-  const fetch=vi.fn(async()=>{throw network()}),wait=vi.fn(async(_ms:number)=>{});
+  const fetch=vi.fn(async()=>{throw network()}),wait=vi.fn<(ms:number)=>Promise<void>>().mockResolvedValue(undefined);
   await expect(retryMatarkjallarinnNetwork(fetch,wait)).rejects.toMatchObject({code:"NETWORK_ERROR"});
   expect(fetch).toHaveBeenCalledTimes(2);expect(wait).toHaveBeenCalledTimes(1);
  });
@@ -30,7 +30,7 @@ describe("Matarkjallarinn bounded same-source transport retry",()=>{
   new MenuFetchError("NETWORK_ERROR","unexpected status",503),
   new Error("changed price")
  ])("does not retry non-transport failure %s",async(error)=>{
-  const fetch=vi.fn(async()=>{throw error}),wait=vi.fn(async(_ms:number)=>{});
+  const fetch=vi.fn(async()=>{throw error}),wait=vi.fn<(ms:number)=>Promise<void>>().mockResolvedValue(undefined);
   await expect(retryMatarkjallarinnNetwork(fetch,wait)).rejects.toBe(error);
   expect(fetch).toHaveBeenCalledTimes(1);expect(wait).not.toHaveBeenCalled();
  });
