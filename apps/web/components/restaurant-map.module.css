@@ -317,3 +317,65 @@
 .selected .profileHours > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 5px 0; border-bottom: 1px solid var(--map-border); }
 .profileHours dd { margin: 0; font-variant-numeric: tabular-nums; }
 .profileInfo small { font-size: .75rem; }
+
+/* Mobile map controls. Keep filters, errors and the directory in normal flow. */
+.submitIcon { display: none; }
+@media (max-width: 720px) {
+  .shell[data-floating="true"] { padding-inline: 0; }
+  .shell[data-floating="true"] .titleRow {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+  }
+  .shell[data-floating="true"] .heading {
+    position: relative; z-index: 2; margin: 0; padding: 10px 12px 0;
+    pointer-events: none;
+  }
+  .shell[data-floating="true"] .heading .search {
+    pointer-events: auto; flex-wrap: nowrap; gap: 0; padding: 4px;
+    background: white; color-scheme: light; border-radius: 28px;
+    box-shadow: 0 2px 10px #17371e30;
+  }
+  .shell[data-floating="true"] .heading input[type="search"] {
+    flex: 1 1 0; height: 44px; background: transparent; color: #18271c;
+    border: 0; padding: 0 10px; font: 500 16px system-ui;
+  }
+  .shell[data-floating="true"] .heading input::placeholder { color: #526456; }
+  .shell[data-floating="true"] .heading button,
+  .shell[data-floating="true"] .heading a {
+    display: grid; place-items: center; width: 44px; height: 44px; flex: none;
+    color: #132e1b; background: var(--color-brand); border: 0; border-radius: 50%;
+    padding: 0; text-decoration: none;
+  }
+  .shell[data-floating="true"] .heading a { order: -1; background: #eff5ef; font-size: 24px; }
+  .shell[data-floating="true"] .submitText { display: none; }
+  .shell[data-floating="true"] .submitIcon { display: block; }
+  .shell[data-floating="true"] .mapMenus {
+    position: relative; z-index: 2; display: flex; flex-flow: row nowrap;
+    overflow-x: auto; scrollbar-width: none; gap: 6px; padding: 7px 12px;
+  }
+  .shell[data-floating="true"] .mapMenus::-webkit-scrollbar { display: none; }
+  .shell[data-floating="true"] .quickActions,
+  .shell[data-floating="true"] .shortcuts {
+    flex: none; width: max-content; max-width: none; overflow: visible; gap: 6px;
+  }
+  .shell[data-floating="true"] .mapMenus button,
+  .shell[data-floating="true"] .mapMenus a {
+    min-height: 44px; border-radius: 24px; background: white; color: #253f2b;
+    border: 1px solid #31583a22; box-shadow: 0 2px 5px #17371e20;
+  }
+  .shell[data-floating="true"] .mapMenus [aria-expanded="true"],
+  .shell[data-floating="true"] .mapMenus [aria-pressed="true"],
+  .shell[data-floating="true"] .mapMenus [aria-current="page"] {
+    background: var(--color-brand); color: #132e1b;
+  }
+  .shell[data-floating="true"] .heading :focus-visible,
+  .shell[data-floating="true"] .mapMenus :focus-visible {
+    outline: 3px solid var(--color-brand-dark); outline-offset: -3px;
+  }
+}
+@media (max-width: 720px) and (min-height: 660px) {
+  /* Overlap the 62px search row and 58px shortcut row with the map. */
+  .shell[data-floating="true"] .layout[data-mode="map"] { margin-top: -120px; }
+  .shell[data-floating="true"][data-immersive="false"] .layout[data-mode="map"] .map {
+    height: calc(100dvh - 70px); border: none; border-radius: 0;
+  }
+}
