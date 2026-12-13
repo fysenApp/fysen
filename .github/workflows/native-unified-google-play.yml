@@ -158,3 +158,61 @@ jobs:
           path: signed/
           if-no-files-found: error
           retention-days: 14
+
+  android-screen-proof:
+    needs: candidate
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: fysen-play-unsigned-candidate
+          path: candidate
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Derive a temporary test APK from the exact AAB
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p android-proof
+          python -c 'import hashlib,json; p=json.load(open("candidate/release-proof.json")); assert p["package"]=="no.fysen.app"; assert p["targetSdk"]==36; assert hashlib.file_digest(open("candidate/Fysen-unsigned.aab","rb"),"sha256").hexdigest()==p["sha256"]'
+          cp candidate/release-proof.json android-proof/
+          curl --fail --location --retry 3 --max-time 180 https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar -o "$RUNNER_TEMP/bundletool.jar"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/emulator-only.jks" -storepass android -keypass android -alias emulator -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=Fysen emulator only'
+          java -jar "$RUNNER_TEMP/bundletool.jar" build-apks --bundle=candidate/Fysen-unsigned.aab --output="$RUNNER_TEMP/emulator.apks" --mode=universal --ks="$RUNNER_TEMP/emulator-only.jks" --ks-pass=pass:android --ks-key-alias=emulator --key-pass=pass:android
+          unzip -p "$RUNNER_TEMP/emulator.apks" universal.apk > "$RUNNER_TEMP/fysen-emulator.apk"
+          tools="$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -1)"
+          "$tools/apksigner" verify "$RUNNER_TEMP/fysen-emulator.apk"
+          "$tools/aapt" dump badging "$RUNNER_TEMP/fysen-emulator.apk" | grep -F "package: name='no.fysen.app'"
+          sha256sum "$RUNNER_TEMP/fysen-emulator.apk" > android-proof/test-apk-sha256.txt
+          echo 'Temporary emulator-only signing; not Play signing or physical upgrade proof.' > android-proof/scope.txt
+          rm "$RUNNER_TEMP/emulator-only.jks" "$RUNNER_TEMP/emulator.apks"
+      - name: Enable KVM on the hosted runner
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Capture actual installed candidate on Android
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          cores: 4
+          ram-size: 4096M
+          disable-animations: true
+          script: bash native-pilot/store/android-screen-proof.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fysen-play-android-emulator-proof
+          path: android-proof/
+          retention-days: 14
+          if-no-files-found: error
