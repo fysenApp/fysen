@@ -244,7 +244,7 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
           <div className="cuisineExploreRestaurantScenes">
             {visuals.exterior ? <figure>
               <img src={withPublicBasePath(visuals.exterior)} alt={photo ? restaurantPhotoText(locale, "exteriorAlt", { name: restaurant.name }) : visualText(locale, "exteriorAlt", { name: restaurant.name })} width={1536} height={1024} loading="lazy" decoding="async" />
-              <figcaption>{photo ? <>{restaurantPhotoText(locale, "exteriorYear", { year: photo.photoDate.slice(0, 4) })}{"photoTreatment" in photo && photo.photoTreatment === "filter" ? ` · ${restaurantPhotoText(locale, "filtered")}` : null}</> : visualText(locale, "exterior")}</figcaption>
+              <figcaption>{photo ? <>{(photo.photoDate ? restaurantPhotoText(locale, "exteriorYear", { year: photo.photoDate.slice(0, 4) }) : restaurantPhotoText(locale, "exteriorAlt", { name: restaurant.name }))}{"photoTreatment" in photo && photo.photoTreatment === "filter" ? ` · ${restaurantPhotoText(locale, "filtered")}` : null}</> : visualText(locale, "exterior")}</figcaption>
             </figure> : null}
             {visuals.interior ? (
             <figure>
@@ -259,9 +259,9 @@ function RestaurantCard({ restaurant }: { readonly restaurant: RestaurantExample
             ) : null}
           </div>
           <a className="cuisineExploreRestaurantArtSource" href={visuals.sourceUrl} target="_blank" rel="noopener noreferrer">
-            {photo ? `${restaurantPhotoText(locale, "credit", { credit: photo.photoCredit })} · Wikimedia Commons` : visualText(locale, "restaurantSource")}
+            {photo ? `${restaurantPhotoText(locale, "credit", { credit: photo.photoCredit })}${photo.sourceUrl.includes("commons.wikimedia.org") ? " · Wikimedia Commons" : ""}` : visualText(locale, "restaurantSource")}
           </a>
-          {photo ? <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.licenseUrl.includes("/publicdomain/") ? "Public domain" : `CC BY-SA ${photo.licenseUrl.match(/\/by-sa\/([\d.]+)\//u)?.[1] ?? ""}`} · {restaurantPhotoText(locale, "scaled")}</a> : null}
+          {photo?.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.licenseUrl.includes("/publicdomain/") ? "Public domain" : `CC BY-SA ${photo.licenseUrl.match(/\/by-sa\/([\d.]+)\//u)?.[1] ?? ""}`} · {restaurantPhotoText(locale, "scaled")}</a> : null}
         </div>
       ) : null}
     </li>

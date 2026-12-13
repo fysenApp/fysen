@@ -14,8 +14,8 @@ export function restaurantExplorePhoto(restaurant: Identity) {
     path: "exteriorPreviewSmall" in visuals ? visuals.exteriorPreviewSmall : visuals.exterior,
     label: "exteriorLabel" in visuals ? String(visuals.exteriorLabel) : "Fasade",
     credit: visuals.photoCredit,
-    year: visuals.photoDate.slice(0, 4),
-    license: visuals.licenseUrl.includes("/publicdomain/") ? "Public domain" :
+    year: visuals.photoDate?.slice(0, 4) ?? null,
+    license: !visuals.licenseUrl ? null : visuals.licenseUrl.includes("/publicdomain/") ? "Public domain" :
       (visuals.licenseUrl.includes("/by-sa/") ? "CC BY-SA " : "CC BY ") +
       (visuals.licenseUrl.match(/\/by(?:-sa)?\/([\d.]+)/u)?.[1] ?? ""),
   };
@@ -27,7 +27,7 @@ export function ExploreRestaurantPhoto({ restaurant }: { restaurant: Identity })
   if (!photo || failed) return null;
   return <span className={styles.explorePhoto}>
     <img src={withPublicBasePath(photo.path)} alt={photo.label + " hos " + restaurant.name} width={1536} height={1024} loading="lazy" decoding="async" onError={() => setFailed(true)} />
-    <small>{photo.label} · {photo.year} · {photo.credit} · {photo.license} · Se kilde i restaurantkortet</small>
+    <small>{[photo.label, photo.year, photo.credit, photo.license, "Se kilde i restaurantkortet"].filter(Boolean).join(" · ")}</small>
   </span>;
 }
 

@@ -1,0 +1,17 @@
+{
+  "restaurant": "Kaffistova",
+  "file": "exterior-photo.jpg",
+  "sourcePage": "https://osloisentrum.no/Virksomhet/kaffistova/",
+  "sourceUrl": "https://osloisentrum.no/wp-content/uploads/2020/10/Kaffistova-2048x1018.jpg",
+  "sourceCredit": "Oslo i Sentrum",
+  "photographer": null,
+  "photoDate": null,
+  "license": null,
+  "retrieved": "2026-12-01",
+  "dimensions": [
+    2048,
+    1018
+  ],
+  "gitBlob": "e0d2266b209bb5f65bf67618c53c17f46dffad81",
+  "review": "Original photograph visually inspected. Real entrance, revolving glass door, rough grey facade, gold window lettering and spherical interior lamps. Unmodified source JPEG. No open license, photographer or capture date inferred."
+}

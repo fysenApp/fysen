@@ -198,9 +198,21 @@ const tgiFridaysBranches: ReadonlyArray<readonly [string, string]> = [
 
 const byporten = {
   logo: "/restaurants/egon-byporten/logo.svg",
-  exterior: null,
-  interior: null,
-  sourceUrl: "https://egon.no/restauranter/oslo/egon-byporten",
+  logoSourceUrl: "https://egon.no/no/restauranter/oslo/egon-byporten",
+  exterior: "/restaurants/egon-byporten/exterior-photo.jpg",
+  interior: "/restaurants/egon-byporten/interior-photo.jpg",
+  sourceUrl: "https://egon.no/no/restauranter/oslo/egon-byporten",
+  photoCredit: "Egon",
+  photoDate: null,
+  licenseUrl: null,
+  interiorPhoto: {
+    sourceUrl: "https://egon.no/no/restauranter/oslo/egon-byporten",
+    sourceName: "Egon Byporten",
+    photoCredit: "Egon",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
 } as const;
 
 const karlJohan = {
@@ -284,6 +296,19 @@ const delicatessen = {
   sourceUrl: "https://delicatessen.no/wp-content/themes/delicatessen/assets/img/logo_fp.svg",
 } as const;
 
+const delicatessenGrunerlokka = {
+  ...delicatessen,
+  logoSourceUrl: delicatessen.sourceUrl,
+  sourceUrl: "https://www.delicatessen.no/grunerlokka/",
+  interior: "/restaurants/delicatessen-grunerlokka/interior-photo.jpg",
+  interiorPhoto: {
+    sourceUrl: "https://www.delicatessen.no/grunerlokka/", sourceName: "Delicatessen", photoCredit: "Delicatessen",
+    photoDate: null, licenseUrl: null, licenseLabel: null,
+  },
+  exterior: "/restaurants/delicatessen-grunerlokka/exterior-photo.jpg",
+  photoCredit: "Delicatessen", photoDate: null, licenseUrl: null,
+} as const;
+
 const delicatessenBranches: ReadonlyArray<readonly [string, RegExp]> = [
   ["delicatessen grünerløkka", /^søndre gate 8(?: |$)/u],
   ["delicatessen aker brygge", /^holmens gate 2(?: |$)/u],
@@ -295,6 +320,19 @@ const olivia = {
   exterior: null,
   interior: null,
   sourceUrl: "https://oliviarestauranter.no/wp-content/uploads/2022/11/logo.svg",
+} as const;
+
+const oliviaAkerBrygge = {
+  ...olivia,
+  logoSourceUrl: olivia.sourceUrl,
+  interior: "/restaurants/olivia-aker-brygge/interior-photo.jpg",
+  sourceUrl: "https://www.visitoslo.com/no/servering/olivia-aker-brygge",
+  interiorPhoto: {
+    sourceUrl: "https://www.visitoslo.com/no/servering/olivia-aker-brygge",
+    sourceName: "VisitOSLO – Olivia Aker Brygge",
+    photoCredit: "VisitOSLO",
+    photoDate: null, licenseUrl: null, licenseLabel: null,
+  },
 } as const;
 
 const oliviaBranches: ReadonlyArray<readonly [string, RegExp]> = [
@@ -310,6 +348,19 @@ const dognvill = {
   exterior: null,
   interior: null,
   sourceUrl: "https://cdn.prod.website-files.com/5faa24a9aaffbb0d83d7dcda/647cdafb20dd96af7c16965b_Asset%201.svg",
+} as const;
+
+const dognvillVulkan = {
+  ...dognvill,
+  logoSourceUrl: dognvill.sourceUrl,
+  sourceUrl: "https://gladkokken.no/blogg/dognvill-burger-vulkan-gladkokken-spiser",
+  interior: "/restaurants/dognvill-vulkan/interior-photo.webp",
+  interiorPhoto: {
+    sourceUrl: "https://www.dognvillburger.no/restaurant/vulkan", sourceName: "Døgnvill", photoCredit: "Døgnvill",
+    photoDate: null, licenseUrl: null, licenseLabel: null,
+  },
+  exterior: "/restaurants/dognvill-vulkan/exterior-photo.jpg",
+  photoCredit: "Gladkokken", photoDate: null, licenseUrl: null,
 } as const;
 
 const dognvillBranches: ReadonlyArray<readonly [string, RegExp]> = [
@@ -390,9 +441,13 @@ const louise = {
 
 const kaffistova = {
  logo: "/restaurants/kaffistova/logo.png",
- exterior: null,
+ logoSourceUrl: "https://www.kaffistova.no/",
+ exterior: "/restaurants/kaffistova/exterior-photo.jpg",
+ photoCredit: "Oslo i Sentrum",
+ photoDate: null,
+ licenseUrl: null,
  interior: "/restaurants/kaffistova/interior-photo.jpg",
- sourceUrl: "https://www.kaffistova.no/",
+ sourceUrl: "https://osloisentrum.no/Virksomhet/kaffistova/",
  interiorPhoto: {
   sourceUrl: "https://www.bondeheimen.no/kaffistova/heim",
   sourceName: "Kaffistova / Hotell Bondeheimen",
@@ -508,8 +563,37 @@ const espressoHouseBranches: ReadonlyArray<readonly [string, string]> = [
 ];
 
 const mammaItaliana = { logo: "/restaurants/mamma-italiana/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Mamma+Pizza+Osteria+Italiana+logo-1920w.png" } as const;
-const mammaMare = { logo: "/restaurants/mamma-mare/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Logo-Osteria-del-Mare-copia-1920w.png" } as const;
-const mammaSole = { logo: "/restaurants/mamma-sole/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Osteria+del+Sole+logo-1920w.png" } as const;
+const mammaMare = {
+ logo: "/restaurants/mamma-mare/logo.png",
+ logoSourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Logo-Osteria-del-Mare-copia-1920w.png",
+ exterior: "/restaurants/mamma-mare/exterior-photo.jpg",
+ interior: "/restaurants/mamma-mare/interior-photo.jpg",
+ sourceUrl: "https://meravoslo.no/nyheter/osteria-di-mare-italiensk-aften-i-vika",
+ interiorPhoto: {
+  sourceUrl: "https://www.mammapizza.no/osteria-di-mare",
+  sourceName: "Mamma Pizza",
+  photoCredit: "Mamma Pizza",
+  photoDate: null,
+  licenseUrl: null,
+  licenseLabel: null,
+ },
+  photoCredit: "Maren Mjelstad / Mer av Oslo", photoDate: null, licenseUrl: null,
+} as const;
+const mammaSole = {
+ logo: "/restaurants/mamma-sole/logo.png",
+ logoSourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Osteria+del+Sole+logo-1920w.png",
+ exterior: null,
+ interior: "/restaurants/mamma-sole/interior-photo.jpg",
+ sourceUrl: "https://www.mammapizza.no/osteria-del-sole",
+ interiorPhoto: {
+  sourceUrl: "https://www.mammapizza.no/osteria-del-sole",
+  sourceName: "Mamma Pizza",
+  photoCredit: "Mamma Pizza",
+  photoDate: null,
+  licenseUrl: null,
+  licenseLabel: null,
+ },
+} as const;
 const lofthus = { logo: "/restaurants/lofthus/logo.png", exterior: null, interior: null, sourceUrl: "https://images.squarespace-cdn.com/content/v1/63370b3ed561825e9ea2107c/e3ee7280-529d-4442-8ed2-a2f71d5795a3/logo2.png?format=1500w" } as const;
 
 const engebret = {
@@ -1053,12 +1137,12 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
   if (dominosBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return dominos;
   if (espressoHouseBranches.some(([branch, street]) => name === branch && (address === street || address.startsWith(street + " ")))) return espressoHouse;
   if (delicatessenBranches.some(([branchName, street]) =>
-    (name === branchName || name === "delicatessen") && street.test(address))) return delicatessen;
+    (name === branchName || name === "delicatessen") && street.test(address))) return /^søndre gate 8(?: |$)/u.test(address) ? delicatessenGrunerlokka : delicatessen;
   if (oliviaBranches.some(([branch, street]) =>
-    (name === "olivia" || name === `olivia ${branch}`) && street.test(address))) return olivia;
+    (name === "olivia" || name === `olivia ${branch}`) && street.test(address))) return /^stranden 3(?: |$)/u.test(address) ? oliviaAkerBrygge : olivia;
   if (dognvillBranches.some(([branch, street]) =>
     ["døgnvill", "døgnvill burger", `døgnvill ${branch}`, `døgnvill burger ${branch}`].includes(name) &&
-    street.test(address))) return dognvill;
+    street.test(address))) return /^vulkan 12(?: |$)/u.test(address) ? dognvillVulkan : dognvill;
   if (name === "restaurant schrøder" && /^waldemar thranes gate 8(?: |$)/u.test(address)) return schroder;
   if (["palmyra café", "palmyra cafe"].includes(name) && /^norbygata 15 ?a(?: |$)/u.test(address)) return palmyra;
   if (["d s louise", "d s louise restaurant bar", "louise restaurant bar"].includes(name) && /^stranden 3(?: |$)/u.test(address)) return louise;
