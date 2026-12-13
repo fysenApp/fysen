@@ -42,7 +42,7 @@ import {loadFoodIndex,loadFoodArticle,foodImageUrl,type FoodIndex,type FoodArtic
 import {createMealJournal,type JournalState} from "./src/meal-journal-controller";
 import {journalStorage,localJournalId} from "./src/meal-journal-storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {parseLocalFoodBackup} from "@fysen/contracts/local-food";
+import {exportLegacyLocalFood,LEGACY_FOOD_KEYS} from "./src/legacy-food-export";
 import {localMealDate,sortedMeals,type MealInput} from "./src/meal-journal-model";
 import {getMinMatAvailability,MIN_MAT_WEB_URL,type MinMatAvailability} from "./src/min-mat";
 
@@ -1115,9 +1115,8 @@ function NativeFysen() {
             try{
               if(!favoriteState.ready||journal.saving)throw Error("Vent til lagring er ferdig");
               await favoriteController.current?.flush();
-              const [favoritesRaw,mealsRaw]=await AsyncStorage.multiGet(["fysen:native:favorites:v1","fysen:native:meal-journal:v1"]);
-              const backup=parseLocalFoodBackup({version:1,format:"fysen-local-food",favorites:JSON.parse(favoritesRaw?.[1]??"[]"),meals:JSON.parse(mealsRaw?.[1]??"[]")});
-              await Share.share({message:JSON.stringify(backup)});
+              const rows=await AsyncStorage.multiGet([...LEGACY_FOOD_KEYS]);
+              await Share.share({message:exportLegacyLocalFood(rows)});
             }catch{Alert.alert("Kunne ikke eksportere","Ingen data er endret. Prøv igjen når lagring er ferdig.");}
           })();}}])}><Text style={styles.pillText}>Eksporter privat sikkerhetskopi</Text></Pressable>
         </>:null}
