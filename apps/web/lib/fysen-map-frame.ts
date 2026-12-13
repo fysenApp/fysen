@@ -3,7 +3,7 @@
 export const fysenMapFrame = `<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
-<style>html,body,#map{height:100%;width:100%;margin:0;background:#faf9f7}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:46px;height:30px;padding:3px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin:has(img[src$="/restaurants/delicatessen/logo.svg"],img[src$="/restaurants/olivia/logo.svg"],img[src$="/restaurants/frognerseteren/logo.png"]){background:#242424}button.fysen-logo-pin[data-backing="dark"]{background:#242424}button.fysen-logo-pin[data-backing="light"]{background:#f5f4ed}.fysen-logo-pin[hidden]{display:none}.fysen-logo-pin:focus-visible{outline:3px solid #28734b;outline-offset:2px}.fysen-home-control button{width:32px;height:32px;font:22px system-ui;color:#24352c;background:#fff}.fysen-home-control button:focus-visible{outline:2px solid #28734b;outline-offset:-3px}</style>
+<style>html,body,#map{height:100%;width:100%;margin:0;background:#faf9f7}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:46px;height:30px;padding:3px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin:has(img[src$="/restaurants/delicatessen/logo.svg"],img[src$="/restaurants/olivia/logo.svg"],img[src$="/restaurants/frognerseteren/logo.png"]){background:#242424}button.fysen-logo-pin[data-backing="dark"]{background:#242424}button.fysen-logo-pin[data-backing="light"]{background:#f5f4ed}.fysen-logo-pin[hidden]{display:none}.fysen-logo-pin:focus-visible{outline:3px solid #31583a;outline-offset:2px}.fysen-home-control button{width:32px;height:32px;font:22px system-ui;color:#24352c;background:#fff}.fysen-home-control button:focus-visible{outline:2px solid #31583a;outline-offset:-3px}</style>
 </head><body><div id="map" aria-label="Restaurantkart over Oslo"></div><div id="status" role="status">Laster kart…</div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
 <script>
@@ -83,16 +83,20 @@ export const fysenMapFrame = `<!doctype html>
       ctx.clearRect(0,0,30,30);
       ctx.beginPath();
       ctx.arc(15,15,13,0,Math.PI*2);
-      ctx.fillStyle = "#93e586";
+      ctx.fillStyle = "#79c987";
       ctx.fill();
       ctx.strokeStyle = "white";
       ctx.lineWidth = 3;
       ctx.stroke();
-      ctx.strokeStyle = "#174a30";
+      ctx.strokeStyle = "#31583a";
       ctx.lineWidth = 0.9;
       ctx.stroke();
+      const symbol = new Path2D(path);
+      ctx.lineWidth = 3;
+      ctx.stroke(symbol);
+      ctx.strokeStyle = "white";
       ctx.lineWidth = 1.7;
-      ctx.stroke(new Path2D(path));
+      ctx.stroke(symbol);
       map.addImage("venue-"+name, ctx.getImageData(0,0,60,60), {pixelRatio:2});
     }
     return true;
@@ -146,9 +150,9 @@ export const fysenMapFrame = `<!doctype html>
       map.on("load", () => {
         try {
           map.addSource("fysen",{type:"geojson",data,cluster:false});
-          map.addLayer({id:"fysen-points",type:"circle",source:"fysen",paint:{"circle-color":"#93e586","circle-radius":["interpolate",["linear"],["zoom"],9,2,12,4,17,6],"circle-stroke-width":1,"circle-stroke-color":"#28734b"}});
+          map.addLayer({id:"fysen-points",type:"circle",source:"fysen",paint:{"circle-color":"#79c987","circle-radius":["interpolate",["linear"],["zoom"],9,2,12,4,17,6],"circle-stroke-width":1,"circle-stroke-color":"#31583a"}});
           const hasIcons = addVenueIcons();
-          map.addLayer({id:"fysen-selected",type:"circle",source:"fysen",filter:["==",["get","slug"],""],paint:{"circle-radius":17,"circle-color":"#14633b","circle-stroke-color":"#ffffff","circle-stroke-width":3}});
+          map.addLayer({id:"fysen-selected",type:"circle",source:"fysen",filter:["==",["get","slug"],""],paint:{"circle-radius":17,"circle-color":"#31583a","circle-stroke-color":"#ffffff","circle-stroke-width":3}});
           map.addLayer({id:"fysen-names",type:"symbol",source:"fysen",minzoom:14,
             layout:{
               ...(hasIcons ? {"icon-image":["get","venue"], "icon-padding":2, "icon-optional":false} : {}),
@@ -156,7 +160,7 @@ export const fysenMapFrame = `<!doctype html>
               "text-padding":4,"text-font":font,"text-variable-anchor":["left","right","top"],
               "text-radial-offset":1.35,"text-justify":"auto","text-max-width":11,
               "text-optional":true,"text-allow-overlap":false
-            },paint:{"text-color":"#185437","text-halo-color":"#ffffff","text-halo-width":2}});
+            },paint:{"text-color":"#31583a","text-halo-color":"#ffffff","text-halo-width":2}});
           // Prefer the exact label or point tapped. Otherwise allow a small
           // touch target around the dot, choosing the nearest real marker.
           map.on("click", e => {
