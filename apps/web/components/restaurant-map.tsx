@@ -34,6 +34,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   const mapPickedSlug = useRef<string | null>(null);
   const [immersive, setImmersive] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
+  const [moving, setMoving] = useState(false);
   const [viewport, setViewport] = useState<MapBounds | null>(null);
   const [visibleOnly, setVisibleOnly] = useState(false);
   const [photosOnly, setPhotosOnly] = useState(false);
@@ -171,7 +172,11 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     function receive(event: MessageEvent) {
       if (event.source !== frame.current?.contentWindow || event.origin !== "null" || !event.data) return;
       if (event.data.type === "fysen-map-ready") setFrameReady(value => value + 1);
-      if (event.data.type === "fysen-map-viewport" && validMapBounds(event.data.bounds)) setViewport(event.data.bounds);
+      if (event.data.type === "fysen-map-moving") setMoving(true);
+      if (event.data.type === "fysen-map-viewport" && validMapBounds(event.data.bounds)) {
+        setViewport(event.data.bounds);
+        setMoving(false);
+      }
       if (event.data.type === "fysen-map-loaded") setStatus("ready");
       if (event.data.type === "fysen-map-error") setStatus("error");
       if (event.data.type === "fysen-map-select" && typeof event.data.slug === "string") {
@@ -317,7 +322,10 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     </div>}
     <div className={styles.layout} data-mode={mode} data-explore={exploreOpen} data-selected={Boolean(current)}>
       <div className={styles.mapColumn}>
-        {mapActivated && <iframe key={mapAttempt} ref={frame} title="Fysens restaurantkart" sandbox="allow-scripts" srcDoc={fysenMapFrame} className={styles.map} hidden={mode === "list"} />}
+        {mapActivated && <div hidden={mode === "list"} style={{ position: "relative", height: immersive ? "100%" : undefined }}>
+          <iframe key={mapAttempt} ref={frame} title="Fysens restaurantkart" sandbox="allow-scripts" srcDoc={fysenMapFrame} className={styles.map} hidden={mode === "list"} />
+          {status === "ready" && !moving && location && viewport && <LocationDot point={location} bounds={viewport} />}
+        </div>}
         {mode === "map" && status === "error" && <p className={styles.notice} role="status">Bakgrunnskartet er ikke tilgjengelig akkurat nå. Restaurantlisten fungerer fortsatt. <button type="button" className={styles.more} onClick={retryMap}>Prøv kartet igjen</button> <button type="button" className={styles.more} onClick={() => { setImmersive(false); setMode("list"); }}>Vis liste</button></p>}
         {current && <article ref={restaurantPage} tabIndex={-1} className={styles.selected} aria-labelledby="restaurant-page-title">
           <div className={styles.cardIdentity}><span className={styles.profileEyebrow}>{facts?.cuisine ?? "Restaurant"} · Oslo</span><h2 id="restaurant-page-title">{current.properties.name}</h2><p>{current.properties.address}</p></div>
@@ -419,5 +427,24 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     </div>
     {!directory && <p className={styles.credit}>Restaurantposisjoner fra Fysens katalog. Kart: <a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://openmaptiles.org/">OpenMapTiles</a> · data fra <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. {dishQuery ? "Menytreff er basert på registrerte kilder, ikke sanntidsbekreftelse av tilgjengelighet. Lignende retter vises ikke på kartet." : "Kartprikker bekrefter ikke åpningstid eller tilgjengelige retter."}</p>}
   </section>
+  </div>;
+}
+
+
+// Project locally on the north-up map. Never send device coordinates to the frame.
+function LocationDot({ point: [lng, lat], bounds: [west, south, east, north] }: {
+  point: [number, number];
+  bounds: MapBounds;
+}) {
+  if (lng < west || lng > east || lat < south || lat > north || east <= west || north <= south) return null;
+  const mercator = (degrees: number) => Math.asinh(Math.tan(degrees * Math.PI / 180));
+  const x = (lng - west) / (east - west);
+  const y = (mercator(north) - mercator(lat)) / (mercator(north) - mercator(south));
+  return <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
+    <span role="img" aria-label="Din posisjon" style={{
+      position: "absolute", left: x * 100 + "%", top: y * 100 + "%", transform: "translate(-50%, -50%)",
+      width: 19, height: 19, borderRadius: "50%", border: "3px solid white", background: "#2165ed",
+      boxShadow: "0 1px 5px #16389066, 0 0 0 24px #2165ed22"
+    }} />
   </div>;
 }
