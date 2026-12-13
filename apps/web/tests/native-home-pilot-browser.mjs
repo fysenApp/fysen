@@ -107,7 +107,7 @@ try {
       const get=(sel)=>style(root.querySelector(sel));
       return {background:style(root).backgroundColor,ink:style(root).color,card:get(".minMatPanel").backgroundColor,field:get('input[name="query"]').backgroundColor,fieldInk:get('input[name="query"]').color,scheme:style(root).colorScheme};
     });
-    assert.deepEqual(theme,{background:"rgb(9, 11, 9)",ink:"rgb(241, 244, 239)",card:"rgb(16, 21, 16)",field:"rgb(21, 28, 22)",fieldInk:"rgb(241, 244, 239)",scheme:"dark"});
+    assert.deepEqual(theme,{background:"rgb(6, 7, 6)",ink:"rgb(241, 244, 239)",card:"rgb(9, 10, 9)",field:"rgb(11, 12, 11)",fieldInk:"rgb(241, 244, 239)",scheme:"dark"});
     assert.equal(await page.locator("html").evaluate(root=>root.scrollWidth<=root.clientWidth),true);
     await page.locator('input[name="query"]').fill("sushi");
     await page.getByRole("button",{name:"Lagre favoritt"}).click();
