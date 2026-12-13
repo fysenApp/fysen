@@ -1,0 +1,478 @@
+{
+  "version": 1,
+  "status": "source-version-conflict-not-production",
+  "reviewDate": "2026-12-04",
+  "restaurantSlugCandidate": "forrettabarinn-nylendugata-reykjavik",
+  "address": "Nýlendugata 14, 101 Reykjavík, Iceland",
+  "currency": "ISK",
+  "sources": [
+    {
+      "url": "https://www.forrettabarinn.is/en/forrettabarinn/menu",
+      "retrieval": "official search index; direct page inaccessible",
+      "crawlAge": "approximately two weeks",
+      "items": [
+        {
+          "section": "Classic appetizers",
+          "name": "Langoustine bisque",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Hot smoked salmon",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Beef carpaccio",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Confit of baccalá",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Smoked duck breast",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Creamy barley",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Kids menu",
+          "name": "Cheeseburger",
+          "priceMinor": 125000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Kids menu",
+          "name": "Chicken tenders",
+          "priceMinor": 125000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Kids menu",
+          "name": "Pan-fried fish",
+          "priceMinor": 125000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Kids dessert",
+          "name": "Vanilla ice cream with toffee sauce",
+          "priceMinor": 95000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Three-course menu",
+          "name": "West Side Story",
+          "priceMinor": 795000,
+          "publishEligible": false,
+          "priceScope": "whole-set-menu"
+        },
+        {
+          "section": "Four-course menu",
+          "name": "Blindsker",
+          "priceMinor": 895000,
+          "publishEligible": false,
+          "priceScope": "whole-set-menu"
+        },
+        {
+          "section": "Four-course menu",
+          "name": "Foxtrot",
+          "priceMinor": 755000,
+          "publishEligible": false,
+          "priceScope": "whole-set-menu"
+        },
+        {
+          "section": "Sunday roast",
+          "name": "Sunday roast",
+          "priceMinor": 455000,
+          "publishEligible": false,
+          "priceScope": "individual-until-sold-out",
+          "serviceDays": [
+            "Sunday"
+          ],
+          "availability": "from opening until sold out"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Fish of the day",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Grilled horse fillet",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Roasted lamb with lamb spring roll",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Fried chicken tenders",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Cajun ribeye burger",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Quinoa burger",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Burger without fries",
+          "name": "Cajun ribeye burger",
+          "priceMinor": 345000,
+          "publishEligible": false,
+          "priceScope": "without-fries-variant"
+        },
+        {
+          "section": "Burger without fries",
+          "name": "Quinoa burger",
+          "priceMinor": 345000,
+          "publishEligible": false,
+          "priceScope": "without-fries-variant"
+        },
+        {
+          "section": "Sides",
+          "name": "French fries",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Onion rings",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Potato purée",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Bread with tapenade",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Mixed salad",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Sautéed vegetables and mushrooms",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Mixed olives",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Supplement",
+          "name": "Sauces and dressings",
+          "priceMinor": 45000,
+          "publishEligible": false,
+          "priceScope": "supplement"
+        },
+        {
+          "section": "Desserts",
+          "name": "Rhubarb cake",
+          "priceMinor": 195000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Desserts",
+          "name": "White chocolate skyr mousse",
+          "priceMinor": 195000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Desserts",
+          "name": "Coconut and passion fruit sorbet",
+          "priceMinor": 195000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        }
+      ]
+    },
+    {
+      "url": "https://www.forrettabarinn.is/wp-content/uploads/2026/02/Menu-Nylendugata-EN.pdf",
+      "retrieval": "PDF text and page 1 screenshot agree; current official link not confirmed",
+      "filePathDate": "2026-02",
+      "items": [
+        {
+          "section": "Classic appetizers",
+          "name": "Langoustine bisque",
+          "priceMinor": 265000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Confit of Arctic char",
+          "priceMinor": 265000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Beef carpaccio",
+          "priceMinor": 265000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Chicken quesadillas",
+          "priceMinor": 265000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Mushroom cappuccino",
+          "priceMinor": 265000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Classic appetizers",
+          "name": "Creamy barley",
+          "priceMinor": 265000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Street food appetizers",
+          "name": "Cajun beef and pulled pork burger",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Street food appetizers",
+          "name": "Buffalo chicken tenders",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Street food appetizers",
+          "name": "Quinoa and mushroom burger",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Street food appetizers",
+          "name": "Breaded plaice",
+          "priceMinor": 295000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Sides",
+          "name": "French fries",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Onion rings",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Bread with tapenade",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Mixed olives",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Greek salad",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Sides",
+          "name": "Sautéed vegetables",
+          "priceMinor": 145000,
+          "publishEligible": false,
+          "priceScope": "side"
+        },
+        {
+          "section": "Four-course menu",
+          "name": "Blindsker",
+          "priceMinor": 875000,
+          "publishEligible": false,
+          "priceScope": "whole-set-menu"
+        },
+        {
+          "section": "Four-course menu",
+          "name": "Ísbjarnar Blues",
+          "priceMinor": 825000,
+          "publishEligible": false,
+          "priceScope": "whole-set-menu"
+        },
+        {
+          "section": "Four-course menu",
+          "name": "Foxtrot",
+          "priceMinor": 755000,
+          "publishEligible": false,
+          "priceScope": "whole-set-menu"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Grilled horse fillet",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Lamb shank bourguignonne",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Fish of the day",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Grand appetizers",
+          "name": "Glazed ham",
+          "priceMinor": 395000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Kids menu",
+          "name": "Cheeseburger",
+          "priceMinor": 125000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Kids menu",
+          "name": "Chicken tenders",
+          "priceMinor": 125000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Kids menu",
+          "name": "Pan-fried fish",
+          "priceMinor": 125000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Kids dessert",
+          "name": "Chocolate mousse with vanilla ice cream",
+          "priceMinor": 95000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Desserts",
+          "name": "Rhubarb bread pudding",
+          "priceMinor": 195000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Desserts",
+          "name": "Coconut crème brûlée",
+          "priceMinor": 195000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        },
+        {
+          "section": "Desserts",
+          "name": "Dark chocolate mousse",
+          "priceMinor": 195000,
+          "publishEligible": false,
+          "priceScope": "individual"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Do not merge versions or infer which is currently served from crawl date.",
+    "English page with trailing slash and Icelandic page show older menu consistent with PDF. Direct HTML retrieval unsuccessful.",
+    "Prices in section headings apply to each listed dish; separately priced kids dessert and burger without fries are exceptions.",
+    "No independent prices inferred for tasting-menu components.",
+    "Do not associate this source with Frakkastígur 8a location.",
+    "Canonical registry match, current first-party source, holiday service and exact portion conditions require confirmation.",
+    "Source review only; no automatic import, no publication."
+  ]
+}
