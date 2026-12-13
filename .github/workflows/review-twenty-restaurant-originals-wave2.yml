@@ -1,0 +1,100 @@
+name: Collect candidate originals for twenty more restaurant entries
+on:
+  push:
+    branches: [fysen-twenty-logo-intake-wave2-20261203]
+    paths: ['.github/workflows/review-twenty-restaurant-originals-wave2.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Inspect official image references and preserve unmodified candidate bytes
+        run: |
+          python - <<'PY'
+          import hashlib, html, json, re, urllib.request
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urljoin,urlsplit
+          cfg=json.loads(r'''[{"brand":"hys-hasle","page":"https://www.hysushi.no/hysushiavdelinghovinveien","hosts":["www.hysushi.no","hysushi.no","static.wixstatic.com"],"rows":[{"slug":"hys-sushi-asian-dining-hasle-oslo","name":"Hy's Sushi & Asian Dining","address":"Hovinveien 39, 0661 Oslo","status":"address confirmed; branch artwork must be reviewed"}],"evidence":["https://www.hysushi.no/hysushiavdelinghovinveien","https://www.hysushi.no/contactus"]},{"brand":"hys-ensjo","page":"https://www.hysushi.no/hysushiavdelingensjo","hosts":["www.hysushi.no","hysushi.no","static.wixstatic.com"],"rows":[{"slug":"hys-sushi-bubble-tea-ensjo-oslo","name":"Hy's Sushi & Bubble Tea Ensjø","address":"Ensjøveien 21G, 0655 Oslo","status":"address confirmed; dedicated Ensjo logo referenced"}],"evidence":["https://www.hysushi.no/hysushiavdelingensjo","https://www.hysushi.no/contactus"]},{"brand":"kebabbiten","page":"https://www.kebabbiten.no/","hosts":["www.kebabbiten.no","kebabbiten.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"kebabbiten-oslo","name":"Kebabbiten","address":"Trondheimsveien 154, 0570 Oslo","status":"exact"},{"slug":"kebabbiten-solli-oslo","name":"Kebabbiten Solli","address":"Frognerveien 1B, 0257 Oslo","status":"registered address matches; verify shared mark"}],"evidence":["https://www.kebabbiten.no/","https://www.kebabbiten.no/","https://virksomhet.brreg.no/nb/oppslag/underenheter/929702557"]},{"brand":"koi-sushi","page":"https://www.koisushi.no/","hosts":["www.koisushi.no","koisushi.no","landing-data.orderaapp.com"],"rows":[{"slug":"koi-sushi-nordstrand-oslo","name":"Koi Sushi Nordstrand","address":"Oberst Rodes vei 68A","status":"street confirmed; official branch label Lambertseter"},{"slug":"koi-sushi-wok-vollebekk-oslo","name":"Koi Sushi & Wok Vollebekk","address":"Midtveien 58, 0598 Oslo","status":"exact"}],"evidence":["https://www.koisushi.no/"]},{"brand":"fiskeriet","page":"https://www.fiskeriet.net/bjorvika","hosts":["www.fiskeriet.net","fiskeriet.net","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"fiskeriet-bjorvika-oslo","name":"Fiskeriet Bjørvika","address":"Operagata 69B, 0194 Oslo","status":"exact"}],"evidence":["https://www.fiskeriet.net/bjorvika"]},{"brand":"kompis","page":"https://www.kompisnorge.no/restauranter/oslo-og-viken/kompis-lillo-gard/","hosts":["www.kompisnorge.no","kompisnorge.no"],"rows":[{"slug":"kompis-lillo-gard-oslo","name":"Kompis Lillo Gård","address":"Sandakerveien 102D, 0484 Oslo","status":"exact"}],"evidence":["https://www.kompisnorge.no/restauranter/oslo-og-viken/kompis-lillo-gard/"]},{"brand":"coyo","page":"https://coyorestaurant.no/","hosts":["coyorestaurant.no","www.coyorestaurant.no"],"rows":[{"slug":"coyo-sorenga-oslo","name":"Coyo","address":"Sørengkaia 165, 0194 Oslo","status":"official venue confirmed; verify street number"}],"evidence":["https://coyorestaurant.no/"]},{"brand":"mother-india","page":"https://motherindiaoslo.no/","hosts":["motherindiaoslo.no","www.motherindiaoslo.no"],"rows":[{"slug":"mother-india-oslo","name":"Mother India","address":"Pilestredet 63, 0350 Oslo","status":"hold address 63 vs registered 63A; linked site not accessible in preliminary review"}],"evidence":["https://motherindiaoslo.no/","https://www.visitoslo.com/no/servering/mother-india","https://virksomhet.brreg.no/nb/oppslag/underenheter/972194700"]},{"brand":"nordvegan","page":"https://www.nordvegan.no/","hosts":["www.nordvegan.no","nordvegan.no","images.squarespace-cdn.com","static1.squarespace.com"],"rows":[{"slug":"nordvegan-oslo","name":"Nordvegan","address":"Kristian IVs gate 15B, 0164 Oslo","status":"street exact; inconsistent postcode in official footer"}],"evidence":["https://www.nordvegan.no/","https://www.nordvegan.no/where-to-find-us"]},{"brand":"punjab-tandoori","page":"https://punjabtandoori.no/","hosts":["punjabtandoori.no","www.punjabtandoori.no"],"rows":[{"slug":"punjab-tandoori-gronland-oslo","name":"Punjab Tandoori","address":"Grønland 24, 0188 Oslo","status":"exact"}],"evidence":["https://punjabtandoori.no/"]},{"brand":"brasserie-hansken","page":"https://brasseriehansken.no/","hosts":["brasseriehansken.no","www.brasseriehansken.no"],"rows":[{"slug":"brasserie-hansken-oslo","name":"Brasserie Hansken","address":"Christiania Torv 4, 0158 Oslo","status":"address corroborated by Michelin"}],"evidence":["https://brasseriehansken.no/","https://guide.michelin.com/en/oslo-region/oslo/restaurant/brasserie-hansken"]},{"brand":"brasserie-blanche","page":"https://blanche.no/","hosts":["blanche.no","www.blanche.no"],"rows":[{"slug":"brasserie-blanche-oslo","name":"Brasserie Blanche","address":"Josefines gate 23, 0351 Oslo","status":"exact"}],"evidence":["https://blanche.no/"]},{"brand":"gamle-raadhus","page":"https://www.gamleraadhus.no/","hosts":["www.gamleraadhus.no","gamleraadhus.no"],"rows":[{"slug":"gamle-raadhus-restaurant-oslo","name":"Gamle Raadhus Restaurant","address":"Nedre Slottsgate 1, 0157 Oslo","status":"address corroborated by registry and municipality"}],"evidence":["https://www.gamleraadhus.no/","https://virksomhet.brreg.no/nb/oppslag/underenheter/971692324"]},{"brand":"way-down-south","page":"https://www.waydownsouth.no/","hosts":["www.waydownsouth.no","waydownsouth.no"],"rows":[{"slug":"way-down-south-oslo","name":"Way Down South","address":"Østre Elvebakke 7","status":"street exact"}],"evidence":["https://www.waydownsouth.no/"]},{"brand":"nektar","page":"https://www.nektarvinbar.no/","hosts":["www.nektarvinbar.no","nektarvinbar.no","static.wixstatic.com","images.squarespace-cdn.com"],"rows":[{"slug":"nektar-vinbar-oslo","name":"Nektar","address":"Fredensborgveien 42, 0177 Oslo","status":"official site identified; confirm exact address"}],"evidence":["https://www.nektarvinbar.no/"]},{"brand":"grisen","page":"https://www.oslogrisen.no/","hosts":["www.oslogrisen.no","oslogrisen.no","images.squarespace-cdn.com"],"rows":[{"slug":"grisen-torshov-oslo","name":"Grisen","address":"Torshovgata 2A, 0476 Oslo","status":"hold address 2 vs 2A"}],"evidence":["https://www.oslogrisen.no/"]},{"brand":"skaal","page":"https://www.skaalmatbar.no/","hosts":["www.skaalmatbar.no","skaalmatbar.no"],"rows":[{"slug":"skaal-matbar-oslo","name":"Skaal Matbar","address":"Olaf Ryes plass 12, 0552 Oslo","status":"registry address exact; official domain linked by VisitOSLO, fetch unconfirmed"}],"evidence":["https://www.skaalmatbar.no/","https://www.visitoslo.com/eat/skaal-matbar","https://virksomhet.brreg.no/nb/oppslag/underenheter/923183361"]},{"brand":"rorbua","page":"https://rorbua.as/","hosts":["rorbua.as","www.rorbua.as"],"rows":[{"slug":"rorbua-oslo","name":"Rorbua","address":"Stranden 71, 0250 Oslo","status":"exact"}],"evidence":["https://rorbua.as/"]}]''')
+          out=Path('original-review')
+          out.mkdir()
+          def fetch(url,hosts,limit):
+              u=urlsplit(url)
+              assert u.scheme=='https' and u.hostname in hosts and not u.username and not u.password
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+              with urllib.request.urlopen(req,timeout=15) as r:
+                  assert urlsplit(r.geturl()).scheme=='https' and urlsplit(r.geturl()).hostname in hosts
+                  raw=r.read(limit+1)
+                  assert 0<len(raw)<=limit
+                  return raw,r.headers.get('Content-Type','')
+          class Images(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links=[]
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag not in {'img','source','link'}: return
+                  hint=' '.join(str(a.get(k,'')) for k in ('class','id','alt','title','src','href','rel','data-src','data-image-info'))
+                  if not re.search(r'logo|wordmark|brandmark',hint,re.I): return
+                  for k in ('src','data-src','href','data-original'):
+                      if a.get(k): self.links.append((a[k],hint[:200]))
+                  for k in ('srcset','data-srcset'):
+                      for v in (a.get(k) or '').split(','):
+                          if v.strip(): self.links.append((v.strip().split()[0],hint[:200]))
+          report=[]
+          for g in cfg:
+              rec=dict(g)
+              rec['files']=[]
+              rec['errors']=[]
+              seen=set()
+              if not g['page']:
+                  rec['errors'].append({'error':'First-party artwork source not established; no download attempted'})
+                  report.append(rec)
+                  continue
+              try:
+                  raw,ct=fetch(g['page'],g['hosts'],6000000)
+                  doc=raw.decode('utf-8','replace')
+                  p=Images()
+                  p.feed(doc)
+                  def save(data,source,hint):
+                      sha=hashlib.sha256(data).hexdigest()
+                      if sha in seen: return
+                      if data.startswith(b'\x89PNG\r\n\x1a\n'): fmt='png'
+                      elif data[:3]==b'\xff\xd8\xff': fmt='jpg'
+                      elif data[:4]==b'RIFF' and data[8:12]==b'WEBP': fmt='webp'
+                      elif re.search(rb'<svg\b',data[:10000],re.I): fmt='svg'
+                      else: return
+                      seen.add(sha)
+                      # No execution or rendering. Exact source bytes are inert review files.
+                      name=g['brand']+'-'+str(len(rec['files'])+1)+'.'+fmt+'.bin'
+                      (out/name).write_bytes(data)
+                      assert hashlib.sha256((out/name).read_bytes()).hexdigest()==sha
+                      rec['files'].append({'file':name,'source':source,'hint':hint,'bytes':len(data),'sha256':sha,'format':fmt,'status':'candidate only; safety, identity, appearance and rights review pending'})
+                  for n,m in enumerate(re.finditer(r'<svg\b[\s\S]*?</svg\s*>',doc,re.I)):
+                      if n>=80: break
+                      hint=doc[max(0,m.start()-250):m.start()]+m.group()[:250]
+                      if re.search(r'logo|wordmark|brandmark',hint,re.I):
+                          data=m.group().encode('utf-8')
+                          if data not in raw: continue
+                          if len(data)<=500000: save(data,g['page']+'#embedded-svg-'+str(n),hint[:200])
+                  links={}
+                  for url,hint in p.links:
+                      url=urljoin(g['page'],html.unescape(url))
+                      if urlsplit(url).hostname in g['hosts'] and urlsplit(url).scheme=='https': links[url]=hint
+                  for url,hint in list(links.items())[:8]:
+                      try:
+                          data,ct=fetch(url,g['hosts'],2000000)
+                          save(data,url,hint)
+                      except Exception as e: rec['errors'].append({'source':url,'error':str(e)[:200]})
+              except Exception as e: rec['errors'].append({'source':g['page'],'error':str(e)[:200]})
+              report.append(rec)
+              print(g['brand'],len(rec['files']),'candidate files')
+          (out/'manifest.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: twenty-restaurant-originals-wave2-review
+          path: original-review/
+          retention-days: 30
