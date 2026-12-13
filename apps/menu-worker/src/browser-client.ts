@@ -161,12 +161,14 @@ export function browserRequestDecision(input: BrowserRequestPolicyInput): Browse
   }
 
   // Run 49035584451 identified a Facebook tracking document in a child frame.
-  // Do not load it. Only the exact read-only pixel path in a confirmed
-  // child frame is non-fatal; main/unknown frames and other paths stay fatal.
+  // Run 49082423788 confirmed a POST to the exact tracking path.
+  // Both GET and POST remain blocked; only this known child-frame event
+  // is non-fatal. Main/unknown frames and other paths stay fatal.
   if (input.sourceOrigin === "https://www.bastard.is" &&
       requestUrl.origin === "https://www.facebook.com" &&
       requestUrl.pathname === "/tr/" &&
-      input.resourceType === "document" && input.requestMethod === "GET" &&
+      input.resourceType === "document" &&
+      (input.requestMethod === "GET" || input.requestMethod === "POST") &&
       input.documentFrame === "subframe") {
     return { action: "block", reason: "blocked Bastard Facebook tracking subframe", fatal: false };
   }
