@@ -6,6 +6,9 @@ on:
   pull_request:
     paths:
       - "apps/web/**"
+      # Review-only translations have no runtime imports or homepage coverage.
+      - "!apps/web/content/food-knowledge/translations/faroese-review-*.ts"
+      - "!apps/web/tests/faroese-article-review.test.mjs"
       - ".github/workflows/fysen-home-responsive-proof.yml"
 
 permissions:
