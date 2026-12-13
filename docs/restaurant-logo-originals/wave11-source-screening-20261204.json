@@ -1,0 +1,86 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "linns-sushi-frogner-oslo",
+      "name": "Linns Sushi",
+      "address": "Bygdøy allé 62A, 0265 Oslo",
+      "source": "https://www.linnsushi.no/",
+      "direct_candidates": [
+        "https://landing-data.orderaapp.com/linnsushi/logo.jpg"
+      ],
+      "notes": "Official address exact; visually verified orange disc and black Linn Sushi wordmark. Preserve JPEG response.",
+      "collection": true
+    },
+    {
+      "slug": "jamals-falafel-gronland-oslo",
+      "name": "Jamal’s Falafel",
+      "address": "Heimdalsgata 2C, 0561 Oslo",
+      "source": "https://jamalsfalafel.no/home",
+      "direct_candidates": [
+        "https://assets.cdn.filesafe.space/oTr8cRlAElMoJ2mxmMAd/media/6884ab765463162ea6109fb7.png"
+      ],
+      "notes": "Official address exact; visually verified white Jamal's FALAFEL wordmark. Check alpha and contrast.",
+      "collection": true
+    },
+    {
+      "slug": "noods-klingenberggata-oslo",
+      "name": "Noods Oslo",
+      "address": "Klingenberggata 4, 0161 Oslo",
+      "source": "https://www.noodsnorway.no/",
+      "direct_candidates": [
+        "https://cdn.prod.website-files.com/693bf32e2917c9232e0a1f91/693bf32e2917c9232e0a200c_noods_logo_white.svg",
+        "https://cdn.prod.website-files.com/693bf32e2917c9232e0a1f91/693bf32e2917c9232e0a2014_noods_logo_dark.svg"
+      ],
+      "notes": "Official address exact; linked white and dark SVG logo variants; preview unavailable. Keep inert until visual and SVG safety review.",
+      "collection": true
+    },
+    {
+      "slug": "kompis-lillo-gard-oslo",
+      "name": "Kompis Lillo Gård",
+      "address": "Sandakerveien 102D, 0484 Oslo",
+      "source": "https://www.kompisnorge.no/",
+      "direct_candidates": [
+        "https://www.kompisnorge.no/contentassets/81ffbc61790a4f60a121027599b5fb62/kompis-logo-hvit.svg"
+      ],
+      "notes": "Official branch listing confirms address: https://www.kompisnorge.no/restauranter/oslo-og-viken/kompis-lillo-gard/ . Official header SVG link; preview unavailable. Posisjon design project is contextual evidence only.",
+      "collection": true
+    },
+    {
+      "slug": "phin-restaurant-loren-oslo",
+      "name": "Phin Restaurant",
+      "address": "Lørenveien 60, 0585 Oslo",
+      "source": "https://restaurant.phin.no/",
+      "direct_candidates": [],
+      "notes": "Official site discovered via Enjoy Oslo; exact address corroborated by Wolt; no readable artwork preview.",
+      "collection": true
+    },
+    {
+      "slug": "lille-persille-hasle-oslo",
+      "name": "Lille Persille",
+      "address": "Hasleveien 28, 0571 Oslo",
+      "source": "https://lillepersille.no/",
+      "direct_candidates": [],
+      "notes": "Official footer gives 28, contact page 28A; primarily catering, Storo cafe separately listed; verify outlet type and address. Reject Miljøfyrtårn certification logo.",
+      "collection": false
+    },
+    {
+      "slug": "kuru-sushi-oslo",
+      "name": "Kuru Sushi",
+      "address": "Frydenlundgata 1, 0169 Oslo",
+      "source": "https://meny.semeny.no/sted/108kurusushi",
+      "direct_candidates": [],
+      "notes": "Ordering page exact address; image explicitly labelled logo actually shows sushi food, reject. No verified standalone mark.",
+      "collection": false
+    },
+    {
+      "slug": "pizza-paggio-bjolsen-oslo",
+      "name": "Pizza Paggio Bjølsen",
+      "address": "Maridalsveien 174, 0469 Oslo",
+      "source": "https://virksomhet.brreg.no/nb/oppslag/underenheter/833436422",
+      "direct_candidates": [],
+      "notes": "Registry gives 174A, not 174. Registry is identity evidence only; do not collect government logo. Hold.",
+      "collection": false
+    }
+  ]
+}
