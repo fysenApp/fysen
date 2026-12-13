@@ -1,0 +1,238 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-07",
+  "supersedes": "docs/nordic-wave-8-food-review-2026-12-01.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "hantverket-sturegatan-stockholm",
+      "name": "Hantverket",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Sturegatan 15, 114 36 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://restauranghantverket.se/lunch/",
+          "sourceDeclaredWeek": 50,
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-13",
+          "items": [
+            {
+              "section": "Snacks",
+              "name": "Friterad potatisterrine",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks",
+              "name": "Potatischips med gruyereostkräm",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks",
+              "name": "Toast med boquerones",
+              "priceMinor": 8500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snacks",
+              "name": "Liten sallad",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Pepparrotspannacotta",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Friterad kalvbräss",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Råbiff",
+              "priceMinor": 15500,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Bakad torsk",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Grillad fläskkotlett",
+              "priceMinor": 24000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Rödvinsbrässerad oxkind",
+              "priceMinor": 23500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Saffransrisotto",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Råbiff med pommes frites",
+              "priceMinor": 23000,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Mandelkaka",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Brödpudding på kanelbullar",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Apelsin- och cointreautryffel",
+              "priceMinor": 4000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Småkaka",
+              "priceMinor": 2500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://restauranghantverket.se/middag",
+          "items": [
+            {
+              "section": "First group",
+              "name": "Struva med anklever",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "First group",
+              "name": "Hasselbackspotatis",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "First group",
+              "name": "Bakad omelett med snökrabba",
+              "priceMinor": 22500,
+              "note": "Total for two",
+              "publishEligible": false
+            },
+            {
+              "section": "First group",
+              "name": "Brödservering",
+              "priceMinor": 15500,
+              "note": "Total for two",
+              "publishEligible": false
+            },
+            {
+              "section": "Second group",
+              "name": "Kryddsotad färölax",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Second group",
+              "name": "Lättgravad hälleflundra",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Second group",
+              "name": "Kyld grön tomatsoppa",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Second group",
+              "name": "Tunt skuren rå biff",
+              "priceMinor": 20500,
+              "publishEligible": false
+            },
+            {
+              "section": "Third group",
+              "name": "Stuvade makaroner med bläckfisk",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Third group",
+              "name": "Svampsmörgås",
+              "priceMinor": 23500,
+              "publishEligible": false
+            },
+            {
+              "section": "Third group",
+              "name": "Queneller av pilgrimsmussla",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Third group",
+              "name": "Lammisterband",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Third group",
+              "name": "Kryddstekt reninnanlår",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fourth group",
+              "name": "Nyponsoppa",
+              "priceMinor": 11000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fourth group",
+              "name": "Lakritsparfait",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fourth group",
+              "name": "Saffransmunk",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fourth group",
+              "name": "Änglamat av lingon",
+              "priceMinor": 12500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Lunch explicitly marked week 49; date bounds inferred from ISO week, not guaranteed daily availability. Monday–Friday kitchen closed 14–17. Dinner source retrieved today. Section names are editorial grouping of unlabelled blocks; confirm full headings and scope at import. Short factual names, not copied descriptions.",
+        "2026-12-07: Swedish official lunch page explicitly V.50, 16 price rows. English page direct open instead returned week 47; indexed English week 50 has conflicting dessert and sweetbread prices, so use Swedish source only. Section names editorial. Kitchen closed 14:00–17:00 weekdays; exact meal availability needs review."
+      ]
+    }
+  ]
+}

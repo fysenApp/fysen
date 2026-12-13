@@ -1,0 +1,913 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "matur-og-drykkur-myrargata-reykjavik",
+      "name": "Matur og drykkur",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Mýrargata 31, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "dinner-set-menu",
+          "source": "https://en.maturogdrykkur.is/matsedill",
+          "corroboratingSource": "https://www.maturogdrykkur.is/",
+          "sourceFreshness": "English menu crawl yesterday; Icelandic homepage today",
+          "localService": "Winter Thursday–Sunday 18:00–23:00",
+          "items": [
+            {
+              "section": "Tasting menu",
+              "name": "Tasting menu",
+              "priceMinor": 2650000,
+              "portion": "12–14 courses",
+              "note": "Whole seasonal dinner; no individual dish prices",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Current source price supersedes older 24500 ISK homepage snapshot. Wine pairing excluded. No standalone dishes or guaranteed courses inferred."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "bistro-ego-korkeavuorenkatu-helsinki",
+      "name": "Bistro Ego",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Korkeavuorenkatu 27, 00130 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://ego-ravintola.fi/menu/",
+          "sourceFreshness": "crawl three days ago; page timestamp 2026-10-31",
+          "items": [
+            {
+              "section": "Entrées",
+              "name": "Céleri",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Entrées",
+              "name": "Crudo",
+              "priceMinor": 2200,
+              "publishEligible": false
+            },
+            {
+              "section": "Entrées",
+              "name": "Tataki",
+              "priceMinor": 1800,
+              "publishEligible": false
+            },
+            {
+              "section": "Plats",
+              "name": "Tofu",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "Plats",
+              "name": "Ris de Veau",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Plats",
+              "name": "Cabillaud",
+              "priceMinor": 3600,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Pomme",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Yuzu",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Fromages Francais",
+              "priceMinor": 1100,
+              "publishEligible": false
+            },
+            {
+              "section": "Menu du Chef individual dishes",
+              "name": "Foie",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Menu du Chef individual dishes",
+              "name": "Thon",
+              "priceMinor": 1800,
+              "publishEligible": false
+            },
+            {
+              "section": "Menu du Chef individual dishes",
+              "name": "Soubise",
+              "priceMinor": 2100,
+              "publishEligible": false
+            },
+            {
+              "section": "Menu du Chef individual dishes",
+              "name": "Joue de veau",
+              "priceMinor": 2800,
+              "publishEligible": false
+            },
+            {
+              "section": "Menu du Chef individual dishes",
+              "name": "Ganache",
+              "priceMinor": 1400,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner-set-menu",
+          "source": "https://ego-ravintola.fi/menu/",
+          "items": [
+            {
+              "section": "Menu du Chef",
+              "name": "Menu du Chef",
+              "priceMinor": 4900,
+              "portion": "3 courses",
+              "publishEligible": false
+            },
+            {
+              "section": "Menu du Chef",
+              "name": "Menu du Chef",
+              "priceMinor": 5900,
+              "portion": "4 courses",
+              "publishEligible": false
+            },
+            {
+              "section": "Menu du Chef",
+              "name": "Menu du Chef",
+              "priceMinor": 6900,
+              "portion": "5 courses",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Current opened version differs from September search snapshot. Source explicitly states chef-menu dishes individually available; separate exact prices recorded. Christmas lunch December 7–22 not reviewed."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "cafe-petersborg-bredgade-kobenhavn",
+      "name": "Café Petersborg",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Bredgade 76, 1260 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://www.cafe-petersborg.dk/menu",
+          "sourceFreshness": "crawl two days ago",
+          "localService": "11:30–16:00; evening preorder possible",
+          "items": [
+            {
+              "section": "Smørrebrød",
+              "name": "Kryddersild",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Karrysild med æg",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Lakserøget sild",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Lun stegt sild",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Christiansø sild",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Lun fiskefilet med remoulade",
+              "priceMinor": 13800,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Lun fiskefilet med rejer",
+              "priceMinor": 17200,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Røget ål",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Fersk røget laks",
+              "priceMinor": 15200,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Rejer med mayonnaise",
+              "priceMinor": 15800,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Ørredkaviar",
+              "priceMinor": 15800,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Æg og benfri sild",
+              "priceMinor": 12200,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Æg og rejer",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Lun hjemmelavet leverpostej",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Dyrlægens natmad",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Sprængt oksebryst",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Kartoffelmad med bacon",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Lune frikadeller",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Lun ribbensteg",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Lun mørbradbøf",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Tatar",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Pariserbøf",
+              "priceMinor": 17900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Rullepølse",
+              "priceMinor": 12200,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Hjemmelavet hønsesalat",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Stjerneskud",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Brie",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Gammel ost",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Friturestegt camembert",
+              "priceMinor": 12200,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Ekstra brød med smør",
+              "priceMinor": 2000,
+              "note": "Supplement",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "ordinary-main-courses",
+          "source": "https://www.cafe-petersborg.dk/menu",
+          "items": [
+            {
+              "section": "Hovedretter",
+              "name": "Wienerschnitzel",
+              "priceMinor": 25800,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Herregårdsbøf",
+              "priceMinor": 23900,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Mørbradbøf",
+              "priceMinor": 23900,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Ribbensteg",
+              "priceMinor": 19800,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Frikadeller",
+              "priceMinor": 19800,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Stegt flæsk",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Petersborg biksemad",
+              "priceMinor": 19800,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Ovnbagt laksekotelet",
+              "priceMinor": 22800,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Hakkebøf",
+              "priceMinor": 23900,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Kyllingeschnitzel",
+              "priceMinor": 19800,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Gule ærter",
+              "priceMinor": 24800,
+              "note": "Advance order minimum four October–April",
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Æggekage med bacon",
+              "priceMinor": 15800,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Fish and chips",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ekstra tilbehør",
+              "name": "Dagens salat",
+              "priceMinor": 9800,
+              "publishEligible": false
+            },
+            {
+              "section": "Ekstra tilbehør",
+              "name": "Sauce béarnaise",
+              "priceMinor": 2500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ekstra tilbehør",
+              "name": "Pommes frites",
+              "priceMinor": 6800,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "desserts",
+          "source": "https://www.cafe-petersborg.dk/menu",
+          "items": [
+            {
+              "section": "Desserter",
+              "name": "Kransekage",
+              "priceMinor": 4900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Petit fours",
+              "priceMinor": 4900,
+              "portion": "2 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Pandekager med is",
+              "priceMinor": 10800,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Pandekager med sukker og syltetøj",
+              "priceMinor": 10800,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gammeldags æblekage",
+              "priceMinor": 10800,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokoladekage med is",
+              "priceMinor": 10800,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Is dessert",
+              "priceMinor": 10800,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Friturestegt camembert",
+              "priceMinor": 12200,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "lunch-platter",
+          "source": "https://www.cafe-petersborg.dk/menu",
+          "localService": "11:30–16:00",
+          "items": [
+            {
+              "section": "Frokost platter",
+              "name": "Sildeanretning",
+              "priceMinor": 35800,
+              "note": "Per person minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Frokost platter",
+              "name": "Czarens platte",
+              "priceMinor": 34500,
+              "note": "Per person minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Frokost platter",
+              "name": "Fyrstindens luksusanretning",
+              "priceMinor": 45500,
+              "note": "Per person minimum two",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Marineret sild",
+          "priceMinorOptions": [
+            10900,
+            11900
+          ],
+          "reason": "Danish and combined English herring headings differ"
+        },
+        {
+          "name": "Roastbeef",
+          "priceMinorOptions": [
+            13500,
+            14500
+          ],
+          "reason": "Two variants and two prices; verify exact association"
+        },
+        {
+          "name": "Petersborg platte",
+          "priceMinor": 27800,
+          "reason": "Explicitly unavailable in December"
+        }
+      ],
+      "notes": [
+        "Danish source primary; English duplicate not counted. Zero placeholder rows excluded. Seasonal hours differ from ordinary hours; verify main-course service and December applicability. Christmas menu not reviewed."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "trattorian-norr-malarstrand-stockholm",
+      "name": "Trattorian",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Norr Mälarstrand, kajplats 464, 112 20 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://rzoojrkfcqrmvkvu.public.blob.vercel-storage.com/Trattorian_Huvudmeny%202026%20(2).pdf",
+          "sourcePage": "https://www.trattorian.se/en/meny",
+          "sourceFreshness": "linked PDF crawled two days ago",
+          "items": [
+            {
+              "section": "Piccolo",
+              "name": "Pane al forno",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Piccolo",
+              "name": "Oliver",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Piccolo",
+              "name": "Mandlar",
+              "priceMinor": 5500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Piccolo",
+              "name": "Salame al tartufo",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Piccolo",
+              "name": "Crochette di salumi",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Antipasti",
+              "name": "Affettati misti",
+              "priceMinor": 17500,
+              "note": "Per person",
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Antipasti",
+              "name": "Mozzarella di bufala",
+              "priceMinor": 15500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Antipasti",
+              "name": "Carciofi fritti",
+              "priceMinor": 15500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Antipasti",
+              "name": "Calamari fritti",
+              "priceMinor": 16500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Antipasti",
+              "name": "Crudo di tonno",
+              "priceMinor": 16500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Antipasti",
+              "name": "Carpaccio",
+              "priceMinor": 17500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Secondi",
+              "name": "Grigliata mista",
+              "priceMinor": 48500,
+              "note": "Per person minimum two",
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Secondi",
+              "name": "Bistecca",
+              "priceMinor": 36500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Secondi",
+              "name": "Vitello",
+              "priceMinor": 31500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Secondi",
+              "name": "Pollo",
+              "priceMinor": 26500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Secondi",
+              "name": "Maiale croccante",
+              "priceMinor": 25500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Secondi",
+              "name": "Tonno",
+              "priceMinor": 29500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Secondi",
+              "name": "Polpette alla milanese",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Secondi",
+              "name": "Giardino",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pizza",
+              "name": "Margherita",
+              "priceMinor": 18500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pizza",
+              "name": "Vegetale",
+              "priceMinor": 19500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pizza",
+              "name": "Mare",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pizza",
+              "name": "Cotto",
+              "priceMinor": 19500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pizza",
+              "name": "’Nduja",
+              "priceMinor": 21500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pizza",
+              "name": "Crudo",
+              "priceMinor": 22500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pizza",
+              "name": "Stracciatella",
+              "priceMinor": 19500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Maccheroni al tartufo",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Spaghetti ai gamberi",
+              "priceMinor": 26500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Ravioli al limone",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Fagiolini alla salsiccia",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Spaghetti alla carbonara",
+              "priceMinor": 21500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Tagliatelle al ragù",
+              "priceMinor": 26500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Risotto al tartufo",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Contorni",
+              "name": "Rostad potatis",
+              "priceMinor": 5500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Contorni",
+              "name": "Potatispuré",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Contorni",
+              "name": "Bladsallad",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Contorni",
+              "name": "Insalata per pizza / finstrimlad spetskål",
+              "priceMinor": 6500,
+              "note": "Same cabbage salad printed twice counted once",
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Contorni",
+              "name": "Grillad broccolini",
+              "priceMinor": 8500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Contorni",
+              "name": "Vildmixtomater",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Dolci",
+              "name": "Gelato",
+              "priceMinor": 9500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Dolci",
+              "name": "Tiramisù",
+              "priceMinor": 11000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Dolci",
+              "name": "Torta al cioccolato",
+              "priceMinor": 13500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Dolci",
+              "name": "Pannacotta",
+              "priceMinor": 11000,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Dolci",
+              "name": "Tartufo al cioccolato",
+              "priceMinor": 4500,
+              "publishEligible": false,
+              "page": 1
+            },
+            {
+              "section": "Set menu",
+              "name": "Un giretto",
+              "priceMinor": 48500,
+              "note": "Per person sharing menu whole party",
+              "publishEligible": false,
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Food page 1 visually inspected and text matched. Page 2 screenshot returned accessibility error; extracted text shows beverage list, excluded entirely. Sgroppino cocktail-like dessert excluded. Christmas table, lunch and New Year's menus not reviewed; check ordinary service applicability."
+      ]
+    }
+  ]
+}

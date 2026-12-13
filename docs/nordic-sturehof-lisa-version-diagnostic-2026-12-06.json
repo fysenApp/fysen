@@ -1,0 +1,1204 @@
+{
+  "status": "manual-diagnostic-only-not-production",
+  "observedDate": "2026-12-06",
+  "publication": "none",
+  "activationAllowed": false,
+  "limitations": [
+    "Web view and screenshot may represent different cached PDF versions; neither is byte-identical runtime proof.",
+    "No historical register entries modified. Matching prices are not authorization to activate."
+  ],
+  "restaurants": [
+    {
+      "restaurantSlug": "sturehof-stureplan-stockholm",
+      "source": "https://sturehof.com/meny/",
+      "priorReviewDate": "2026-12-01",
+      "sourceDeclaredMenuDate": "2026-12-05",
+      "summary": {
+        "matching-price-in-dated-web-view": 45,
+        "changed-price": 1,
+        "not-listed": 4
+      },
+      "rows": [
+        {
+          "section": "Förrätter",
+          "name": "Gulbetor och ricotta",
+          "priceMinor": 15500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Oxfilétartar",
+          "priceMinor": 32500,
+          "publishEligible": false,
+          "state": "changed-price",
+          "observedMinor": 37500,
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Sturehofs assietter",
+          "priceMinor": 21500,
+          "portion": "3",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Sturehofs assietter",
+          "priceMinor": 27500,
+          "portion": "5",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Havskräftsoppa",
+          "priceMinor": 29500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Dalarömacka",
+          "priceMinor": 28500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Toast Skagen",
+          "priceMinor": 37500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Kalix löjrom",
+          "priceMinor": 39500,
+          "portion": "30 g",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Kalix löjrom",
+          "priceMinor": 105000,
+          "portion": "100 g",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Baerii störrom",
+          "priceMinor": 79500,
+          "portion": "30 g",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Oscietra caviar",
+          "priceMinor": 99500,
+          "portion": "30 g",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Oscietra caviar",
+          "priceMinor": 365000,
+          "portion": "125 g",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Beluga caviar",
+          "priceMinor": 270000,
+          "portion": "30 g",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Skaldjursplateau",
+          "priceMinor": 129500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Hummer Kanada",
+          "priceMinor": 45000,
+          "portion": "1/2",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Hummer Kanada",
+          "priceMinor": 75000,
+          "portion": "1/1",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Krabba Norge",
+          "priceMinor": 17500,
+          "portion": "1/2",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Krabba Norge",
+          "priceMinor": 29500,
+          "portion": "1/1",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Snökrabba",
+          "priceMinor": 27500,
+          "portion": "one piece",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Färska räkor",
+          "priceMinor": 32500,
+          "portion": "one handful",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Le Gris Nr 3",
+          "priceMinor": 5500,
+          "portion": "per piece",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Friandise Nr 4",
+          "priceMinor": 6000,
+          "portion": "per piece",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Speciale Nr 3",
+          "priceMinor": 6500,
+          "portion": "per piece",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron l'Ultime Nr 2",
+          "priceMinor": 7500,
+          "portion": "per piece",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Fine de Claire Nr 4",
+          "priceMinor": 22000,
+          "portion": "6 pcs",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Fine de Claire Nr 4",
+          "priceMinor": 39500,
+          "portion": "12 pcs",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Fine de Claire Nr 4",
+          "priceMinor": 75000,
+          "portion": "24 pcs",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostronplateau special",
+          "priceMinor": 39000,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Plat du jour",
+          "name": "Biff Lindström",
+          "priceMinor": 27500,
+          "publishEligible": false,
+          "state": "not-listed",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Plat du jour",
+          "name": "Räksallad",
+          "priceMinor": 35500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Vegetariskt",
+          "name": "Pasta cavatelli",
+          "priceMinor": 28500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Moules frites",
+          "priceMinor": 29500,
+          "publishEligible": false,
+          "state": "not-listed",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Sjötunga Walewska",
+          "priceMinor": 120000,
+          "note": "Total for two",
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Bläckfisk",
+          "priceMinor": 35500,
+          "publishEligible": false,
+          "state": "not-listed",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Halstrad gös",
+          "priceMinor": 49500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Fiskgratäng",
+          "priceMinor": 38500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Pocherad torsk",
+          "priceMinor": 57500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Gravad regnbågslax",
+          "priceMinor": 37500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Kryddstekt oxkind",
+          "priceMinor": 39500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Grillad entrecôte",
+          "priceMinor": 69500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Råbiff",
+          "priceMinor": 33500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Desserter",
+          "name": "Prinsesstårta",
+          "priceMinor": 17500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Desserter",
+          "name": "Baba au rhum",
+          "priceMinor": 15500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Desserter",
+          "name": "Pistageglass",
+          "priceMinor": 15500,
+          "publishEligible": false,
+          "state": "not-listed",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Desserter",
+          "name": "Crème brûlée",
+          "priceMinor": 13000,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Desserter",
+          "name": "Vaniljglass med punsch",
+          "priceMinor": 11500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Desserter",
+          "name": "Vaniljglass med baerii caviar",
+          "priceMinor": 28500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Desserter",
+          "name": "Citronsorbet",
+          "priceMinor": 6500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Desserter",
+          "name": "Plopp pralin",
+          "priceMinor": 6000,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        },
+        {
+          "section": "Desserter",
+          "name": "Chokladtryffel",
+          "priceMinor": 6500,
+          "publishEligible": false,
+          "state": "matching-price-in-dated-web-view",
+          "activationBlocked": "daily-menu-date-not-current"
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "lisa-elmqvist-nybrogatan-stockholm",
+      "source": "https://www.lisaelmqvist.se/files/restaurang/matochvinmeny.pdf",
+      "sourcePage": "https://www.lisaelmqvist.se/restaurang/restaurangmeny",
+      "observedTextPages": 18,
+      "foodPagesCompared": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "summary": {
+        "conflicting-versions": 4,
+        "matching-price-across-web-representations": 63,
+        "ambiguous-portion": 6,
+        "visual-only": 1
+      },
+      "rows": [
+        {
+          "section": "För och mellanrätter",
+          "name": "Silltallrik",
+          "priceMinor": 14500,
+          "portion": "3 varieties",
+          "page": 2,
+          "publishEligible": false,
+          "state": "conflicting-versions",
+          "textMinor": 16500,
+          "visualMinor": 14500,
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Silltallrik",
+          "priceMinor": 22500,
+          "portion": "5 varieties",
+          "page": 2,
+          "publishEligible": false,
+          "state": "conflicting-versions",
+          "textMinor": 24500,
+          "visualMinor": 22500,
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Toast Skagen med forellrom",
+          "priceMinor": 23500,
+          "portion": "100 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Toast Skagen med forellrom",
+          "priceMinor": 36500,
+          "portion": "200 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Toast Skagen med Kalixlöjrom",
+          "priceMinor": 27500,
+          "portion": "100 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Toast Skagen med Kalixlöjrom",
+          "priceMinor": 41500,
+          "portion": "200 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Kökets val av delikatesser",
+          "priceMinor": 24500,
+          "portion": "3",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Kökets val av delikatesser",
+          "priceMinor": 37500,
+          "portion": "5",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Matjessill",
+          "priceMinor": 17500,
+          "portion": "first listed price",
+          "note": "Portion label not stated; hold",
+          "page": 2,
+          "publishEligible": false,
+          "state": "ambiguous-portion",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Matjessill",
+          "priceMinor": 25500,
+          "portion": "second listed price",
+          "note": "Portion label not stated; hold",
+          "page": 2,
+          "publishEligible": false,
+          "state": "ambiguous-portion",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "För och mellanrätter",
+          "name": "Räksmörgås",
+          "priceMinor": 27500,
+          "portion": "120 g shrimp",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Rom",
+          "name": "Forellrom med rostat bröd",
+          "priceMinor": 26500,
+          "portion": "40 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Rom",
+          "name": "Forellrom med Västerbottensostpaj",
+          "priceMinor": 29500,
+          "portion": "40 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Rom",
+          "name": "Kalix löjrom med rostat bröd",
+          "priceMinor": 32500,
+          "portion": "40 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Rom",
+          "name": "Kalix löjrom med Västerbottensostpaj",
+          "priceMinor": 36500,
+          "portion": "40 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Rom",
+          "name": "Baeri",
+          "priceMinor": 85000,
+          "portion": "25 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Rom",
+          "name": "Oscietra",
+          "priceMinor": 89500,
+          "portion": "30 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Rom",
+          "name": "Beluga",
+          "priceMinor": 249500,
+          "portion": "50 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Rom",
+          "name": "Lisa Elmqvist Oscietra",
+          "priceMinor": 129000,
+          "portion": "57 g",
+          "page": 2,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Lisas laxar",
+          "name": "Laxtartar",
+          "priceMinor": 19500,
+          "portion": "75 g",
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Lisas laxar",
+          "name": "Laxtartar",
+          "priceMinor": 29500,
+          "portion": "150 g",
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Lisas laxar",
+          "name": "Gravad lax",
+          "priceMinor": 19500,
+          "portion": "first listed price",
+          "note": "Portion label not stated; hold",
+          "page": 3,
+          "publishEligible": false,
+          "state": "ambiguous-portion",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Lisas laxar",
+          "name": "Gravad lax",
+          "priceMinor": 34500,
+          "portion": "second listed price",
+          "note": "Portion label not stated; hold",
+          "page": 3,
+          "publishEligible": false,
+          "state": "ambiguous-portion",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Lisas laxar",
+          "name": "Rimmad lax",
+          "priceMinor": 34500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Lisas laxar",
+          "name": "Färskrökt lax med äggröra",
+          "priceMinor": 34500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Lisas laxar",
+          "name": "Färskrökt lax med svampsås",
+          "priceMinor": 36500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Sallad",
+          "name": "Lisas räksallad",
+          "priceMinor": 32500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Sallad",
+          "name": "Muskösallad",
+          "priceMinor": 42500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Sallad",
+          "name": "Chèvre chaud sallad",
+          "priceMinor": 27500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Forellrom",
+          "priceMinor": 6000,
+          "portion": "15 g",
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Löjrom",
+          "priceMinor": 10000,
+          "portion": "15 g",
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Västerbottensost",
+          "priceMinor": 4000,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Skiva gravad lax",
+          "priceMinor": 9000,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Vitlöksbröd",
+          "priceMinor": 3000,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Smörstekt bröd",
+          "priceMinor": 3000,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Pommes frites",
+          "priceMinor": 5500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Dillstuvad potatis",
+          "priceMinor": 6500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Varma grönsaker",
+          "priceMinor": 7500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Majonnäs",
+          "priceMinor": 3000,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Aioli",
+          "priceMinor": 3000,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Side orders",
+          "name": "Mixsallad",
+          "priceMinor": 6500,
+          "page": 3,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Skaldjursplatå",
+          "priceMinor": 99500,
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Skaldjursplatå",
+          "priceMinor": 209500,
+          "portion": "2 persons",
+          "note": "Total",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Kanadensisk hummer",
+          "priceMinor": 36500,
+          "portion": "first listed price",
+          "note": "Portion label not stated; hold",
+          "page": 4,
+          "publishEligible": false,
+          "state": "ambiguous-portion",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Kanadensisk hummer",
+          "priceMinor": 59500,
+          "portion": "second listed price",
+          "note": "Portion label not stated; hold",
+          "page": 4,
+          "publishEligible": false,
+          "state": "ambiguous-portion",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Gratinerad hummer",
+          "priceMinor": 42500,
+          "portion": "1/2",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Kokta havskräftor",
+          "priceMinor": 49500,
+          "portion": "300 g",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Färska räkor från Smögen",
+          "priceMinor": 28500,
+          "portion": "200 g",
+          "note": "Not Mondays",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Rökta räkor",
+          "priceMinor": 23500,
+          "portion": "200 g",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Fine de Claire",
+          "priceMinor": 3400,
+          "portion": "1 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Fine de Claire",
+          "priceMinor": 10200,
+          "portion": "3 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Fine de Claire",
+          "priceMinor": 20400,
+          "portion": "6 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Fine de Claire",
+          "priceMinor": 40800,
+          "portion": "12 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Speciale de Claire",
+          "priceMinor": 4900,
+          "portion": "1 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Speciale de Claire",
+          "priceMinor": 14700,
+          "portion": "3 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Speciale de Claire",
+          "priceMinor": 29400,
+          "portion": "6 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Speciale de Claire",
+          "priceMinor": 58800,
+          "portion": "12 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Gillardeau",
+          "priceMinor": 6600,
+          "portion": "1 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Gillardeau",
+          "priceMinor": 19800,
+          "portion": "3 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Gillardeau",
+          "priceMinor": 39600,
+          "portion": "6 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Gillardeau",
+          "priceMinor": 79200,
+          "portion": "12 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostronplatå",
+          "priceMinor": 28600,
+          "portion": "6 pcs",
+          "page": 4,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Klassiska varmrätter",
+          "name": "Husets klara fisksoppa",
+          "priceMinor": 33500,
+          "page": 5,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Klassiska varmrätter",
+          "name": "Smörstekt gösfilé",
+          "priceMinor": 39500,
+          "page": 5,
+          "publishEligible": false,
+          "state": "conflicting-versions",
+          "textMinor": 42500,
+          "visualMinor": 39500,
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Klassiska varmrätter",
+          "name": "Sjötunga meunière",
+          "priceMinor": 87000,
+          "page": 5,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Klassiska varmrätter",
+          "name": "Helstekt rödtunga Grenoble",
+          "priceMinor": 48500,
+          "page": 5,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Klassiska varmrätter",
+          "name": "Ångad torskrygg",
+          "priceMinor": 47500,
+          "page": 5,
+          "publishEligible": false,
+          "state": "conflicting-versions",
+          "textMinor": 48500,
+          "visualMinor": 47500,
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Klassiska varmrätter",
+          "name": "Skaldjursrisotto",
+          "priceMinor": 42500,
+          "page": 5,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Klassiska varmrätter",
+          "name": "Fish and chips",
+          "priceMinor": 33500,
+          "page": 5,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Klassiska varmrätter",
+          "name": "Moules marinières",
+          "priceMinor": 29500,
+          "page": 5,
+          "publishEligible": false,
+          "state": "visual-only",
+          "visualMinor": 29500,
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Klassiska varmrätter",
+          "name": "Grillad entrecôte",
+          "priceMinor": 65000,
+          "portion": "200 g",
+          "note": "From 17:00",
+          "page": 5,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Desserter",
+          "name": "Crème brûlée",
+          "priceMinor": 12500,
+          "page": 6,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Desserter",
+          "name": "Chokladtårta",
+          "priceMinor": 13500,
+          "page": 6,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        },
+        {
+          "section": "Desserter",
+          "name": "Liten kaka",
+          "priceMinor": 4500,
+          "page": 6,
+          "publishEligible": false,
+          "state": "matching-price-across-web-representations",
+          "activationBlocked": "single-pdf-digest-and-version-reconciliation-required"
+        }
+      ],
+      "additionalVersionDifferences": [
+        "Text: dill and fennel charred salmon and lobster soup; visual: salmon/tuna ceviche.",
+        "Text: baked char and 565 SEK halibut; visual: butter fried salmon and 535 SEK halibut.",
+        "Different dessert selection and ice cream/truffle prices."
+      ]
+    }
+  ]
+}

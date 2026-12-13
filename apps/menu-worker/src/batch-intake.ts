@@ -4,6 +4,8 @@ import { normalizeDishName, type MenuObservedItem } from "@fysen/menu-core";
 import { z } from "zod";
 import { HttpMenuClient } from "./http-client.js";
 import { buildOperaMenuDiagnostic } from "./opera-menu-diagnostic.js";
+import { inspectHanamiMenuLines } from "./hanami-menu-diagnostic.js";
+import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
 import { canonicalizeUniqueMenuSourceKeys } from "./menu-source-key-canonicalizer.js";
 import {
   restaurantOnboardingManifestSchema,
@@ -78,7 +80,7 @@ export interface RestaurantBatchIntakeResult {
   readonly extractionMethod: string | null;
   readonly extractorVersion: string | null;
   readonly error: string | null;
-  readonly diagnostic?: ReturnType<typeof buildOperaMenuDiagnostic> | { readonly error: string };
+  readonly diagnostic?: ReturnType<typeof buildOperaMenuDiagnostic> | (ReturnType<typeof inspectHanamiMenuLines> & { source: string; rawSha256: string; observedAt: string; runtimeCount: number; canonicalCount: number }) | { readonly error: string };
 }
 
 export interface RestaurantBatchIntakeSummary {
@@ -248,6 +250,21 @@ export async function generateRestaurantCandidateBatch(
           } catch (error) {
             // Reporting must not replace or mask normal source validation.
             diagnostic = { error: error instanceof Error ? error.message : "Diagnostic failed" };
+          }
+        }
+        if (entry.restaurant.slug === "hanami-tjuvholmen-oslo" &&
+            entry.menuSource.url === "https://hanami.no/meny/") {
+          try {
+            diagnostic = {
+              ...inspectHanamiMenuLines(extractHtmlVisibleText(stripExplicitlyHiddenHtmlContent(fetched.body)).split("\n")),
+              source: entry.menuSource.url,
+              rawSha256: fetched.rawSha256,
+              observedAt: fetched.fetchedAt,
+              runtimeCount: extracted.items.length,
+              canonicalCount: canonicalizeUniqueMenuSourceKeys(extracted.items.filter(isCanonicalBatchIntakeMenuItem)).length,
+            };
+          } catch (error) {
+            diagnostic = { error: error instanceof Error ? error.message : "Hanami diagnostic failed" };
           }
         }
         const manifest = buildGeneratedRestaurantManifest(entry, extracted.items);

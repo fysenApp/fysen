@@ -5,6 +5,8 @@ on:
     types: [opened, synchronize, reopened, edited]
     paths:
       - "apps/menu-worker/research/*.seed.json"
+      # Workflow-only and test-only changes must not start live intake.
+      - "scripts/restaurant-intake-partial-evidence.mjs"
       - "apps/menu-worker/src/**"
       - "!apps/menu-worker/src/free-static-refresh*.ts"
       # Archive-only writers have their own CI and package-admission proof.
@@ -532,6 +534,20 @@ jobs:
           cd apps/menu-worker
           pnpm validate:batch candidates
 
+      - name: Validate generated subset for failed intake (diagnostic only)
+        if: ${{ !cancelled() && steps.intake.outcome == 'failure' }}
+        shell: bash
+        env:
+          RESOLVED_PLAN: ${{ steps.resolve.outputs.resolved }}
+        run: |
+          set -euo pipefail
+          node --test scripts/restaurant-intake-partial-evidence.test.mjs
+          node scripts/restaurant-intake-partial-evidence.mjs "$RESOLVED_PLAN" "$RUNNER_TEMP/restaurant-batch-intake-summary.json" apps/menu-worker/candidates | tee "$RUNNER_TEMP/restaurant-intake-partial-evidence.json"
+          cd apps/menu-worker
+          pnpm validate:batch candidates | tee "$RUNNER_TEMP/restaurant-intake-partial-live-validation.json"
+          # The preceding generation step remains failed; no publication or
+          # full-batch success can be inferred from this diagnostic validation.
+
       - name: Upload exact-head intake artifact
         if: always()
         uses: actions/upload-artifact@v4
@@ -544,3 +560,5 @@ jobs:
             ${{ steps.resolve.outputs.resolved }}
             ${{ steps.resolve.outputs.report }}
             ${{ runner.temp }}/restaurant-batch-intake-summary.json
+            ${{ runner.temp }}/restaurant-intake-partial-evidence.json
+            ${{ runner.temp }}/restaurant-intake-partial-live-validation.json

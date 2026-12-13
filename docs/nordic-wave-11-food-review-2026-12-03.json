@@ -1,0 +1,799 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "kol-skolavordustigur-reykjavik",
+      "name": "Kol Restaurant",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Skólavörðustígur 40, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "dinner",
+          "source": "https://www.kolrestaurant.is/en/menu",
+          "items": [
+            {
+              "section": "Small plates · seafood",
+              "name": "Saffron langoustine soup",
+              "priceMinor": 489000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · seafood",
+              "name": "Canadian lobster",
+              "priceMinor": 569000,
+              "portion": "small plate",
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · seafood",
+              "name": "Birch smoked Arctic char",
+              "priceMinor": 569000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · seafood",
+              "name": "Miso salmon",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · seafood",
+              "name": "Ceviche of the day",
+              "priceMinor": 419000,
+              "note": "Daily selection",
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · meat",
+              "name": "Beef carpaccio",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · meat",
+              "name": "Steak tartar",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · meat",
+              "name": "Foie gras mousse",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · meat",
+              "name": "Miso reindeer",
+              "priceMinor": 599000,
+              "portion": "small plate",
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · meat",
+              "name": "Duck salad",
+              "priceMinor": 449000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · vegetarian",
+              "name": "Mushroom ceviche",
+              "priceMinor": 379000,
+              "publishEligible": false
+            },
+            {
+              "section": "Small plates · vegetarian",
+              "name": "Icelandic burrata cheese",
+              "priceMinor": 429000,
+              "publishEligible": false
+            },
+            {
+              "section": "Gyoza & Taco",
+              "name": "Smoked lamb taco",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Gyoza & Taco",
+              "name": "Cured salmon taco",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Gyoza & Taco",
+              "name": "Chickpea taco",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Grilled lamb fillet",
+              "priceMinor": 949000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Reindeer fillet",
+              "priceMinor": 1149000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Canadian lobster",
+              "priceMinor": 1099000,
+              "portion": "3 × 130 g tails",
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Fish of the day",
+              "priceMinor": 669000,
+              "note": "Daily catch",
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Charred salmon",
+              "priceMinor": 689000,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Roasted pumpkin",
+              "priceMinor": 629000,
+              "publishEligible": false
+            },
+            {
+              "section": "Wagyu A5",
+              "name": "Wagyu",
+              "priceMinor": 1849000,
+              "portion": "200 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Wagyu A5",
+              "name": "Wagyu",
+              "priceMinor": 949000,
+              "portion": "100 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Wagyu A5",
+              "name": "Wagyu A5 candy",
+              "priceMinor": 499000,
+              "portion": "2 × 20 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Steaks",
+              "name": "Miso reindeer",
+              "priceMinor": 599000,
+              "portion": "100 g steak",
+              "publishEligible": false
+            },
+            {
+              "section": "Steaks",
+              "name": "Rib eye",
+              "priceMinor": 1199000,
+              "portion": "300 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Steaks",
+              "name": "Beef tenderloin",
+              "priceMinor": 899000,
+              "portion": "200 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Steaks",
+              "name": "Beef tenderloin",
+              "priceMinor": 499000,
+              "portion": "100 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Truffle Parmesan fries",
+              "priceMinor": 249000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "French fries",
+              "priceMinor": 199000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Chorizo small potatoes",
+              "priceMinor": 239000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Canadian lobster",
+              "priceMinor": 499000,
+              "portion": "130 g side",
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Foie gras steak",
+              "priceMinor": 299000,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Mushrooms and almonds",
+              "priceMinor": 229000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Grilled asparagus and Iberico ham",
+              "priceMinor": 239000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Ceasar salad",
+              "priceMinor": 179000,
+              "portion": "side",
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Bearnaise sauce",
+              "priceMinor": 89000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Skyramisu",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Milk chocolate mousse",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Burnt Basque cheesecake",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Chocolate tart",
+              "priceMinor": 339000,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "The menu declares 41 entries; all 41 priced headings recorded. Preserve categories and serving sizes for repeated lobster and reindeer titles. Use fixed archive scale 100. No claim of Christmas service applicability; separate lunch, brunch, holiday and set menus not yet reviewed."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "kosmos-kalevankatu-helsinki",
+      "name": "Ravintola Kosmos",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Kalevankatu 3, 00100 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://kosmos.fi/ruoastamme/",
+          "corroboratingSource": "https://kosmos.fi/en/our-food/",
+          "items": [
+            {
+              "section": "Alkuruokia",
+              "name": "Mätiä, smetanaa ja sipulia",
+              "priceMinor": 2200,
+              "note": "Blini or toast; vendace roe supplement excluded",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "Paistettua kampasimpukkaa",
+              "priceMinor": 1800,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "Lohipastramia",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "Juustolla kuorrutettuja etanoita",
+              "priceMinor": 1700,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "Suomalainen antipasto",
+              "priceMinor": 1700,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "Silliä à la Kosmos",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "Korvasienikeittoa",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "Graaviporoa",
+              "priceMinor": 1800,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "Hummerikeittoa",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Kalaruokia",
+              "name": "Paistettuja silakoita",
+              "priceMinor": 2300,
+              "publishEligible": false
+            },
+            {
+              "section": "Kalaruokia",
+              "name": "Paistettuja ahvenfileitä",
+              "priceMinor": 3400,
+              "publishEligible": false
+            },
+            {
+              "section": "Kalaruokia",
+              "name": "Paahdettua taimenta",
+              "priceMinor": 3400,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Munuaisia sherrykastikkeessa",
+              "priceMinor": 2700,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Kateenkorvaa ja kermakastiketta",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Savustettua poronkieltä",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Täytetty lehtipihvi",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Poronfileetä ja porowallenberg",
+              "priceMinor": 4400,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Châteaubriand ja paistettua ankanmaksaa",
+              "priceMinor": 4400,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Coeur de filet provençale",
+              "priceMinor": 4200,
+              "note": "Per person; minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Wieninleike",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Vihannesruokia",
+              "name": "Kasvispyttipannua",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "Vihannesruokia",
+              "name": "Sienipihvejä",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikoita",
+              "name": "Tartarleipä Kosmos",
+              "priceMinor": 2900,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikoita",
+              "name": "Kuorrutettu Sylvesterleipä",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "Juustopala",
+              "priceMinor": 800,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "Vaniljajäätelöä",
+              "priceMinor": 1200,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "Ohukkaita",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "Jäädytettyä suklaa-juustokakkua",
+              "priceMinor": 1200,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "Tiristettyä Camembertiä",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "Savuviskillä maustettu crème brûlée",
+              "priceMinor": 1200,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "Lakkavacherin",
+              "priceMinor": 1200,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Vorschmack",
+          "priceMinorOptions": [
+            1800,
+            2600
+          ],
+          "reason": "Both prices visible, portion labels missing."
+        }
+      ],
+      "notes": [
+        "Direct Finnish and English pages agree on reviewed prices where checked, unlike older search snapshots. Short factual titles rather than full descriptions. Vendace roe surcharge excluded. Daily lunch and recommendation-menu image not reviewed. Source lists closures 24–27 Dec and 1–7 Jan."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "palaegade-kobenhavn",
+      "name": "Restaurant Palægade",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Palægade 8, 1261 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://palaegade.dk/lunch",
+          "localService": "11:30–17:00; last arrival 14:45",
+          "items": [
+            {
+              "section": "Herring",
+              "name": "Curry marinated herring",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Red pickled herring",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Mustard herring",
+              "priceMinor": 14000,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Warm fried herring",
+              "priceMinor": 14000,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Fried herring",
+              "priceMinor": 14000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sea & Coast",
+              "name": "Fried filet of plaice",
+              "priceMinor": 16500,
+              "portion": "remoulade",
+              "publishEligible": false
+            },
+            {
+              "section": "Sea & Coast",
+              "name": "Fried filet of plaice",
+              "priceMinor": 18500,
+              "portion": "shrimp",
+              "publishEligible": false
+            },
+            {
+              "section": "Sea & Coast",
+              "name": "Hand-peeled shrimps on toast",
+              "priceMinor": 18500,
+              "portion": "mayonnaise",
+              "publishEligible": false
+            },
+            {
+              "section": "Sea & Coast",
+              "name": "Hand-peeled shrimps on toast",
+              "priceMinor": 27500,
+              "portion": "egg and caviar",
+              "publishEligible": false
+            },
+            {
+              "section": "Sea & Coast",
+              "name": "Smoked salmon",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sea & Coast",
+              "name": "Smoked mackerel",
+              "priceMinor": 18000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Potatoes",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Chicken mayonnaise salad",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Organic beef tartare",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Roastbeef",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Cured veal brisket",
+              "priceMinor": 17000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Warm liver paté",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Danish dry aged pork roast",
+              "priceMinor": 18000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Pork sausage",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Puff pastry",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forest & Farm",
+              "name": "Steak of organic minced beef",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Dessert",
+              "name": "Matured cheese",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Dessert",
+              "name": "Selection cheeses",
+              "priceMinor": 13000,
+              "portion": "3 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Dessert",
+              "name": "Breaded and fried Camembert",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Dessert",
+              "name": "Rice pudding",
+              "priceMinor": 10000,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Dessert",
+              "name": "Petit four",
+              "priceMinor": 3500,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Dessert",
+              "name": "Christmas biscuits",
+              "priceMinor": 4500,
+              "portion": "3 pieces",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Cakes & Tarts",
+          "priceMinorOptions": [
+            8500,
+            12000
+          ],
+          "reason": "Per-piece prices given without identifying which cakes cost which amount."
+        }
+      ],
+      "notes": [
+        "Current restaurant domain used rather than older group website snapshot. Each amount is rendered twice around the title; count once. Seasonal expiry and Christmas service restrictions not established. Dinner not yet reviewed."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "den-gyldene-freden-osterlanggatan-stockholm",
+      "name": "Den Gyldene Freden",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Österlånggatan 51, 111 31 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://gyldenefreden.se/mat-meny/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "S.O.S",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Fredens viltpaté",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Julskinka",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Gravad lax",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Matjessillstårta",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Varmrökt lax",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Köttbullar",
+              "priceMinor": 27500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Lutfisk",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Fredens blodpudding",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Saltbakad rotselleri",
+              "priceMinor": 27500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Ingefärskokt päron",
+              "priceMinor": 12000,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Toast Skagen",
+          "priceMinorOptions": [
+            22500,
+            35500
+          ],
+          "reason": "Two prices without explicit portion labels."
+        }
+      ],
+      "notes": [
+        "Current page has empty dinner sections; older cached dinner menu excluded. Business lunch explicitly paused 30 Nov–20 Dec; do not infer the expiry of other lunch dishes from that notice. No beverages."
+      ]
+    }
+  ]
+}

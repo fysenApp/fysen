@@ -1,0 +1,268 @@
+{
+  "status": "manual-source-migration-candidate-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-10",
+  "restaurantSlug": "borgmastarn-stora-nygatan-stockholm",
+  "currency": "SEK",
+  "service": "a-la-carte",
+  "baselinePath": "docs/nordic-wave-5-food-review-2026-12-01.json",
+  "baselineBlobSha": "553849124de831dacdc19abfc00a8ff612c6be6f",
+  "historicalSource": "https://www.borgmastarn.se/",
+  "officialHome": "https://borgmastarn.se/sv",
+  "candidateSource": "https://borgmastarn.se/sv/meny",
+  "address": "Stora Nygatan 35, 111 27 Stockholm, Sweden",
+  "readerRun": 48536360367,
+  "reviewedHistoricalRows": 24,
+  "observedCurrentRows": 22,
+  "ordinaryMatches": 20,
+  "unresolvedUnitRows": 2,
+  "absentSecondAmounts": 2,
+  "rows": [
+    {
+      "section": "Före maten",
+      "name": "Marinerade oliver",
+      "portion": null,
+      "historicalPriceMinor": 8500,
+      "observedName": "Marinerade oliver",
+      "observedPriceMinor": 8500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Före maten",
+      "name": "Chilihummus",
+      "portion": null,
+      "historicalPriceMinor": 8500,
+      "observedName": "Chilihummus",
+      "observedPriceMinor": 8500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Före maten",
+      "name": "Vitlöksbröd",
+      "portion": null,
+      "historicalPriceMinor": 6500,
+      "observedName": "Ugnsbakad vitlöksbröd",
+      "observedPriceMinor": 6500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Före maten",
+      "name": "Parmigiano-Reggiano",
+      "portion": null,
+      "historicalPriceMinor": 8500,
+      "observedName": "Parmigiano-Reggiano",
+      "observedPriceMinor": 8500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Före maten",
+      "name": "Friterad potatis",
+      "portion": null,
+      "historicalPriceMinor": 8500,
+      "observedName": "Friterad skivad potatis med aioli",
+      "observedPriceMinor": 8500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Före maten",
+      "name": "Mixsallad",
+      "portion": null,
+      "historicalPriceMinor": 7500,
+      "observedName": "Mixsallad med cocktailtomater",
+      "observedPriceMinor": 7500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätt",
+      "name": "Toast Skagen",
+      "portion": "first listed price",
+      "historicalPriceMinor": 18500,
+      "observedName": "Toast Skagen",
+      "observedPriceMinor": 18500,
+      "status": "single-amount-unit-unresolved",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätt",
+      "name": "Toast Skagen",
+      "portion": "second listed price",
+      "historicalPriceMinor": 27500,
+      "observedName": null,
+      "observedPriceMinor": null,
+      "status": "second-amount-not-displayed",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätt",
+      "name": "Chevre Chaud",
+      "portion": "first listed price",
+      "historicalPriceMinor": 16500,
+      "observedName": "Chevre Chaud",
+      "observedPriceMinor": 16500,
+      "status": "single-amount-unit-unresolved",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätt",
+      "name": "Chevre Chaud",
+      "portion": "second listed price",
+      "historicalPriceMinor": 23500,
+      "observedName": null,
+      "observedPriceMinor": null,
+      "status": "second-amount-not-displayed",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätt",
+      "name": "Oxfilé carpaccio",
+      "portion": null,
+      "historicalPriceMinor": 21900,
+      "observedName": "Oxfilé Carpaccio",
+      "observedPriceMinor": 21900,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätt",
+      "name": "Vitlök & chilifrästa scampi",
+      "portion": null,
+      "historicalPriceMinor": 19500,
+      "observedName": "Vitlök & chilifrästa scampi",
+      "observedPriceMinor": 19500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätt",
+      "name": "Burrata",
+      "portion": null,
+      "historicalPriceMinor": 16500,
+      "observedName": "Burrata",
+      "observedPriceMinor": 16500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Fisk",
+      "name": "Halstrad gösfilé",
+      "portion": null,
+      "historicalPriceMinor": 28500,
+      "observedName": "Halstrad gösfilé",
+      "observedPriceMinor": 28500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Fisk",
+      "name": "Lax med risotto",
+      "portion": null,
+      "historicalPriceMinor": 29800,
+      "observedName": "Lax med krämig risotto",
+      "observedPriceMinor": 29800,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Pasta & Sallad",
+      "name": "Frutti di Mare",
+      "portion": null,
+      "historicalPriceMinor": 29500,
+      "observedName": "Frutti Di Mare",
+      "observedPriceMinor": 29500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Pasta & Sallad",
+      "name": "Oxfilé pasta",
+      "portion": null,
+      "historicalPriceMinor": 28500,
+      "observedName": "Oxfilé Pasta",
+      "observedPriceMinor": 28500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Pasta & Sallad",
+      "name": "Caesarsallad",
+      "portion": null,
+      "historicalPriceMinor": 25500,
+      "observedName": "Caesarsallad",
+      "observedPriceMinor": 25500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Pasta & Sallad",
+      "name": "Tryffelrisotto",
+      "portion": null,
+      "historicalPriceMinor": 26500,
+      "observedName": "Tryffelrisotto",
+      "observedPriceMinor": 26500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Vegan",
+      "name": "Majs & kikärtsbiffar",
+      "portion": null,
+      "historicalPriceMinor": 25500,
+      "observedName": "Majs & kikärtsbiffar",
+      "observedPriceMinor": 25500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Kött",
+      "name": "Oxfilé tournedos",
+      "portion": null,
+      "historicalPriceMinor": 46500,
+      "observedName": "Svensk oxfilé tournedos",
+      "observedPriceMinor": 46500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Kött",
+      "name": "Plankstek ryggbiff",
+      "portion": null,
+      "historicalPriceMinor": 38500,
+      "observedName": "Plankstek ryggbiff",
+      "observedPriceMinor": 38500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Alltid hos Borgmästar’n",
+      "name": "Köttbullar",
+      "portion": null,
+      "historicalPriceMinor": 27500,
+      "observedName": "Hemmatrillade köttbullar",
+      "observedPriceMinor": 27500,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    },
+    {
+      "section": "Alltid hos Borgmästar’n",
+      "name": "Hamburgare",
+      "portion": null,
+      "historicalPriceMinor": 26900,
+      "observedName": "Hamburgare",
+      "observedPriceMinor": 26900,
+      "status": "ordinary-amount-matches",
+      "publishEligible": false
+    }
+  ],
+  "notes": [
+    "Direct official Swedish menu page linked from the new homepage. The previous www homepage redirects to another origin and returned a different layout in CI.",
+    "The new page shows only one price each for Toast Skagen and Chevre Chaud; do not reinterpret as verified portions. The other 20 food amounts match the historical review, using explicitly identified descriptive title variants.",
+    "No same-byte worker evidence for the new source has been collected. A new scoped parser and source key reconciliation are necessary before any reader count or activation. Exclude cocktail and drinks sections; image-only dessert teasers have no price."
+  ]
+}

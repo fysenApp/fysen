@@ -1,0 +1,593 @@
+{
+  "status": "manual-order-channel-subset-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "currency": "NOK",
+  "service": "online-order",
+  "scope": "Meny and Deals only; excludes Pizza and later sections",
+  "sourceReport": "docs/digg-order-channel-recovery-2026-12-09.json",
+  "sourceReportBlobSha": "dd7ed6b15fa3339bc99f3d487b2fb232a6e5b1d4",
+  "groups": [
+    {
+      "restaurantSlug": "digg-majorstuen-oslo",
+      "source": "https://order.ninito.com/no/group/digg/digg-majorstuen",
+      "address": "Bogstadveien 62, 0366 Oslo",
+      "sections": [
+        {
+          "name": "Meny",
+          "rows": [
+            {
+              "name": "Spenstig Kylling Meny",
+              "priceMinor": 22400,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheeesy meny",
+              "priceMinor": 22600,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita Meny",
+              "priceMinor": 18900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepperoni Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffelsalami Meny",
+              "priceMinor": 23900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Kortreist Parma Meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Diavola meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Pesto & Potet Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Meny",
+              "priceMinor": 19900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffel Meny",
+              "priceMinor": 22400,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Grisedigg meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Vegetar Meny",
+              "priceMinor": 20500,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trippel Pepperoni Meny",
+              "priceMinor": 23900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Bygg selv Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Deals",
+          "rows": [
+            {
+              "name": "Margherita Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Full Pakke",
+              "priceMinor": 24900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            },
+            {
+              "name": "Netflix & Digg",
+              "priceMinor": 39900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            },
+            {
+              "name": "Familiedeal",
+              "priceMinor": 47900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "digg-torggata-oslo",
+      "source": "https://order.ninito.com/no/group/digg/digg-torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "sections": [
+        {
+          "name": "Meny",
+          "rows": [
+            {
+              "name": "Spenstig Kylling Meny",
+              "priceMinor": 22400,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheeesy meny",
+              "priceMinor": 22600,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita Meny",
+              "priceMinor": 18900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepperoni Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffelsalami Meny",
+              "priceMinor": 23900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Kortreist Parma Meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Diavola meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Pesto & Potet Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Meny",
+              "priceMinor": 19900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffel Meny",
+              "priceMinor": 22400,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Grisedigg meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Vegetar Meny",
+              "priceMinor": 20500,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trippel Pepperoni Meny",
+              "priceMinor": 23900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Deals",
+          "rows": [
+            {
+              "name": "Margherita Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Full Pakke",
+              "priceMinor": 24900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            },
+            {
+              "name": "Netflix & Digg",
+              "priceMinor": 39900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            },
+            {
+              "name": "Familiedeal",
+              "priceMinor": 47900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "digg-storo-oslo",
+      "source": "https://order.ninito.com/no/group/digg/storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "sections": [
+        {
+          "name": "Meny",
+          "rows": [
+            {
+              "name": "Spenstig Kylling Meny",
+              "priceMinor": 22400,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheeesy meny",
+              "priceMinor": 22600,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita Meny",
+              "priceMinor": 18900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepperoni Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffelsalami Meny",
+              "priceMinor": 23900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Kortreist Parma Meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Diavola meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Pesto & Potet Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Meny",
+              "priceMinor": 19900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffel Meny",
+              "priceMinor": 22400,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Grisedigg meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Vegetar Meny",
+              "priceMinor": 20500,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trippel Pepperoni Meny",
+              "priceMinor": 23900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Bygg selv Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Deals",
+          "rows": [
+            {
+              "name": "Margherita Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Full Pakke",
+              "priceMinor": 24900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            },
+            {
+              "name": "Netflix & Digg",
+              "priceMinor": 39900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            },
+            {
+              "name": "Familiedeal",
+              "priceMinor": 47900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "digg-bislett-oslo",
+      "source": "https://order.ninito.com/no/group/digg/bislett",
+      "address": "Pilestredet 65, 0350 Oslo",
+      "sections": [
+        {
+          "name": "Meny",
+          "rows": [
+            {
+              "name": "Spenstig Kylling Meny",
+              "priceMinor": 22400,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheeesy meny",
+              "priceMinor": 22600,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita Meny",
+              "priceMinor": 18900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepperoni Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffelsalami Meny",
+              "priceMinor": 23900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Kortreist Parma Meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Diavola meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Pesto & Potet Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Meny",
+              "priceMinor": 19900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffel Meny",
+              "priceMinor": 22400,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Grisedigg meny",
+              "priceMinor": 22900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Vegetar Meny",
+              "priceMinor": 20500,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Trippel Pepperoni Meny",
+              "priceMinor": 23900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            },
+            {
+              "name": "Bygg selv Meny",
+              "priceMinor": 20900,
+              "priceScope": "pizza-drink-dressing",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Deals",
+          "rows": [
+            {
+              "name": "Margherita Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke Barnemeny",
+              "priceMinor": 9900,
+              "priceScope": "child-pizza-and-drink",
+              "publishEligible": false
+            },
+            {
+              "name": "Full Pakke",
+              "priceMinor": 24900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            },
+            {
+              "name": "Netflix & Digg",
+              "priceMinor": 39900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            },
+            {
+              "name": "Familiedeal",
+              "priceMinor": 47900,
+              "priceScope": "bundle",
+              "publishEligible": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "held": [
+    {
+      "restaurantSlug": "digg-grunerlokka-oslo",
+      "reason": "provider address differs from canonical address",
+      "publishEligible": false
+    }
+  ],
+  "observedPlacements": 83,
+  "uniqueOffers": 75,
+  "notes": [
+    "Four branch pages separately reviewed in indexed web text on 2026-12-09; not raw HTTP byte evidence.",
+    "Two identical child-menu placements per branch are duplicates, not separate offers. Torggata omits Bygg selv Meny in reviewed scope.",
+    "No assertion of dine-in parity, availability, delivery fees, or modifier pricing."
+  ]
+}

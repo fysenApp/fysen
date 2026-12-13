@@ -1,0 +1,156 @@
+import { readFileSync } from "node:fs";
+import { load } from "cheerio";
+import { HttpMenuClient } from "./http-client.js";
+import { extractPdfMenu } from "./pdf-extractor.js";
+import { messinnReviewedMenuLink, messinnHeldLinkEvidence, messinnKnownConflictSources } from "./nordic-messinn-menu-links.js";
+
+type Row = { section: string; name: string; priceMinor: number; page: number; publishEligible: false };
+type Review = { status: string; restaurants: { restaurantSlugCandidate: string; city: string; currency: string; address: string; menus: { service: string; source: string; sourcePage: string; items: Row[] }[] }[] };
+const slug = "messinn-laekjargata-reykjavik";
+const landing = "https://www.messinn.com/en";
+const pdfOrigin = "https://dineout-sites-messinn.cdn.prismic.io";
+const norm = (s: string): string => s.normalize("NFKC").replace(/[“”‘’"]/gu, "").replace(/\s+/gu, " ").trim().toLowerCase();
+const aliases: Record<string, string> = {
+  "Chickpea and Carrot Fritters": "Chickpea and Carrot Fritters (vegan)",
+  "Luxury pan": "Luxary pan",
+};
+const sectionAliases: Record<string, string> = { Desserts: "Deserts" };
+const pricePattern = /^(\d{1,3}(?:\.\d{3})+)\s*kr\.?$/iu;
+const fail = (message: string): never => { throw new Error(message); };
+
+export function reconcileMessinnText(visibleText: string, rows: readonly Row[]) {
+  if (rows.length !== 22 || rows.some(r => r.page !== 1 || r.publishEligible !== false || !Number.isSafeInteger(r.priceMinor) || r.priceMinor <= 0)) fail("Invalid Messinn review scope");
+  const sections = new Map(rows.map(r => [norm(sectionAliases[r.section] ?? r.section), r.section]));
+  const names = new Map(rows.map(r => [norm(aliases[r.name] ?? r.name), r]));
+  if (names.size !== rows.length || sections.size !== 4) fail("Duplicate review title or changed sections");
+  const seen = new Set<Row>();
+  const observedSections = new Set<string>();
+  let section = "";
+  let pending: Row | undefined;
+  let sourceTitle = "";
+  const result: (Row & { sourceTitle: string })[] = [];
+  for (const line of visibleText.split(/\r?\n/u).map(x => x.trim()).filter(Boolean)) {
+    const key = norm(line);
+    const heading = sections.get(key);
+    if (heading !== undefined) {
+      if (pending || observedSections.has(heading)) fail("Unexpected section boundary");
+      observedSections.add(heading);
+      section = heading;
+      continue;
+    }
+    const row = names.get(key);
+    if (row) {
+      if (pending || seen.has(row) || row.section !== section) fail("Unexpected or duplicate title: " + line);
+      pending = row;
+      sourceTitle = line;
+      continue;
+    }
+    const price = pricePattern.exec(line);
+    if (price) {
+      const minor = Number(price[1]!.replace(/\./gu, "")) * 100;
+      if (!pending || minor !== pending.priceMinor) fail("Unexpected or changed price: " + line);
+      if (pending === undefined) throw new Error("Unbound price");
+      seen.add(pending);
+      result.push({ ...pending, sourceTitle });
+      pending = undefined;
+      continue;
+    }
+    // A currency token outside a recognized standalone amount is ambiguous.
+    if (/\d\s*kr\b/iu.test(line)) fail("Unsupported price layout: " + line);
+  }
+  if (pending || seen.size !== rows.length || observedSections.size !== sections.size) fail("Incomplete menu extraction");
+  return result;
+}
+
+function selfTest(rows: readonly Row[]) {
+  const lines: string[] = [];
+  let section = "";
+  for (const row of rows) {
+    if (row.section !== section) {
+      section = row.section;
+      lines.push(sectionAliases[section] ?? section);
+    }
+    lines.push(aliases[row.name] ?? row.name, "Description", (row.priceMinor / 100).toLocaleString("de-DE") + " kr.");
+  }
+  const source = lines.join("\n");
+  if (reconcileMessinnText(source, rows).length !== 22) fail("Self-test row count");
+  for (const altered of [
+    source.replace("3.990 kr.", "3.991 kr."),
+    source.replace("3.990 kr.", "3.990 kr.\n3.990 kr."),
+    source.replace("Creamy Cognac Lobster Soup", "Unknown title"),
+    source.replace("(vegan)", ""),
+  ]) {
+    if (altered === source) fail("Invalid negative fixture");
+    let rejected = false;
+    try { reconcileMessinnText(altered, rows); } catch { rejected = true; }
+    if (!rejected) fail("Self-test accepted changed menu");
+  }
+}
+
+async function main() {
+  const review = JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-7-food-review-2026-12-01.json", import.meta.url), "utf8")) as Review;
+  const restaurant = review.restaurants.find(r => r.restaurantSlugCandidate === slug);
+  if (!restaurant || review.status !== "manual-source-review-only-not-production" || restaurant.currency !== "ISK" || restaurant.menus.length !== 1) throw new Error("Unexpected review identity");
+  const menu = restaurant.menus[0]!;
+  if (menu.sourcePage !== landing || new URL(menu.source).origin !== pdfOrigin || menu.service !== "a-la-carte") fail("Unexpected source");
+  selfTest(menu.items);
+  if (process.argv.includes("--self-test")) {
+    console.log("Messinn reconciliation self-test passed");
+    return;
+  }
+  const client = new HttpMenuClient();
+  const fetchSource = (url: string, maxResponseBytes: number) => client.fetchSource({ url, userAgent: "FysenMenuBot/0.1", etag: null, lastModified: null }, { maxResponseBytes });
+  const page = await fetchSource(landing, 5 * 1024 * 1024);
+  if (page.kind !== "content") throw new Error("Landing page unavailable");
+  const $ = load(page.body);
+  const menuLinks = new Set<string>();
+  $("a[href]").each((_, el) => {
+    if (norm($(el).text()) !== "menu") return;
+    const href = $(el).attr("href");
+    if (href) menuLinks.add(new URL(href, landing).href);
+  });
+  const addressMatches = norm($("body").text()).includes(norm("Lækjargata 6b"));
+  if (!messinnReviewedMenuLink(menuLinks,menu.source,addressMatches)) {
+    const evidence=messinnHeldLinkEvidence(menuLinks,menu.source,addressMatches);
+    // Collect only the known competing public PDFs, with the existing
+    // HTTP client, byte limits and robots policy. Keep each hash separate.
+    const localizedObservations:object[]=[];
+    for(const url of messinnKnownConflictSources(menuLinks,menu.source,addressMatches)){
+      try{
+        const pdf=await fetchSource(url,10*1024*1024);
+        if(pdf.kind!=="content")throw Error("PDF unavailable");
+        const extracted=await extractPdfMenu(pdf.bodyBytes);
+        const lines=extracted.visibleText.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
+        const standaloneAmounts=lines.filter(v=>pricePattern.test(v));
+        let matchesHistoricalEnglish=false;
+        if(url===menu.source&&extracted.pageCount===1){
+          try{matchesHistoricalEnglish=reconcileMessinnText(extracted.visibleText,menu.items).length===22;}catch{/* Changed or ambiguous English menu. */}
+        }
+        localizedObservations.push({sourceUrl:url,observedAt:pdf.fetchedAt,rawSha256:pdf.rawSha256,pageCount:extracted.pageCount,lineCount:lines.length,standaloneAmountCount:standaloneAmounts.length,matchesHistoricalEnglish,truncated:lines.length>180||lines.some(v=>v.length>300),lines:lines.slice(0,180).map(v=>v.slice(0,300)),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+      }catch(error:unknown){
+        localizedObservations.push({sourceUrl:url,error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+      }
+    }
+    console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",restaurants:[],
+      errors:[{restaurantSlug:slug,service:menu.service,error:evidence.error}],
+      held:[{restaurantSlug:slug,service:menu.service,sourceUrl:landing,observedAt:page.fetchedAt,rawSha256:page.rawSha256,...evidence,localizedObservations}]}));
+    process.exitCode=1;
+    return;
+  }
+  const pdf = await fetchSource(menu.source, 10 * 1024 * 1024);
+  if (pdf.kind !== "content") throw new Error("PDF unavailable");
+  const extracted = await extractPdfMenu(pdf.bodyBytes);
+  if (extracted.pageCount !== 1) fail("PDF page count changed");
+  // The generic extractor emits NOK items. Use ONLY its reconstructed text,
+  // with explicit ISK reconciliation against the reviewed source rows.
+  const items = reconcileMessinnText(extracted.visibleText, menu.items);
+  console.log(JSON.stringify({
+    status: "reviewed-subset-not-published", publication: "none",
+    restaurants: [{ restaurantSlug: slug, city: restaurant.city, currency: "ISK", sourceUrl: menu.source, service: menu.service, observedAt: pdf.fetchedAt, rawSha256: pdf.rawSha256, items }],
+  }, null, 2));
+}
+
+void main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+});

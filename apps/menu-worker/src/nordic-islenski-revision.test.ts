@@ -1,0 +1,21 @@
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {describe,it,expect} from "vitest";
+import {islenskiRevisionRows,type IslenskiRevision} from "./nordic-islenski-revision.js";
+const raw=readFileSync(new URL("../../../docs/nordic-wave-10-food-review-2026-12-01.json",import.meta.url));
+const baseline=(JSON.parse(raw.toString("utf8")) as {restaurants:{restaurantSlugCandidate:string;menus:{items:Parameters<typeof islenskiRevisionRows>[1]}[]}[]}).restaurants.find(r=>r.restaurantSlugCandidate==="islenski-barinn-ingolfsstraeti-reykjavik")!.menus[0]!.items;
+const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-10-islenski.json",import.meta.url),"utf8")) as IslenskiRevision;
+describe("Islenski separate exact revised menu",()=>{
+ it("binds 48 revised candidates without changing historic authority",()=>expect(islenskiRevisionRows(report,baseline,sha).summary).toEqual({"status":"revision-candidate-not-historical-reader-proof","candidateOffers":48,"matchingHistoricalOffers":31,"priceChanges":15,"identityChanges":2,"readerVerifiedAdded":0,"publication":"none","activationAllowed":false}));
+ it("rejects activation",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.activationAllowed=true;expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+ it("rejects digest",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.groups[0]!.baselineBlobSha="wrong";expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+ it("rejects amount",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.groups[0]!.rows[0]!.observedPriceMinor++;expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+ it("rejects row activation",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.groups[0]!.rows[0]!.publishEligible=true as unknown as false;expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+ it("rejects duplicate",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.groups[0]!.rows[1]=r.groups[0]!.rows[0]!;expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+ it("rejects identity",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.groups[0]!.rows.find(x=>x.name==="Flatkaka með hangikjöti")!.observedName="Other";expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+ it("rejects unexpected price",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.groups[0]!.rows.find(x=>x.status==="amount-changed")!.observedPriceMinor+=10000;expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+ it("rejects currency",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.groups[0]!.currency="SEK";expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+ it("rejects missing",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.groups[0]!.rows.pop();expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+ it("rejects classification",()=>{const r=JSON.parse(JSON.stringify(report)) as IslenskiRevision;r.groups[0]!.rows.find(x=>x.status==="amount-matches")!.status="amount-changed";expect(()=>islenskiRevisionRows(r,baseline,sha)).toThrow();});
+});

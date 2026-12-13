@@ -1,0 +1,283 @@
+{
+  "status": "weekly-menu-rollover-review-packet-not-published",
+  "reviewDate": "2026-12-12",
+  "timezone": "Europe/Stockholm",
+  "evidenceCommit": "c5cc11a0456fce4c209ef3980167c60a6c051f6b",
+  "evidenceRun": 48963726936,
+  "evidenceJob": 150598630474,
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "totals": {
+    "historicalOffers": 22,
+    "otherServiceBaselineOffers": 113,
+    "observedCurrentOffers": null
+  },
+  "groups": [
+    {
+      "restaurantSlug": "grodan-grev-ture-stockholm",
+      "service": "lunch",
+      "currency": "SEK",
+      "sourceUrl": "https://www.grodan.se/grevture/menyer",
+      "baselinePath": "docs/nordic-wave-10-grodan-review-2026-12-07.json",
+      "baselineBlobSha": "42f6e29a2242969991b354f26c06168c04dba5d1",
+      "historicalWeek": 50,
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-11",
+      "historicalOffers": 8,
+      "otherServiceBaselineOffers": 53,
+      "observedAt": "2026-12-12T10:35:51.224Z",
+      "rawSha256": "d47669450fa1371cd979d3726bdcc93f2c040d8b52f7560983444b1b809f7fe8",
+      "diagnosticFile": "diagnostic-wave-10-probe-1.json",
+      "diagnosticStatus": "weekly-lunch-revision-held",
+      "sourceLineCount": 9,
+      "error": "Reviewed week expired; collect new menu",
+      "observedCurrentOffers": null,
+      "reviewDecision": "fresh-week-and-dish-reconciliation-required",
+      "historicalRows": [
+        {
+          "section": "Lunch v. 50",
+          "name": "Kryddbakad kycklingfilé",
+          "priceMinor": 19500,
+          "portion": "Monday",
+          "note": "Daily lunch",
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Urbenad fläskkotlett",
+          "priceMinor": 19500,
+          "portion": "Tuesday",
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Friterad sej",
+          "priceMinor": 19500,
+          "portion": "Wednesday",
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Kalvjärpar",
+          "priceMinor": 19500,
+          "portion": "Thursday",
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Boeuf Bourguignon",
+          "priceMinor": 22500,
+          "portion": "Friday",
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Gnocchi",
+          "priceMinor": 22500,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Ångad kolja",
+          "priceMinor": 26500,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Räksallad",
+          "priceMinor": 29500,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        }
+      ],
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    },
+    {
+      "restaurantSlug": "luzette-centralplan-stockholm",
+      "service": "weekly-lunch",
+      "currency": "SEK",
+      "sourceUrl": "https://luzette.se/meny/",
+      "baselinePath": "docs/nordic-wave-18-luzette-review-2026-12-07.json",
+      "baselineBlobSha": "22103532b22a92daf6d55b486c7de81565f696a0",
+      "historicalWeek": 50,
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-13",
+      "historicalOffers": 8,
+      "otherServiceBaselineOffers": 39,
+      "observedAt": "2026-12-12T10:37:43.807Z",
+      "rawSha256": "b915d2d106c6dc83b0e30cc53980d92e0e471d0011c4f0b8de983135b06a5c24",
+      "diagnosticFile": "diagnostic-wave-18-probe-2.json",
+      "diagnosticStatus": "weekly-lunch-revision-held",
+      "sourceLineCount": 8,
+      "error": "weekly-lunch: Missing or ambiguous Luzette row: Salade Savoyarde",
+      "observedCurrentOffers": null,
+      "reviewDecision": "fresh-week-and-dish-reconciliation-required",
+      "historicalRows": [
+        {
+          "section": "Veckans rätt",
+          "name": "Salade Savoyarde",
+          "priceMinor": 22500,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Pasta maison",
+          "priceMinor": 23500,
+          "portion": "Monday",
+          "publishEligible": false,
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-07",
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Gösqueneller",
+          "priceMinor": 23500,
+          "portion": "Tuesday",
+          "publishEligible": false,
+          "validFrom": "2026-12-08",
+          "validUntil": "2026-12-08",
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Dagens fångst",
+          "priceMinor": 23500,
+          "portion": "Wednesday",
+          "publishEligible": false,
+          "validFrom": "2026-12-09",
+          "validUntil": "2026-12-09",
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Steak haché",
+          "priceMinor": 23500,
+          "portion": "Thursday",
+          "publishEligible": false,
+          "validFrom": "2026-12-10",
+          "validUntil": "2026-12-10",
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Grillad pluma",
+          "priceMinor": 25500,
+          "portion": "Friday",
+          "publishEligible": false,
+          "validFrom": "2026-12-11",
+          "validUntil": "2026-12-11",
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Halv rôtigrillad kyckling",
+          "priceMinor": 27500,
+          "portion": "Saturday",
+          "publishEligible": false,
+          "validFrom": "2026-12-12",
+          "validUntil": "2026-12-12",
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Croque monsieur",
+          "priceMinor": 22500,
+          "portion": "Sunday",
+          "publishEligible": false,
+          "validFrom": "2026-12-13",
+          "validUntil": "2026-12-13",
+          "archiveTreatment": "retain-historical"
+        }
+      ],
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    },
+    {
+      "restaurantSlug": "knut-regeringsgatan-stockholm",
+      "service": "lunch",
+      "currency": "SEK",
+      "sourceUrl": "https://restaurangknut.se/regeringsgatan-meny/",
+      "baselinePath": "docs/nordic-wave-9-knut-review-2026-12-07.json",
+      "baselineBlobSha": "d4abf976b9db271b70fa650db2d36b69e261051e",
+      "historicalWeek": 50,
+      "validFrom": "2026-12-07",
+      "validUntil": "2026-12-13",
+      "historicalOffers": 6,
+      "otherServiceBaselineOffers": 21,
+      "observedAt": "2026-12-12T10:35:42.661Z",
+      "rawSha256": "5510f1374eb5b8c88bb014fc7fabb1db4925fec45a6eca209019de68dc632509",
+      "diagnosticFile": "diagnostic-wave-9-probe-2.json",
+      "diagnosticStatus": "weekly-lunch-revision-held",
+      "sourceLineCount": null,
+      "error": "Week 50 expired or replaced",
+      "observedCurrentOffers": null,
+      "reviewDecision": "fresh-week-and-dish-reconciliation-required",
+      "historicalRows": [
+        {
+          "section": "Lunch v. 50",
+          "name": "Högrevsgryta",
+          "priceMinor": 16900,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Rimmad sej",
+          "priceMinor": 16900,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Falafel",
+          "priceMinor": 16900,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Tunnbrödspizza",
+          "priceMinor": 23500,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Norrlandstallrik",
+          "priceMinor": 22000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Lunch v. 50",
+          "name": "Hjortköttbullar",
+          "priceMinor": 26000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        }
+      ],
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    }
+  ],
+  "requirements": [
+    "Do not extend historical week 50 prices into week 51 (14–20 December 2026).",
+    "Preserve weekday-specific dates and do not infer price from a line count.",
+    "Require exact fresh week heading, local service, price scope, venue and row identities; keep ordinary and brunch services independent.",
+    "A source change before the week ends is not evidence of availability for remaining days."
+  ]
+}

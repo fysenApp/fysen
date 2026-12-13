@@ -1,0 +1,539 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-01",
+  "restaurants": [
+    {
+      "restaurantSlug": "aamanns-1921-kobenhavn",
+      "city": "København",
+      "currency": "DKK",
+      "parser": "aamanns",
+      "source": "https://aamanns.dk/restaurant/aamanns-1921/",
+      "validFrom": "2026-11-17",
+      "validUntil": "2026-12-28",
+      "items": [
+        {
+          "service": "lunch",
+          "section": "Menuserveringer",
+          "name": "Julesmørrebrødsmenu",
+          "priceMinor": 45500,
+          "note": "Hele bordet må velge menyen",
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Menuserveringer",
+          "name": "Julefrokostmenu",
+          "priceMinor": 65500,
+          "note": "Hele bordet må velge menyen",
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Rødbede med Vesterhavsost",
+          "priceMinor": 13500,
+          "anchor": "Rødbede, Vesterhavsost",
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Ristet græskar",
+          "priceMinor": 16500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Svampetoast på surdejsbrød",
+          "priceMinor": 18500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Karrymarineret sild",
+          "priceMinor": 13500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Sildetallerken",
+          "priceMinor": 29500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Koldrøget laks",
+          "priceMinor": 17500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Håndpillede rejer",
+          "priceMinor": 19500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Paneret rødspætte med remoulade",
+          "priceMinor": 17500,
+          "anchor": "Smørstegt og paneret rødspætte, rodfrugtsremoulade",
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Paneret rødspætte med rejer",
+          "priceMinor": 19500,
+          "anchor": "Smørstegt og paneret rødspætte, rejer",
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Hønsesalat",
+          "priceMinor": 16500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Oksetatar",
+          "priceMinor": 17500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Julegris",
+          "priceMinor": 19500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Smørrebrød",
+          "name": "Terrine af confiteret andelår",
+          "priceMinor": 19500,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Ost og dessert",
+          "name": "Tre danske oste",
+          "priceMinor": 15000,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Ost og dessert",
+          "name": "Pålægschokolademad",
+          "priceMinor": 13000,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Ost og dessert",
+          "name": "Risalamande",
+          "priceMinor": 12000,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Ost og dessert",
+          "name": "Petit fours",
+          "priceMinor": 10500,
+          "note": "Fem stykker",
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Børnemenu",
+          "name": "Børnenes favorit",
+          "priceMinor": 17500,
+          "note": "Barn under 12 år",
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Menuserveringer",
+          "name": "Aftenmenu",
+          "priceMinor": 74500,
+          "note": "Åtteretters meny; hele bordet må velge den",
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Appetizers",
+          "name": "Surdejsbrød",
+          "priceMinor": 3500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Appetizers",
+          "name": "Rugchips",
+          "priceMinor": 5500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Appetizers",
+          "name": "Østers",
+          "priceMinor": 5500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Appetizers",
+          "name": "Æbleskiver",
+          "priceMinor": 5500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Appetizers",
+          "name": "Laksetaramasalata",
+          "priceMinor": 11500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Appetizers",
+          "name": "Kroket med guanciale",
+          "priceMinor": 7500,
+          "anchor": "Kroket, guanciale",
+          "note": "Per stykk",
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Appetizers",
+          "name": "Andeterrine",
+          "priceMinor": 9500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Forretter og smørrebrød",
+          "name": "Jordskokke- og kastanjesuppe",
+          "priceMinor": 14500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Forretter og smørrebrød",
+          "name": "Kartoffel- og porretærte",
+          "priceMinor": 16500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Forretter og smørrebrød",
+          "name": "Gravad laks",
+          "priceMinor": 17500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Forretter og smørrebrød",
+          "name": "Ravioli",
+          "priceMinor": 22500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Forretter og smørrebrød",
+          "name": "Smørrebrød med oksetatar",
+          "priceMinor": 17500,
+          "anchor": "Smørrebrød – oksetatar",
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Forretter og smørrebrød",
+          "name": "Smørrebrød med håndpillede rejer",
+          "priceMinor": 19500,
+          "anchor": "Smørrebrød – håndpillede rejer",
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Hovedretter",
+          "name": "Stegte svampe med perlebygrisotto",
+          "priceMinor": 33500,
+          "anchor": "Stegte svampe, perlebygrisotto",
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Hovedretter",
+          "name": "Helleflynder",
+          "priceMinor": 37500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Hovedretter",
+          "name": "Julegris",
+          "priceMinor": 37500,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Til deling",
+          "name": "Endiviesalat",
+          "priceMinor": 10500,
+          "note": "Til deling med hovedrett",
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Ost og dessert",
+          "name": "Tre danske oste",
+          "priceMinor": 15000,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Ost og dessert",
+          "name": "Pålægschokolademad",
+          "priceMinor": 12000,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Ost og dessert",
+          "name": "Risalamande",
+          "priceMinor": 13000,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Ost og dessert",
+          "name": "Petit fours",
+          "priceMinor": 10500,
+          "note": "Fem stykker",
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Børnemenu",
+          "name": "Børnenes favorit",
+          "priceMinor": 17500,
+          "note": "Barn under 12 år",
+          "publishEligible": false
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "prinsen-mastersamuelsgatan-stockholm",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "parser": "prinsen",
+      "source": "https://mnhxic52jt17h3av.public.blob.vercel-storage.com/85bdb989-afc8-46f4-ac1d-257a2b3a9546/2026-11-26ALa%20Carte_webb.pdf",
+      "sourcePage": "https://www.restaurangprinsen.se/",
+      "sourceFilenameDate": "2026-11-26",
+      "items": [
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Toast Skagen",
+          "priceMinor": 23500,
+          "portion": "regular",
+          "publishEligible": false
+        },
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Toast Skagen",
+          "priceMinor": 34500,
+          "portion": "stor",
+          "publishEligible": false
+        },
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Sillbricka",
+          "priceMinor": 26500,
+          "publishEligible": false
+        },
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Gubbröra \"Rusk om snusk\"",
+          "priceMinor": 19500,
+          "publishEligible": false
+        },
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Hokkaidokammussla",
+          "priceMinor": 25500,
+          "publishEligible": false
+        },
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Hummersoppa",
+          "priceMinor": 24500,
+          "publishEligible": false
+        },
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Löjrom från Kalix 30 g",
+          "priceMinor": 37500,
+          "publishEligible": false
+        },
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Jordärtskocka & tryffel",
+          "priceMinor": 22500,
+          "publishEligible": false
+        },
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Råbiff av hjort",
+          "priceMinor": 25500,
+          "portion": "regular",
+          "publishEligible": false
+        },
+        {
+          "section": "Förrätter",
+          "page": 1,
+          "name": "Råbiff av hjort",
+          "priceMinor": 37500,
+          "portion": "stor",
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Biff Rydberg",
+          "priceMinor": 53500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Wallenbergare",
+          "priceMinor": 34500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Våra hemtrillade köttbullar",
+          "priceMinor": 32500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Prinsens klassiska ljumna sallad",
+          "priceMinor": 32500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Grillad svensk entrecôte",
+          "priceMinor": 64500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Halstrad torskrygg",
+          "priceMinor": 52500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Ankbröst",
+          "priceMinor": 39500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Fisk -& skaldjursgryta",
+          "priceMinor": 38500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Oxkind bourguignon",
+          "priceMinor": 37500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Röding",
+          "priceMinor": 39500,
+          "publishEligible": false
+        },
+        {
+          "section": "Huvudrätter",
+          "page": 2,
+          "name": "Prinsens gröna",
+          "priceMinor": 32500,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserter",
+          "page": 3,
+          "name": "Crème brûlée",
+          "priceMinor": 12500,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserter",
+          "page": 3,
+          "name": "Fransk chokladtårta",
+          "priceMinor": 15500,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserter",
+          "page": 3,
+          "name": "Saffransostkaka",
+          "priceMinor": 15500,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserter",
+          "page": 3,
+          "name": "Marängsviss",
+          "priceMinor": 13500,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserter",
+          "page": 3,
+          "name": "Mangosorbet",
+          "priceMinor": 9500,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserter",
+          "page": 3,
+          "name": "Prinsens valrhonatryffel",
+          "priceMinor": 9500,
+          "publishEligible": false
+        }
+      ]
+    }
+  ]
+}
