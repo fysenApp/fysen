@@ -3,6 +3,7 @@ import {
   accountBrowserRequest,
   browserRequestDecision,
   bastardCloudRunRequestFamily,
+  bastardFacebookDocumentDiagnostic,
   normalizedBrowserReadinessTexts,
   type BrowserRequestBudget,
   type BrowserRequestDecision,
@@ -260,4 +261,22 @@ describe("Bastard Facebook tracking document isolation",()=>{
    {...base,requestUrl:"http://www.facebook.com/tr/"}
   ])expect(browserRequestDecision(changed)).toMatchObject({action:"block",fatal:true});
  });
+});
+
+
+describe("Bastard Facebook exact policy mismatch diagnostics",()=>{
+ const base={sourceOrigin:"https://www.bastard.is",requestUrl:"https://www.facebook.com/tr/?id=secret",resourceType:"document",requestMethod:"POST",documentFrame:"subframe" as const};
+ it("distinguishes a blocked POST at the exact tracking endpoint without logging the query",()=>{
+  expect(bastardFacebookDocumentDiagnostic(base)).toBe("; request family=/tr/; frame=subframe; method=POST; exact tracking path=yes");
+  expect(browserRequestDecision(base)).toMatchObject({action:"block",fatal:true});
+ });
+ it("distinguishes the broader path family from the exact endpoint",()=>{
+  const input={...base,requestMethod:"GET",requestUrl:"https://www.facebook.com/tr/private-id?token=secret"};
+  expect(bastardFacebookDocumentDiagnostic(input)).toBe("; request family=/tr/; frame=subframe; method=GET; exact tracking path=no");
+  expect(browserRequestDecision(input)).toMatchObject({action:"block",fatal:true});
+ });
+ it("retains unknown frame classification and redacts unknown method and path",()=>{
+  expect(bastardFacebookDocumentDiagnostic({...base,requestUrl:"https://www.facebook.com/private-id",requestMethod:"CUSTOM",documentFrame:"unknown"})).toBe("; request family=unclassified; frame=unknown; method=OTHER; exact tracking path=no");
+ });
+ it.each([{...base,sourceOrigin:"https://example.com"},{...base,requestUrl:"https://example.com/tr/"},{...base,resourceType:"xhr"},{...base,requestUrl:"invalid"}])("ignores unrelated requests",input=>expect(bastardFacebookDocumentDiagnostic(input)).toBe(""));
 });
