@@ -1,0 +1,451 @@
+{
+  "version": 1,
+  "status": "review-configuration-not-release",
+  "reviewFile": "docs/nordic-wave-6-food-review-2026-12-01.json",
+  "restaurants": [
+    {
+      "slug": "grillmarkadurinn-laekjargata-reykjavik",
+      "mode": "inline-isk",
+      "source": "https://www.grillmarkadurinn.is/en/dinner-menu/",
+      "identity": [
+        "Lækjargata 2A",
+        "101 Reykjavík"
+      ],
+      "start": "Snacks",
+      "end": "Please tell your server about any allergies or intolerances",
+      "rows": [
+        {
+          "name": "Marinated olives",
+          "section": "Snacks",
+          "anchor": "Marinated olives"
+        },
+        {
+          "name": "Honey milk bread",
+          "section": "Snacks",
+          "anchor": "Honey milk bread"
+        },
+        {
+          "name": "Chicken skewers",
+          "section": "Small plates",
+          "anchor": "Chicken skewers"
+        },
+        {
+          "name": "Vegetable skewers",
+          "section": "Small plates",
+          "anchor": "Vegetable skewers"
+        },
+        {
+          "name": "Lamb skewers",
+          "section": "Small plates",
+          "anchor": "Lamb skewers"
+        },
+        {
+          "name": "Deep fried vegetables",
+          "section": "Small plates",
+          "anchor": "Deep fried vegetables"
+        },
+        {
+          "name": "Tiger shrimp tempura",
+          "section": "Small plates",
+          "anchor": "Tiger shrimp tempura"
+        },
+        {
+          "name": "Grilled puffin",
+          "section": "Small plates",
+          "anchor": "Grilled puffin",
+          "conditions": [
+            "served rare only"
+          ]
+        },
+        {
+          "name": "Grilled minke whale steak",
+          "section": "Starters",
+          "anchor": "Grilled minke whale steak",
+          "conditions": [
+            "served rare only"
+          ]
+        },
+        {
+          "name": "Goose and chicken liver parfait",
+          "section": "Starters",
+          "anchor": "Goose and Chicken Liver Parfait ‘Mandarin’"
+        },
+        {
+          "name": "Langoustine lava rocks",
+          "section": "Starters",
+          "anchor": "Langoustine lava rocks"
+        },
+        {
+          "name": "Honey-glazed smoked duck breast",
+          "section": "Starters",
+          "anchor": "Honey-glazed smoked duck breast"
+        },
+        {
+          "name": "Beef tataki",
+          "section": "Starters",
+          "anchor": "Beef tataki"
+        },
+        {
+          "name": "Reindeer mini burgers",
+          "section": "Starters",
+          "anchor": "Reindeer mini burgers",
+          "headingPortion": "2 pcs"
+        },
+        {
+          "name": "Crispy duck salad",
+          "section": "Starters",
+          "anchor": "Crispy duck salad"
+        },
+        {
+          "name": "Lightly smoked Arctic char",
+          "section": "Starters",
+          "anchor": "Lightly smoked Arctic char"
+        },
+        {
+          "name": "Lightly salted cod",
+          "section": "Grillmarkaðurinn plates",
+          "anchor": "Lightly salted cod"
+        },
+        {
+          "name": "Peanut steak",
+          "section": "Grillmarkaðurinn plates",
+          "anchor": "Peanut steak"
+        },
+        {
+          "name": "Grilled cauliflower steak",
+          "section": "Grillmarkaðurinn plates",
+          "anchor": "Grilled cauliflower steak"
+        },
+        {
+          "name": "Beef Wellington",
+          "section": "Grillmarkaðurinn plates",
+          "anchor": "Classic Beef Wellington"
+        },
+        {
+          "name": "Icelandic wild duck",
+          "section": "Grillmarkaðurinn plates",
+          "anchor": "Icelandic wild duck"
+        },
+        {
+          "name": "Robata grilled salmon",
+          "section": "The charcoal grill",
+          "anchor": "Robata grilled salmon"
+        },
+        {
+          "name": "Grilled lamb chops",
+          "section": "The charcoal grill",
+          "anchor": "Grilled lamb chops"
+        },
+        {
+          "name": "Grilled langoustine",
+          "section": "The charcoal grill",
+          "anchor": "Grilled langoustine"
+        },
+        {
+          "name": "Grilled reindeer",
+          "section": "The charcoal grill",
+          "anchor": "Grilled reindeer"
+        },
+        {
+          "name": "Beef tenderloin",
+          "section": "Steaks",
+          "anchor": "Beef tenderloin",
+          "headingPortion": "220 g"
+        },
+        {
+          "name": "Ribeye",
+          "section": "Steaks",
+          "anchor": "Ribeye",
+          "headingPortion": "270 g"
+        },
+        {
+          "name": "Butcher's steak",
+          "section": "Steaks",
+          "anchor": "Butcher's steak",
+          "headingPortion": "250 g"
+        },
+        {
+          "name": "Horse tenderloin",
+          "section": "Selected steaks",
+          "anchor": "Horse tenderloin",
+          "conditions": [
+            "without sides",
+            "medium rare only",
+            "limited availability"
+          ],
+          "headingPortion": "220 g"
+        },
+        {
+          "name": "Steak platter",
+          "section": "Large steaks",
+          "anchor": "Steak platter",
+          "conditions": [
+            "without sides",
+            "four to share"
+          ]
+        },
+        {
+          "name": "GM steak",
+          "section": "Large steaks",
+          "anchor": "The GM Steak",
+          "conditions": [
+            "without sides",
+            "two to share"
+          ],
+          "headingPortion": "1000 g"
+        },
+        {
+          "name": "Tomahawk steak",
+          "section": "Large steaks",
+          "anchor": "Tomahawk steak",
+          "headingPortion": "1000 g"
+        },
+        {
+          "name": "Icelandic platter",
+          "section": "Large steaks",
+          "anchor": "The Icelandic Platter",
+          "conditions": [
+            "without sides",
+            "three to four to share"
+          ]
+        },
+        {
+          "name": "Garlic potatoes",
+          "section": "Sides",
+          "anchor": "Garlic potatoes"
+        },
+        {
+          "name": "Grillmarket fries",
+          "section": "Sides",
+          "anchor": "Grillmarket fries"
+        },
+        {
+          "name": "Potato purée",
+          "section": "Sides",
+          "anchor": "Potato purée"
+        },
+        {
+          "name": "Grilled corn",
+          "section": "Sides",
+          "anchor": "Grilled Corn on the Cob"
+        },
+        {
+          "name": "Green salad",
+          "section": "Sides",
+          "anchor": "Green salad"
+        },
+        {
+          "name": "Pan-fried vegetables",
+          "section": "Sides",
+          "anchor": "Pan-fried vegetables"
+        },
+        {
+          "name": "Fried mushrooms",
+          "section": "Sides",
+          "anchor": "Fried mushrooms"
+        },
+        {
+          "name": "Grilled asparagus and broccolini",
+          "section": "Sides",
+          "anchor": "Grilled asparagus and broccolini"
+        },
+        {
+          "name": "Sweet potato",
+          "section": "Sides",
+          "anchor": "Sweet potato"
+        },
+        {
+          "name": "Smoked bone marrow",
+          "section": "Sides",
+          "anchor": "Smoked bone marrow"
+        },
+        {
+          "name": "Garlic sauce",
+          "section": "Sauces",
+          "anchor": "Garlic sauce"
+        },
+        {
+          "name": "Mushroom glaze",
+          "section": "Sauces",
+          "anchor": "Mushroom glaze"
+        },
+        {
+          "name": "Chili mayonnaise",
+          "section": "Sauces",
+          "anchor": "Chili mayonnaise"
+        },
+        {
+          "name": "Chimichurri",
+          "section": "Sauces",
+          "anchor": "Chimichurri"
+        },
+        {
+          "name": "Béarnaise",
+          "section": "Sauces",
+          "anchor": "Béarnaise"
+        },
+        {
+          "name": "Three sauces",
+          "section": "Sauces",
+          "anchor": "Trio, mushroom glaze, chimichurri & béarnaise"
+        },
+        {
+          "name": "Grillmarket chocolate",
+          "section": "Desserts",
+          "anchor": "The Grillmarket Chocolate"
+        },
+        {
+          "name": "Dessert platter",
+          "section": "Desserts",
+          "anchor": "Dessert platter"
+        },
+        {
+          "name": "Sticky toffee cake",
+          "section": "Desserts",
+          "anchor": "Sticky toffee cake"
+        },
+        {
+          "name": "Ice cream and sorbet",
+          "section": "Desserts",
+          "anchor": "Homemade Ice Cream Bliss"
+        },
+        {
+          "name": "Crispy ástarpungar",
+          "section": "Desserts",
+          "anchor": "Crispy “Ástarpungar”"
+        },
+        {
+          "name": "White chocolate cheesecake",
+          "section": "Desserts",
+          "anchor": "White chocolate cheesecake"
+        }
+      ]
+    },
+    {
+      "slug": "kuu-toolonkatu-helsinki",
+      "mode": "separate-eur",
+      "source": "https://ravintolakuu.fi/en/menu-en/a-la-carte/",
+      "identity": [
+        "Töölönkatu 27",
+        "00260 Helsinki"
+      ],
+      "start": "Starters",
+      "end": "RESTAURANT KUU",
+      "rows": [
+        {
+          "name": "Goat cheese salad",
+          "section": "Starters",
+          "anchor": "Goat cheese salad"
+        },
+        {
+          "name": "Roasted carrots with fresh cheese",
+          "section": "Starters",
+          "anchor": "Roasted carrots with homemade fresh cheese"
+        },
+        {
+          "name": "Smoked salmon soup",
+          "section": "Starters",
+          "anchor": "Kuu´s traditional smoked salmon soup"
+        },
+        {
+          "name": "Smoked vendace",
+          "section": "Starters",
+          "anchor": "Smoked vendace"
+        },
+        {
+          "name": "Reindeer tartare",
+          "section": "Starters",
+          "anchor": "Reindeer tartare"
+        },
+        {
+          "name": "Goat cheese salad",
+          "section": "Mains",
+          "anchor": "Goat cheese salad"
+        },
+        {
+          "name": "Pumpkin pie",
+          "section": "Mains",
+          "anchor": "Pumpkin pie"
+        },
+        {
+          "name": "Smoked salmon soup",
+          "section": "Mains",
+          "anchor": "Kuu´s traditional smoked salmon soup"
+        },
+        {
+          "name": "Fish of the day",
+          "section": "Mains",
+          "anchor": "Fish of the day"
+        },
+        {
+          "name": "Braised pork cheek",
+          "section": "Mains",
+          "anchor": "Braised pork cheek"
+        },
+        {
+          "name": "Lamb meatballs",
+          "section": "Mains",
+          "anchor": "Lambkin meatballs"
+        },
+        {
+          "name": "Pan-fried liver",
+          "section": "Mains",
+          "anchor": "Pan-fried liver"
+        },
+        {
+          "name": "Reindeer",
+          "section": "Mains",
+          "anchor": "Reindeer"
+        },
+        {
+          "name": "Buttermilk panna cotta",
+          "section": "Desserts",
+          "anchor": "Buttermilk pannacotta"
+        },
+        {
+          "name": "Pistachio financier",
+          "section": "Desserts",
+          "anchor": "Pistachio financier"
+        },
+        {
+          "name": "Baked apple ice cream",
+          "section": "Desserts",
+          "anchor": "Baked apple ice cream"
+        },
+        {
+          "name": "Cheese selection",
+          "section": "Desserts",
+          "anchor": "Selection of cheeses"
+        },
+        {
+          "name": "Helsinki menu",
+          "section": "House menus",
+          "anchor": "Helsinki menu"
+        },
+        {
+          "name": "Kuu menu",
+          "section": "House menus",
+          "anchor": "Kuu menu"
+        },
+        {
+          "name": "Vegetarian menu",
+          "section": "House menus",
+          "anchor": "Menu vegetarian (vegan option available)",
+          "conditions": [
+            "vegan option available"
+          ]
+        },
+        {
+          "name": "Winter menu",
+          "section": "House menus",
+          "anchor": "Winter menu"
+        },
+        {
+          "name": "Kuu 60 years anniversary menu",
+          "section": "House menus",
+          "anchor": "Anniversary menu Kuu 60 years"
+        }
+      ]
+    }
+  ]
+}

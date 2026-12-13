@@ -1,0 +1,37 @@
+name: Nordic wave 6 HTML staging (read-only)
+on:
+  pull_request:
+    paths:
+      - "apps/menu-worker/src/nordic-wave-6-html-probe.ts"
+      - "docs/nordic-wave-6-*.json"
+      - "scripts/*nordic-html-subset*"
+      - ".github/workflows/nordic-wave-6-html-preview.yml"
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-pnpm
+      - run: pnpm --filter @fysen/menu-worker... build
+      - run: pnpm --filter @fysen/menu-worker exec tsx src/nordic-wave-6-html-probe.ts > "$RUNNER_TEMP/wave6.json"
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-free-public-index
+          path: public-index
+          persist-credentials: false
+      - run: python3 scripts/build-fysen-nordic-html-subset.py public-index docs/nordic-wave-6-food-review-2026-12-01.json docs/nordic-wave-6-stage-policy.json "$RUNNER_TEMP/wave6.json" "$RUNNER_TEMP/wave6-stage"
+      - run: node scripts/verify-fysen-nordic-html-subset.mjs public-index "$RUNNER_TEMP/wave6-stage" docs/nordic-wave-6-stage-policy.json "$RUNNER_TEMP/wave6.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wave6-html-not-published
+          path: |
+            ${{ runner.temp }}/wave6.json
+            ${{ runner.temp }}/wave6-stage/
+          if-no-files-found: warn
+          retention-days: 14
