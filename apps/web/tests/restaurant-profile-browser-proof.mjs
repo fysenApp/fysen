@@ -111,6 +111,23 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
     assert.equal(await mapCard.evaluate(el => el.scrollTop), 0);
     await mapCard.getByRole("button",{name:"Lukk restaurantsiden"}).click();
     await mapCard.waitFor({state:"hidden"});
+    if (output) {
+      // External tiles may be offline. Keep the local interaction checks deterministic,
+      // and distinguish missing tiles/runtime from an actual loaded screenshot.
+      const frame = page.frameLocator('iframe[title="Fysens restaurantkart"]');
+      const loaded = await frame.locator("#status[hidden]").waitFor({state:"attached",timeout:20000})
+        .then(() => true, error => {
+          if (error.name !== "TimeoutError") throw error;
+          return false;
+        });
+      if (loaded) {
+        await frame.locator(".fysen-logo-pin:not([hidden])").first().waitFor({state:"visible",timeout:6000})
+          .catch(error => { if (error.name !== "TimeoutError") throw error; });
+        await overflow(page.locator('iframe[title="Fysens restaurantkart"]'));
+      }
+      process.stdout.write(viewport.name + " map runtime ready: " + loaded + "\n");
+      await page.screenshot({path:path.join(output,viewport.name+(loaded ? "-map-ready.png" : "-map-unavailable.png")),animations:"disabled"});
+    }
     process.stdout.write("PASS " + viewport.name + ": restaurant directory and map, real logo, identity warning, fixture menu and controls, no overflow\n");
   } finally {
     await page.unroute(pattern,handle);
