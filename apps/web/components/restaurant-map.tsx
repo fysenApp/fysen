@@ -67,9 +67,28 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   const [mapAttempt, setMapAttempt] = useState(0);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
+  const [expandedCard, setExpandedCard] = useState(false);
+  const dragStart = useRef<number | null>(null);
+  const cardMenu = useRef<HTMLDivElement>(null);
+  function resizeCard(expanded: boolean) {
+    setExpandedCard(expanded);
+    if (restaurantPage.current) restaurantPage.current.scrollTop = 0;
+  }
+  function showCardMenu() {
+    setExpandedCard(true);
+    requestAnimationFrame(() => {
+      const panel = restaurantPage.current;
+      const menu = cardMenu.current;
+      if (!panel || !menu) return;
+      menu.querySelector<HTMLButtonElement>(`.${styles.menuHeading} button[aria-expanded="false"]`)?.click();
+      menu.focus({ preventScroll: true });
+      panel.scrollTop += menu.getBoundingClientRect().top - panel.getBoundingClientRect().top - 64;
+    });
+  }
   const [limit, setLimit] = useState(30);
   useEffect(() => {
     if (selected) {
+      setExpandedCard(false);
       restaurantPage.current?.focus({ preventScroll: true });
       if (restaurantPage.current) restaurantPage.current.scrollTop = 0;
     }
@@ -332,9 +351,33 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           {status === "ready" && !moving && location && viewport && <LocationDot point={location} bounds={viewport} />}
         </div>}
         {mode === "map" && status === "error" && <p className={styles.notice} role="status">Bakgrunnskartet er ikke tilgjengelig akkurat nå. Restaurantlisten fungerer fortsatt. <button type="button" className={styles.more} onClick={retryMap}>Prøv kartet igjen</button> <button type="button" className={styles.more} onClick={() => { setImmersive(false); setMode("list"); }}>Vis liste</button></p>}
-        {current && <article ref={restaurantPage} tabIndex={-1} className={styles.selected} aria-labelledby="restaurant-page-title">
+        {current && <article ref={restaurantPage} tabIndex={-1} className={styles.selected} data-expanded={expandedCard} aria-labelledby="restaurant-page-title">
+          {mode === "map" && <div className={styles.sheetBar}>
+            <button type="button" className={styles.grip} aria-expanded={expandedCard}
+              onTouchStart={event => { dragStart.current = event.touches[0]?.clientY ?? null; }}
+              onTouchCancel={() => { dragStart.current = null; }}
+              onTouchEnd={event => {
+                const start = dragStart.current;
+                dragStart.current = null;
+                if (start === null || !event.changedTouches.length) return;
+                const delta = event.changedTouches[0].clientY - start;
+                if (Math.abs(delta) > 24) {
+                  event.preventDefault();
+                  resizeCard(delta < 0);
+                }
+              }}
+              onClick={() => resizeCard(!expandedCard)}>
+              {expandedCard ? "Vis mer kart" : "Vis hele kortet"}
+            </button>
+            <button type="button" onClick={closeRestaurant} aria-label="Lukk restaurantkort">×</button>
+          </div>}
           <div className={styles.cardIdentity}><span className={styles.profileEyebrow}>{facts?.cuisine ?? "Restaurant"} · Oslo</span><h2 id="restaurant-page-title">{current.properties.name}</h2><p>{current.properties.address}</p></div>
-          <button className={styles.cardClose} type="button" onClick={closeRestaurant} aria-label={directory ? "Til alle restauranter" : "Lukk restaurantsiden"}>{directory ? "Alle restauranter" : "Lukk"}</button>
+          {mode !== "map" && <button className={styles.cardClose} type="button" onClick={closeRestaurant} aria-label={directory ? "Til alle restauranter" : "Lukk restaurantsiden"}>{directory ? "Alle restauranter" : "Lukk"}</button>}
+          {mode === "map" && <div className={styles.sheetActions}>
+            <button type="button" onClick={showCardMenu}>Meny</button>
+            <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>
+            <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Lagret" : "♡ Lagre"}</button>
+          </div>}
           {facts?.identity && <section className={styles.profileInfo} aria-label="Restaurantidentitet"><h3>{facts.identity.status === "former-name" ? "Tidligere restaurantnavn" : "Restaurantidentitet ikke avklart"}</h3><p>{facts.identity.note}</p><a href={facts.identity.source} target="_blank" rel="noopener noreferrer">Kilde ↗</a>{facts.identity.relatedSlug && <p><a href={withPublicBasePath("/restauranter") + "?" + new URLSearchParams({ restaurant: facts.identity.relatedSlug })}>Se Lai Zai →</a></p>}</section>}
           <MapRestaurantArtwork key={current.id} restaurant={current.properties} />
           {facts && !facts.identity && <section className={styles.profileInfo} aria-label="Om restauranten">
@@ -347,13 +390,13 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           {website && !facts?.identity && <a href={website} target="_blank" rel="noopener noreferrer">Nettside ↗</a>}
           {facts?.orderUrl && <a href={facts.orderUrl} target="_blank" rel="noopener noreferrer">Bestill mat ↗</a>}
           {!facts?.identity && profile?.actions.filter(action => action.url !== facts?.orderUrl).map(action => <a key={action.type + action.url} href={action.url} target="_blank" rel="noopener noreferrer">{action.type === "booking" ? "Bordbestilling ↗" : "Bestill mat ↗"}</a>)}
-          <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Fjern favoritt" : "♡ Lagre restaurant"}</button>
-          <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>
+          {mode !== "map" && <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Fjern favoritt" : "♡ Lagre restaurant"}</button>}
+          {mode !== "map" && <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>}
           <a href={withPublicBasePath(directory ? "/kart" : "/restauranter") + "?" + new URLSearchParams({ restaurant: current.id })}>{directory ? "Vis på kartet" : "Åpne restaurantens side"}</a>
           </div>
           {menuSources.length > 0 && <section className={styles.profileInfo} aria-label="Restaurantinformasjon"><h3>Menykilder</h3><div className={styles.sourceLinks}>{menuSources.map((url, index) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">Se meny hos kilden{menuSources.length > 1 ? " " + (index + 1) : ""} ↗</a>)}</div></section>}
           {facts?.identity && <p className={styles.profileInfo}>Menyarkiv for {current.properties.name} – ikke bekreftet som meny for et aktivt fysisk spisested.</p>}
-          <MapRestaurantMenu key={current.id + "-menu"} slug={current.id} />
+          {mode === "map" ? <div className={styles.cardMenu} tabIndex={-1} ref={cardMenu} role="region" aria-label="Meny og priser"><MapRestaurantMenu key={current.id + "-menu"} slug={current.id} /></div> : <MapRestaurantMenu key={current.id + "-menu"} slug={current.id} />}
           {currentEvidence.some(entry => entry.origin !== "catalog") && <MenuOrderingNotice slug={current.id} />}
           {currentEvidence.some(entry => entry.origin !== "catalog") && <ul className={styles.evidence}>
             {currentEvidence.filter(entry => entry.origin !== "catalog").map((entry, index) => <li key={entry.sourceUrl + entry.name + index}>
