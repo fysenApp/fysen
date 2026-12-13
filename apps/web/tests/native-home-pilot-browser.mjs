@@ -102,6 +102,12 @@ try {
     await page.getByRole("heading",{name:"Restauranter i Oslo"}).waitFor();
     await page.getByRole("navigation",{name:"Appnavigasjon"}).getByRole("link",{name:"Min mat"}).click();
     await page.getByRole("heading",{name:"Min mat",exact:true}).waitFor();
+    const theme=await page.locator(".minMatPage").evaluate(root=>{
+      const get=(sel)=>getComputedStyle(root.querySelector(sel));
+      return {background:getComputedStyle(root).backgroundColor,ink:getComputedStyle(root).color,card:get(".minMatPanel").backgroundColor,field:get('input[name="query"]').backgroundColor,fieldInk:get('input[name="query"]').color,scheme:getComputedStyle(root).colorScheme};
+    });
+    assert.deepEqual(theme,{background:"rgb(9, 11, 9)",ink:"rgb(241, 244, 239)",card:"rgb(16, 21, 16)",field:"rgb(21, 28, 22)",fieldInk:"rgb(241, 244, 239)",scheme:"dark"});
+    assert.equal(await page.locator("html").evaluate(root=>root.scrollWidth<=root.clientWidth),true);
     await page.locator('input[name="query"]').fill("sushi");
     await page.getByRole("button",{name:"Lagre favoritt"}).click();
     await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();

@@ -10,3 +10,27 @@
 @media(min-width:768px){.nativeBottomNav{padding-inline:max(18px,calc((100vw - 840px)/2));}}
 @media(max-width:360px){.nativeBottomNav a{font-size:10px;}}
 @media(prefers-reduced-motion:reduce){.nativeAppShell *{scroll-behavior:auto!important;}}
+
+/* The app's local diary shares the dark shell, not the public AHA collection theme. */
+.nativeAppShell .minMatPage{background:var(--color-bg);color:var(--color-ink);color-scheme:dark;min-height:100dvh;}
+.nativeAppShell .minMatShell{padding-top:24px;padding-bottom:28px;}
+.nativeAppShell .minMatHero{margin-bottom:20px;}
+.nativeAppShell .minMatHero p,.nativeAppShell .minMatPanel p{color:var(--color-muted);}
+.nativeAppShell .minMatEyebrow{color:var(--color-brand);opacity:1;}
+.nativeAppShell .minMatPanel{background:var(--color-paper);border-color:var(--color-line-strong);border-radius:var(--radius-lg);padding:clamp(16px,3vw,24px);min-width:0;}
+.nativeAppShell .minMatList li{background:var(--color-surface-2);border-color:var(--color-line);min-width:0;overflow-wrap:anywhere;}
+.nativeAppShell .minMatList li>div{min-width:0;}
+.nativeAppShell .minMatList li>div:last-child>p{color:var(--color-muted);}
+.nativeAppShell .minMatList a{color:var(--color-brand);}
+.nativeAppShell .minMatPrimary{background:var(--color-action);color:var(--color-action-ink);border-radius:var(--radius-md);}
+.nativeAppShell .minMatPrimary:disabled{opacity:.55;cursor:default;}
+.nativeAppShell .localFoodForm{min-width:0;}
+.nativeAppShell .localFoodForm input,.nativeAppShell .localFoodForm select,.nativeAppShell .localFoodForm textarea{background:var(--color-surface-2);color:var(--color-ink);border-color:var(--color-line-strong);min-width:0;max-width:100%;}
+.nativeAppShell .localFoodForm textarea{resize:vertical;overflow-wrap:anywhere;}
+.nativeAppShell .localFoodForm input::file-selector-button{background:var(--color-surface-3);color:var(--color-ink);border:1px solid var(--color-line-strong);border-radius:6px;padding:6px;}
+.nativeAppShell .minMatPage :is(button,a,input,select,textarea):focus-visible,.nativeAppShell .nativePrivacy summary:focus-visible{outline:2px solid var(--color-brand);outline-offset:3px;}
+.nativeAppShell .minMatTextButton{min-height:44px;flex-shrink:0;}
+.nativeAppShell .nativePrivacy{background:var(--color-paper);color:var(--color-ink);border-bottom:1px solid var(--color-line);}
+.nativeAppShell .nativePrivacy summary{min-height:44px;align-content:center;cursor:pointer;}
+.nativeAppShell .nativePrivacy p{max-width:70ch;line-height:1.6;font-size:14px;color:var(--color-muted);}
+.nativeAppShell .nativePrivacy a{color:var(--color-brand);}
