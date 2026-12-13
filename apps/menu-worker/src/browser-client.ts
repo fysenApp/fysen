@@ -248,6 +248,23 @@ export function bastardCloudRunRequestFamily(sourceOrigin:string,requestUrl:stri
  }catch{return "";}
 }
 
+// Distinguish a failed exact-pixel policy match from a broader path family.
+ // Report the same frame classification used in the decision, not a second lookup.
+export function bastardFacebookDocumentDiagnostic(input: BrowserRequestPolicyInput): string {
+  try {
+    const url = new URL(input.requestUrl);
+    if (input.sourceOrigin !== "https://www.bastard.is" ||
+        url.origin !== "https://www.facebook.com" || input.resourceType !== "document") return "";
+    const family = ["/plugins/", "/dialog/", "/login/", "/share", "/sharer/", "/tr/"].find(p =>
+      url.pathname === p || p.endsWith("/") && url.pathname.startsWith(p));
+    const method = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"].includes(input.requestMethod ?? "")
+      ? input.requestMethod : "OTHER";
+    const frame = input.documentFrame === "main" || input.documentFrame === "subframe" ? input.documentFrame : "unknown";
+    return "; request family=" + (family ?? "unclassified") + "; frame=" + frame +
+      "; method=" + method + "; exact tracking path=" + (url.pathname === "/tr/" ? "yes" : "no");
+  } catch { return ""; }
+}
+
 async function installNetworkPolicy(
   context: BrowserContext,
   sourceOrigin: string,
@@ -290,18 +307,10 @@ async function installNetworkPolicy(
           // Report only the path classification for the specific unresolved
           // Google request. Do not disclose query strings or relax policy.
           let reason=decision.reason+bastardCloudRunRequestFamily(sourceOrigin,request.url(),request.method());
-          // Run 48963726936 reached a blocked Facebook document. Report
-          // whether it was an embedded social widget or main navigation.
-          // No exception is granted and arbitrary URLs are not logged.
-          try{
-            const blocked=new URL(request.url());
-            if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://www.facebook.com"&&request.resourceType()==="document"){
-              const family=["/plugins/","/dialog/","/login/","/share","/sharer/","/tr/"].find(p=>blocked.pathname===p||p.endsWith("/")&&blocked.pathname.startsWith(p));
-              let frame="unknown";
-              try{frame=request.frame().parentFrame()?"subframe":"main";}catch{/* Navigation frame may not exist yet. */}
-              reason+="; request family="+(family??"unclassified")+"; frame="+frame;
-            }
-          }catch{/* Keep original fatal decision. */}
+          reason+=bastardFacebookDocumentDiagnostic({
+            sourceOrigin, requestUrl: request.url(), resourceType: request.resourceType(),
+            requestMethod: request.method(), documentFrame,
+          });
           try{
             const blocked=new URL(request.url());
             if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://www.google.com"){
