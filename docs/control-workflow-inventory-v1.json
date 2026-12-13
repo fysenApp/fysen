@@ -1,0 +1,619 @@
+{
+  "version": 1,
+  "repository": "Paradispartiet/fysen",
+  "source": "default branch directory listing",
+  "date": "2026-12-04",
+  "status": "inventory_only_not_authoritative_routing",
+  "required_checks_verified": false,
+  "workflow_activation_verified": false,
+  "notes": [
+    "No entry authorizes skipping or disabling any control.",
+    "File name, size and SHA are observed; selected review notes are preliminary. Remaining entries require full YAML and ownership review.",
+    "Existing routing, permissions and required checks remain unchanged. Empty repository rulesets list does not establish absence of branch protection."
+  ],
+  "count": 86,
+  "workflows": [
+    {
+      "file": ".github/workflows/approved-fysen-matlyst-promotion.yml",
+      "blob_sha": "8ab9b2e388ec2729bf4f4c504e0614024b4bdd1f",
+      "bytes": 6138,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/archive-fysen-search-links.yml",
+      "blob_sha": "d6999bf345644eecef07f32245057212c9cf1d13",
+      "bytes": 2132,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/audit-public-dish-names.yml",
+      "blob_sha": "0d43e92b5dd6fb68f45a852bef67a7255a591fdf",
+      "bytes": 906,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/ci.yml",
+      "blob_sha": "f5df19e386dcfef5ee68f7d318188622e17adcb0",
+      "bytes": 6575,
+      "review": "K0–K4: scope, quality, affected Turbo packages or full suite, menu smoke, conditional database integration; retain stable checks",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/cleanup-merged-agent-branch.yml",
+      "blob_sha": "07d38efa5dab4516d065848e5da961f32727f93c",
+      "bytes": 1021,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/deploy-database.yml",
+      "blob_sha": "fe7b104eb74973dd18ba8c412bd2eacc3eca896d",
+      "bytes": 2392,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/emergency-restore-fysen-web.yml",
+      "blob_sha": "88c2b82248b785f1bfbb6985781362732e88b8db",
+      "bytes": 3368,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/export-fysen-free-recovery.yml",
+      "blob_sha": "bcae0b332df2bf41b01ebd65b1044d48c27c252a",
+      "bytes": 4541,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/export-fysen-menu-history.yml",
+      "blob_sha": "30d7f5528ea5376bb3e92bb17ce0e8e02b1f2b74",
+      "bytes": 2761,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-home-responsive-proof.yml",
+      "blob_sha": "407ea291253d6f99b89c5adab9505ac1f390193e",
+      "bytes": 3022,
+      "review": "K2–K4: apps/web/** trigger, local build and mobile/iPad visual proof; narrow only after parity review",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-licensed-photo-candidate.yml",
+      "blob_sha": "5a210091ca05495d846e114ce3570c96b65e2e66",
+      "bytes": 2726,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-production-connection-preflight.yml",
+      "blob_sha": "3ff94869f2e7d45a29352a86c72b67411e13a5c7",
+      "bytes": 8319,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-butter-chicken.yml",
+      "blob_sha": "bd566fb94710613cd98128d6767703182672ba4c",
+      "bytes": 1768,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-carbonara.yml",
+      "blob_sha": "55043b655dd46d14cccf40afa47a4a6fd98b29ff",
+      "bytes": 1871,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-cheeseburger.yml",
+      "blob_sha": "d42078de171aa87ac7a83b383f295883ca9e5387",
+      "bytes": 3279,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-grillet-biff.yml",
+      "blob_sha": "7be9dc5334a5afad3ca5354b85a8bda8b7010a74",
+      "bytes": 3124,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-grillet-laks.yml",
+      "blob_sha": "47ee94d9194a3bd3460b07cfc050992a06e391ad",
+      "bytes": 3222,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-pasta-bolognese.yml",
+      "blob_sha": "dfb27cd382fb3620f5666819d33db3cdf31600b9",
+      "bytes": 3833,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-pizza-margherita.yml",
+      "blob_sha": "3425ffc35c7c7c811cbc9b22b2aa731f6d092961",
+      "bytes": 3074,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-ramen.yml",
+      "blob_sha": "6874f31202f2cb46ff0207522131f8ec8352d091",
+      "bytes": 2163,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-rekesmorbrod.yml",
+      "blob_sha": "264e6b26a7595804b5205891093598dd9965dbd3",
+      "bytes": 3650,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-promote-reviewed-photo.yml",
+      "blob_sha": "fae9fe1b592ab198241d4c0ca25c9f9a2e3d83f4",
+      "bytes": 1871,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-cheeseburger-alternative.yml",
+      "blob_sha": "63f90df18b7195d239c31dd49c6da9b19c5a67b8",
+      "bytes": 2693,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-cheeseburger.yml",
+      "blob_sha": "d14a496106d14345d8bb1bf92e1c1bc679341251",
+      "bytes": 2886,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-grillet-biff.yml",
+      "blob_sha": "a3d8ffb886e26d8e28a5e02f7281233bd42a681a",
+      "bytes": 2787,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-grillet-laks.yml",
+      "blob_sha": "67143f7060b13cdf49751b0d70f63811c08b2a3f",
+      "bytes": 2660,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-pasta-bolognese.yml",
+      "blob_sha": "76f2d16f223318ae22d856a13ee0c066bfd59d70",
+      "bytes": 3110,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-pizza-isolation.yml",
+      "blob_sha": "07891b90d5b34336c9b94ba9754940c47e3dc994",
+      "bytes": 3099,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-rekesmorbrod-commons-black.yml",
+      "blob_sha": "dd39d8b1e2ef9e2cf30a870b0489857294b787c4",
+      "bytes": 3299,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-rekesmorbrod-grabcut.yml",
+      "blob_sha": "965b1d7a98d4953425dcffe5ad4ef2c70c060460",
+      "bytes": 2840,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-rekesmorbrod-neural.yml",
+      "blob_sha": "04c2390caabdeccc0e275e02442f6503132034f5",
+      "bytes": 2926,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-review-rekesmorbrod.yml",
+      "blob_sha": "e691b0cb0bfdf478e2ccacf54b33a4474a40306b",
+      "bytes": 2812,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-stage-cheeseburger.yml",
+      "blob_sha": "b59329ee3c41328278e8db8826d8352d46d5e67f",
+      "bytes": 2889,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-stage-grillet-biff.yml",
+      "blob_sha": "8c394566de9787be36b0700f4b4b54458ed0f6e5",
+      "bytes": 2631,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-stage-grillet-laks.yml",
+      "blob_sha": "d0cbab6f2c44c71dd63efa175c0797d4718faa4b",
+      "bytes": 2816,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-stage-pasta-bolognese.yml",
+      "blob_sha": "2548f78089adb5612d624e204489c6093cffdb49",
+      "bytes": 2640,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-stage-pizza-margherita.yml",
+      "blob_sha": "891b1bac1ec751679613ba11dee5fe5bca97ae62",
+      "bytes": 2968,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-stage-ramen-alternatives.yml",
+      "blob_sha": "a26731c1694cff38f32a949e572567e7f42cc832",
+      "bytes": 2539,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-stage-rekesmorbrod-commons.yml",
+      "blob_sha": "8d576cf1f1be7b790cebb8607af50edde6626670",
+      "bytes": 2582,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/fysen-stage-rekesmorbrod.yml",
+      "blob_sha": "a3cf16b8789d86951680af69c2c9bff47315394f",
+      "bytes": 2590,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/import-fysen-free-recovery.yml",
+      "blob_sha": "f2386edabbbcb65f5a0190ff0fe71a54bfba4226",
+      "bytes": 5276,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/materialize-production-catalog.yml",
+      "blob_sha": "984b3ee910db564727e0c98ff47d9462e115dee1",
+      "bytes": 2126,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/matlyst-isolated-preview-proof.yml",
+      "blob_sha": "8e1250d72f2440e1f7efcde641701d5a40e5dc1c",
+      "bytes": 5533,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/matlyst-production-proof.yml",
+      "blob_sha": "cf367eefa19618cbbea06493ad7872bfd40b9c4f",
+      "bytes": 6145,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/native-android-apk.yml",
+      "blob_sha": "c7c998ae78840e296ef0ec5861651aaebc541ede",
+      "bytes": 5833,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/native-ios-simulator.yml",
+      "blob_sha": "e969e7a62fac12e1480af6f0ef91c81652eaefed",
+      "bytes": 9753,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/native-ios-testflight.yml",
+      "blob_sha": "43bd9f4225f33f61ed2a82e62b43b6d6bd914e93",
+      "bytes": 5345,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/native-js-bundle.yml",
+      "blob_sha": "84ecb173d39038dc91d25fc61c03ee0f833f40ea",
+      "bytes": 1217,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/nordic-menu-source-previews.yml",
+      "blob_sha": "e5e2bfa11cc15e4eed45c68af70049e9510f0d7c",
+      "bytes": 8259,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/nordic-wave-2-preview.yml",
+      "blob_sha": "2113c6184bc7d9fd0f21c4a4454c30cd1aaf6f8e",
+      "bytes": 5563,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/paradisdb-full-preview-import.yml",
+      "blob_sha": "285edb957ab0eed4a42336a7c27750222203d511",
+      "bytes": 4608,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/preserve-approved-matlyst-images.yml",
+      "blob_sha": "42302eebd39a505343339f612d4faf4b9317ba41",
+      "bytes": 1371,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/production-pilot-proof.yml",
+      "blob_sha": "69dec6747eea39f0d2801ca2c2538cb42a512761",
+      "bytes": 2664,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/production-reconcile.yml",
+      "blob_sha": "1857c236852990b152d208b7ecdbc784b585e633",
+      "bytes": 2610,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/production-search-smoke.yml",
+      "blob_sha": "b624ba736157f87dbad68ca173b8af2f0fbd66d1",
+      "bytes": 3922,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/promote-fysen-matlyst-staged.yml",
+      "blob_sha": "09f3a5a613b0a80b4430ab57c78b889ddea112a9",
+      "bytes": 9246,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/public-search-smoke.yml",
+      "blob_sha": "9b845a24081d767807edd8a088c7ec3272333e43",
+      "bytes": 1220,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/publish-first-android-qa-release.yml",
+      "blob_sha": "8180c5f00b6049fe87aefa3cd3a19b76b61f84b2",
+      "bytes": 2455,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/publish-fysen-free-static.yml",
+      "blob_sha": "eaaf3c511ae00552812c59249c77e0a00dd1b559",
+      "bytes": 2047,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/publish-fysen-restaurant-map.yml",
+      "blob_sha": "4bc89b1653abb983d06800850dd5539dfd363eaf",
+      "bytes": 1912,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/quality-dashboard.yml",
+      "blob_sha": "1da22aa5a3299bfff4cf622018cba05b6c570dec",
+      "bytes": 1987,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/refresh-fysen-free-menus.yml",
+      "blob_sha": "be29678804649863d3bdc139e38623697eda6dbb",
+      "bytes": 3281,
+      "review": "Scheduled/push/dispatch writer, contents:write, six scheduled runs per day, bounded 12 sources; never cancel active write",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/rehearse-fysen-three-day-prune.yml",
+      "blob_sha": "1fdd8ddd2db1a3c8feff7678adced1710b2e8c7b",
+      "bytes": 16226,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/repackage-fysen-history-drive.yml",
+      "blob_sha": "5907e492ebe136c9bd398a6003b804de24f3dd75",
+      "bytes": 3661,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/restaurant-batch-intake.yml",
+      "blob_sha": "c896a69787d52b8834767c0821bf07e397650b15",
+      "bytes": 23554,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/restaurant-catalog-health.yml",
+      "blob_sha": "e5f9f1c694e4d0136baf4218f3eb976728d98bbb",
+      "bytes": 2183,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/revenue-production-proof.yml",
+      "blob_sha": "0b35608171a3e42b427a80a3b8dfe627923a80ab",
+      "bytes": 2504,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/reykjavik-verified-candidate.yml",
+      "blob_sha": "7b7aa614b1f4f0681d8e776ea12f9b9921abd6ce",
+      "bytes": 5434,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/stage-burger-king-logo.yml",
+      "blob_sha": "139e74380a1689be85caec17dc2f1145456a9a24",
+      "bytes": 2585,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/stage-dominos-espresso-logos.yml",
+      "blob_sha": "0e5c7f9b9fac4a443a9752afd3b6f41bd9c1d69b",
+      "bytes": 4159,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/stage-fridays-raster-logo.yml",
+      "blob_sha": "894bb3c13a27c7eb26b0faa8d3b41552db9f10da",
+      "bytes": 3094,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/stage-fysen-matlyst-production.yml",
+      "blob_sha": "93ca1dbb46f0b8b2c7a50d20b8eac86883880651",
+      "bytes": 9111,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/stage-max-raster-logo.yml",
+      "blob_sha": "f7d9123657220b0a7d185dce12dd80ad95845869",
+      "bytes": 2980,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/stage-starbucks-wordmark.yml",
+      "blob_sha": "3233f4be2a7b1eba147613e95fd74997d5650586",
+      "bytes": 2711,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/validate-restaurant-candidates.yml",
+      "blob_sha": "c5b4b9887129f48990e43ef048f69c2fae92c93c",
+      "bytes": 8927,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/vercel-production-release.yml",
+      "blob_sha": "64e50cd13e0bd7d4d21d68fb5bf2a0cc87a19b38",
+      "bytes": 21198,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/verify-existing-matlyst-preview.yml",
+      "blob_sha": "f70b6b68ea4a1aa74f4aa73f913d946089ccf753",
+      "bytes": 4263,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/verify-free-archive-api-preview.yml",
+      "blob_sha": "2241aa8766f620d52aab98da48d6c01107070b42",
+      "bytes": 5888,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/verify-fysen-archive-live.yml",
+      "blob_sha": "16031467965fd164ad8701a27ac800d879a70dd5",
+      "bytes": 2672,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/verify-fysen-menu-archive.yml",
+      "blob_sha": "7c75472130ef9cef9ea2930988e5a56830c693bb",
+      "bytes": 1185,
+      "review": "K1–K4: public archive live fingerprint and quarantine tests; retain",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/verify-fysen-menu-history-restore.yml",
+      "blob_sha": "446ae458165fad5e854535a5b06e7e1c75b6b864",
+      "bytes": 3588,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/verify-fysen-mobile-readonly.yml",
+      "blob_sha": "266a5f6e7cd94a7003b3412f705945d2b1140345",
+      "bytes": 3671,
+      "review": "K2–K4: reusable/PR/push/dispatch/post-release proof; investigate duplicate release invocations, retain",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/verify-fysen-search-archive.yml",
+      "blob_sha": "49bb56e39b82ee810263cf54913bd127d4ad638d",
+      "bytes": 2847,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/verify-fysen-staged-promotion-candidate.yml",
+      "blob_sha": "0995cfd2e313e9758da3e86510f317feab8e0e1c",
+      "bytes": 5061,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/verify-nordic-archive-candidate.yml",
+      "blob_sha": "89c78a1e6b5e8e6edff3fbadfe026acd76c96434",
+      "bytes": 1693,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    },
+    {
+      "file": ".github/workflows/watch-menus.yml",
+      "blob_sha": "b4adf75cdd8e4620b09f4d0f694b9c7ab772cad1",
+      "bytes": 2969,
+      "review": "UNREVIEWED — preserve existing behavior",
+      "required_check": "UNKNOWN — branch protection read forbidden"
+    }
+  ]
+}

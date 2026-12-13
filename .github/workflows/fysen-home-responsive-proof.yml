@@ -4,6 +4,7 @@ name: Fysen responsive homepage proof (local, no deploy)
 # Supabase, spending Vercel production batches, or changing the public domain.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     paths:
       - "apps/web/**"
       - ".github/workflows/fysen-home-responsive-proof.yml"
@@ -17,6 +18,9 @@ concurrency:
 
 jobs:
   responsive:
+    # The existing CI quality gate remains active for draft changes.
+    # Full visual proof is required when ready, including every later push.
+    if: github.event.pull_request.draft == false
     name: Mobile and iPad visual browser proof
     runs-on: ubuntu-latest
     timeout-minutes: 22

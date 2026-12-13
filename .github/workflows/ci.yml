@@ -97,7 +97,7 @@ jobs:
               apps/menu-worker/candidates/*|apps/menu-worker/catalog/*)
                 restaurant_data=true
                 ;;
-              apps/menu-worker/research/*|docs/*|README.md|CONTRIBUTING.md|.github/pull_request_template.md)
+              apps/menu-worker/research/*|docs/*|README.md|CONTRIBUTING.md|AGENTS.md|.github/pull_request_template.md)
                 ;;
               package.json|pnpm-lock.yaml|pnpm-workspace.yaml|turbo.json|tsconfig.base.json|eslint.config.mjs|.nvmrc|.github/actions/*|.github/workflows/*|scripts/*)
                 code=true
@@ -178,7 +178,9 @@ jobs:
       - name: Browser smoke for menu runtime changes
         if: needs.scope.outputs.browser == 'true'
         run: |
-          pnpm --filter @fysen/menu-worker... build
+          # Reuse the same Turbo build task and its dependency graph from quality CI.
+          # Missing outputs/cache are rebuilt before the smoke test.
+          pnpm turbo run build --filter=@fysen/menu-worker
           pnpm --filter @fysen/menu-worker browser:smoke
 
   database:
