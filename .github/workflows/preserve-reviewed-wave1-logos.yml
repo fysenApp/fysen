@@ -1,0 +1,54 @@
+name: Preserve visually reviewed wave 1 logo source files
+on:
+  push:
+    branches: [fysen-logo-wave1-reviewed-originals-20261204]
+    paths: ['.github/workflows/preserve-reviewed-wave1-logos.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-logo-wave1-reviewed-originals-20261204
+      - uses: actions/download-artifact@v4
+        with:
+          name: twenty-restaurant-originals-review
+          run-id: 47222441210
+          github-token: ${{ github.token }}
+          path: collected
+      - name: Copy only independently reviewed bytes into inert source archive
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          expected=json.loads(r'''{"pizza-baronen-1.png.bin":"558ee784335463b0065432d305b5c6c3c4078f4ef41c264cce2479c4fdaf571f","japo-sushi-1.png.bin":"db662f108092faa619b6fb60454fa0bfd5f274a322898579c7761404ba29c50b","alex-sushi-1.svg.bin":"e4baae818fa5f0b10929b0ca400f755a344e6caddc0a0f6af06e766f4d697fee","asia-1.svg.bin":"3d5c4adc66238425e88efbda9911558450f69dc15dc116103084e71534f15702","asia-2.svg.bin":"09a9274654102bb8bc303ae18d18c977f621bc48ecca7cab74532d8519234990","festningen-1.png.bin":"441f8514bfb8a6bb56e1371a5529d95c7e2dbc71b923321d698dfe252ac40810","lofoten-1.png.bin":"230984db3e2d3c91c0c44de29d482aea4f2b8511eeeb1e71f8b2e2b3e0823055","lofoten-2.png.bin":"e4c09c89d09e040c39307d969d6f45c8288ac400e38c3222ad120cf130e2f2e3","the-salmon-1.svg.bin":"a863e051e7974ae327bac4ee65db30ae9eec73e4d014591442a76eb75f5e9565","the-salmon-2.svg.bin":"fb67603adeaf321ef63adead903fa9d23593d55926db6c056f9d143ed0ba71f2","sjomagasinet-1.png.bin":"9741ca1cba6fdb015d75b8f99ecf8eb9ef71889c4a5abd03836cc9745c29624e","sjomagasinet-2.png.bin":"5c0c772dc0dd4c9e9f5a20f12abfbf15d14b64b70050e94be54ad0137b9741df"}''')
+          root=Path('collected')
+          out=Path('docs/restaurant-logo-originals/wave1-20261204')
+          out.mkdir(parents=True,exist_ok=True)
+          records=json.loads((root/'manifest.json').read_text())
+          found={f['file']:(g,f) for g in records for f in g['files']}
+          reviewed=[]
+          for name,digest in expected.items():
+              g,f=found[name]
+              data=(root/name).read_bytes()
+              assert hashlib.sha256(data).hexdigest()==digest==f['sha256'],name
+              target=out/name
+              if target.exists(): assert target.read_bytes()==data
+              target.write_bytes(data)
+              assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+              reviewed.append({'brand':g['brand'],'source':f['source'],'file':name,'sha256':digest,'bytes':len(data),'format':f['format'],'status':'visual identity reviewed, source bytes preserved; not approved for public display','catalog_rows':g['rows'],'embedded_fragment': '#embedded-svg-' in f['source']})
+          (out/'manifest.json').write_text(json.dumps({'artifact_id':15784492134,'source_run':47222441210,'records':reviewed,'rights':'No license or permission inferred. Public activation pending identity/address and use review. CDN renditions and embedded fragments are not asserted to be design master files.','excluded':'Six Michelin badges and eight smaller responsive copies, no public activation.'},ensure_ascii=False,indent=2)+'\n')
+          print('Verified and staged',len(reviewed),'source variants')
+          PY
+      - name: Commit only the inert original archive on this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/restaurant-logo-originals/wave1-20261204/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Preserve twelve reviewed restaurant logo source variants unchanged"
+          git push origin HEAD:refs/heads/fysen-logo-wave1-reviewed-originals-20261204
