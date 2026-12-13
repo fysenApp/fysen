@@ -38,7 +38,13 @@ export function reconcileRenderedBastard(rows:readonly Row[],snapshots:readonly 
     title="";detail=[];
    }else{
     // Do not silently ignore a joined currency token or additional offer.
-    if(/\d[\d.,]*\s*(?:kr|isk)\b|(?:kr|isk)\.?\s*\d/u.test(line))fail("Unmapped rendered price in "+section+": "+line.slice(0,100));
+    // The official cinnamon roll description contains a separately priced
+    // optional Amaretto addition. Exclude only this exact known suffix,
+    // never a changed amount, other priced text, or a second occurrence.
+    const amaretto=/\badd amaretto \(\+900 kr\.\)$/u;
+    const knownAddon=section==="Desserts"&&title==="hot caramel cinnamon roll"&&amaretto.test(line)&&!detail.some(v=>amaretto.test(v));
+    const priceText=knownAddon?line.replace(amaretto,""):line;
+    if(/\d[\d.,]*\s*(?:kr|isk)\b|(?:kr|isk)\.?\s*\d/u.test(priceText))fail("Unmapped rendered price in "+section+": "+line.slice(0,100));
     detail.push(line);
    }
   }
