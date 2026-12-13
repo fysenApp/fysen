@@ -1,0 +1,5 @@
+# Wave 4 second staging subset
+
+December 3 review: Matarkjallarinn lunch source https://matarkjallarinn.is/en/lunch-menu/ (crawl four days old) now lists beetroot carpaccio 3290 ISK and grilled turkey salad 3990 ISK. All dinner prices on https://matarkjallarinn.is/en/dinner-menu/ match; duplicate Brie has same preparation and price, so retain both assertions but stage only one. 38 distinct offers. Tennstopet current linked Swedish PDF https://tennstopet.se/themes/user/site/default/asset/img/common/2026_Jul_Matsal_SWE_1.pdf checked visually on both pages, 27 unchanged offers. New read-only staging program for 65 offers, exact freshness, source and archive checks. It has not yet passed CI. No production writes.
+
+Nyhavns Færgekro: 35 price observations match https://tholstrup.dk/nyhavns-faergekro/. Ordinary lunch until 17:00, dinner from 17:00; exclusive Christmas weekend menu 4–6 and 11–13 December. Hold all 35 for explicit date/service handling. Original December 1 review unchanged. No Vercel changes.

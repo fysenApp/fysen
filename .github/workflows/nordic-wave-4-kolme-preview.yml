@@ -1,0 +1,37 @@
+name: Nordic wave 4 Kolme Kruunua preview (read-only)
+on:
+  pull_request:
+    paths:
+      - "apps/menu-worker/src/nordic-wave-4-kolme-probe.ts"
+      - "docs/nordic-wave-4-food-review-2026-12-01.json"
+      - "scripts/*fysen-nordic-wave4-kolme*"
+      - ".github/workflows/nordic-wave-4-kolme-preview.yml"
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-node-pnpm
+      - run: pnpm --filter @fysen/menu-worker... build
+      - run: pnpm --filter @fysen/menu-worker exec tsx src/nordic-wave-4-kolme-probe.ts > "$RUNNER_TEMP/kolme.json"
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-free-public-index
+          path: public-index
+          persist-credentials: false
+      - run: python3 scripts/build-fysen-nordic-wave4-kolme.py public-index "$RUNNER_TEMP/kolme.json" "$RUNNER_TEMP/kolme-stage"
+      - run: node scripts/verify-fysen-nordic-wave4-kolme.mjs public-index "$RUNNER_TEMP/kolme-stage" "$RUNNER_TEMP/kolme.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kolme-subset-not-published
+          path: |
+            ${{ runner.temp }}/kolme.json
+            ${{ runner.temp }}/kolme-stage/
+          if-no-files-found: warn
+          retention-days: 14
