@@ -83,8 +83,23 @@
         "address": "Josefines gate 23, 0351 Oslo"
       }
     ],
-    "note": "Do not confuse with Brasserie France or partner award logos.",
-    "files": [],
+    "note": "Do not confuse with Brasserie France or partner award logos. Subsequent successful source retrieval and original-byte review documented in docs/restaurant-logo-three-profile-review-20261207.md. The errors array retains historical collection diagnostics.",
+    "files": [
+      {
+        "file": "brasserie-blanche.png.b64",
+        "source": "https://blanche.no/wp-content/uploads/2017/05/Blanche_logo.png",
+        "hint": "Official homepage header; visually reviewed burgundy wordmark and double-B monogram. Follow-up retrieval succeeded after initial timeout.",
+        "bytes": 2985,
+        "sha256": "e68286093e6eb5324362fba5683b3cc01659a7cb0901f52c67660e4f24448d95",
+        "format": "png",
+        "encoding": "base64",
+        "dimensions": [
+          183,
+          91
+        ],
+        "status": "candidate only; public-use and final display review pending"
+      }
+    ],
     "errors": [
       {
         "source": "https://blanche.no/",
