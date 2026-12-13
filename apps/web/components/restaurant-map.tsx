@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { findDishImage } from "./dish-editorial-image";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FYSEN_MAP_STYLE_URL, fysenBaseStyle, restaurantMapFeatures, nearestMapFeatures, type CoordinateRow, type MapFeature } from "../lib/fysen-map-foundation.mjs";
 import { fysenMapFrame } from "../lib/fysen-map-frame";
 import { osloMapAreas, osloFoodAreas } from "../lib/oslo-map-areas";
@@ -28,7 +29,9 @@ import { restaurantFavoritesKey, parseRestaurantFavorites, toggleRestaurantFavor
 
 const profileBySlug = new Map(restaurantProfiles);
 
-export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode = "map", standalone = false, directory = false }: { rows: readonly CoordinateRow[]; dishQuery?: string; evidence?: MapEvidenceBySlug; initialMode?: "map" | "list"; standalone?: boolean; directory?: boolean }) {
+const emptyEvidence: MapEvidenceBySlug = {};
+
+export function RestaurantMap({ rows, dishQuery = "", evidence = emptyEvidence, initialMode = "map", standalone = false, directory = false }: { rows: readonly CoordinateRow[]; dishQuery?: string; evidence?: MapEvidenceBySlug; initialMode?: "map" | "list"; standalone?: boolean; directory?: boolean }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const restaurantPage = useRef<HTMLElement>(null);
   const mapPickedSlug = useRef<string | null>(null);
@@ -67,6 +70,10 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   const [mapAttempt, setMapAttempt] = useState(0);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
+  const [menuPictures, setMenuPictures] = useState<ReadonlyMap<string, string>>(() => new Map());
+  const rememberIllustration = useCallback((slug: string, dish: string) => {
+    setMenuPictures(previous => previous.get(slug) === dish ? previous : new Map(previous).set(slug, dish));
+  }, []);
   const [expandedCard, setExpandedCard] = useState(false);
   const dragStart = useRef<number | null>(null);
   const cardMenu = useRef<HTMLDivElement>(null);
@@ -212,14 +219,22 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     if (!frameReady || !baseStyle) return;
     const logos = filtered.features.flatMap(feature => {
       const artwork = restaurantMarkerArtwork(restaurantVisuals(feature.properties));
-      if (!artwork) return [];
+      const entries = Object.hasOwn(effectiveEvidence, feature.id) ? effectiveEvidence[feature.id] ?? [] : [];
+      const names = entries.filter(entry => entry.origin !== "catalog").map(entry => entry.name);
+      const known = menuPictures.get(feature.id);
+      if (!dishQuery && !hasMenuFilter && known) names.push(known);
+      const image = names.map(name => findDishImage(null, name)).find(item =>
+        item?.kind === "KI-illustrasjon" && !item.photoCredit && /^[a-z0-9-]+\.avif$/u.test(item.atlas));
+      if (!artwork && !image) return [];
       return [{ slug: feature.id, name: feature.properties.name, coordinates: feature.geometry.coordinates,
-        url: new URL(withPublicBasePath(artwork.logo), window.location.origin).href, backing: artwork.backing }];
+        url: artwork ? new URL(withPublicBasePath(artwork.logo), window.location.origin).href : null, backing: artwork?.backing,
+        picture: image ? new URL(withPublicBasePath("/dish-images/" + image.atlas), window.location.origin).href : null,
+        dish: image?.label }];
     });
     frame.current?.contentWindow?.postMessage({
       type: "fysen-map-data", style: baseStyle, features: filtered, logos,
     }, "*");
-  }, [frameReady, baseStyle, filtered]);
+  }, [frameReady, baseStyle, filtered, effectiveEvidence, menuPictures, dishQuery, hasMenuFilter]);
 
   useEffect(() => {
     if (!mapActivated || status !== "loading") return;
@@ -396,7 +411,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           </div>
           {menuSources.length > 0 && <section className={styles.profileInfo} aria-label="Restaurantinformasjon"><h3>Menykilder</h3><div className={styles.sourceLinks}>{menuSources.map((url, index) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">Se meny hos kilden{menuSources.length > 1 ? " " + (index + 1) : ""} ↗</a>)}</div></section>}
           {facts?.identity && <p className={styles.profileInfo}>Menyarkiv for {current.properties.name} – ikke bekreftet som meny for et aktivt fysisk spisested.</p>}
-          {mode === "map" ? <div className={styles.cardMenu} tabIndex={-1} ref={cardMenu} role="region" aria-label="Meny og priser"><MapRestaurantMenu key={current.id + "-menu"} slug={current.id} /></div> : <MapRestaurantMenu key={current.id + "-menu"} slug={current.id} />}
+          {mode === "map" ? <div className={styles.cardMenu} tabIndex={-1} ref={cardMenu} role="region" aria-label="Meny og priser"><MapRestaurantMenu onIllustration={rememberIllustration} key={current.id + "-menu"} slug={current.id} /></div> : <MapRestaurantMenu key={current.id + "-menu"} slug={current.id} />}
           {currentEvidence.some(entry => entry.origin !== "catalog") && <MenuOrderingNotice slug={current.id} />}
           {currentEvidence.some(entry => entry.origin !== "catalog") && <ul className={styles.evidence}>
             {currentEvidence.filter(entry => entry.origin !== "catalog").map((entry, index) => <li key={entry.sourceUrl + entry.name + index}>
