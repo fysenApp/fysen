@@ -34,6 +34,28 @@ describe("Bastard complete rendered snapshot reconciliation",()=>{
   expect(r.activationAllowed).toBe(false);
   expect(r.publication).toBe("none");
  });
+ it("excludes the exact optional Amaretto surcharge without adding a food offer",()=>{
+  const s=fixture();
+  s[5]!.visiblePanelLines.splice(1,0,"Baked with caramel and served with whipped cream. Add Amaretto (+900 kr.)");
+  digest(s[5]!);
+  const r=reconcileRenderedBastard(rows,s);
+  expect(r.items.length).toBe(29);
+  expect(r.items.find(x=>x.name==="Hot Caramel Cinnamon Roll")?.priceMinor).toBe(229000);
+  expect(r.readerVerifiedAdded).toBe(0);
+ });
+ it("rejects changed, misplaced, duplicate or additional inline surcharges",()=>{
+  for(const [tab,lines] of [
+   [5,["Add Amaretto (+950 kr.)"]],
+   [5,["Extra sauce 50 kr. Add Amaretto (+900 kr.)"]],
+   [5,["Add Amaretto (+900 kr.)","Add Amaretto (+900 kr.)"]],
+   [0,["Add Amaretto (+900 kr.)"]]
+  ] as const){
+   const s=fixture();
+   s[tab]!.visiblePanelLines.splice(1,0,...lines);
+   digest(s[tab]!);
+   expect(()=>reconcileRenderedBastard(rows,s)).toThrow();
+  }
+ });
  it("rejects even rehashed snapshots with changed price, scope, identity or missing panel",()=>{
   for(const mutate of [
    (s:BastardTabSnapshot[])=>{s[0]!.visiblePanelLines[1]="1 kr."},
