@@ -1,0 +1,228 @@
+{
+  "status": "bilingual-dinner-web-review-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "restaurantSlug": "montergade-kobenhavn",
+  "currency": "DKK",
+  "address": "Møntergade 19, 1116 København K, Denmark",
+  "service": "dinner",
+  "baselinePath": "docs/nordic-wave-10-montergade-review-2026-12-04.json",
+  "baselineBlobSha": "c8db7dcf7af52d52da40e9d8b88aca931429df49",
+  "evidenceHead": "7847c7f512eb20560319b4f60e49a4e401b79cd6",
+  "sources": {
+    "en": "https://montergade.dk/en/aftenkort",
+    "da": "https://montergade.dk/aftenkort"
+  },
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "counts": {
+    "historical": 10,
+    "currentPerLanguage": 10,
+    "englishHistoricalIdentityMatches": 8,
+    "englishHistoricalPriceMatches": 10,
+    "bilingualPriceMatches": 9,
+    "identityRevisions": 2,
+    "localizedPriceConflicts": 1
+  },
+  "rows": [
+    {
+      "section": "Starters",
+      "historicalName": "Langoustine & pork cheeks",
+      "historicalPriceMinor": 22500,
+      "portion": null,
+      "english": {
+        "title": "Langoustine & Pork Cheeks",
+        "priceMinor": 22500
+      },
+      "danish": {
+        "title": "Jomfruhummer & Svinekæber",
+        "priceMinor": 22500
+      },
+      "classification": "historical-title-and-amount-match",
+      "publishEligible": false
+    },
+    {
+      "section": "Starters",
+      "historicalName": "Wael Tartare",
+      "historicalPriceMinor": 21500,
+      "portion": null,
+      "english": {
+        "title": "Wael Tartare",
+        "priceMinor": 21500
+      },
+      "danish": {
+        "title": "Kalvetatar",
+        "priceMinor": 23500
+      },
+      "classification": "localized-price-conflict",
+      "publishEligible": false
+    },
+    {
+      "section": "Starters",
+      "historicalName": "Halibut",
+      "historicalPriceMinor": 22500,
+      "portion": null,
+      "english": {
+        "title": "Halibut",
+        "priceMinor": 22500
+      },
+      "danish": {
+        "title": "Helleflynder",
+        "priceMinor": 22500
+      },
+      "classification": "historical-title-and-amount-match",
+      "publishEligible": false
+    },
+    {
+      "section": "Main Courses",
+      "historicalName": "Lemon sole Walewska",
+      "historicalPriceMinor": 46500,
+      "portion": null,
+      "english": {
+        "title": "Lemon sole á la Madame Walewska",
+        "priceMinor": 46500
+      },
+      "danish": {
+        "title": "Rødtunge Madame Walewska",
+        "priceMinor": 46500
+      },
+      "classification": "historical-title-and-amount-match",
+      "publishEligible": false
+    },
+    {
+      "section": "Main Courses",
+      "historicalName": "Venison fillet",
+      "historicalPriceMinor": 39500,
+      "portion": null,
+      "english": {
+        "title": "Pan-fried Pigeon",
+        "priceMinor": 39500
+      },
+      "danish": {
+        "title": "Stegt duebryst",
+        "priceMinor": 39500
+      },
+      "classification": "new-dish-identity",
+      "publishEligible": false
+    },
+    {
+      "section": "Main Courses",
+      "historicalName": "Tournedos Rossini",
+      "historicalPriceMinor": 48500,
+      "portion": null,
+      "english": {
+        "title": "Tournedos Rossini",
+        "priceMinor": 48500
+      },
+      "danish": {
+        "title": "Tournedos Rossini",
+        "priceMinor": 48500
+      },
+      "classification": "historical-title-and-amount-match",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "historicalName": "Cheese trolley",
+      "historicalPriceMinor": 4500,
+      "portion": "per piece",
+      "english": {
+        "title": "Cheese trolley",
+        "priceMinor": 4500
+      },
+      "danish": {
+        "title": "Oste fra vognen",
+        "priceMinor": 4500
+      },
+      "classification": "historical-title-and-amount-match",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "historicalName": "Møntergade Dream Cake",
+      "historicalPriceMinor": 12500,
+      "portion": null,
+      "english": {
+        "title": "Møntergade Dream Cake",
+        "priceMinor": 12500
+      },
+      "danish": {
+        "title": "Møntergade drømmekage",
+        "priceMinor": 12500
+      },
+      "classification": "historical-title-and-amount-match",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "historicalName": "French Toast",
+      "historicalPriceMinor": 12500,
+      "portion": null,
+      "english": {
+        "title": "Quince trifle",
+        "priceMinor": 12500
+      },
+      "danish": {
+        "title": "Kvædetrifli",
+        "priceMinor": 12500
+      },
+      "classification": "new-dish-identity",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "historicalName": "Risalamande",
+      "historicalPriceMinor": 9500,
+      "portion": null,
+      "english": {
+        "title": "Ris á la mande",
+        "priceMinor": 9500
+      },
+      "danish": {
+        "title": "Ris a la mande",
+        "priceMinor": 9500
+      },
+      "classification": "historical-title-and-amount-match",
+      "publishEligible": false
+    }
+  ],
+  "localService": {
+    "timezone": "Europe/Copenhagen",
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "start": "18:00",
+    "end": "21:00",
+    "sundayDinner": false
+  },
+  "additionalDifferences": [
+    {
+      "dish": "Langoustine & pork cheeks",
+      "note": "English description lists Brussels sprouts; Danish lists grilled leeks and white soy. Do not merge descriptions as equivalent."
+    },
+    {
+      "dish": "Halibut",
+      "note": "English and Danish garnish descriptions differ, including trout roe on Danish page. Preserve source-specific descriptions."
+    },
+    {
+      "dish": "Quince trifle",
+      "note": "English and Danish chocolate/panna cotta descriptions differ. Preserve source-specific descriptions."
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Fish of the day",
+      "reason": "Daily price not displayed"
+    }
+  ],
+  "notes": [
+    "Both official language pages crawled today, manually compared against December 4 baseline. No raw-byte worker proof.",
+    "Pigeon and quince trifle are replacements, not aliases. The English Wael Tartare spelling is preserved; Danish Kalvetatar price differs by 20 DKK. No priority assigned between localized pages.",
+    "Historical rows preserved; lunch scope unchanged. No archive activation or reader count increase."
+  ]
+}
