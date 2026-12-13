@@ -1,0 +1,73 @@
+name: Preserve reviewed source logos from waves 2 to 5
+on:
+  push:
+    branches: [fysen-logo-waves2-5-reviewed-originals-20261204]
+    paths: ['.github/workflows/preserve-reviewed-waves2-5-logos.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fysen-logo-waves2-5-reviewed-originals-20261204
+      - uses: actions/download-artifact@v4
+        with:
+          name: twenty-restaurant-originals-wave2-review
+          run-id: 47222885759
+          github-token: ${{ github.token }}
+          path: collected/wave2
+      - uses: actions/download-artifact@v4
+        with:
+          name: twenty-restaurant-originals-wave3-review
+          run-id: 47223449383
+          github-token: ${{ github.token }}
+          path: collected/wave3
+      - uses: actions/download-artifact@v4
+        with:
+          name: twenty-restaurant-originals-wave4-review
+          run-id: 47225439707
+          github-token: ${{ github.token }}
+          path: collected/wave4
+      - uses: actions/download-artifact@v4
+        with:
+          name: twenty-restaurant-originals-wave5-review
+          run-id: 47225706264
+          github-token: ${{ github.token }}
+          path: collected/wave5
+      - name: Verify pinned source bytes and preserve inert archive
+        run: |
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          cfg=json.loads(r'''[{"wave":2,"run":47222885759,"artifact":15787038773,"files":{"hys-hasle-1.png.bin":"e1f994e7eeec55824161dfdcf2129ec745a85c262b6bfa4c3ad70ca020843bbe","hys-ensjo-1.png.bin":"855b789ebd976362f17649d560697cba6cbc3b0a4310de728bc90d9245e84eab","kebabbiten-1.png.bin":"576bea3f7c2f2bc6d693e2b7b6eee16d9c6045effb9bcf83fd9a6dbaa70a069b","koi-sushi-2.png.bin":"1eb9fe4f08d6bafce9e82a0798a51c490c1e071ce3b93573d264676d98462d17","koi-sushi-3.png.bin":"f9d9bf3c433f51f16cd9d58bdd5fb7f642db1b8189ac594170e992a8e1537c4e","koi-sushi-4.jpg.bin":"1a3b707c9cc894b23fa497633d4eab6aa16fe69b95e5c030c116941a5cfb00b5","coyo-2.png.bin":"db75b868f6f67e5d1e8f914aa7b8694ae3b2165f41765d080da83549d5bb5d6f","coyo-4.png.bin":"faccd60e47776b5bb433819b2e6d42792d4ebb115561ee35076bd8eba63e4965","nordvegan-1.png.bin":"fdd749e9c3785c4ee45d464ffa76d560a0bf2e13e1f1fc79cfea569fb97695cd","punjab-tandoori-2.svg.bin":"e264d164e3cd3743c97d4c4cd68f9fe96abf75ea398d431189a9108d54161bd6","punjab-tandoori-3.svg.bin":"33c69136592790c62b3c7fe059675e0f7064b5d0ba0955cbbee44a7bf8abcd48","brasserie-hansken-1.png.bin":"bdafc0599bd3590b4c245c07db5cda1b272f0dc7083285f216639986f0394a01","nektar-1.svg.bin":"5d5a30545a6a23656f1977346ac133f295f5b87763d4f12635dfaca8d31562cc","rorbua-1.png.bin":"2878137986536004e2c103cbd1453e22c76dcdd089cb2c883c43f291114cf6f0"}},{"wave":3,"run":47223449383,"artifact":15788876147,"files":{"brisket-boyz-1.png.bin":"b62c581d152346e6c051b1c21d3287e628ac7d80976f3605f372837c5686b9a4","feniqia-1.png.bin":"4caa1a8eefb7f3614e4eaae659707a2f22b5d657ed2bf95b8743ed86fedbb94d","gate-of-india-1.png.bin":"5c3c9b6bf1c98e1bcd17766edf9af9bc24861067a6250c3f2bbce98cbffcaf02","kain-1.png.bin":"fbb6661c4bad7319c8524887c061bff3261767889fc0d28fb4787944452b2e2b","katla-1.png.bin":"bf1dc364f96a60248d83f29867f2c53bb5dfa616189eb2fc00ef2cfc5cd9ed9f","momo-ghar-1.png.bin":"b1b5c47dbf1d47142d674b509f9b45ea754adaaabe39194a55ce8eaeab9a0b20","nepal-house-1.png.bin":"d98637f4f4e1c428aa772da453444dc8196c2b1e3f6ac1d4393497c518039fce","spice-bazaar-2.png.bin":"dce4805adb9a5bdf5bfbe224c39176d5a1093577c6e592e2efe72bcd8caa2a76"}},{"wave":4,"run":47225439707,"artifact":15794720438,"files":{"al-shahba-4.webp.bin":"3810ce8b2fdd20c156476d21a8b857661502e433f97d42bb638a20ad3e443205","al-shahba-5.webp.bin":"01dde38342a04b93fa4e9ec9108988b43e0ff6a264ab3e0e5f936c76c425242f","folkets-kebab-1.png.bin":"92ebdadb916998e5b57815b709bc3a8043dec629e5e4c78da8717d64f00bd14a","rolis-bodega-1.webp.bin":"dcdf2c40f1b09a92d407ca8724c4a775ff105c2e3bceb553d755c89100aca9b2"}},{"wave":5,"run":47225706264,"artifact":15794083573,"files":{"boom-sushi-5.png.bin":"77aeeb56d7c407a01eb51a46bc291a5cbb730613d2a1448adb1995e21851d1e7","eat-thai-1.png.bin":"791865cf50a784b4e4df8dedd4b964784ce00de447719afba45b73c3725d7702","il-colosseo-3.png.bin":"b93fd8c47809bc5205cec2fb2a0978aaa265f39b39abbe49d89fb122e57ce12b","indiflame-1.jpg.bin":"0b2c6ccaa5a2eb381ed5ab06030fe5dfc16b870c9a2a33823b6ba0b8ffc1e272","jordal-haveli-1.png.bin":"ec1bf917f925cf7afd8129afd2980139fad8c81723bc3a542dca29d6af22767b"}}]''')
+          out=Path('docs/restaurant-logo-originals/waves2-5-20261204')
+          out.mkdir(parents=True,exist_ok=True)
+          reviewed=[]
+          for group in cfg:
+              root=Path('collected')/('wave'+str(group['wave']))
+              records=json.loads((root/'manifest.json').read_text())
+              found={f['file']:(g,f) for g in records for f in g['files']}
+              for name,digest in group['files'].items():
+                  g,f=found[name]
+                  data=(root/name).read_bytes()
+                  assert hashlib.sha256(data).hexdigest()==digest==f['sha256'],name
+                  target=out/name
+                  if target.exists(): assert target.read_bytes()==data
+                  target.write_bytes(data)
+                  assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+                  reviewed.append(dict(brand=g['brand'],file=name,source=f['source'],sha256=digest,bytes=len(data),format=f['format'],wave=group['wave'],artifact_id=group['artifact'],source_run=group['run'],catalog_rows=g['rows'],status='visual brand review only; not activated'))
+          assert len(reviewed)==31
+          (out/'manifest.json').write_text(json.dumps(dict(records=reviewed,rights='Public use and exact branch identities pending. CDN renditions/embedded fragments are not claimed to be design masters.',excluded='Partner and award badges, unrelated icons, responsive duplicates, signage photos and ambiguous Bella Bistro mark excluded from selection.'),ensure_ascii=False,indent=2)+'\n')
+          PY
+      - name: Commit inert source archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/restaurant-logo-originals/waves2-5-20261204/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Preserve 31 visually reviewed source logo variants from waves 2 to 5"
+          git push origin HEAD:refs/heads/fysen-logo-waves2-5-reviewed-originals-20261204
