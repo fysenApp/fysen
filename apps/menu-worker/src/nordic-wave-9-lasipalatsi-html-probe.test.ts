@@ -114,3 +114,27 @@ describe("Lasipalatsi held holiday source wording",()=>{
   expect(r.lines[0]).toHaveLength(500);
  });
 });
+
+
+describe("Lasipalatsi December 13 Christmas menu wording and separate drinks",()=>{
+ const christmas=review.restaurants.find(r=>r.restaurantSlugCandidate==="lasipalatsi-mannerheimintie-helsinki")!.menus.find(m=>m.service==="christmas-lunch")!;
+ const condition="Valitse mieleisesi alku- ja jälkiruoka sekä pääruoka. Menun kokonaishinta määräytyy valitsemasi pääruoan perusteella.";
+ const drinks=["Talon glögi","Hinta: 12,90 €","Alkoholiton glögi","Hinta: 5,90 €"].join("\n");
+ const titles=["Maa-artisokkaohrattoa, pikkelöityä punajuurta ja omenaa","Pariloitua siikaa, porkkanaohrattoa ja hummerikastiketta","Haudutettua kuhaa, tilli-beurre blanc -kastiketta, herneitä ja palsternakkapyreetä","Mureaksi haudutettua poron entrecôtea, puikulaperunapyreetä ja tummaa karpalokastiketta"];
+ const source=["Mannerheimintie 22–24",specs[1].heading,condition,"Kolmen ruokalajin joululounas","Arkipäivisin (ma-pe) 30.11.–23.12.2026 klo 11.00–15.00","Viimeiset lounasvaraukset 14:30. Ei muuta lounaslistaa joululounaan aikana","Alkuun",drinks,"Alkuruoat","Pääruoat",...christmas.items.flatMap((r,i)=>[titles[i]!,"Hinta: "+euro(r.priceMinor)]),"Jälkiruoat","VL = vähälaktoosinen"].join("\n");
+ it("returns four unchanged package prices, not the two separate drink prices",()=>{
+  const result=reconcile(source,christmas,specs[1],date);
+  expect(result.map(r=>r.priceMinor)).toEqual([5900,6300,6500,6700]);
+  expect(result.every(r=>r.priceScope==="set-menu"&&r.publishEligible===false)).toBe(true);
+ });
+ it.each([
+  ["changed package scope",source.replace(condition,"Pääruoan hinta ei sisällä muita ruokia.")],
+  ["changed drink price",source.replace("12,90 €","13,90 €")],
+  ["unknown drink",source.replace("Talon glögi","Muu juoma")],
+  ["repeated drinks",source.replace(drinks,drinks+"\n"+drinks)],
+  ["misplaced drinks",source.replace(drinks,"").replace("Pääruoat","Pääruoat\n"+drinks)],
+  ["extra unbound amount",source.replace(drinks,drinks+"\nHinta: 9,00 €")],
+  ["missing food price",source.replace("Hinta: 59,00 €","")],
+  ["changed food price",source.replace("Hinta: 67,00 €","Hinta: 68,00 €")]
+ ])("rejects %s",(_label,html)=>expect(()=>reconcile(html,christmas,specs[1],date)).toThrow());
+});
