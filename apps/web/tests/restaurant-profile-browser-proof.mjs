@@ -1,16 +1,32 @@
 /* global URL, document, process */
 import assert from "node:assert/strict";
 import path from "node:path";
+import { existsSync } from "node:fs";
 
 // Deterministic UI fixture only. Does not modify or verify the live menu archive.
 export async function checkRestaurantProfiles({ page, base, output, viewport }) {
   const pattern = "**/api/restaurants/menu?*";
+  // Recorded 2026-12-08 intake, run 47999609028. Fixture, not live availability.
+  const keyserSource = "https://keysersocial.no/meny";
+  const keyserNotice = "À la carte kun mandag–onsdag. Torsdag–lørdag serveres faste menyer; søndag omakase.";
+  const keyserItems = [
+    ["Grønn Curry · Risnudler · Thaibasilikum", 185],
+    ["Laks · Mango-Ponzu · Ajaad", 195],
+    ["Yakitori · Adobo · Kokos", 165],
+    ["Sticky ribbe · Keyser's BBQ-saus · Sitrongressolje", 235],
+    ["Fritert Bao · Reker · Keysers Hussaus", 165],
+    ["Papaya · Kimchi · Ristet Ris", 155],
+    ["And · Massaman Curry · Svartkål", 255],
+    ["Agurk · Nam Jim · Sprø Sjalottløk", 165],
+    ["Asiatisk Risotto · Lagret ost · Sopp", 185],
+    ["Mangosorbet · Ris Sjokolademousse · Kokos", 165],
+  ].map(([name, price]) => ({ name, price: price + " kr", sourceUrl: keyserSource, date: "2026-12-08" }));
   const handle = async route => {
     const slug = new URL(route.request().url()).searchParams.get("restaurant");
     const items = slug === "lorry-restaurant-oslo" ? [
       {name:"Grillet laks",price:"123 kr",sourceUrl:"https://example.org/test-menu",date:"2026-12-01"},
       {name:"Testrett uten bilde",price:"Pris ikke oppgitt",sourceUrl:"https://example.org/test-menu",date:"2026-12-01"}
-    ] : [];
+    ] : slug === "keyser-social-oslo" ? keyserItems : [];
     await route.fulfill({json:{restaurant:slug,items,tastingMenus:[],realtime:false}});
   };
   await page.route(pattern, handle);
@@ -49,6 +65,7 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
 
     assert.ok(await lorry.getByRole("region",{name:"Restaurantens visuelle identitet"}).locator("figcaption").count());
     const menu = lorry.getByRole("region",{name:"Registrert meny"});
+    assert.equal(await menu.getByText(keyserNotice,{exact:true}).count(),0,"Other venues must not inherit Keyser restrictions");
     await menu.getByText("Grillet laks",{exact:true}).waitFor({state:"visible"});
     assert.equal(await menu.getByText("123 kr",{exact:true}).count(),1);
     assert.equal(await menu.getByText("Pris ikke oppgitt",{exact:true}).count(),1);
@@ -93,6 +110,37 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
     if(output) await page.screenshot({path:path.join(output,viewport.name+"-restaurant-map-fixture.png"),animations:"disabled"});
     await mapCard.getByRole("button",{name:"Lukk restaurantsiden"}).click();
     await mapCard.waitFor({state:"hidden"});
+    // Only exercise the fixture against a local build containing the reviewed catalog entry.
+    // This is not a public-production proof and never writes archive data.
+    const localBuild = ["127.0.0.1", "localhost", "[::1]"].includes(new URL(base).hostname);
+    const keyserCatalog = existsSync(new URL("../../menu-worker/catalog/keyser-social-oslo.json", import.meta.url));
+    if (localBuild && keyserCatalog) {
+      for (const route of ["/restauranter", "/kart"]) {
+        const keyser = await open(route,"keyser-social-oslo","Keyser Social");
+        const keyserMenu = keyser.getByRole("region",{name:"Registrert meny"});
+        const notice = keyserMenu.getByText(keyserNotice,{exact:true});
+        await notice.waitFor({state:"visible"});
+        assert.equal(await notice.locator("..").getByRole("link").getAttribute("href"),keyserSource);
+        await keyserMenu.getByText("10 registrerte retter.",{exact:false}).waitFor({state:"visible"});
+        for (const item of keyserItems) {
+          await keyserMenu.getByText(item.name,{exact:true}).waitFor({state:"visible"});
+        }
+        const first = keyserItems[0];
+        await keyserMenu.getByRole("searchbox",{name:"Finn i menyen"}).fill("Grønn Curry");
+        await keyserMenu.getByText(first.name,{exact:true}).waitFor({state:"visible"});
+        assert.equal(await keyserMenu.getByText(keyserItems[1].name,{exact:true}).count(),0);
+        await notice.waitFor({state:"visible"});
+        assert.equal(await keyserMenu.getByText(first.price,{exact:true}).count(),1);
+        await keyserMenu.getByRole("button",{name:"Skjul registrert meny"}).click();
+        assert.equal(await notice.count(),0);
+        await keyserMenu.getByRole("button",{name:"Vis registrert meny"}).click();
+        await notice.waitFor({state:"visible"});
+        await keyserMenu.getByText(first.name,{exact:true}).waitFor({state:"visible"});
+        await overflow(keyser);
+        if(output) await page.screenshot({path:path.join(output,viewport.name+"-keyser-"+(route === "/kart" ? "map" : "directory")+"-fixture.png"),animations:"disabled"});
+      }
+      process.stdout.write("PASS " + viewport.name + ": Keyser ordering notice, source, recorded fixture menu, filter and reopen on directory and map\n");
+    }
     process.stdout.write("PASS " + viewport.name + ": restaurant directory and map, real logo, identity warning, fixture menu and controls, no overflow\n");
   } finally {
     await page.unroute(pattern,handle);

@@ -11,7 +11,7 @@ import { readRestaurantOnboardingManifest, type RestaurantOnboardingManifest } f
 import { extractMenuSource, fetchMenuSource } from "./menu-source-runtime.js";
 import { assertFreeIndexCurrencies, freeCityCurrency, findMatchingFreeSourceIndex, prioritizeEditedFreeSources, readRecentCatalogEdits, prioritizeOneRecoverableFreeQualityFailure, prioritizeUnpublishedMenuMigrations, quarantineUnverifiedFreeSource, recordFreeSourceFailure, replaceOneSource, publishedFreeObservationTime, retainPublishableFreeMenuObservations, selectBoundedFreeRefreshEntries, type FreeIndex, type FreeManifest } from "./free-static-refresh-core.js";
 
-import { approvedFreeAdmission, appendReviewedFreeAdmission, admissionRetryDue, type AdmissionAttemptManifest } from "./free-static-refresh-admission.js";
+import { approvedFreeAdmission, appendReviewedFreeAdmission, admissionRetryDue, assertReviewedFreeOrderingConditions, type AdmissionAttemptManifest } from "./free-static-refresh-admission.js";
 
 async function main(): Promise<void> {
   const [archiveDir, catalogDir, countArg, changeLogPath] = process.argv.slice(2);
@@ -208,6 +208,7 @@ async function main(): Promise<void> {
           (!assessment.accepted ? " " + assessment.code : ""),
         );
       }
+      assertReviewedFreeOrderingConditions(restaurant, publishable);
       const observedAt = publishedFreeObservationTime(fetched.fetchedAt, restaurant.menuSource.historicalSnapshotAt);
       const publishedSourceIndex = isAdmission ? nextIndex.sources.length : sourceIndex;
       nextIndex = isAdmission

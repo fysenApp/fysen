@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { MenuObservedItem } from "@fysen/menu-core";
 import { assertFreeIndexCurrencies, classifyFreeSourceFailure, findMatchingFreeSourceIndex, prioritizeEditedFreeSources, readRecentCatalogEdits, prioritizeOneRecoverableFreeQualityFailure, prioritizeUnpublishedMenuMigrations, quarantineUnverifiedFreeSource, recordFreeSourceFailure, replaceOneSource, publishedFreeObservationTime, retainPublishableFreeMenuObservations, selectBoundedFreeRefreshEntries, type FreeIndex, type FreeSourceFailure } from "./free-static-refresh-core.js";
-import { appendReviewedFreeAdmission, approvedFreeAdmission, admissionRetryDue } from "./free-static-refresh-admission.js";
+import { appendReviewedFreeAdmission, approvedFreeAdmission, admissionRetryDue, assertReviewedFreeOrderingConditions } from "./free-static-refresh-admission.js";
 import type { RestaurantOnboardingManifest } from "./onboarding-manifest.js";
 const baseline: FreeIndex = {
   version: 1, archiveDate: "2026-11-02",
@@ -532,5 +532,60 @@ describe("Free admission retry budget", () => {
     expect(admissionRetryDue("2026-12-04T04:00:00Z", now)).toBe(false);
     expect(admissionRetryDue("2026-12-04T13:00:00Z", now)).toBe(false);
     expect(admissionRetryDue("invalid", now)).toBe(false);
+  });
+});
+
+describe("Reviewed Keyser admission", () => {
+  const entry = { restaurant: {"slug":"keyser-social-oslo","name":"Keyser Social","websiteUrl":"https://keysersocial.no/","address":"Frognerveien 9C, 0257 Oslo","city":"Oslo","countryCode":"NO","latitude":59.916527948415386,"longitude":10.715331326795768}, menuSource: {"url":"https://keysersocial.no/meny","sourceType":"html","fetchMode":"http","userAgent":"FysenMenuBot/0.1","checkIntervalMinutes":720,"minimumExpectedItems":10,"sourceSupport":{"redirectOrigins":[],"browserDataOrigins":[],"browserBlockedOrigins":[]}} } as RestaurantOnboardingManifest;
+  const description = "À la carte mandag–onsdag. Torsdag–lørdag kun smaksmenyer; søndag omakase.";
+  const observations = Array.from({length: 10}, (_, n) => ({ ...item, sourceKey: "keyser-" + n, name: "Testrett " + n, normalizedName: "testrett " + n, currency: "NOK" as const, description }));
+  const observedAt = "2026-12-04T08:00:00Z";
+  it("admits the exact reviewed identity and retains ordering restrictions", () => {
+    expect(approvedFreeAdmission(entry)).toBe(true);
+    const next = appendReviewedFreeAdmission(baseline, entry, observedAt, observations, {});
+    expect(next.restaurants.at(-1)?.[1]).toBe("keyser-social-oslo");
+    expect(next.items.filter(row => row[0] === baseline.sources.length)).toHaveLength(10);
+    expect(next.items.filter(row => row[0] === baseline.sources.length).every(row => row[6] === description)).toBe(true);
+    expect(() => appendReviewedFreeAdmission(baseline, entry, observedAt, observations.map(row => ({...row, description: null})), {})).toThrow(/ordering restriction/u);
+    expect(approvedFreeAdmission({...entry, menuSource:{...entry.menuSource,url:"https://keysersocial.no/meny/"}})).toBe(false);
+    expect(() => assertReviewedFreeOrderingConditions(entry, observations)).not.toThrow();
+    expect(() => assertReviewedFreeOrderingConditions(entry, observations.map(row => ({...row,description:null})))).toThrow(/ordering restriction/u);
+    expect(() => assertReviewedFreeOrderingConditions(entry, [])).toThrow(/ordering restriction/u);
+    expect(() => assertReviewedFreeOrderingConditions(entry, observations.map((row, n) => n === 0 ? { ...row, description: "À la carte hver dag" } : row))).toThrow(/ordering restriction/u);
+    expect(approvedFreeAdmission({ ...entry, restaurant: { ...entry.restaurant, latitude: 59.91 } })).toBe(false);
+    expect(approvedFreeAdmission({ ...entry, menuSource: { ...entry.menuSource, minimumExpectedItems: 9 } })).toBe(false);
+    expect(() => assertReviewedFreeOrderingConditions({...entry,menuSource:{...entry.menuSource,url:"https://keysersocial.no/meny/"}},observations)).toThrow(/ordering restriction/u);
+    expect(() => assertReviewedFreeOrderingConditions({...entry,restaurant:{...entry.restaurant,slug:"other-oslo"}},[])).not.toThrow();
+  });
+  const sharedAddress = "Frognerveien 9C, 0257 Oslo";
+  const neighbours: FreeIndex = {
+    ...baseline,
+    restaurants: [...baseline.restaurants,
+      ["Burger & Grill", "burger-grill-frogner-oslo", sharedAddress, "Oslo", ""],
+      ["Grill's Ville", "grills-ville-frogner-oslo", sharedAddress, "Oslo", ""],
+    ],
+    sources: [...baseline.sources,
+      [baseline.restaurants.length, "https://semeny.no/sted/burgergrill", observedAt],
+      [baseline.restaurants.length+1, "https://semeny.no/public/sted/113grillsville", observedAt],
+    ],
+  };
+  it("preserves both exact legacy Frogner neighbours while admitting independent Keyser", () => {
+    const next = appendReviewedFreeAdmission(neighbours, entry, observedAt, observations, {});
+    expect(next.restaurants.slice(0,-1)).toEqual(neighbours.restaurants);
+    expect(next.sources.slice(0,-1)).toEqual(neighbours.sources);
+    expect(next.items.slice(0,neighbours.items.length)).toEqual(neighbours.items);
+    expect(next.restaurants.at(-1)?.[1]).toBe(entry.restaurant.slug);
+    expect(next.items.length).toBe(neighbours.items.length+10);
+  });
+  it("rejects an unreviewed neighbour, changed identity, changed source and quarantine", () => {
+    const n = neighbours.restaurants.length-1;
+    const s = neighbours.sources.length-1;
+    const append = (index: FreeIndex, q = {}) => appendReviewedFreeAdmission(index, entry, observedAt, observations, q);
+    expect(() => append({...neighbours, restaurants: neighbours.restaurants.map((row,i) => i===n ? ["Other", "other-oslo", sharedAddress, "Oslo", ""] : row)})).toThrow(/identity or address conflict/u);
+    expect(() => append({...neighbours, restaurants: neighbours.restaurants.map((row,i) => i===n ? [row[0],row[1],row[2],row[3],"https://other.example/"] : row)})).toThrow(/identity or address conflict/u);
+    expect(() => append({...neighbours, sources: neighbours.sources.map((row,i) => i===s ? [row[0],"https://semeny.no/other",row[2]] : row)})).toThrow(/identity or address conflict/u);
+    expect(() => append({...neighbours, sources: [...neighbours.sources,[n,"https://semeny.no/extra",observedAt]]})).toThrow(/identity or address conflict/u);
+    expect(() => append(neighbours,{[String(s)]:{code:"identity-unverified" as const,slug:"grills-ville-frogner-oslo",issue:"https://github.com/Paradispartiet/fysen/issues/1464",quarantinedAt:"2026-12-09",hiddenDishes:0}})).toThrow(/identity or address conflict/u);
+    expect(() => append({...neighbours, sources:[...neighbours.sources,[n,entry.menuSource.url,observedAt]]})).toThrow(/source already belongs/u);
   });
 });

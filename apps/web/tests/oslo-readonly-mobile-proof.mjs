@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import process from "node:process";
 import { URL } from "node:url";
+import { existsSync } from "node:fs";
+import { verifyPublicKeyser } from "./keyser-public-browser-proof.mjs";
 
 // Independent public search / archive resilience proof.
 // It does NOT replace the strict live-DB + booking production proof.
@@ -108,6 +110,9 @@ try {
     browseQuery: q,
     browseSearch,
   }, null, 2) + "\n");
+  if (process.env.FYSEN_QA_EXPECT_KEYSER_PUBLIC === "true" && existsSync(new URL("../../menu-worker/catalog/keyser-social-oslo.json", import.meta.url))) {
+    await verifyPublicKeyser({browser,base:webBase});
+  }
 } finally {
   await browser.close();
 }

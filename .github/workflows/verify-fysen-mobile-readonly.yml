@@ -11,11 +11,13 @@ on:
   pull_request:
     paths:
       - "apps/web/tests/oslo-readonly-mobile-proof.mjs"
+      - "apps/web/tests/keyser-public-browser-proof.mjs"
       - ".github/workflows/verify-fysen-mobile-readonly.yml"
   push:
     branches: [main]
     paths:
       - "apps/web/tests/oslo-readonly-mobile-proof.mjs"
+      - "apps/web/tests/keyser-public-browser-proof.mjs"
       - ".github/workflows/verify-fysen-mobile-readonly.yml"
   workflow_dispatch:
   workflow_run:
@@ -73,6 +75,7 @@ jobs:
         env:
           FYSEN_PUBLIC_WEB_URL: https://fysen.vercel.app
           FYSEN_PUBLIC_API_URL: https://fysen-api.vercel.app
+          FYSEN_QA_EXPECT_KEYSER_PUBLIC: ${{ inputs.source_sha != '' || github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch' }}
         run: pnpm --filter @fysen/web exec node tests/oslo-readonly-mobile-proof.mjs
 
       - name: Explain the limited proof scope
