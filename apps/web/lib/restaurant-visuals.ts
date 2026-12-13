@@ -499,7 +499,21 @@ const espressoHouseBranches: ReadonlyArray<readonly [string, string]> = [
   ]
 ];
 
-const mammaItaliana = { logo: "/restaurants/mamma-italiana/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Mamma+Pizza+Osteria+Italiana+logo-1920w.png" } as const;
+const mammaItaliana = {
+  logo: "/restaurants/mamma-italiana/logo.png",
+  logoSourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Mamma+Pizza+Osteria+Italiana+logo-1920w.png",
+  exterior: null,
+  interior: "/restaurants/mamma-italiana/interior-photo.jpg",
+  sourceUrl: "https://www.mammapizza.no/osteria-italiana",
+  interiorPhoto: {
+    sourceUrl: "https://www.mammapizza.no/osteria-italiana",
+    sourceName: "Mamma Pizza Osteria Italiana",
+    photoCredit: "Mamma Pizza Osteria Italiana",
+    photoDate: null,
+    licenseUrl: null,
+    licenseLabel: null,
+  },
+} as const;
 const mammaMare = { logo: "/restaurants/mamma-mare/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Logo-Osteria-del-Mare-copia-1920w.png" } as const;
 const mammaSole = { logo: "/restaurants/mamma-sole/logo.png", exterior: null, interior: null, sourceUrl: "https://irp.cdn-website.com/b761d7e9/dms3rep/multi/opt/Osteria+del+Sole+logo-1920w.png" } as const;
 const lofthus = { logo: "/restaurants/lofthus/logo.png", exterior: null, interior: null, sourceUrl: "https://images.squarespace-cdn.com/content/v1/63370b3ed561825e9ea2107c/e3ee7280-529d-4442-8ed2-a2f71d5795a3/logo2.png?format=1500w" } as const;
