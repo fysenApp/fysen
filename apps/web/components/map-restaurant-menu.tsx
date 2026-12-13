@@ -19,7 +19,7 @@ function isItem(value: unknown): value is Item {
     typeof v.date === "string" && typeof v.sourceUrl === "string" && safeMapMenuUrl(v.sourceUrl);
 }
 
-export function MapRestaurantMenu({ slug }: { slug: string }) {
+export function MapRestaurantMenu({ slug, onIllustration }: { slug: string; onIllustration?: (slug: string, dish: string) => void }) {
   const [open, setOpen] = useState(true);
   const [items, setItems] = useState<Item[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -29,6 +29,11 @@ export function MapRestaurantMenu({ slug }: { slug: string }) {
   const [view, setView] = useState<"all" | "photos">("all");
   const [attempt, setAttempt] = useState(0);
   // Pages uses the build-time verified public index rather than a missing server route.
+  useEffect(() => {
+    if (!items || !onIllustration) return;
+    const match = items.find(item => findDishImage(null, item.name)?.kind === "KI-illustrasjon");
+    if (match) onIllustration(slug, match.name);
+  }, [items, slug, onIllustration]);
   const staticPreview = withPublicBasePath("/") !== "/";
   useEffect(() => {
     if (!open) return;
