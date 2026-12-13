@@ -5,6 +5,7 @@ on:
       - "apps/web/app/api/native/**"
       - "apps/web/lib/native-*.ts"
       - "scripts/native-web-release-proof.mjs"
+      - "scripts/native-unified-release-proof.mjs"
       - ".github/workflows/native-web-release-proof.yml"
   workflow_dispatch:
 permissions:
@@ -39,6 +40,7 @@ jobs:
             sleep 1
           done
           node scripts/native-web-release-proof.mjs
+          node scripts/native-unified-release-proof.mjs --local
           echo "Native food, map, restaurant profile, image assets and paused Min mat HTTP contracts passed locally. No deployment or private database access." >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve local server log
         if: failure()

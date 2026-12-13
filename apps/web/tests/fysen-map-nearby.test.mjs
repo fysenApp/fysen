@@ -24,6 +24,6 @@ test("nearby uses explicit position request and does not pass position to map if
   assert.doesNotMatch(view, /postMessage\([^)]*location/);
   assert.match(view, /Slå av posisjon/);
   const header = readFileSync(new URL("../components/global-header.tsx", import.meta.url), "utf8");
-  assert.match(home, /<GlobalHeader\s*\/>/);
+  assert.match(home, /<GlobalHeader city=\{city\}\s*\/>/);
   assert.match(header, /withPublicBasePath\("\/kart"\)/);
 });

@@ -80,7 +80,7 @@ function rememberCover(id: string): void {
   try { window.localStorage.setItem(coverStorageKey, id); } catch { /* Storage is optional. */ }
 }
 
-export function DishPhotoGallery() {
+export function DishPhotoGallery({city="Oslo"}:{city?:string} = {}) {
   const locale = usePreviewLocale();
   // Keep the initial server and client markup identical for static exports.
   const [cover, setCover] = useState<CoverImage | null>(coverImages[0] ?? null);
@@ -150,7 +150,7 @@ export function DishPhotoGallery() {
             <div key={dish.id} className="dishPhotoCard">
               <DishEditorialImage dishId={dish.id} className="dishPhotoThumb" />
               <div className="dishPhotoCardContent">
-                <a href={dishSearchHref(dish.query)} className="dishPhotoSearch">
+                <a href={dishSearchHref(dish.query, city)} className="dishPhotoSearch">
                   <strong>{galleryName(dish.id, dish.label, locale)}</strong>
                   <span className="dishPhotoAction">{visualText(locale, "matches")} <span aria-hidden="true">→</span></span>
                 </a>

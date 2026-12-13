@@ -147,6 +147,18 @@ integrationDescribe("MenuIndexRepository price semantics", () => {
     ]);
   });
 
+  it("rejects an Oslo snapshot with DKK without changing previous verified menu", async () => {
+    const {repository,source}=await createSource("currency-rollback-oslo");
+    const now=new Date().toISOString();
+    const base={menuSourceId:source.id,fetchedAt:now,startedAt:now,httpStatus:200,responseContentType:"application/pdf",rawSha256:"a".repeat(64),normalizedSha256:"b".repeat(64),normalizedText:"Ramen 209",etag:null,lastModified:null,robotsAllowed:true,fetchDurationMs:5,extractorVersion:"pdf-text-v4",changes:[]};
+    const valid=item("c".repeat(64),"Ramen",0,{priceMinor:20900});
+    const id=await repository.recordSnapshot({...base,expectedPreviousSnapshotId:null,items:[valid]});
+    await expect(repository.recordSnapshot({...base,expectedPreviousSnapshotId:id,rawSha256:"d".repeat(64),normalizedSha256:"e".repeat(64),items:[{...valid,currency:"DKK"}]})).rejects.toThrow("Menu snapshot currency mismatch: Oslo requires NOK");
+    const stored=await repository.getLatestSnapshotWithItems(source.id);
+    expect(stored?.id).toBe(id);
+    expect(stored?.items[0]?.currency).toBe("NOK");
+  });
+
   it("rolls back the entire snapshot when canonical price semantics are invalid", async () => {
     const { repository, source } = await createSource("invalid-price-rollback-oslo");
     const now = new Date().toISOString();

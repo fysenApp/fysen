@@ -131,7 +131,7 @@ test("Homepage exposes all articles, explicit menu links and updated copy", () =
   assert.equal(learning.featuredLearningDishCount, 18);
   assert.ok(learningSource.includes('t("more", { count: learningDishes.length })'));
   assert.equal(knowledgeText("nb", "more", { count: learning.learningDishes.length }), `Vis alle ${learning.learningDishes.length} retter`);
-  assert.ok(learningSource.includes("dishSearchHref(dish.query)"));
+  assert.ok(learningSource.includes("dishSearchHref(dish.query, city)"));
   assert.ok(learningSource.includes('resultText(locale, "menuMatches")'));
   assert.equal(resultText("nb", "menuMatches"), "Se menytreff");
   assert.ok(gallerySource.includes('visualText(locale, "kicker")'));

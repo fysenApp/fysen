@@ -63,6 +63,19 @@ jobs:
         run: |
           ./gradlew assembleDebug --no-daemon
           test -s app/build/outputs/apk/debug/app-debug.apk
+      - name: Verify APK identity and signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="native-pilot/android/app/build/outputs/apk/debug/app-debug.apk"
+          tools="$(find "$ANDROID_HOME/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)"
+          "$tools/apksigner" verify --verbose "$apk"
+          "$tools/aapt" dump badging "$apk" | grep -F "package: name='no.fysen.qa.unified'"
+          unzip -l "$apk" | grep -F 'assets/public/index.html'
+      - name: Record Android QA provenance
+        env:
+          FYSEN_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python native-pilot/scripts/qa-provenance.py android native-pilot/android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/capacitor-home/qa-build-info.json"
       - name: Upload internal QA package
         uses: actions/upload-artifact@v4
         with:
@@ -70,12 +83,13 @@ jobs:
           path: |
             native-pilot/android/app/build/outputs/apk/debug/app-debug.apk
             ${{ runner.temp }}/capacitor-home/*.png
+            ${{ runner.temp }}/capacitor-home/qa-build-info.json
           if-no-files-found: error
           retention-days: 7
 
   ios:
     runs-on: macos-26
-    timeout-minutes: 35
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup-node-pnpm
@@ -97,6 +111,9 @@ jobs:
           xcodebuild -version
           npm exec -- cap add ios
           node scripts/configure-permissions.mjs ios
+          ruby -e 'gem "xcodeproj", "1.27.0"; require "xcodeproj"' || gem install xcodeproj -v 1.27.0 --no-document
+          ruby -e 'gem "xcodeproj", "1.27.0"; load "scripts/install-privacy-manifest.rb"'
+          plutil -lint ios/App/App/PrivacyInfo.xcprivacy
           python scripts/brand-assets.py ios
           npm exec -- cap sync ios
           cmp www/index.html ios/App/App/public/index.html
@@ -105,12 +122,42 @@ jobs:
         run: |
           xcodebuild -project App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/fysen-capacitor-ios" CODE_SIGNING_ALLOWED=NO build
           test -d "$RUNNER_TEMP/fysen-capacitor-ios/Build/Products/Debug-iphonesimulator/App.app"
+          python "$GITHUB_WORKSPACE/native-pilot/scripts/verify-privacy-manifest.py" "$RUNNER_TEMP/fysen-capacitor-ios/Build/Products/Debug-iphonesimulator/App.app/PrivacyInfo.xcprivacy"
+      - name: Launch the actual bundled app on iPhone and iPad simulators
+        shell: bash
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/fysen-capacitor-ios/Build/Products/Debug-iphonesimulator/App.app"
+          id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")"
+          test "$id" = no.fysen.qa.unified
+          test -s "$app/public/index.html"
+          mkdir -p "$RUNNER_TEMP/capacitor-ios-screens"
+          for family in iPhone iPad; do
+            device="$(xcrun simctl list devices available -j | python3 -c 'import json,sys; data=json.load(sys.stdin); print(next(d["udid"] for entries in data["devices"].values() for d in entries if d["name"].startswith(sys.argv[1]) and d["isAvailable"]))' "$family")"
+            xcrun simctl boot "$device" || true
+            xcrun simctl bootstatus "$device" -b
+            xcrun simctl install "$device" "$app"
+            xcrun simctl launch "$device" "$id"
+            sleep 12
+            xcrun simctl io "$device" screenshot "$RUNNER_TEMP/capacitor-ios-screens/$family.png"
+            test -s "$RUNNER_TEMP/capacitor-ios-screens/$family.png"
+            xcrun simctl terminate "$device" "$id"
+            xcrun simctl shutdown "$device"
+          done
+          echo "App launch and screenshots on iPhone and iPad simulators; not an automated assertion of every screen or physical device behavior." >> "$GITHUB_STEP_SUMMARY"
       - name: Retain simulator build
         run: |
           ditto -c -k --keepParent "$RUNNER_TEMP/fysen-capacitor-ios/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/fysen-capacitor-ios.zip"
+      - name: Record iOS QA provenance
+        env:
+          FYSEN_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python native-pilot/scripts/qa-provenance.py ios "$RUNNER_TEMP/fysen-capacitor-ios.zip" "$RUNNER_TEMP/capacitor-ios-screens/qa-build-info.json"
       - uses: actions/upload-artifact@v4
         with:
           name: fysen-capacitor-ios-simulator
-          path: ${{ runner.temp }}/fysen-capacitor-ios.zip
+          path: |
+            ${{ runner.temp }}/fysen-capacitor-ios.zip
+            ${{ runner.temp }}/capacitor-ios-screens/*.png
+            ${{ runner.temp }}/capacitor-ios-screens/qa-build-info.json
           if-no-files-found: error
           retention-days: 7

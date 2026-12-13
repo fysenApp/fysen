@@ -1,3 +1,4 @@
+import { expectedCityCurrency } from "./city-currency.js";
 import {
   normalizeMenuPriceSemantics,
   type MenuExtractionMethod,
@@ -323,11 +324,17 @@ export class MenuIndexRepository {
     const client = await this.pool.connect();
     try {
       await client.query("BEGIN");
-      const sourceLock = await client.query<IdRow>(
-        "SELECT id FROM fysen.menu_sources WHERE id = $1 FOR UPDATE",
+      const sourceLock = await client.query<IdRow & {city:string}>(
+        `SELECT source.id, restaurant.city FROM fysen.menu_sources AS source
+         JOIN fysen.restaurants AS restaurant ON restaurant.id = source.restaurant_id
+         WHERE source.id = $1 FOR UPDATE OF source, restaurant`,
         [input.menuSourceId],
       );
-      firstRow(sourceLock.rows, "menu source lock");
+      const source = firstRow(sourceLock.rows, "menu source lock");
+      const expectedCurrency = expectedCityCurrency(source.city);
+      if (expectedCurrency && input.items.some(item => item.currency !== expectedCurrency)) {
+        throw new Error(`Menu snapshot currency mismatch: ${source.city} requires ${expectedCurrency}`);
+      }
 
       const previousSnapshotId = await this.getLatestSnapshotId(client, input.menuSourceId);
       if (previousSnapshotId !== input.expectedPreviousSnapshotId) {

@@ -29,3 +29,25 @@ test("restaurant heading and selected tab have independent defined styles",()=>{
   assert.match(app,/selected&&styles\.tabIconFrameSelected/);
   assert.match(app,/accessibilityLabel=\{label\}/);
 });
+
+test("all twelve native cuisine covers match existing web artwork and local files",async()=>{
+  const {cuisineArtwork,canonicalCuisineArtwork}=await import("../src/cuisine-artwork.ts");
+  const {existsSync}=await import("node:fs");
+  const web=readFileSync(new URL("../../web/components/cuisine-explorer.tsx",import.meta.url),"utf8");
+  const map=web.match(/const cuisineChoiceImages:[\s\S]*?\n};/)[0];
+  const entries=[...map.matchAll(/^\s*(?:"([^"]+)"|([\p{L}]+)):\s*"(\/dish-images\/[^"]+)",$/gmu)].map(m=>[m[1]??m[2],m[3]]);
+  assert.equal(entries.length,12);
+  assert.equal(Object.keys(cuisineArtwork).length,12);
+  const manifest=JSON.parse(readFileSync(new URL("../../web/public/dish-images/manifest.json",import.meta.url),"utf8"));
+  for(const [name,path] of entries){
+    const art=canonicalCuisineArtwork(name);
+    assert.equal(art.path,path,name);
+    assert.ok(existsSync(new URL("../../web/public"+path,import.meta.url)),name);
+    const source=manifest.images.find(i=>"/dish-images/"+i.atlas===path);
+    assert.equal(art.credit,source?.photoCredit??null);
+    assert.equal(art.source,source?.photoSource??null);
+    assert.equal(art.license,source?.photoLicense??null);
+  }
+  assert.equal(canonicalCuisineArtwork("unknown"),null);
+  assert.equal(canonicalCuisineArtwork("toString"),null);
+});

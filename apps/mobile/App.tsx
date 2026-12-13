@@ -30,6 +30,7 @@ import { favoriteKey, readFavorites, writeFavorites, type FavoriteDish } from ".
 import { createFavoritesController, type FavoritesSnapshot } from "./src/favorites-controller";
 import { colors } from "./src/theme";
 import { cuisineCover } from "./src/cuisine-cover";
+import { canonicalCuisineArtwork } from "./src/cuisine-artwork";
 import { isWideLayout } from "./src/layout";
 import { shouldRefreshAfterResume } from "./src/freshness";
 import { parseFysenDeepLink } from "./src/deep-link";
@@ -795,19 +796,23 @@ function FoodArticleScreen({id,onClose,onPick,onRelated,onFavorite,favoritesRead
   </SafeAreaView>;
 }
 function CuisineTile({cuisine,selected,onPress}:{cuisine:FoodIndex["cuisines"][number];selected:boolean;onPress:()=>void}) {
-  const cover=cuisineCover(cuisine);
-  const uri=foodImageUrl(cover?.image?.largePath??cover?.image?.path);
+  const fallback=cuisineCover(cuisine);
+  const canonical=canonicalCuisineArtwork(cuisine.name);
+  const art=canonical??(fallback?.image?{name:fallback.name,...fallback.image}:null);
+  const uri=foodImageUrl(art?.path);
   const [failed,setFailed]=useState<string|null>(null);
+  const [loaded,setLoaded]=useState<string|null>(null);
+  const showImage=!!uri&&failed!==uri;
   return <View style={styles.cuisineTile}>
-    <Pressable accessibilityRole="button" accessibilityState={{selected}} accessibilityLabel={"Utforsk "+cuisine.name} onPress={onPress} style={[styles.cuisineTileButton,selected&&styles.cityOptionSelected]}>
-      {uri&&failed!==uri?<Image source={{uri}} resizeMode="cover" style={styles.cuisineTileImage} accessibilityLabel={(cover?.image?.kind??"Illustrasjon")+" av "+cover?.name} onError={()=>setFailed(uri)}/>:<View style={styles.cuisineTilePlaceholder}><Text style={styles.cuisineTileName}>{cuisine.name}</Text></View>}
+    <Pressable accessibilityRole="button" accessibilityState={{selected}} accessibilityLabel={"Utforsk "+cuisine.name+(showImage&&loaded===uri?", bilde lastet":"")} onPress={onPress} style={[styles.cuisineTileButton,selected&&styles.cityOptionSelected]}>
+      {showImage?<Image source={{uri}} resizeMode="cover" style={styles.cuisineTileImage} accessibilityLabel={(art?.kind??"Matbilde")+" – "+art?.name} onLoad={()=>setLoaded(uri)} onError={()=>setFailed(uri)}/>:<View style={styles.cuisineTilePlaceholder}><Text style={styles.muted}>{cuisine.context}</Text></View>}
       <Text style={styles.cuisineTileName}>{selected?"✓ ":""}{cuisine.name}</Text>
-      {uri&&failed!==uri&&cover?<Text style={styles.muted}>{cover.name} · {cover.image?.kind}</Text>:null}
+      {showImage&&art?<Text style={styles.muted}>{art.name} · {art.kind}</Text>:null}
     </Pressable>
-    {uri&&failed!==uri&&cover?.image?<View style={{paddingHorizontal:10,paddingBottom:8}}>
-      {cover.image.credit?<Text style={styles.muted}>{cover.image.credit}</Text>:null}
-      {cover.image.source?<Pill label="Bildekilde ↗" onPress={()=>void openExternal(cover.image?.source)}/>:null}
-      {cover.image.license?<Pill label="Bildelisens ↗" onPress={()=>void openExternal(cover.image?.license)}/>:null}
+    {showImage&&art?<View style={{paddingHorizontal:10,paddingBottom:8}}>
+      {art.credit?<Text style={styles.muted}>{art.credit}</Text>:null}
+      {art.source?<Pill label="Bildekilde ↗" onPress={()=>void openExternal(art.source)}/>:null}
+      {art.license?<Pill label="Bildelisens ↗" onPress={()=>void openExternal(art.license)}/>:null}
     </View>:null}
   </View>;
 }

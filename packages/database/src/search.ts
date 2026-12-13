@@ -1,3 +1,4 @@
+import { expectedCityCurrency } from "./city-currency.js";
 import type { Pool, QueryResultRow } from "pg";
 import { publicIdentityQuarantineSlugs } from "./identity-quarantines.js";
 
@@ -376,6 +377,7 @@ export async function searchDishes(
        AND order_action.enabled = true
        AND order_action.expires_at > now()
       WHERE lower(restaurant.city) = lower($2)
+        AND ($8::text IS NULL OR item.currency = $8)
         AND restaurant.slug <> ALL($7::text[])
         AND (
           item.normalized_name = $1
@@ -413,7 +415,7 @@ export async function searchDishes(
         item.id ASC
       LIMIT $3
     `,
-    [input.normalizedQuery, input.city, input.limit, input.latitude, input.longitude, input.sort, [...publicIdentityQuarantineSlugs]],
+    [input.normalizedQuery, input.city, input.limit, input.latitude, input.longitude, input.sort, [...publicIdentityQuarantineSlugs], expectedCityCurrency(input.city)],
   );
 
   return result.rows.map(mapRow);
@@ -428,8 +430,9 @@ export interface LatestMenuVersion {
 /** Include menus even if none of their dishes match the query. */
 export async function listLatestMenuVersions(pool: Pool, city: string): Promise<LatestMenuVersion[]> {
   const result = await pool.query<{ restaurant_slug: string; restaurant_id: string; observed_at: Date }>(
-    `SELECT restaurant.slug AS restaurant_slug, restaurant.id AS restaurant_id,
-        max(snapshot.fetched_at) AS observed_at
+    `WITH latest AS (
+      SELECT DISTINCT ON (restaurant.id) restaurant.slug AS restaurant_slug, restaurant.id AS restaurant_id,
+        snapshot.id AS snapshot_id, snapshot.fetched_at AS observed_at
       FROM fysen.menu_snapshots AS snapshot
       JOIN fysen.menu_sources AS source ON source.id = snapshot.menu_source_id
       JOIN fysen.restaurants AS restaurant ON restaurant.id = source.restaurant_id
@@ -437,8 +440,13 @@ export async function listLatestMenuVersions(pool: Pool, city: string): Promise<
         AND source.last_checked_at IS NOT NULL
         AND lower(restaurant.city) = lower($1)
         AND restaurant.slug <> ALL($2::text[])
-      GROUP BY restaurant.slug, restaurant.id`,
-    [city, [...publicIdentityQuarantineSlugs]],
+      ORDER BY restaurant.id, snapshot.fetched_at DESC, snapshot.created_at DESC, snapshot.id DESC
+      ) SELECT restaurant_slug, restaurant_id, observed_at FROM latest
+      WHERE $3::text IS NULL OR NOT EXISTS (
+        SELECT 1 FROM fysen.menu_items AS item
+        WHERE item.snapshot_id = latest.snapshot_id AND item.currency IS DISTINCT FROM $3
+      )`,
+    [city, [...publicIdentityQuarantineSlugs], expectedCityCurrency(city)],
   );
   return result.rows.map((row) => ({
     restaurantSlug: row.restaurant_slug, restaurantId: row.restaurant_id,

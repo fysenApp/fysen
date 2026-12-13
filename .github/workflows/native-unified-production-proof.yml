@@ -1,0 +1,35 @@
+name: Fysen unified native production proof
+on:
+  workflow_call:
+    inputs:
+      source_sha:
+        type: string
+        required: true
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.18.0'
+      - name: Verify deployed Capacitor read-only endpoints
+        run: |
+          set -o pipefail
+          node scripts/native-unified-release-proof.mjs --public | tee "$RUNNER_TEMP/unified-native-public.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unified-native-public-proof
+          path: ${{ runner.temp }}/unified-native-public.json
+          if-no-files-found: warn
+      - name: Record proof scope
+        run: |
+          echo 'Read-only public HTTP proof for local Capacitor clients. No signing, device test, private data or deployment performed. Source checkout is not by itself proof of the production alias SHA.' >> "$GITHUB_STEP_SUMMARY"

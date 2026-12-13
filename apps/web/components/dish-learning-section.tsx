@@ -22,7 +22,7 @@ function learningHash(dishId: string): string {
   return `${learnHashPrefix}${encodeURIComponent(dishId)}`;
 }
 
-export function DishLearningSection() {
+export function DishLearningSection({city="Oslo"}:{city?:string} = {}) {
   const locale = usePreviewLocale();
   const t = (key: KnowledgeKey, values?: Record<string, string | number>) => knowledgeText(locale, key, values);
   const [selectedDish, setSelectedDish] = useState<DishLearningDetail | null>(null);
@@ -45,12 +45,12 @@ export function DishLearningSection() {
   }, []);
 
   function setHash(dishId: string): void {
-    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}${learningHash(dishId)}`);
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}${learningHash(dishId)}`);
   }
 
   function clearHash(): void {
     if (!window.location.hash.startsWith(learnHashPrefix)) return;
-    window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
   }
 
   function openDish(dish: DishLearningDetail, trigger: HTMLButtonElement): void {
@@ -105,7 +105,7 @@ export function DishLearningSection() {
               <DishEditorialImage dishId={dish.id} query={dish.query} showCredit={false} />
             </div>
             <p lang={localizedSummary(dish.id, dish.summary, locale).lang}>{localizedSummary(dish.id, dish.summary, locale).text}</p>
-            <a href={dishSearchHref(dish.query)} aria-label={`${resultText(locale, "menuMatches")}: ${dishDisplayName(dish.id, dish.name, locale)}`}>{resultText(locale, "menuMatches")} <span aria-hidden="true">→</span></a>
+            <a href={dishSearchHref(dish.query, city)} aria-label={`${resultText(locale, "menuMatches")}: ${dishDisplayName(dish.id, dish.name, locale)}`}>{resultText(locale, "menuMatches")} <span aria-hidden="true">→</span></a>
           </article>
         ))}
       </div>
@@ -120,6 +120,7 @@ export function DishLearningSection() {
       ) : null}
 
       <DishKnowledgeDialog
+        city={city}
         dish={selectedDish}
         onClosed={restoreTriggerFocus}
         onOpenDish={openRelatedDish}

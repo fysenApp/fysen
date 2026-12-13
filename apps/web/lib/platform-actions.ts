@@ -6,3 +6,5 @@ export function requestDevicePosition(success:PositionCallback,failure:()=>void,
 export async function openDeviceBrowser(url:string):Promise<boolean>{void url;return false;}
 
 export function registerDeviceBack(handler:()=>void):()=>void{void handler;return()=>{};}
+
+export function nativePreferenceStorage(key:string):{read:()=>Promise<string|null>;write:(raw:string)=>Promise<void>}|null{void key;return null;}

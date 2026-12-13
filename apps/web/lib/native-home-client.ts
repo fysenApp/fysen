@@ -21,15 +21,17 @@ function coverage(value: unknown): value is ArchivedMatlystCoverage {
       safeSourceUrl(row.sourceUrl) && typeof row.observedAt === "string" && Number.isFinite(Date.parse(row.observedAt)));
   });
 }
-export function parseNativeHomeData(value: unknown): HomeData {
-  if (!record(value) || value.version !== 1 || value.city !== "Oslo") throw new Error("Unknown home response");
+export function parseNativeHomeData(value: unknown, city = "Oslo"): HomeData {
+  if (!record(value) || value.version !== 1 || value.city !== city) throw new Error("Unknown home response");
   const browseData = value.browseData === null ? null : dishBrowseResponseSchema.parse(value.browseData);
+  if (browseData && browseData.city !== city) throw new Error("Unexpected browse city");
   if (value.archiveCoverage !== null && !coverage(value.archiveCoverage)) throw new Error("Invalid menu evidence");
   return { browseData, archiveCoverage: value.archiveCoverage };
 }
-export async function fetchNativeHomeData(signal: AbortSignal): Promise<HomeData> {
-  const response = await fetch(nativeHomeEndpoint, { signal, credentials: "omit", cache: "no-store",
+export async function fetchNativeHomeData(signal: AbortSignal, city = "Oslo"): Promise<HomeData> {
+  const url = city === "Oslo" ? nativeHomeEndpoint : nativeHomeEndpoint + "?" + new URLSearchParams({ city });
+  const response = await fetch(url, { signal, credentials: "omit", cache: "no-store",
     redirect: "error", headers: { Accept: "application/json" } });
   if (!response.ok) throw new Error("Fysen home unavailable");
-  return parseNativeHomeData(await response.json());
+  return parseNativeHomeData(await response.json(), city);
 }
