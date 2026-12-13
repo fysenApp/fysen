@@ -1,6 +1,6 @@
 {
-  "packageFile": "matlyst-intake/fysen-vietnam-7-overforingspakke-v4.zip",
-  "zipSha256": "7ecd0fb3dbdc4af2fc683da44405add0e0e780cc9a2831fb37036eb675edb23d",
+  "packageFile": "matlyst-intake/fysen-vietnam-9-overforingspakke.zip",
+  "zipSha256": "93bc26fd8f3896ecddac69ac96504307782ab4b16d41f83c1b2aff5e80a58935",
   "ids": [
     "nem-nuong",
     "xoi-ga",
@@ -8,6 +8,8 @@
     "canh-chua-ca",
     "che-bap",
     "bo-luc-lac",
-    "ca-kho-to"
+    "ca-kho-to",
+    "bun-thang",
+    "bun-mam"
   ]
 }
