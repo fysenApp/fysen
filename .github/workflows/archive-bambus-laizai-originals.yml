@@ -1,0 +1,59 @@
+name: Archive verified Bambus and Lai Zai originals
+on:
+  push:
+    branches: [fysen-logo-bambus-laizai-originals-20261207]
+    paths: ['.github/workflows/archive-bambus-laizai-originals.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47920346972'
+          artifact-ids: '16105394300'
+          path: ${{ runner.temp }}/verified-logo-artifact
+      - uses: actions/checkout@v4
+        with:
+          ref: archive/bambus-laizai-originals-20261207
+      - name: Verify pinned originals and archive exact bytes
+        env:
+          SOURCE_DIR: ${{ runner.temp }}/verified-logo-artifact
+        run: |
+          python3 - <<'PY'
+          import os, hashlib, json
+          from pathlib import Path
+          src=Path(os.environ['SOURCE_DIR'])
+          dst=Path('docs/restaurant-logo-originals/bambus-laizai-20261207')
+          expected={'bambus-sushi.jpg.bin':(104933,'3dfb3da274bb254436219b6752d622f75a71c959837c26945f00f5785cfd7743'), 'lai-zai.png.bin':(112278,'a53bbf5f19a47a53a8111fafecd57ecb9fbeaccd3b5d5b926a326d4efd3c6195')}
+          assert dst.is_dir() and (dst/'review.md').is_file()
+          wanted=set(expected)|{'manifest.json'}
+          # A selected artifact may be extracted directly or under its artifact name.
+          children=list(src.iterdir())
+          if len(children)==1 and children[0].is_dir() and children[0].name=='bambus-laizai-original-source-review':
+              src=children[0]
+          actual={p.name for p in src.iterdir()}
+          assert actual==wanted, f'Unexpected artifact layout: {sorted(actual)}'
+          assert all(p.is_file() and not p.is_symlink() for p in src.iterdir()), 'Expected regular source files'
+          raw=(src/'manifest.json').read_bytes()
+          records=json.loads(raw)['records']
+          assert len(records)==2 and {r['file'] for r in records}==set(expected)
+          for r in records:
+              n,digest=expected[r['file']]
+              b=(src/r['file']).read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==digest
+              assert r['bytes']==n and r['sha256']==digest and r['activation'] is False and r['rights']=='pending'
+              with (dst/r['file']).open('xb') as f: f.write(b)
+              assert (dst/r['file']).read_bytes()==b
+          with (dst/'manifest.json').open('xb') as f: f.write(raw)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/restaurant-logo-originals/bambus-laizai-20261207/bambus-sushi.jpg.bin docs/restaurant-logo-originals/bambus-laizai-20261207/lai-zai.png.bin docs/restaurant-logo-originals/bambus-laizai-20261207/manifest.json
+          test "$(git diff --cached --name-only | wc -l)" -eq 3
+          git commit -m "Preserve pinned Bambus and Lai Zai original logo bytes"
+          git push origin HEAD:refs/heads/archive/bambus-laizai-originals-20261207
