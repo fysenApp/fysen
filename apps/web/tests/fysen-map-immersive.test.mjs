@@ -41,8 +41,8 @@ test("calm daylight map preserves street geometry and labels within black worksp
   assert.deepEqual(mapped.layers, style.layers);
   assert.equal(mapped.sources.base.attribution,"OSM");
   const frame = read("../lib/fysen-map-frame.ts");
-  assert.match(frame, /"circle-color":"#28734b"/);
-  assert.match(frame, /"text-color":"#24352c"/);
+  assert.match(frame, /"circle-color":"#79c987"/);
+  assert.match(frame, /"text-color":"#31583a"/);
   assert.match(frame, /cluster:false/);
   assert.doesNotMatch(frame, /point_count|fysen-clusters/);
 });

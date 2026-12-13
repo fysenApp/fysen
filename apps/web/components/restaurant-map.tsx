@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { findDishImage } from "./dish-editorial-image";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FYSEN_MAP_STYLE_URL, fysenBaseStyle, restaurantMapFeatures, nearestMapFeatures, type CoordinateRow, type MapFeature } from "../lib/fysen-map-foundation.mjs";
 import { fysenMapFrame } from "../lib/fysen-map-frame";
 import { osloMapAreas, osloFoodAreas } from "../lib/oslo-map-areas";
@@ -28,12 +29,15 @@ import { restaurantFavoritesKey, parseRestaurantFavorites, toggleRestaurantFavor
 
 const profileBySlug = new Map(restaurantProfiles);
 
-export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode = "map", standalone = false, directory = false }: { rows: readonly CoordinateRow[]; dishQuery?: string; evidence?: MapEvidenceBySlug; initialMode?: "map" | "list"; standalone?: boolean; directory?: boolean }) {
+const emptyEvidence: MapEvidenceBySlug = {};
+
+export function RestaurantMap({ rows, dishQuery = "", evidence = emptyEvidence, initialMode = "map", standalone = false, directory = false }: { rows: readonly CoordinateRow[]; dishQuery?: string; evidence?: MapEvidenceBySlug; initialMode?: "map" | "list"; standalone?: boolean; directory?: boolean }) {
   const frame = useRef<HTMLIFrameElement>(null);
   const restaurantPage = useRef<HTMLElement>(null);
   const mapPickedSlug = useRef<string | null>(null);
   const [immersive, setImmersive] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
+  const [moving, setMoving] = useState(false);
   const [viewport, setViewport] = useState<MapBounds | null>(null);
   const [visibleOnly, setVisibleOnly] = useState(false);
   const [photosOnly, setPhotosOnly] = useState(false);
@@ -66,9 +70,32 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
   const [mapAttempt, setMapAttempt] = useState(0);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
+  const [menuPictures, setMenuPictures] = useState<ReadonlyMap<string, string>>(() => new Map());
+  const rememberIllustration = useCallback((slug: string, dish: string) => {
+    setMenuPictures(previous => previous.get(slug) === dish ? previous : new Map(previous).set(slug, dish));
+  }, []);
+  const [expandedCard, setExpandedCard] = useState(false);
+  const dragStart = useRef<number | null>(null);
+  const cardMenu = useRef<HTMLDivElement>(null);
+  function resizeCard(expanded: boolean) {
+    setExpandedCard(expanded);
+    if (restaurantPage.current) restaurantPage.current.scrollTop = 0;
+  }
+  function showCardMenu() {
+    setExpandedCard(true);
+    requestAnimationFrame(() => {
+      const panel = restaurantPage.current;
+      const menu = cardMenu.current;
+      if (!panel || !menu) return;
+      menu.querySelector<HTMLButtonElement>(`.${styles.menuHeading} button[aria-expanded="false"]`)?.click();
+      menu.focus({ preventScroll: true });
+      panel.scrollTop += menu.getBoundingClientRect().top - panel.getBoundingClientRect().top - 64;
+    });
+  }
   const [limit, setLimit] = useState(30);
   useEffect(() => {
     if (selected) {
+      setExpandedCard(false);
       restaurantPage.current?.focus({ preventScroll: true });
       if (restaurantPage.current) restaurantPage.current.scrollTop = 0;
     }
@@ -171,7 +198,11 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     function receive(event: MessageEvent) {
       if (event.source !== frame.current?.contentWindow || event.origin !== "null" || !event.data) return;
       if (event.data.type === "fysen-map-ready") setFrameReady(value => value + 1);
-      if (event.data.type === "fysen-map-viewport" && validMapBounds(event.data.bounds)) setViewport(event.data.bounds);
+      if (event.data.type === "fysen-map-moving") setMoving(true);
+      if (event.data.type === "fysen-map-viewport" && validMapBounds(event.data.bounds)) {
+        setViewport(event.data.bounds);
+        setMoving(false);
+      }
       if (event.data.type === "fysen-map-loaded") setStatus("ready");
       if (event.data.type === "fysen-map-error") setStatus("error");
       if (event.data.type === "fysen-map-select" && typeof event.data.slug === "string") {
@@ -188,14 +219,22 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     if (!frameReady || !baseStyle) return;
     const logos = filtered.features.flatMap(feature => {
       const artwork = restaurantMarkerArtwork(restaurantVisuals(feature.properties));
-      if (!artwork) return [];
+      const entries = Object.hasOwn(effectiveEvidence, feature.id) ? effectiveEvidence[feature.id] ?? [] : [];
+      const names = entries.filter(entry => entry.origin !== "catalog").map(entry => entry.name);
+      const known = menuPictures.get(feature.id);
+      if (!dishQuery && !hasMenuFilter && known) names.push(known);
+      const image = names.map(name => findDishImage(null, name)).find(item =>
+        item?.kind === "KI-illustrasjon" && !item.photoCredit && /^[a-z0-9-]+\.avif$/u.test(item.atlas));
+      if (!artwork && !image) return [];
       return [{ slug: feature.id, name: feature.properties.name, coordinates: feature.geometry.coordinates,
-        url: new URL(withPublicBasePath(artwork.logo), window.location.origin).href, backing: artwork.backing }];
+        url: artwork ? new URL(withPublicBasePath(artwork.logo), window.location.origin).href : null, backing: artwork?.backing,
+        picture: image ? new URL(withPublicBasePath("/dish-images/" + image.atlas), window.location.origin).href : null,
+        dish: image?.label }];
     });
     frame.current?.contentWindow?.postMessage({
       type: "fysen-map-data", style: baseStyle, features: filtered, logos,
     }, "*");
-  }, [frameReady, baseStyle, filtered]);
+  }, [frameReady, baseStyle, filtered, effectiveEvidence, menuPictures, dishQuery, hasMenuFilter]);
 
   useEffect(() => {
     if (!mapActivated || status !== "loading") return;
@@ -284,7 +323,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
 
   return <div className={styles.workspace} data-immersive={immersive} data-standalone={standalone} data-directory={directory}>
     {(standalone || immersive) && <GlobalHeader city="Oslo" query={dishQuery} mapAction={directory ? undefined : <button className="fysenHeaderMapMode" type="button" aria-pressed={immersive} onClick={toggleImmersive}>{immersive ? "Avslutt kartmodus" : "Kartmodus"}</button>} />}
-    <section className={styles.shell} aria-labelledby="restaurant-map-title" data-immersive={immersive}>
+    <section className={styles.shell} aria-labelledby="restaurant-map-title" data-floating={mode === "map" && !directory && !hasMenuFilter && status === "ready"} data-immersive={immersive}>
     <div className={styles.heading}>
       <div className={styles.titleRow}><h1 id="restaurant-map-title">{directory ? "Restauranter i Oslo" : dishQuery ? "Menytreff på kartet" : "Kart · Oslo"}</h1></div>
       {!directory && <form className={styles.search} action={withPublicBasePath("/search")} method="get">
@@ -293,8 +332,13 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
         <input type="hidden" name="city" value="Oslo" />
         <input type="hidden" name="view" value="map" />
         {immersive && <input type="hidden" name="mode" value="map" />}
-        <button className={styles.more} type="submit">Finn retten på kartet</button>
-        {dishQuery && <a href={withPublicBasePath(immersive ? "/kart?mode=map" : "/kart")}>Alle spisesteder</a>}
+        <button className={styles.more} type="submit" aria-label="Finn retten på kartet">
+          <span className={styles.submitText}>Finn retten på kartet</span>
+          <svg className={styles.submitIcon} aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
+            <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+          </svg>
+        </button>
+        {dishQuery && <a href={withPublicBasePath(immersive ? "/kart?mode=map" : "/kart")} aria-label="Alle spisesteder"><span className={styles.submitText}>Alle spisesteder</span><span className={styles.submitIcon} aria-hidden="true">×</span></a>}
       </form>}
     </div>
     {!directory && <div className={styles.mapMenus}>
@@ -317,11 +361,39 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     </div>}
     <div className={styles.layout} data-mode={mode} data-explore={exploreOpen} data-selected={Boolean(current)}>
       <div className={styles.mapColumn}>
-        {mapActivated && <iframe key={mapAttempt} ref={frame} title="Fysens restaurantkart" sandbox="allow-scripts" srcDoc={fysenMapFrame} className={styles.map} hidden={mode === "list"} />}
+        {mapActivated && <div hidden={mode === "list"} style={{ position: "relative", height: immersive ? "100%" : undefined }}>
+          <iframe key={mapAttempt} ref={frame} title="Fysens restaurantkart" sandbox="allow-scripts" srcDoc={fysenMapFrame} className={styles.map} hidden={mode === "list"} />
+          {status === "ready" && !moving && location && viewport && <LocationDot point={location} bounds={viewport} />}
+        </div>}
         {mode === "map" && status === "error" && <p className={styles.notice} role="status">Bakgrunnskartet er ikke tilgjengelig akkurat nå. Restaurantlisten fungerer fortsatt. <button type="button" className={styles.more} onClick={retryMap}>Prøv kartet igjen</button> <button type="button" className={styles.more} onClick={() => { setImmersive(false); setMode("list"); }}>Vis liste</button></p>}
-        {current && <article ref={restaurantPage} tabIndex={-1} className={styles.selected} aria-labelledby="restaurant-page-title">
+        {current && <article ref={restaurantPage} tabIndex={-1} className={styles.selected} data-expanded={expandedCard} aria-labelledby="restaurant-page-title">
+          {mode === "map" && <div className={styles.sheetBar}>
+            <button type="button" className={styles.grip} aria-expanded={expandedCard}
+              onTouchStart={event => { dragStart.current = event.touches[0]?.clientY ?? null; }}
+              onTouchCancel={() => { dragStart.current = null; }}
+              onTouchEnd={event => {
+                const start = dragStart.current;
+                dragStart.current = null;
+                const end = event.changedTouches[0];
+                if (start === null || !end) return;
+                const delta = end.clientY - start;
+                if (Math.abs(delta) > 24) {
+                  event.preventDefault();
+                  resizeCard(delta < 0);
+                }
+              }}
+              onClick={() => resizeCard(!expandedCard)}>
+              {expandedCard ? "Vis mer kart" : "Vis hele kortet"}
+            </button>
+            <button type="button" onClick={closeRestaurant} aria-label="Lukk restaurantsiden">×</button>
+          </div>}
           <div className={styles.cardIdentity}><span className={styles.profileEyebrow}>{facts?.cuisine ?? "Restaurant"} · Oslo</span><h2 id="restaurant-page-title">{current.properties.name}</h2><p>{current.properties.address}</p></div>
-          <button className={styles.cardClose} type="button" onClick={closeRestaurant} aria-label={directory ? "Til alle restauranter" : "Lukk restaurantsiden"}>{directory ? "Alle restauranter" : "Lukk"}</button>
+          {mode !== "map" && <button className={styles.cardClose} type="button" onClick={closeRestaurant} aria-label={directory ? "Til alle restauranter" : "Lukk restaurantsiden"}>{directory ? "Alle restauranter" : "Lukk"}</button>}
+          {mode === "map" && <div className={styles.sheetActions}>
+            <button type="button" onClick={showCardMenu}>Meny</button>
+            <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>
+            <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Lagret" : "♡ Lagre"}</button>
+          </div>}
           {facts?.identity && <section className={styles.profileInfo} aria-label="Restaurantidentitet"><h3>{facts.identity.status === "former-name" ? "Tidligere restaurantnavn" : "Restaurantidentitet ikke avklart"}</h3><p>{facts.identity.note}</p><a href={facts.identity.source} target="_blank" rel="noopener noreferrer">Kilde ↗</a>{facts.identity.relatedSlug && <p><a href={withPublicBasePath("/restauranter") + "?" + new URLSearchParams({ restaurant: facts.identity.relatedSlug })}>Se Lai Zai →</a></p>}</section>}
           <MapRestaurantArtwork key={current.id} restaurant={current.properties} />
           {facts && !facts.identity && <section className={styles.profileInfo} aria-label="Om restauranten">
@@ -334,13 +406,13 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
           {website && !facts?.identity && <a href={website} target="_blank" rel="noopener noreferrer">Nettside ↗</a>}
           {facts?.orderUrl && <a href={facts.orderUrl} target="_blank" rel="noopener noreferrer">Bestill mat ↗</a>}
           {!facts?.identity && profile?.actions.filter(action => action.url !== facts?.orderUrl).map(action => <a key={action.type + action.url} href={action.url} target="_blank" rel="noopener noreferrer">{action.type === "booking" ? "Bordbestilling ↗" : "Bestill mat ↗"}</a>)}
-          <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Fjern favoritt" : "♡ Lagre restaurant"}</button>
-          <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>
+          {mode !== "map" && <button type="button" aria-pressed={favorites.includes(current.id)} onClick={() => toggleFavorite(current.id)}>{favorites.includes(current.id) ? "♥ Fjern favoritt" : "♡ Lagre restaurant"}</button>}
+          {mode !== "map" && <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(current.geometry.coordinates.slice().reverse().join(","))}`} target="_blank" rel="noreferrer">Veibeskrivelse ↗</a>}
           <a href={withPublicBasePath(directory ? "/kart" : "/restauranter") + "?" + new URLSearchParams({ restaurant: current.id })}>{directory ? "Vis på kartet" : "Åpne restaurantens side"}</a>
           </div>
           {menuSources.length > 0 && <section className={styles.profileInfo} aria-label="Restaurantinformasjon"><h3>Menykilder</h3><div className={styles.sourceLinks}>{menuSources.map((url, index) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">Se meny hos kilden{menuSources.length > 1 ? " " + (index + 1) : ""} ↗</a>)}</div></section>}
           {facts?.identity && <p className={styles.profileInfo}>Menyarkiv for {current.properties.name} – ikke bekreftet som meny for et aktivt fysisk spisested.</p>}
-          <MapRestaurantMenu key={current.id + "-menu"} slug={current.id} />
+          {mode === "map" ? <div className={styles.cardMenu} tabIndex={-1} ref={cardMenu} role="region" aria-label="Meny og priser"><MapRestaurantMenu onIllustration={rememberIllustration} key={current.id + "-menu"} slug={current.id} /></div> : <MapRestaurantMenu key={current.id + "-menu"} slug={current.id} />}
           {currentEvidence.some(entry => entry.origin !== "catalog") && <MenuOrderingNotice slug={current.id} />}
           {currentEvidence.some(entry => entry.origin !== "catalog") && <ul className={styles.evidence}>
             {currentEvidence.filter(entry => entry.origin !== "catalog").map((entry, index) => <li key={entry.sourceUrl + entry.name + index}>
@@ -419,5 +491,24 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
     </div>
     {!directory && <p className={styles.credit}>Restaurantposisjoner fra Fysens katalog. Kart: <a href="https://openfreemap.org/">OpenFreeMap</a> © <a href="https://openmaptiles.org/">OpenMapTiles</a> · data fra <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. {dishQuery ? "Menytreff er basert på registrerte kilder, ikke sanntidsbekreftelse av tilgjengelighet. Lignende retter vises ikke på kartet." : "Kartprikker bekrefter ikke åpningstid eller tilgjengelige retter."}</p>}
   </section>
+  </div>;
+}
+
+
+// Project locally on the north-up map. Never send device coordinates to the frame.
+function LocationDot({ point: [lng, lat], bounds: [west, south, east, north] }: {
+  point: [number, number];
+  bounds: MapBounds;
+}) {
+  if (lng < west || lng > east || lat < south || lat > north || east <= west || north <= south) return null;
+  const mercator = (degrees: number) => Math.asinh(Math.tan(degrees * Math.PI / 180));
+  const x = (lng - west) / (east - west);
+  const y = (mercator(north) - mercator(lat)) / (mercator(north) - mercator(south));
+  return <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
+    <span role="img" aria-label="Din posisjon" style={{
+      position: "absolute", left: x * 100 + "%", top: y * 100 + "%", transform: "translate(-50%, -50%)",
+      width: 19, height: 19, borderRadius: "50%", border: "3px solid white", background: "#2165ed",
+      boxShadow: "0 1px 5px #16389066, 0 0 0 24px #2165ed22"
+    }} />
   </div>;
 }
