@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {getDocument} from "pdfjs-dist/legacy/build/pdf.mjs";
 import {HttpMenuClient} from "./http-client.js";
+import {retryMatarkjallarinnNetwork} from "./nordic-matarkjallarinn-retry.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 type Row={section:string;name:string;priceMinor:number;page?:number;portion?:string;note?:string;stageExcludedReason?:string;publishEligible:false};
 type Menu={service:string;source:string;sourcePage?:string;items:Row[]};
@@ -96,7 +97,9 @@ async function main(){
     if(!norm(extractHtmlVisibleText(page.body)).includes("dalagatan 50"))fail("Official Tennstopet address missing: Dalagatan 50");
     if(!urls.includes(menu.source))fail("Reviewed Tennstopet PDF URL no longer linked by the official menu page");
    }
-   const response=await client.fetchSource({...state,url:menu.source},{maxResponseBytes:8*1024*1024});
+   const fetchMenu=()=>client.fetchSource({...state,url:menu.source},{maxResponseBytes:8*1024*1024});
+   const response=r.restaurantSlugCandidate.startsWith("matarkjallarinn-")&&r.currency==="ISK"
+     ?await retryMatarkjallarinnNetwork(fetchMenu):await fetchMenu();
    if(response.kind!=="content")fail("Missing fresh source");
    if(r.currency==="ISK"&&!norm(extractHtmlVisibleText(response.body)).includes("aðalstræti 2"))fail("Restaurant identity changed");
    const items=r.currency==="ISK"?matCheck(extractHtmlVisibleText(response.body),menu):await tennCheck(response.bodyBytes,menu);
