@@ -1,0 +1,53 @@
+{
+  "records": [
+    {
+      "id": "banh-beo",
+      "original": "assets/fysen-dish-originals/banh-beo-original.png",
+      "originalSha256": "9eecf673bbb12e1536e7f5924b5cff2832a04ed8a13e7965efadea3930860e50",
+      "editedSha256": null,
+      "thumbnailSha256": "104e394bfc497e9164ca1844f368e3f2caaa65b17954beaf87a9ff7ef5902ca1"
+    },
+    {
+      "id": "banh-da-lon",
+      "original": "assets/fysen-dish-originals/banh-da-lon-original.png",
+      "originalSha256": "3c9e8e0250bb3979976b2cfdbf5e19c92931a08693004692b358f046b1a0a295",
+      "editedSha256": null,
+      "thumbnailSha256": "f7a342f51a1550a51c0f0ba0338c43995dd6d8f2fbaa666878f05d121faf2b60"
+    },
+    {
+      "id": "causa",
+      "original": "assets/fysen-dish-originals/causa-original.png",
+      "originalSha256": "e32cf09d768a680fbc13cd71a03405f435697c0ef9369ce03830c284bc7d42a6",
+      "editedSha256": null,
+      "thumbnailSha256": "8ad5d697a8087a1e08b67c6e2b03288176033015e8eff7ba35be498a69e88fb3"
+    },
+    {
+      "id": "banh-khot",
+      "original": "assets/fysen-dish-originals/banh-khot-original.png",
+      "originalSha256": "5d7e69e564926f6d53adb61cab2cd7234497bafe52ec858018de7a6602bb2085",
+      "editedSha256": null,
+      "thumbnailSha256": "8e21d5f185caddf991a84362126588466228ef6d390c4aa698a06bb81ad17cfd"
+    },
+    {
+      "id": "mi-quang",
+      "original": "assets/fysen-dish-originals/mi-quang-original.png",
+      "originalSha256": "77d4ca8ac4a9b1ef9b5ce15aa8abec4df877fc15ae41eb71f4259b6d6bc9a65e",
+      "editedSha256": null,
+      "thumbnailSha256": "7206ecd75d07d87239c08127e7566b506c480f1ef7a868010c404e55295cd746"
+    },
+    {
+      "id": "ceviche",
+      "original": "assets/fysen-dish-originals/ceviche-original.png",
+      "originalSha256": "72f26481c4933c6b5d04c3609a493dd600c94b2c1cb383539772ba4afba7c534",
+      "editedSha256": null,
+      "thumbnailSha256": "62984c5aa380cdebd0fdffb22a63eba4f85361aae9e2036876f8ef640a42b3a9"
+    },
+    {
+      "id": "lomo-saltado",
+      "original": "assets/fysen-dish-originals/lomo-saltado-original.png",
+      "originalSha256": "7c873f567874a145421b7a405f722b5964b046e3f830279bb09176ea355f6fe1",
+      "editedSha256": null,
+      "thumbnailSha256": "3f0dbe724ae1d58c3a3df3582e77a25ce2b46c8004acf84f4018bc5f40a6ec0b"
+    }
+  ]
+}
