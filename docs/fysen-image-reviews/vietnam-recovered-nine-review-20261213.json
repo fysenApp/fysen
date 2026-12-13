@@ -1,0 +1,67 @@
+{
+  "records": [
+    {
+      "id": "banh-hoi-thit-nuong",
+      "original": "assets/fysen-dish-originals/banh-hoi-thit-nuong-original.png",
+      "originalSha256": "e8c3ef5fe65cac8382f5cba1b5c365ac683dbbcb10050ea2a01be1010c50d39b",
+      "editedSha256": null,
+      "thumbnailSha256": "90237e11f98042b0a554ffee318a4bc3c3f8d43186e460acb2dfee693f401064"
+    },
+    {
+      "id": "bun-oc",
+      "original": "assets/fysen-dish-originals/bun-oc-original.png",
+      "originalSha256": "01fed77801364b12258fdb2d9e0a845d70dd9d20347b5eac7030e74de1d6fe3d",
+      "editedSha256": "4a2639a9179ee899ead55765fc5e3a3ed97e1903d37d4818885699b1260bfb6e",
+      "thumbnailSha256": "1026e42a65d0d2b35333a0ce070a874eecbbb5e3ff89e1d2565a06561fc86482"
+    },
+    {
+      "id": "banh-flan",
+      "original": "assets/fysen-dish-originals/banh-flan-original.png",
+      "originalSha256": "f514c832078a0f0b5c79bec7a3b7d5e265bafff493551bdf03fcaa1d5464905b",
+      "editedSha256": "70ae47da8e596508e2c1d27c8723b741d39a51f863f322057d067b731cda0870",
+      "thumbnailSha256": "be9ed3657860921877a9a8c1051afb92d63d68018ce36a41522436a9a7332697"
+    },
+    {
+      "id": "banh-duc",
+      "original": "assets/fysen-dish-originals/banh-duc-original.png",
+      "originalSha256": "170066886d246e57266df4cee6c7dc3275ca0d99628f42dadad658ff01141450",
+      "editedSha256": "62d2dcb186e11850049adc96c68ba078d3af37d896a12708ff73a0c1bd43c5d1",
+      "thumbnailSha256": "44317a38d0d183fd7a4eb33c510924efe9858611b532477028dad9e8131e1bc8"
+    },
+    {
+      "id": "banh-gio",
+      "original": "assets/fysen-dish-originals/banh-gio-original.png",
+      "originalSha256": "c3dfd5d6257d038fdfb70e0601c771f7d02d21c4e69916a75047fd02394e7c48",
+      "editedSha256": "57a28ebbb3096ab22c76605b3a276ccd2e414192368fc356b62f753ddaf516b0",
+      "thumbnailSha256": "e18b235842db2ab85c5182e532438faa4639d37adf6e37070152d835ea6e4cba"
+    },
+    {
+      "id": "banh-bao",
+      "original": "assets/fysen-dish-originals/banh-bao-original.png",
+      "originalSha256": "c882df0523c377b0a63bfabb0ec6ea093a1dad021fac5dcba4f309dec9e78f26",
+      "editedSha256": "7feb5390a77fc200bed46b68bd0a1fc0be6978c056970ad032b4e0abdb7d30f5",
+      "thumbnailSha256": "c0d576cf2c5130a28fee04cf5197d0d9376ffe2ec6ba52c8b8148b336ce41849"
+    },
+    {
+      "id": "banh-pia",
+      "original": "assets/fysen-dish-originals/banh-pia-original.png",
+      "originalSha256": "6e33fea2c3f31545929597085bd6f4e79c5fef31a69afd0f0059e04653da178f",
+      "editedSha256": "8801f8bf9b8407a4e77f99ec23cf3fe0a93e3934879197b23bc25d30687977a2",
+      "thumbnailSha256": "a86ef3459e23cbbfe1e51d87fc2ae4b52f7fc153caab942f20067d7f5c2c6fb5"
+    },
+    {
+      "id": "bot-chien",
+      "original": "assets/fysen-dish-originals/bot-chien-original.png",
+      "originalSha256": "ec315aabf02fcd12119ee5ad9156337c64cd75c79a39c1d470ecbce06aeb8a68",
+      "editedSha256": "055b4eecd68bb49e8504e9d94a57a200bd056d10e0417f69be74211207e037f4",
+      "thumbnailSha256": "6f7ddc3e8e551f669b7bdc31edce6ad743bba5cf7f530ea4edda06a925acbb7a"
+    },
+    {
+      "id": "banh-tieu",
+      "original": "assets/fysen-dish-originals/banh-tieu-original.png",
+      "originalSha256": "3e715fc2ca74c044395702b28d56c065fa1f9efa20aff90450cb59525dce1888",
+      "editedSha256": "99768e8defec666389679928f83d84ad70c084fdb63e3f001c166c7cb4f596ad",
+      "thumbnailSha256": "c83e8030e3094c8fa2b922cb21e33a74378b9aedaac13fe27fd69d783b8c92f4"
+    }
+  ]
+}
