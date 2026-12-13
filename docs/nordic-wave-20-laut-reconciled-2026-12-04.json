@@ -1,0 +1,275 @@
+{
+  "version": 1,
+  "status": "code-derived-review-revision-not-production",
+  "reviewDate": "2026-12-04",
+  "supersedesReviewFile": "docs/nordic-wave-20-food-review-2026-12-03.json",
+  "scope": "laut-nordic-house-reykjavik",
+  "baselineBlobSha": "7a3ea168f4cf02ca529438f78b7b794b92a20399",
+  "probePath": "apps/menu-worker/src/nordic-wave-20-laut-december-pdf-probe.ts",
+  "probeBlobSha": "a52fbe479752b9094a7e8e37bc1668be506ccd71",
+  "previousRowCount": 17,
+  "reconciledRowCount": 29,
+  "changes": {
+    "replacedSourceRows": 15,
+    "newDinnerRows": 12,
+    "unchangedHtmlSetMenus": 2
+  },
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "laut-nordic-house-reykjavik",
+      "name": "Laut",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Sæmundargata 11, 102 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "bistro",
+          "source": "https://lautrestaurant.is/wp-content/uploads/2026/12/Laut_matsedlar_desember_2026-1.pdf",
+          "items": [
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Laxa smørrebrød",
+              "priceMinor": 169000,
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Tómata smørrebrød",
+              "priceMinor": 169000,
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Lambatartar með ristuðum hvítlauk og myntu",
+              "priceMinor": 249000,
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Grænmetissúpa",
+              "priceMinor": 229000,
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Smørrebrød & smáréttir",
+              "name": "Salat stundarinnar",
+              "priceMinor": 189000,
+              "note": "Changing salad",
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Bökuð bleikja með seljurót og beurre blanc",
+              "priceMinor": 379000,
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Nautafillet, sveppakrem & kartöflur",
+              "priceMinor": 499000,
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Kremað bygg & gljáð grænmeti",
+              "priceMinor": 269000,
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Hádegisréttur dagsins",
+              "priceMinor": 299000,
+              "note": "Weekdays only; dish changes",
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Steak Friday",
+              "priceMinor": 349000,
+              "note": "Friday only",
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Sætt",
+              "name": "Eftirréttur stundarinnar",
+              "priceMinor": 149000,
+              "note": "Changing dessert",
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Sætt",
+              "name": "Hjónabandssæla",
+              "priceMinor": 69000,
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Sætt",
+              "name": "Kleina",
+              "priceMinor": 39000,
+              "publishEligible": false,
+              "page": 4
+            }
+          ],
+          "sourcePage": "https://lautrestaurant.is/matur-vin/",
+          "localService": "Tuesday–Sunday 10:00–17:00",
+          "sourceFreshness": "linked PDF crawled four days ago; all three pages visually inspected"
+        },
+        {
+          "service": "children",
+          "source": "https://lautrestaurant.is/wp-content/uploads/2026/12/Laut_matsedlar_desember_2026-1.pdf",
+          "items": [
+            {
+              "section": "Fyrir börn",
+              "name": "Fiskibollur með kartöflumús",
+              "priceMinor": 219000,
+              "publishEligible": false,
+              "page": 4
+            },
+            {
+              "section": "Fyrir börn",
+              "name": "Samloka með osti og skinku",
+              "priceMinor": 149000,
+              "publishEligible": false,
+              "page": 4
+            }
+          ]
+        },
+        {
+          "service": "dinner-set-menu",
+          "source": "https://lautrestaurant.is/matur-vin/",
+          "items": [
+            {
+              "section": "Smakkseðlar",
+              "name": "Smakkseðill Laut",
+              "priceMinor": 2450000,
+              "note": "Full tasting menu",
+              "publishEligible": false
+            },
+            {
+              "section": "Smakkseðlar",
+              "name": "Styttri smakkseðill",
+              "priceMinor": 1850000,
+              "note": "Shorter tasting menu",
+              "publishEligible": false
+            }
+          ],
+          "localService": "Wednesday–Saturday 17:30–23:00"
+        },
+        {
+          "service": "dinner-a-la-carte",
+          "source": "https://lautrestaurant.is/wp-content/uploads/2026/12/Laut_matsedlar_desember_2026-1.pdf",
+          "menuMonth": "2026-12",
+          "items": [
+            {
+              "section": "Smáréttir",
+              "name": "Hangikjöt & uppstúfur",
+              "priceMinor": 110000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Smáréttir",
+              "name": "Laufabrauð & Feykir",
+              "priceMinor": 110000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Smáréttir",
+              "name": "Rúgur & graflax",
+              "priceMinor": 110000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Smáréttir",
+              "name": "Allir þrír smáréttirnir",
+              "priceMinor": 300000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Brauð",
+              "name": "Mjólkurbrauð & brúnsmjör",
+              "priceMinor": 120000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Forréttir",
+              "name": "Bleikja, tómatar & dill",
+              "priceMinor": 390000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Forréttir",
+              "name": "Seljurót & Feykir",
+              "priceMinor": 350000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Forréttir",
+              "name": "Chawanmushi, einiber & greni",
+              "priceMinor": 450000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Þorskur & rófa",
+              "priceMinor": 790000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Lamb & rauðkál",
+              "priceMinor": 790000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Eftirréttir",
+              "name": "Crème caramel, graskersfræ & krækiber",
+              "priceMinor": 290000,
+              "publishEligible": false,
+              "page": 3
+            },
+            {
+              "section": "Eftirréttir",
+              "name": "Smábitar",
+              "priceMinor": 190000,
+              "publishEligible": false,
+              "page": 3
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Use linked combined menu rather than separate unlinked PDF, which lists Arctic char at 3290 instead of 3790 and differs in dishes. Verify live PDF link and price again before promotion. Dinner package totals corroborated by HTML; November-labeled dinner course lists not treated as current December dishes. No drinks."
+      ]
+    }
+  ],
+  "notes": [
+    "Derived from existing PDF probe specification; no new PDF retrieval or visual verification.",
+    "November bistro and children rows are superseded, not additive; December prices must be verified against the same PDF bytes.",
+    "HTML tasting-menu totals remain separate from individual dinner prices."
+  ],
+  "publication": "none",
+  "liveValidation": "not-run"
+}
