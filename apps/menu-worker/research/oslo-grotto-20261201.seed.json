@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "outputDirectory": "candidates",
+  "concurrency": 1,
+  "restaurants": [
+    {
+      "version": 1,
+      "restaurant": {
+        "slug": "grotto-oslo",
+        "name": "Grotto Bistro",
+        "websiteUrl": "https://www.grottooslo.no/",
+        "address": "Stensberggata 11, 0170 Oslo",
+        "city": "Oslo",
+        "countryCode": "NO"
+      },
+      "menuSource": {
+        "url": "https://www.grottooslo.no/s/GrottoMain-Menu_nov18.pdf",
+        "sourceType": "pdf",
+        "fetchMode": "http",
+        "userAgent": "FysenMenuBot/0.1",
+        "checkIntervalMinutes": 720,
+        "sourceSupport": {
+          "redirectOrigins": [
+            "https://static1.squarespace.com"
+          ],
+          "browserDataOrigins": [],
+          "browserBlockedOrigins": []
+        }
+      },
+      "verification": {
+        "hours": {
+          "status": "unverified",
+          "checkedAt": "2026-12-01",
+          "note": "Official Grotto site gives entrance/delivery address Hallingsgate 5 and registered address Stensberggata 11, 0170 Oslo. Brønnøysund subunit 931565443 confirms registered physical address; Oslo byleksikon Stensberggata entry explicitly identifies no. 11 as formerly Hallings gate 5. Kartverket run 46665541380 rejected historic address; use registered address for geocoding, retain visitor entrance in research. Current official GrottoMain-Menu_nov18.pdf still requires retrieval, manual completeness and price review before promotion. Kitchen hours unverified."
+        }
+      },
+      "actions": [],
+      "assertionCount": 8,
+      "forbiddenDishNames": [
+        "APERITIF",
+        "APÉRITIF",
+        "COCKTAILS",
+        "ALLERGEN INFORMATION",
+        "Please inform us of any allergies",
+        "Vennligst informer oss om alle allergier",
+        "DRINKS",
+        "WINE",
+        "Allergen codes",
+        "Vi lager alle klassikere",
+        "We do all classics"
+      ]
+    }
+  ]
+}

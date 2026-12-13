@@ -1,0 +1,11 @@
+# Grotto — fresh source research 2026-12-01
+
+- Official restaurant: https://www.grottooslo.no/ ; physical entrance/delivery address Hallingsgate 5, 0170 Oslo; company GROTTO AS, org 931533541, https://virksomhet.brreg.no/nb/oppslag/enheter/931533541 . Distinguish registered business address Stensberggata 11 from physical dining address.
+- Current menu link selected from the official homepage: https://www.grottooslo.no/s/GrottoMain-Menu_nov18.pdf . Redirect observed to https://static1.squarespace.com/static/651ae847e0df6e607de06fe4/t/6afdac7ee1b7d9355877a73f/1795009662569/Grotto.Main+Menu_nov18.pdf . Research browser cannot retrieve the redirected PDF. Do not use the search-indexed April 22, 2026 or 2025 menus as current evidence.
+- Run normal robots-aware intake with only the explicitly observed redirect origin allowlisted. The initial candidate, if generated, is non-production and its observed count is a diagnostic, not a manually verified completeness floor.
+- Before promotion, inspect the current PDF and all actual extracted name/price variants, check bilingual duplicates, shared plates and oyster quantity/price binding, remove drinks and allergen labels, and set independently source-backed minimum and representative assertions. Do not borrow any prices from old PDFs.
+- Official venue hours Tue–Sun 17:00–23:30, Mon closed; last seating Tue–Sat 21:00, Sun 20:00. Do not equate with kitchen closing hours.
+- Existing Oslo restaurant import PR #1478 is independent; no catalog, public archive or deployment changes in this PR.
+
+## Address reconciliation, 2026-12-01
+Run 46665541380 stopped before PDF retrieval: Kartverket returned no Oslo address point matching the published postcode for Hallings gate 5. Oslo byleksikon https://oslobyleksikon.no/side/Stensberggata identifies Stensberggata 11 as formerly Hallings gate 5. Brønnøysund https://virksomhet.brreg.no/nb/oppslag/underenheter/931565443 independently confirms Grotto's current registered physical address Stensberggata 11, 0170 Oslo. Official website https://www.grottooslo.no/ explicitly lists both addresses. Use the current registered address for Kartverket lookup; retain Hallings gate 5 as the restaurant's public entrance and delivery address. Do not invent entrance coordinates or weaken the postal/municipality checks. Menu retrieval remains untested.
