@@ -51,3 +51,12 @@ test("all twelve native cuisine covers match existing web artwork and local file
   assert.equal(canonicalCuisineArtwork("unknown"),null);
   assert.equal(canonicalCuisineArtwork("toString"),null);
 });
+
+test("compact cuisine credits retain separate source and license actions",()=>{
+  const app=readFileSync(new URL("../App.tsx",import.meta.url),"utf8");
+  const tile=app.slice(app.indexOf("function CuisineTile("),app.indexOf("function FoodKnowledgeScreen("));
+  assert.match(tile,/art\.credit\?<Text/);
+  assert.match(tile,/Bildeinfo ⓘ/);
+  assert.match(tile,/text:"Bildekilde",onPress:\(\)=>void openExternal\(art\.source\)/);
+  assert.match(tile,/text:"Bildelisens",onPress:\(\)=>void openExternal\(art\.license\)/);
+});

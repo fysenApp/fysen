@@ -811,8 +811,11 @@ function CuisineTile({cuisine,selected,onPress}:{cuisine:FoodIndex["cuisines"][n
     </Pressable>
     {showImage&&art?<View style={{paddingHorizontal:10,paddingBottom:8}}>
       {art.credit?<Text style={styles.muted}>{art.credit}</Text>:null}
-      {art.source?<Pill label="Bildekilde ↗" onPress={()=>void openExternal(art.source)}/>:null}
-      {art.license?<Pill label="Bildelisens ↗" onPress={()=>void openExternal(art.license)}/>:null}
+      {art.source||art.license?<Pressable accessibilityRole="button" accessibilityLabel={"Bildeinformasjon: "+art.name} style={{minHeight:44,justifyContent:"center",alignSelf:"flex-start"}} onPress={()=>Alert.alert("Bildeinformasjon",art.name+" · "+art.kind+(art.credit?"\n"+art.credit:""),[
+        ...(art.source?[{text:"Bildekilde",onPress:()=>void openExternal(art.source)}]:[]),
+        ...(art.license?[{text:"Bildelisens",onPress:()=>void openExternal(art.license)}]:[]),
+        {text:"Lukk",style:"cancel"}
+      ])}><Text style={styles.pillText}>Bildeinfo ⓘ</Text></Pressable>:null}
     </View>:null}
   </View>;
 }

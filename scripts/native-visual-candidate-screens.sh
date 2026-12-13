@@ -65,6 +65,39 @@ navigate 'fysen://search?q=ramen'
 capture 02-search-results "menytreff i Oslo"
 navigate 'fysen://matlyst'
 capture 03-matlyst "Utforsk matkulturer"
+# Scroll through the real cuisine grid, proving that all twelve onLoad callbacks
+# have fired and that each card was visible on screen. Preserve the PNG/XML pairs.
+for i in $(seq 0 12); do
+  page="$(printf 'matlyst-scroll-%02d' "$i")"
+  capture "$page" "Utforsk "
+  if python3 - "$out" <<'PY'
+import sys
+import re
+import pathlib
+import xml.etree.ElementTree as ET
+root = pathlib.Path(sys.argv[1])
+expected = {"Asiatisk", "Indisk", "Fast food", "Italiensk", "Midtøsten", "Mexicansk", "Afrikansk", "Fransk", "Spansk", "Gresk", "Amerikansk", "Nordisk"}
+seen = set()
+for path in root.glob("matlyst-scroll-*.xml"):
+    for node in ET.parse(path).iter("node"):
+        match = re.fullmatch(r"Utforsk (.+), bilde lastet", node.get("content-desc",""))
+        bounds = list(map(int,re.findall(r"\d+",node.get("bounds",""))))
+        if match and node.get("package") == "no.fysen.app" and len(bounds)==4 and bounds[2]>bounds[0] and bounds[3]-bounds[1]>=80:
+            seen.add(match.group(1))
+print("Loaded cuisine images:", len(expected & seen), "/", len(expected), "; missing:", ", ".join(sorted(expected-seen)))
+(root / "matlyst-loaded-images.txt").write_text("\n".join(sorted(expected & seen))+"\n")
+sys.exit(0 if expected <= seen else 1)
+PY
+  then
+    echo "PASS: all twelve cuisine images loaded and visible during scrolling"
+    break
+  fi
+  if [ "$i" = 12 ]; then
+    echo "::error::Not all twelve cuisine images were verified"
+    exit 1
+  fi
+  adb shell input swipe 360 1190 360 490 650
+done
 navigate 'fysen://lexicon'
 capture 04-matleksikon "artikler"
 navigate 'fysen://map'
