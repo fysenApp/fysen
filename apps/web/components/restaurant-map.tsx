@@ -289,7 +289,7 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
 
   return <div className={styles.workspace} data-immersive={immersive} data-standalone={standalone} data-directory={directory}>
     {(standalone || immersive) && <GlobalHeader city="Oslo" query={dishQuery} mapAction={directory ? undefined : <button className="fysenHeaderMapMode" type="button" aria-pressed={immersive} onClick={toggleImmersive}>{immersive ? "Avslutt kartmodus" : "Kartmodus"}</button>} />}
-    <section className={styles.shell} aria-labelledby="restaurant-map-title" data-immersive={immersive}>
+    <section className={styles.shell} aria-labelledby="restaurant-map-title" data-floating={mode === "map" && !directory && !hasMenuFilter && status === "ready"} data-immersive={immersive}>
     <div className={styles.heading}>
       <div className={styles.titleRow}><h1 id="restaurant-map-title">{directory ? "Restauranter i Oslo" : dishQuery ? "Menytreff på kartet" : "Kart · Oslo"}</h1></div>
       {!directory && <form className={styles.search} action={withPublicBasePath("/search")} method="get">
@@ -298,8 +298,13 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = {}, initialMode
         <input type="hidden" name="city" value="Oslo" />
         <input type="hidden" name="view" value="map" />
         {immersive && <input type="hidden" name="mode" value="map" />}
-        <button className={styles.more} type="submit">Finn retten på kartet</button>
-        {dishQuery && <a href={withPublicBasePath(immersive ? "/kart?mode=map" : "/kart")}>Alle spisesteder</a>}
+        <button className={styles.more} type="submit" aria-label="Finn retten på kartet">
+          <span className={styles.submitText}>Finn retten på kartet</span>
+          <svg className={styles.submitIcon} aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round">
+            <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+          </svg>
+        </button>
+        {dishQuery && <a href={withPublicBasePath(immersive ? "/kart?mode=map" : "/kart")} aria-label="Alle spisesteder"><span className={styles.submitText}>Alle spisesteder</span><span className={styles.submitIcon} aria-hidden="true">×</span></a>}
       </form>}
     </div>
     {!directory && <div className={styles.mapMenus}>
