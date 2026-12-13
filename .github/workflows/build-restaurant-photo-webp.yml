@@ -1,0 +1,124 @@
+name: Build three verified restaurant photo preview pairs
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/build-restaurant-photo-webp.yml'
+permissions:
+  contents: write
+jobs:
+  previews:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'restaurant-photo-webp-build-20261206'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install 'Pillow==12.0.0'
+      - name: Build and validate previews from pinned original bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp apps/web/scripts/build-restaurant-photo-previews.py "$RUNNER_TEMP/build-restaurant-photo-previews.py"
+          git checkout --detach 005fae2c48d902fba754c023afd877cf8a063b96
+          python - <<'PY'
+          import hashlib, importlib.util, json, os, pathlib, re, shutil, tempfile
+          from PIL import Image
+          root = pathlib.Path("apps/web/public/restaurants")
+          registry = pathlib.Path("apps/web/lib/restaurant-visuals.ts")
+          tests = pathlib.Path("apps/web/tests/restaurant-visuals.test.mjs")
+          spec = importlib.util.spec_from_file_location("builder", pathlib.Path(os.environ["RUNNER_TEMP"])/"build-restaurant-photo-previews.py")
+          builder = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(builder)
+          rows = [
+              ("big-horn-aker-brygge", "interior", "bigHornAkerBryggePhoto", "5eac1068f65bc3b293e4b4a83b5e6d6259d5cb404b72f157de7c8e6d7ab5e430"),
+              ("feniqia", "exterior", "feniqiaPhoto", "72f26d4c7cc56bee5429578402d4ae257f75a64b3d0f7b42250f937757f831d4"),
+              ("indi-spice", "exterior", "indiSpicePhoto", "32aff44c642db217cbc2429e32975a9687e29a021889dde82c31a2bbf13e7ef6"),
+          ]
+          source = registry.read_text()
+          test = tests.read_text()
+          totals = {"original":0, "640":0, "1280":0}
+          for folder, motif, key, digest in rows:
+              dest = root/folder
+              original = dest/(motif+".jpg")
+              provenance = json.loads((dest/"photo-source.json").read_text())
+              assert provenance["sha256"] == digest and provenance["motif"] == motif
+              assert provenance["width"] == 4032 and provenance["height"] == 3024
+              with tempfile.TemporaryDirectory() as temp:
+                  stage = pathlib.Path(temp)/"previews"
+                  result = builder.build(original, digest, stage)
+                  totals["original"] += result["originalBytes"]
+                  for p in result["previews"]:
+                      limit = int(p["file"].split("-")[1].split(".")[0])
+                      assert limit in (640,1280)
+                      assert p["width"] == limit and p["height"] == limit*3//4
+                      assert p["bytes"] < result["originalBytes"]
+                      file = dest/(motif+"-"+str(limit)+".webp")
+                      assert not file.exists()
+                      shutil.copyfile(stage/p["file"], file)
+                      assert hashlib.sha256(file.read_bytes()).hexdigest() == p["sha256"]
+                      with Image.open(file) as im:
+                          assert im.format == "WEBP" and im.size == (p["width"],p["height"])
+                          im.verify()
+                      p["file"] = file.name
+                      totals[str(limit)] += p["bytes"]
+                  manifest = dest/"preview-manifest.json"
+                  assert not manifest.exists()
+                  manifest.write_text(json.dumps(result, indent=2)+"\n")
+              assert hashlib.sha256(original.read_bytes()).hexdigest() == digest
+              public = "/restaurants/"+folder+"/"+motif
+              line = next(l for l in source.splitlines() if l.startswith("const "+key+" = "))
+              old = '"'+motif+'": "'+public+'.jpg"'
+              new = '"'+motif+'": "'+public+'-1280.webp", "'+motif+'PreviewSmall": "'+public+'-640.webp"'
+              assert line.count(old)==1
+              source = source.replace(line,line.replace(old,new))
+              old = 'assert.equal(p?.'+motif+',"'+public+'.jpg");'
+              new = 'assert.equal(p?.'+motif+',"'+public+'-1280.webp");\n  assert.equal(p?.'+motif+'PreviewSmall,"'+public+'-640.webp");'
+              assert test.count(old)==1
+              test = test.replace(old,new)
+          registry.write_text(source)
+          tests.write_text(test)
+          artwork = pathlib.Path("apps/web/components/map-restaurant-artwork.tsx")
+          code = artwork.read_text()
+          anchor = "  const scenes = ["
+          assert code.count(anchor)==1
+          code = code.replace(anchor, '  const exteriorSmall = visuals && "exteriorPreviewSmall" in visuals ? visuals.exteriorPreviewSmall : null;\n  const interiorSmall = visuals && "interiorPreviewSmall" in visuals ? visuals.interiorPreviewSmall : null;\n'+anchor)
+          for motif in ("exterior","interior"):
+              anchor = "{ path: visuals?."+motif+","
+              assert code.count(anchor)==1
+              code = code.replace(anchor, "{ path: visuals?."+motif+", small: "+motif+"Small,")
+          anchor = '<img src={imageUrl} alt='
+          assert code.count(anchor)==1
+          code = code.replace(anchor, '<img src={imageUrl} srcSet={scene.small ? withPublicBasePath(scene.small) + " 640w, " + imageUrl + " 1280w" : undefined} sizes={scene.small ? "(max-width: 600px) 90vw, 680px" : undefined} alt=')
+          anchor = 'width={1536} height={1024} loading="lazy"'
+          assert code.count(anchor)==1
+          code = code.replace(anchor, 'width={scene.small ? 1280 : 1536} height={scene.small ? 960 : 1024} loading="lazy"')
+          artwork.write_text(code)
+          explore = pathlib.Path("apps/web/components/explore-restaurant-photo.tsx")
+          code = explore.read_text()
+          anchor = "path: visuals.exterior,"
+          assert code.count(anchor)==1
+          code = code.replace(anchor, 'path: "exteriorPreviewSmall" in visuals ? visuals.exteriorPreviewSmall : visuals.exterior,')
+          explore.write_text(code)
+          print(json.dumps(totals))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Restaurant preview byte counts\n\n"+json.dumps(totals)+"\n")
+          PY
+          node --test apps/web/tests/restaurant-visuals.test.mjs
+          node --test apps/web/tests/restaurant-map-export.test.mjs
+      - name: Preserve reviewed candidate, no production release
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add apps/web/public/restaurants/{big-horn-aker-brygge,feniqia,indi-spice}/ apps/web/lib/restaurant-visuals.ts apps/web/tests/restaurant-visuals.test.mjs apps/web/components/{map-restaurant-artwork,explore-restaurant-photo}.tsx
+          git diff --cached --name-only
+          git commit -m 'Add six verified restaurant WebP previews and responsive image selection'
+          git push origin HEAD:refs/heads/restaurant-photo-webp-verified-20261206
