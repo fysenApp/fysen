@@ -46,7 +46,8 @@ export function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
   // using this full sentence. Do not infer a package from a main price alone.
   const packageConditions=[
    "kokonaismenun hinta määräytyy pääruoan hinnan mukaan.",
-   "menukokonaisuus rakentuu alku- ja jälkiruoasta sekä valitsemastasi pääruoasta, joka määrittää kokonaisuuden hinnan."
+   "menukokonaisuus rakentuu alku- ja jälkiruoasta sekä valitsemastasi pääruoasta, joka määrittää kokonaisuuden hinnan.",
+   "valitse mieleisesi alku- ja jälkiruoka sekä pääruoka. menun kokonaishinta määräytyy valitsemasi pääruoan perusteella."
   ];
   if(!packageConditions.some(condition=>joined.includes(condition)))throw new Error("Christmas package price scope changed");
  }
@@ -63,6 +64,11 @@ export function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
   {after:"Menu Lasipalatsi",before:"Menu Amos",lines:["viinipaketti menu lasipalatsille","wolfberger riesling signature, ranska","masi campofiorin, italia","château violet lamathe sauternes, ranska","hinta: 41,00 €"]},
   {after:"Menu Amos",before:null,lines:["viinipaketti menu amokselle","wolfberger crémant d'alsace brut, ranska","wolfberger pinot noir, ranska","fontanafredda brachetto d'acqui, italia","hinta: 32,00 €"]}
  ];
+ // The official December 13 web observation includes two separately priced
+ // drinks before the starter section. Exclude only these exact title/amount
+ // pairs, once, in the initial "alkuun" section and before any food row.
+ const seasonalDrinks=new Map([["talon glögi","hinta: 12,90 €"],["alkoholiton glögi","hinta: 5,90 €"]]);
+ const excludedDrinks=new Set<string>();
  const excluded=new Set<string>();
  for(let i=0;i<scope.length;i++){
   const line=scope[i]!;
@@ -71,6 +77,10 @@ export function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
    excluded.add(pairing.after);
    i+=pairing.lines.length-1;
    continue;
+  }
+  if(seasonal && currentSection==="alkuun" && !pending && result.length===0 && seasonalDrinks.has(line)){
+   if(excludedDrinks.has(line)||scope[i+1]!==seasonalDrinks.get(line))throw Error("Changed or repeated Christmas drink price");
+   excludedDrinks.add(line);i++;continue;
   }
   recent.push(line);if(recent.length>5)recent.shift();
   if(sections.has(line)){
