@@ -1,0 +1,46 @@
+{
+  "records": [
+    {
+      "id": "banh-canh-cua",
+      "original": "assets/fysen-image-candidates/banh-canh-cua/recovered-20261209/banh-canh-cua-original.png",
+      "originalSha256": "a3eda3c03af531a85ea1bfabd0998950bc6b402608b349f3f28876ee1fc41759",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "thumbnailSha256": "e4ff327f08d79b6258f3726b84562a9e32b1a93f4dbddb5137b26a4bc4dc335a",
+      "thumbnailDimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "banh-com",
+      "original": "assets/fysen-image-candidates/banh-com/recovered-20261209/banh-com-original.png",
+      "originalSha256": "c3dac19a288bd672c6633e4d6d4b96756594d621f757aba9506b4e3e2d51d755",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "thumbnailSha256": "7eb1e66dbae91400ac6a580b6ec83576bcc1ba7457f28ec630ccc8f436b1b570",
+      "thumbnailDimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "bun-moc",
+      "original": "assets/fysen-image-candidates/bun-moc/recovered-20261209/bun-moc-original.png",
+      "originalSha256": "b23805acd84ca6ae7bfbbbdb742d256eb99ba631d60143b6199d21c151d69a61",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "thumbnailSha256": "19eefba2da1d2d0b16120cf640cba7a056aa5e04e798560b86f08b47785a9734",
+      "thumbnailDimensions": [
+        512,
+        512
+      ]
+    }
+  ]
+}
