@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "status": "text-extraction-only-visual-review-blocked",
+  "reviewDate": "2026-12-04",
+  "restaurantSlugCandidate": "tranan-karlbergsvagen-stockholm",
+  "address": "Karlbergsvägen 14, 113 27 Stockholm, Sweden",
+  "currency": "SEK",
+  "sourcePage": "https://www.tranan.se/restaurang/",
+  "source": "https://www.tranan.se/wp-content/uploads/2026/11/Meny-20261130.pdf",
+  "fileNameVersionDate": "2026-11-30",
+  "pageCount": 2,
+  "visualReview": "Both screenshot requests returned verification challenge; no visual approval",
+  "items": [
+    {
+      "section": "Snacks",
+      "page": 1,
+      "name": "Sinisioliver",
+      "priceMinor": 8500,
+      "publishEligible": false
+    },
+    {
+      "section": "Snacks",
+      "page": 1,
+      "name": "Blandade nötter",
+      "priceMinor": 7500,
+      "publishEligible": false
+    },
+    {
+      "section": "Snacks",
+      "page": 1,
+      "name": "Marconamandlar",
+      "priceMinor": 6500,
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "page": 1,
+      "name": "Toast Skagen",
+      "priceMinor": 29500,
+      "portion": "sikrom",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "page": 1,
+      "name": "Ostron",
+      "priceMinor": 4500,
+      "portion": "1 st",
+      "note": "vid tillgång",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "page": 1,
+      "name": "Ostron",
+      "priceMinor": 25500,
+      "portion": "6 st",
+      "note": "vid tillgång",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "page": 1,
+      "name": "Kalix löjromstoast",
+      "priceMinor": 37500,
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "page": 1,
+      "name": "Matjesill",
+      "priceMinor": 18500,
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "page": 1,
+      "name": "Tonfiskcarpaccio",
+      "priceMinor": 19500,
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "page": 1,
+      "name": "Råbiff",
+      "priceMinor": 22500,
+      "portion": "100 g",
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "page": 1,
+      "name": "Charkuterier",
+      "priceMinor": 22500,
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "page": 1,
+      "name": "Sniglar Provencale",
+      "priceMinor": 19500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Rimmad lax",
+      "priceMinor": 29500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Råraka",
+      "priceMinor": 29500,
+      "portion": "sikrom",
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Råraka",
+      "priceMinor": 37500,
+      "portion": "Kalix löjrom",
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Bouillabaisse",
+      "priceMinor": 42500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Smörstekt strömming",
+      "priceMinor": 23500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Hälleflundra",
+      "priceMinor": 39500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Råbiff",
+      "priceMinor": 32500,
+      "portion": "150 g",
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Toast Pelle Janzon",
+      "priceMinor": 32500,
+      "portion": "sikrom",
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Toast Pelle Janzon",
+      "priceMinor": 40500,
+      "portion": "Kalix löjrom",
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Isterband från Vaggeryd",
+      "priceMinor": 24500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Wallenbergare",
+      "priceMinor": 29500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Biff Rydberg",
+      "priceMinor": 42500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Grillad svensk entrecôte",
+      "priceMinor": 49500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Kalvlever Anglais",
+      "priceMinor": 29500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Rostad spetskål",
+      "priceMinor": 27500,
+      "publishEligible": false
+    },
+    {
+      "section": "Huvudrätter",
+      "page": 1,
+      "name": "Varmrökt lax",
+      "priceMinor": 32500,
+      "publishEligible": false
+    },
+    {
+      "section": "Tillbehör",
+      "page": 1,
+      "name": "Tomatsallad",
+      "priceMinor": 7500,
+      "publishEligible": false
+    },
+    {
+      "section": "Tillbehör",
+      "page": 1,
+      "name": "Mixsallad",
+      "priceMinor": 6500,
+      "publishEligible": false
+    },
+    {
+      "section": "Tillbehör",
+      "page": 1,
+      "name": "Grönsallad",
+      "priceMinor": 5500,
+      "publishEligible": false
+    },
+    {
+      "section": "Tillbehör",
+      "page": 1,
+      "name": "Pommes frites",
+      "priceMinor": 4500,
+      "publishEligible": false
+    },
+    {
+      "section": "Tillbehör",
+      "page": 1,
+      "name": "Tryffelmajonnäs",
+      "priceMinor": 4500,
+      "publishEligible": false
+    },
+    {
+      "section": "Tillbehör",
+      "page": 1,
+      "name": "Majonnäs",
+      "priceMinor": 2500,
+      "publishEligible": false
+    },
+    {
+      "section": "Teatermeny",
+      "page": 1,
+      "name": "Teatermeny",
+      "priceMinor": 49500,
+      "portion": "3 courses",
+      "note": "½ Toast Skagen, Wallenbergare, Tryffel; set total; service restrictions unverified",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter & Ostar",
+      "page": 2,
+      "name": "Mandelkaka",
+      "priceMinor": 16500,
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter & Ostar",
+      "page": 2,
+      "name": "Chokladfondant",
+      "priceMinor": 16500,
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter & Ostar",
+      "page": 2,
+      "name": "Sorbet eller glass",
+      "priceMinor": 6500,
+      "portion": "1 kula",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter & Ostar",
+      "page": 2,
+      "name": "Crème Brûlée",
+      "priceMinor": 12000,
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter & Ostar",
+      "page": 2,
+      "name": "Tryffel",
+      "priceMinor": 4500,
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter & Ostar",
+      "page": 2,
+      "name": "Osttallrik",
+      "priceMinor": 20500,
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter & Ostar",
+      "page": 2,
+      "name": "En bit ost",
+      "priceMinor": 9500,
+      "portion": "1 bit",
+      "publishEligible": false
+    }
+  ],
+  "excluded": [
+    "Beverages, wine pairings, Coupe Colonel (vodka-containing dessert; conservatively excluded from this food-only subset)",
+    "English duplicate titles",
+    "Unpriced components of theatre package"
+  ],
+  "notes": [
+    "Current link verified on restaurant page. Filename date is not a validity interval.",
+    "Do not combine text extraction with a different PDF version.",
+    "Capture one PDF binary, SHA-256, extract text and render both pages from that same binary before approving rows.",
+    "Theatre service restrictions and ordinary service hours require further confirmation; restaurant opening hours are not dish availability.",
+    "No archive changes or publication."
+  ]
+}
