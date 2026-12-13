@@ -153,7 +153,7 @@ export const fysenMapFrame = `<!doctype html>
     if(!window.maplibregl || !message.style) { fail(); return; }
     try {
       const font = message.style.layers.map(layer => layer.layout && layer.layout["text-font"]).find(stack => Array.isArray(stack) && stack.length > 0 && stack.every(name => typeof name === "string") && stack.some(name => /Regular/.test(name))) || ["Noto Sans Regular"];
-      map = new maplibregl.Map({container:"map",style:message.style,center:[10.752,59.921],zoom:13.1,minZoom:9,maxZoom:19,renderWorldCopies:false,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
+      map = new maplibregl.Map({container:"map",style:message.style,center:[10.752,59.921],zoom:14.75,minZoom:9,maxZoom:19,renderWorldCopies:false,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
       map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
       const homeControl = {
         onAdd(currentMap) {
