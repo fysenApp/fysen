@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "status": "proposed-review-contract-not-production",
+  "asOf": "2026-12-04",
+  "identity": {
+    "canonicalRequired": [
+      "canonicalRestaurantId",
+      "canonicalDishOrOfferId",
+      "serviceScope",
+      "portionScope",
+      "variantScope",
+      "salesChannel",
+      "priceBasis",
+      "validityScope",
+      "currency"
+    ],
+    "candidateFallback": [
+      "restaurantSlug",
+      "service",
+      "section",
+      "normalizedSourceName",
+      "portion",
+      "variant",
+      "salesChannel",
+      "priceBasis",
+      "validityScope",
+      "currency"
+    ],
+    "normalization": "Unicode NFKC, trim, collapse whitespace and lowercase for matching; original names retained. Do not strip accents or automatically translate titles.",
+    "exclusionsFromKey": [
+      "priceMinor",
+      "sourceUrl",
+      "observedAt",
+      "sourceDigest"
+    ],
+    "notes": [
+      "Price changes are revisions of an offer, not new identities. Raw source assertions must retain source URLs and digests.",
+      "Different menu sections are evidence of potentially different portions or package context, not sufficient proof of distinct canonical identities.",
+      "Missing portion, service or date semantics are unresolved, not automatically equivalent to full portion or all-day service."
+    ]
+  },
+  "price": {
+    "representation": "positive safe integer minor amount, original currency, no exchange conversion",
+    "multiple": "split only when exact source-reviewed portion or variant labels exist; otherwise retain all amounts in held record",
+    "currencyPolicy": "use existing Fysen archive currency convention; confirm ISK representation against canonical schema before promotion"
+  },
+  "counts": {
+    "previousDocumentedRows": 2968,
+    "knownDuplicateStageExclusions": 1,
+    "replacedLegacySourceRows": 110,
+    "normalizedLegacyExactOffers": 112,
+    "heldLegacyRecords": 1,
+    "heldLegacyAmounts": 2,
+    "provisionalRowsAfterKnownExclusionAndLegacyReplacement": 2969,
+    "validatedRows": null,
+    "publishedRows": null
+  },
+  "normalizationEvidence": {
+    "pr": 1320,
+    "commit": "386b1525f0ea47d6931067d8337cdee90dcd02ea",
+    "path": "docs/nordic-wave-2-normalized-review-2026-12-04.json"
+  },
+  "gates": [
+    "Resolve canonical restaurant identity and address",
+    "Resolve dish/offer identity and package/portion context",
+    "Resolve service/channel/validity and source freshness",
+    "Verify live source evidence and prices",
+    "Apply existing staging and publication controls"
+  ],
+  "limitations": [
+    "Proposed common contract, not yet wired into importer.",
+    "Provisional row count includes other blocked and dated offers; not count of valid current prices.",
+    "Global alias reconciliation and actual published archive comparison outstanding."
+  ]
+}

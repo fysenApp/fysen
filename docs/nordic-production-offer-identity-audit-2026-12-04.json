@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "asOf": "2026-12-04",
+  "status": "first-pass-offer-identity-audit-not-release",
+  "scope": "Selected JSON row files for waves 2–24; replacement files used for Matarkjallarinn/Tennstopet, Fiskmarkadurinn, Sturehof, Riche and Laut. Additional candidates and code-only observations excluded.",
+  "counts": {
+    "waves": 23,
+    "documentedRows": 2968,
+    "restaurantEntries": 88,
+    "initialNameCollisionGroups": 26,
+    "rowsInNameCollisionGroups": 52,
+    "knownStageExclusions": 1,
+    "remainingAfterKnownExclusion": 2967,
+    "legacyPriceFieldRows": 110,
+    "legacySingleAmountRows": 106,
+    "legacyMultiAmountRows": 4,
+    "validatedRows": null,
+    "publishedRows": null
+  },
+  "waves": [
+    {
+      "wave": 2,
+      "rows": 110,
+      "restaurantEntries": 3
+    },
+    {
+      "wave": 3,
+      "rows": 160,
+      "restaurantEntries": 6
+    },
+    {
+      "wave": 4,
+      "rows": 140,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 5,
+      "rows": 173,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 6,
+      "rows": 175,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 7,
+      "rows": 158,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 8,
+      "rows": 132,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 9,
+      "rows": 138,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 10,
+      "rows": 188,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 11,
+      "rows": 110,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 12,
+      "rows": 142,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 13,
+      "rows": 139,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 14,
+      "rows": 178,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 15,
+      "rows": 46,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 16,
+      "rows": 206,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 17,
+      "rows": 107,
+      "restaurantEntries": 3
+    },
+    {
+      "wave": 18,
+      "rows": 139,
+      "restaurantEntries": 3
+    },
+    {
+      "wave": 19,
+      "rows": 77,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 20,
+      "rows": 150,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 21,
+      "rows": 43,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 22,
+      "rows": 119,
+      "restaurantEntries": 4
+    },
+    {
+      "wave": 23,
+      "rows": 79,
+      "restaurantEntries": 3
+    },
+    {
+      "wave": 24,
+      "rows": 59,
+      "restaurantEntries": 2
+    }
+  ],
+  "initialKey": [
+    "restaurant slug",
+    "service",
+    "normalized title",
+    "portion",
+    "menu date",
+    "valid from",
+    "valid until"
+  ],
+  "collisionReview": [
+    {
+      "wave": 2,
+      "restaurant": "PUK",
+      "count": 1,
+      "distinction": "Remoulade and shrimp variants recorded in note"
+    },
+    {
+      "wave": 4,
+      "restaurant": "Kolme Kruunua",
+      "count": 1,
+      "distinction": "Starter vs bread-menu serving"
+    },
+    {
+      "wave": 5,
+      "restaurant": "Karla",
+      "count": 2,
+      "distinction": "Smørrebrød vs lunch main offer"
+    },
+    {
+      "wave": 6,
+      "restaurant": "Kuu",
+      "count": 2,
+      "distinction": "Starter vs main"
+    },
+    {
+      "wave": 9,
+      "restaurant": "Koefoed",
+      "count": 3,
+      "distinction": "Package supplements vs standalone food, even when price equal"
+    },
+    {
+      "wave": 13,
+      "restaurant": "Krua Thai",
+      "count": 13,
+      "distinction": "Ingredient variants (variant field)"
+    },
+    {
+      "wave": 13,
+      "restaurant": "Vltava",
+      "count": 2,
+      "distinction": "Starter vs main (variant field)"
+    },
+    {
+      "wave": 13,
+      "restaurant": "Told & Snaps",
+      "count": 1,
+      "distinction": "Remoulade vs mayonnaise (variant field)"
+    },
+    {
+      "wave": 13,
+      "restaurant": "Konstnärsbaren",
+      "count": 1,
+      "distinction": "Starter vs full serving with fries"
+    }
+  ],
+  "knownStageExclusions": [
+    {
+      "wave": 4,
+      "restaurant": "Matarkjallarinn",
+      "retainedOffer": "Baked Brie Cheese & Honey",
+      "omittedFromStaging": "Baked Brie and Honey",
+      "priceMinor": 419000,
+      "sourceFile": "docs/nordic-wave-4-corrected-subset-2026-12-03.json",
+      "reason": "Existing stageExcludedReason explicitly identifies repeated preparation and price. Preserve both source assertions."
+    }
+  ],
+  "legacyPriceFields": {
+    "wave": 2,
+    "examples": [
+      {
+        "name": "Råbiff",
+        "raw": "215/295",
+        "currency": "SEK"
+      },
+      {
+        "name": "Salmon soup",
+        "raw": "12,90/22,90",
+        "currency": "EUR"
+      },
+      {
+        "name": "Beef tartare",
+        "raw": "13,90/23,90",
+        "currency": "EUR"
+      },
+      {
+        "name": "Artisan ice cream",
+        "raw": "5,90/9,90",
+        "currency": "EUR"
+      }
+    ],
+    "rule": "Parse decimal text exactly; split multi-price records only with explicit source-grounded portion semantics. No guessed portion labels."
+  },
+  "next": [
+    "Normalize priceField and variant/portion metadata in a separate derived register.",
+    "Build global key with canonical restaurant ID, service, explicit offer/portion/variant scope, validity and currency. Keep source references separately.",
+    "Verify aliases against canonical archive, not just candidate slugs.",
+    "Reconcile add-on and package applicability, dated and recurring service schedules, and all blocked source versions.",
+    "Do not claim publication before actual archive verification."
+  ],
+  "limitations": [
+    "Scans run per wave; global canonical identity/alias reconciliation not yet performed.",
+    "The simplified collision key intentionally omitted variant and section to reveal possible ambiguity; collision groups are not duplicates.",
+    "Same-price semantically similar titles require explicit alias evidence; only the known Brie exclusion is applied in the proposed staging count.",
+    "No source data modified; no live fetch or workflow run."
+  ]
+}

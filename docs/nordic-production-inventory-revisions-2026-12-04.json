@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "status": "inventory-revision-overlay-not-release",
+  "asOf": "2026-12-04",
+  "baseInventory": {
+    "path": "docs/nordic-production-inventory-2026-12-04.json",
+    "blobSha": "b8cb34d35c30962a1050c9790f271535d816b86d"
+  },
+  "replacements": [
+    {
+      "wave": 6,
+      "name": "Sturehof",
+      "ref": "research/nordic-wave-6-food-review-20261201",
+      "path": "docs/nordic-wave-6-sturehof-reconciled-2026-12-04.json",
+      "sha": "eaf742da9614f08f1ca5aa5899c06d442f8b8bf6",
+      "old": 50,
+      "new": 53,
+      "status": "code-derived-daily-review-revision-not-production"
+    },
+    {
+      "wave": 16,
+      "name": "Riche",
+      "ref": "research/nordic-wave-16-food-review-20261203",
+      "path": "docs/nordic-wave-16-riche-reconciled-2026-12-04.json",
+      "sha": "e6e8714aedc6dcdae1524229ee91c5f42b5cb087",
+      "old": 94,
+      "new": 103,
+      "status": "code-derived-review-revision-not-production"
+    },
+    {
+      "wave": 20,
+      "name": "Laut",
+      "ref": "research/nordic-wave-20-food-review-20261203",
+      "path": "docs/nordic-wave-20-laut-reconciled-2026-12-04.json",
+      "sha": "a963c46b5835158963058ae3e81af194a85977ae",
+      "old": 17,
+      "new": 29,
+      "status": "code-derived-review-revision-not-production"
+    }
+  ],
+  "totals": {
+    "documentedRowsBefore": 2944,
+    "documentedRowsAfter": 2968,
+    "net": 24,
+    "restaurantEntries": 88,
+    "validatedRows": null,
+    "publishedRows": null
+  },
+  "notes": [
+    "Replacement totals describe reviewed data, not live menu coverage.",
+    "Apply this overlay once to the base inventory. Do not add previous and revised snapshots.",
+    "Sturehof is a dated menu, and Riche daily specials require refresh.",
+    "Global cross-restaurant identity and offer deduplication still outstanding."
+  ]
+}

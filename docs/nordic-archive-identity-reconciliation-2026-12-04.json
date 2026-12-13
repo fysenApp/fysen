@@ -1,0 +1,1864 @@
+{
+  "version": 1,
+  "status": "archive-identity-reconciliation-not-release",
+  "asOf": "2026-12-04",
+  "archive": {
+    "branch": "fysen-free-public-index",
+    "manifestBlobSha": "f5d29d8e9dc251cd66088f5301ba8fcfe4b253f5",
+    "indexBlobSha": "4a96fe4c644a2a83c1a85ff7ee4fa16a2b389eac",
+    "indexSha256": "cae2da79b4b7d8aae81b8dba50da5ada9f1b46c7de69bc5605b5cdd9c6664986",
+    "integrityVerified": true,
+    "version": 2,
+    "restaurants": 985,
+    "sources": 1000,
+    "items": 47697,
+    "lastRefreshAt": "2026-12-04T20:38:08.261Z",
+    "nonOslo": [
+      {
+        "slug": "savotta-aleksanterinkatu-helsinki",
+        "name": "Savotta",
+        "currency": "EUR",
+        "city": "Helsinki",
+        "address": "Aleksanterinkatu 22, 00170 Helsinki",
+        "publishedRows": 22,
+        "index": 973
+      },
+      {
+        "slug": "pelikan-blekingegatan-stockholm",
+        "name": "Pelikan",
+        "currency": "SEK",
+        "city": "Stockholm",
+        "address": "Blekingegatan 40, 116 62 Stockholm",
+        "publishedRows": 33,
+        "index": 974
+      },
+      {
+        "slug": "schonnemann-hauser-plads-kobenhavn",
+        "name": "Schønnemann",
+        "currency": "DKK",
+        "city": "København",
+        "address": "Hauser Plads 16, 1127 København K",
+        "publishedRows": 69,
+        "index": 975
+      },
+      {
+        "slug": "puk-vandkunsten-kobenhavn",
+        "name": "Restaurant PUK",
+        "currency": "DKK",
+        "city": "København",
+        "address": "Vandkunsten 8, 1467 København K",
+        "publishedRows": 51,
+        "index": 976
+      },
+      {
+        "slug": "kvarnen-tjarhovsgatan-stockholm",
+        "name": "Kvarnen",
+        "currency": "SEK",
+        "city": "Stockholm",
+        "address": "Tjärhovsgatan 4, 116 21 Stockholm",
+        "publishedRows": 35,
+        "index": 977
+      },
+      {
+        "slug": "taulu-kaivokatu-helsinki",
+        "name": "Ravintola Taulu",
+        "currency": "EUR",
+        "city": "Helsinki",
+        "address": "Kaivokatu 1, 00100 Helsinki",
+        "publishedRows": 24,
+        "index": 978
+      },
+      {
+        "slug": "rok-frakkastigur-reykjavik",
+        "name": "ROK",
+        "currency": "ISK",
+        "city": "Reykjavík",
+        "address": "Frakkastígur 26a, 101 Reykjavík, Iceland",
+        "publishedRows": 30,
+        "index": 979
+      },
+      {
+        "slug": "gamla-reykjavik-austurstraeti",
+        "name": "Gamla Reykjavík",
+        "currency": "ISK",
+        "city": "Reykjavík",
+        "address": "Austurstræti 14, 101 Reykjavík, Iceland",
+        "publishedRows": 24,
+        "index": 980
+      },
+      {
+        "slug": "krons-laugavegur-reykjavik",
+        "name": "Kröns kitchen & bar",
+        "currency": "ISK",
+        "city": "Reykjavík",
+        "address": "Laugavegur 74, 101 Reykjavík, Iceland",
+        "publishedRows": 23,
+        "index": 981
+      }
+    ]
+  },
+  "counts": {
+    "candidateRestaurants": 88,
+    "uniqueCandidateSlugs": 88,
+    "existingExactMatches": 3,
+    "newCandidates": 85,
+    "documentedOfferRows": 2969,
+    "publishedNonOsloRestaurants": 9,
+    "publishedNonOsloRows": 311,
+    "newFirstPartyAddressConfirmations": 5,
+    "addressUnitHold": 1
+  },
+  "totalsByCity": [
+    {
+      "city": "København",
+      "currency": "DKK",
+      "candidates": 21,
+      "candidateOfferRows": 822,
+      "existingCandidates": 1,
+      "newCandidates": 20,
+      "publishedRestaurants": 2,
+      "publishedRows": 120
+    },
+    {
+      "city": "Stockholm",
+      "currency": "SEK",
+      "candidates": 24,
+      "candidateOfferRows": 855,
+      "existingCandidates": 1,
+      "newCandidates": 23,
+      "publishedRestaurants": 2,
+      "publishedRows": 68
+    },
+    {
+      "city": "Helsinki",
+      "currency": "EUR",
+      "candidates": 23,
+      "candidateOfferRows": 689,
+      "existingCandidates": 1,
+      "newCandidates": 22,
+      "publishedRestaurants": 2,
+      "publishedRows": 46
+    },
+    {
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "candidates": 20,
+      "candidateOfferRows": 603,
+      "existingCandidates": 0,
+      "newCandidates": 20,
+      "publishedRestaurants": 3,
+      "publishedRows": 77
+    }
+  ],
+  "sharedAddresses": [
+    [
+      "saeta-svinid-hafnarstraeti-reykjavik",
+      "fjallkonan-hafnarstraeti-reykjavik"
+    ]
+  ],
+  "candidates": [
+    {
+      "wave": 2,
+      "pr": 1320,
+      "candidateSlug": "puk-vandkunsten-kobenhavn",
+      "name": "Restaurant PUK",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Vandkunsten 8, 1467 København K, Denmark",
+      "documentedOfferRows": 51,
+      "identitySource": "docs/nordic-wave-2-menu-review.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "existing-exact-slug-name-address-city",
+        "canonicalSlug": "puk-vandkunsten-kobenhavn",
+        "archiveIndex": 976,
+        "publishedRows": 51
+      },
+      "admissionState": "existing-update-not-append",
+      "publishEligible": false
+    },
+    {
+      "wave": 2,
+      "pr": 1320,
+      "candidateSlug": "kvarnen-tjarhovsgatan-stockholm",
+      "name": "Kvarnen",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Tjärhovsgatan 4, 116 21 Stockholm, Sweden",
+      "documentedOfferRows": 34,
+      "identitySource": "docs/nordic-wave-2-menu-review.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "existing-exact-slug-name-address-city",
+        "canonicalSlug": "kvarnen-tjarhovsgatan-stockholm",
+        "archiveIndex": 977,
+        "publishedRows": 35
+      },
+      "admissionState": "existing-update-not-append",
+      "publishEligible": false
+    },
+    {
+      "wave": 2,
+      "pr": 1320,
+      "candidateSlug": "taulu-kaivokatu-helsinki",
+      "name": "Ravintola Taulu",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Kaivokatu 1, 00100 Helsinki, Finland",
+      "documentedOfferRows": 27,
+      "identitySource": "docs/nordic-wave-2-menu-review.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "existing-exact-slug-name-address-city",
+        "canonicalSlug": "taulu-kaivokatu-helsinki",
+        "archiveIndex": 978,
+        "publishedRows": 24
+      },
+      "admissionState": "existing-update-not-append",
+      "publishEligible": false
+    },
+    {
+      "wave": 3,
+      "pr": 1473,
+      "candidateSlug": "kappeli-etelaesplanadi-helsinki",
+      "name": "Kappeli",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Eteläesplanadi 1, Helsinki, Finland",
+      "documentedOfferRows": 21,
+      "identitySource": "docs/nordic-wave-3-source-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 3,
+      "pr": 1473,
+      "candidateSlug": "aamanns-1921-kobenhavn",
+      "name": "Aamanns 1921",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Niels Hemmingsens Gade 19-21, 1153 København K, Denmark",
+      "documentedOfferRows": 43,
+      "identitySource": "docs/nordic-wave-3-source-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 3,
+      "pr": 1473,
+      "candidateSlug": "animo-kungstensgatan-stockholm",
+      "name": "Animo",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Kungstensgatan 9, 114 25 Stockholm, Sweden",
+      "documentedOfferRows": 18,
+      "identitySource": "docs/nordic-wave-3-source-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 3,
+      "pr": 1473,
+      "candidateSlug": "prinsen-mastersamuelsgatan-stockholm",
+      "name": "Restaurang Prinsen",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Mäster Samuelsgatan 4, 111 44 Stockholm, Sweden",
+      "documentedOfferRows": 27,
+      "identitySource": "docs/nordic-wave-3-source-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 3,
+      "pr": 1473,
+      "candidateSlug": "old-iceland-laugavegur-reykjavik",
+      "name": "Old Iceland",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Laugavegur 72, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 16,
+      "identitySource": "docs/nordic-wave-3-source-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 3,
+      "pr": 1473,
+      "candidateSlug": "harald-aleksanterinkatu-helsinki",
+      "name": "Viikinkiravintola Harald",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Aleksanterinkatu 21, 00100 Helsinki (Citykäytävä 2. krs), Finland",
+      "documentedOfferRows": 35,
+      "identitySource": "docs/nordic-wave-3-source-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 4,
+      "pr": 1474,
+      "candidateSlug": "matarkjallarinn-adalstraeti-reykjavik",
+      "name": "Matarkjallarinn",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Aðalstræti 2, Reykjavík, Iceland",
+      "documentedOfferRows": 38,
+      "identitySource": "docs/nordic-wave-4-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 4,
+      "pr": 1474,
+      "candidateSlug": "kolme-kruunua-liisankatu-helsinki",
+      "name": "Kolme Kruunua",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Liisankatu 5, 00170 Helsinki, Finland",
+      "documentedOfferRows": 39,
+      "identitySource": "docs/nordic-wave-4-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 4,
+      "pr": 1474,
+      "candidateSlug": "nyhavns-faergekro-kobenhavn",
+      "name": "Nyhavns Færgekro",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Nyhavn 5, 1051 København K, Denmark",
+      "documentedOfferRows": 35,
+      "identitySource": "docs/nordic-wave-4-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 4,
+      "pr": 1474,
+      "candidateSlug": "tennstopet-dalagatan-stockholm",
+      "name": "Tennstopet",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Dalagatan 50, 113 24 Stockholm, Sweden",
+      "documentedOfferRows": 27,
+      "identitySource": "docs/nordic-wave-4-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 5,
+      "pr": 1477,
+      "candidateSlug": "saeta-svinid-hafnarstraeti-reykjavik",
+      "name": "Sæta svínið",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Hafnarstræti 1–3, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 45,
+      "identitySource": "docs/nordic-wave-5-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false,
+      "identityWarning": "Shared reviewed address with separate venue candidate; confirm operator/entrance/menu before admission; do not merge automatically."
+    },
+    {
+      "wave": 5,
+      "pr": 1477,
+      "candidateSlug": "salve-hietalahdenranta-helsinki",
+      "name": "Salve",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Hietalahdenranta 5 C, 00180 Helsinki, Finland",
+      "documentedOfferRows": 30,
+      "identitySource": "docs/nordic-wave-5-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 5,
+      "pr": 1477,
+      "candidateSlug": "karla-dantes-plads-kobenhavn",
+      "name": "Restaurant Karla",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Dantes Plads 1, 1556 København V, Denmark",
+      "documentedOfferRows": 74,
+      "identitySource": "docs/nordic-wave-5-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 5,
+      "pr": 1477,
+      "candidateSlug": "borgmastarn-stora-nygatan-stockholm",
+      "name": "Borgmästar’n",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Stora Nygatan 35, 111 27 Stockholm, Sweden",
+      "documentedOfferRows": 24,
+      "identitySource": "docs/nordic-wave-5-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 6,
+      "pr": 1479,
+      "candidateSlug": "grillmarkadurinn-laekjargata-reykjavik",
+      "name": "Grillmarkaðurinn",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Lækjargata 2A, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 55,
+      "identitySource": "docs/nordic-wave-6-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 6,
+      "pr": 1479,
+      "candidateSlug": "kuu-toolonkatu-helsinki",
+      "name": "Ravintola Kuu",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Töölönkatu 27, 00260 Helsinki, Finland",
+      "documentedOfferRows": 22,
+      "identitySource": "docs/nordic-wave-6-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 6,
+      "pr": 1479,
+      "candidateSlug": "kronborg-brolaeggerstraede-kobenhavn",
+      "name": "Restaurant Kronborg",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Brolæggerstræde 12, 1211 København K, Denmark",
+      "documentedOfferRows": 45,
+      "identitySource": "docs/nordic-wave-6-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 6,
+      "pr": 1479,
+      "candidateSlug": "sturehof-stureplan-stockholm",
+      "name": "Sturehof",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Stureplan 2, 114 35 Stockholm, Sweden",
+      "documentedOfferRows": 53,
+      "identitySource": "docs/nordic-wave-6-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 7,
+      "pr": 1480,
+      "candidateSlug": "messinn-laekjargata-reykjavik",
+      "name": "Messinn",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Lækjargata 6b, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 22,
+      "identitySource": "docs/nordic-wave-7-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 7,
+      "pr": 1480,
+      "candidateSlug": "sea-horse-kapteeninkatu-helsinki",
+      "name": "Sea Horse",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Kapteeninkatu 11, 00140 Helsinki, Finland",
+      "documentedOfferRows": 34,
+      "identitySource": "docs/nordic-wave-7-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 7,
+      "pr": 1480,
+      "candidateSlug": "cafe-sorgenfri-brolaeggerstraede-kobenhavn",
+      "name": "Café Sorgenfri",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Brolæggerstræde 8, 1211 København K, Denmark",
+      "documentedOfferRows": 28,
+      "identitySource": "docs/nordic-wave-7-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 7,
+      "pr": 1480,
+      "candidateSlug": "lisa-elmqvist-nybrogatan-stockholm",
+      "name": "Lisa Elmqvist",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Nybrogatan 31, 114 46 Stockholm, Sweden",
+      "documentedOfferRows": 74,
+      "identitySource": "docs/nordic-wave-7-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 8,
+      "pr": 1484,
+      "candidateSlug": "kopar-geirsgata-reykjavik",
+      "name": "Kopar",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Geirsgata 3, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 27,
+      "identitySource": "docs/nordic-wave-8-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 8,
+      "pr": 1484,
+      "candidateSlug": "zetor-mannerheimintie-helsinki",
+      "name": "Zetor",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Mannerheimintie 3–5, 00100 Helsinki, Finland",
+      "documentedOfferRows": 42,
+      "identitySource": "docs/nordic-wave-8-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 8,
+      "pr": 1484,
+      "candidateSlug": "amalie-amaliegade-kobenhavn",
+      "name": "Restaurant Amalie",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Amaliegade 11, 1256 København K, Denmark",
+      "documentedOfferRows": 30,
+      "identitySource": "docs/nordic-wave-8-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 8,
+      "pr": 1484,
+      "candidateSlug": "hantverket-sturegatan-stockholm",
+      "name": "Hantverket",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Sturegatan 15, 114 36 Stockholm, Sweden",
+      "documentedOfferRows": 33,
+      "identitySource": "docs/nordic-wave-8-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 9,
+      "pr": 1486,
+      "candidateSlug": "fiskmarkadurinn-adalstraeti-reykjavik",
+      "name": "Fiskmarkaðurinn",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Aðalstræti 12, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 52,
+      "identitySource": "docs/nordic-wave-9-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 9,
+      "pr": 1486,
+      "candidateSlug": "lasipalatsi-mannerheimintie-helsinki",
+      "name": "Ravintola Lasipalatsi",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Mannerheimintie 22–24, 00100 Helsinki, Finland",
+      "documentedOfferRows": 21,
+      "identitySource": "docs/nordic-wave-9-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 9,
+      "pr": 1486,
+      "candidateSlug": "koefoed-landgreven-kobenhavn",
+      "name": "Restaurant Koefoed",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Landgreven 3, 1301 København K, Denmark",
+      "documentedOfferRows": 38,
+      "identitySource": "docs/nordic-wave-9-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 9,
+      "pr": 1486,
+      "candidateSlug": "knut-regeringsgatan-stockholm",
+      "name": "Knut Regeringsgatan",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Regeringsgatan 77, Stockholm, Sweden",
+      "documentedOfferRows": 27,
+      "identitySource": "docs/nordic-wave-9-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 10,
+      "pr": 1488,
+      "candidateSlug": "islenski-barinn-ingolfsstraeti-reykjavik",
+      "name": "Íslenski Barinn",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Ingólfsstræti 1a, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 48,
+      "identitySource": "docs/nordic-wave-10-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 10,
+      "pr": 1488,
+      "candidateSlug": "zinnkeller-meritullinkatu-helsinki",
+      "name": "Zinnkeller",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Meritullinkatu 25, 00170 Helsinki, Finland",
+      "documentedOfferRows": 40,
+      "identitySource": "docs/nordic-wave-10-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 10,
+      "pr": 1488,
+      "candidateSlug": "montergade-kobenhavn",
+      "name": "Restaurant Møntergade",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Møntergade 19, 1116 København K, Denmark",
+      "documentedOfferRows": 39,
+      "identitySource": "docs/nordic-wave-10-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 10,
+      "pr": 1488,
+      "candidateSlug": "grodan-grev-ture-stockholm",
+      "name": "Grodan Grev Ture",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Grev Turegatan 16, Stockholm, Sweden",
+      "documentedOfferRows": 61,
+      "identitySource": "docs/nordic-wave-10-food-review-2026-12-01.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 11,
+      "pr": 1490,
+      "candidateSlug": "kol-skolavordustigur-reykjavik",
+      "name": "Kol Restaurant",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Skólavörðustígur 40, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 41,
+      "identitySource": "docs/nordic-wave-11-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 11,
+      "pr": 1490,
+      "candidateSlug": "kosmos-kalevankatu-helsinki",
+      "name": "Ravintola Kosmos",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Kalevankatu 3, 00100 Helsinki, Finland",
+      "documentedOfferRows": 31,
+      "identitySource": "docs/nordic-wave-11-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 11,
+      "pr": 1490,
+      "candidateSlug": "palaegade-kobenhavn",
+      "name": "Restaurant Palægade",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Palægade 8, 1261 København K, Denmark",
+      "documentedOfferRows": 27,
+      "identitySource": "docs/nordic-wave-11-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 11,
+      "pr": 1490,
+      "candidateSlug": "den-gyldene-freden-osterlanggatan-stockholm",
+      "name": "Den Gyldene Freden",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Österlånggatan 51, 111 31 Stockholm, Sweden",
+      "documentedOfferRows": 11,
+      "identitySource": "docs/nordic-wave-11-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 12,
+      "pr": 1491,
+      "candidateSlug": "bastard-brew-food-reykjavik",
+      "name": "Bastard Brew & Food",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Vegamótastígur 4, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 29,
+      "identitySource": "docs/nordic-wave-12-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 12,
+      "pr": 1491,
+      "candidateSlug": "cella-helsinki",
+      "name": "Cella",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Fleminginkatu 15, 00500 Helsinki, Finland",
+      "documentedOfferRows": 45,
+      "identitySource": "docs/nordic-wave-12-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "url": "https://www.ravintolacella.fi/contact/",
+        "status": "first-party-street-address-confirmed"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 12,
+      "pr": 1491,
+      "candidateSlug": "kanalen-wilders-plads-kobenhavn",
+      "name": "Restaurant Kanalen",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Wilders Plads 2, 1403 København K, Denmark",
+      "documentedOfferRows": 32,
+      "identitySource": "docs/nordic-wave-12-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 12,
+      "pr": 1491,
+      "candidateSlug": "bistro-bestick-bryggargatan-stockholm",
+      "name": "Bistro Bestick City",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Bryggargatan 8, 111 21 Stockholm, Sweden",
+      "documentedOfferRows": 36,
+      "identitySource": "docs/nordic-wave-12-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 13,
+      "pr": 1493,
+      "candidateSlug": "krua-thai-skolavordustigur-reykjavik",
+      "name": "Krua Thai Reykjavík",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Skólavörðustígur 21a, Reykjavík, Iceland",
+      "documentedOfferRows": 53,
+      "identitySource": "docs/nordic-wave-13-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 13,
+      "pr": 1493,
+      "candidateSlug": "vltava-elielinaukio-helsinki",
+      "name": "Vltava",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Elielinaukio 2, Helsinki, Finland",
+      "documentedOfferRows": 36,
+      "identitySource": "docs/nordic-wave-13-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 13,
+      "pr": 1493,
+      "candidateSlug": "told-og-snaps-toldbodgade-kobenhavn",
+      "name": "Told & Snaps",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Toldbodgade 2, 1253 København K, Denmark",
+      "documentedOfferRows": 30,
+      "identitySource": "docs/nordic-wave-13-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 13,
+      "pr": 1493,
+      "candidateSlug": "konstnarsbaren-smalandsgatan-stockholm",
+      "name": "Konstnärsbaren",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Smålandsgatan 7, 111 46 Stockholm, Sweden",
+      "documentedOfferRows": 20,
+      "identitySource": "docs/nordic-wave-13-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 14,
+      "pr": 1494,
+      "candidateSlug": "snaps-bistro-thorsgata-reykjavik",
+      "name": "Snaps Bistro",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Þórsgata 1, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 45,
+      "identitySource": "docs/nordic-wave-14-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 14,
+      "pr": 1494,
+      "candidateSlug": "manala-dagmarinkatu-helsinki",
+      "name": "Manala",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Dagmarinkatu 2, Helsinki, Finland",
+      "documentedOfferRows": 55,
+      "identitySource": "docs/nordic-wave-14-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 14,
+      "pr": 1494,
+      "candidateSlug": "zeleste-store-strandstraede-kobenhavn",
+      "name": "Zeleste",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Store Strandstræde 6, København, Denmark",
+      "documentedOfferRows": 45,
+      "identitySource": "docs/nordic-wave-14-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 14,
+      "pr": 1494,
+      "candidateSlug": "stadshuskallaren-hantverkargatan-stockholm",
+      "name": "Stadshuskällaren",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Hantverkargatan 1, 105 35 Stockholm, Sweden",
+      "documentedOfferRows": 33,
+      "identitySource": "docs/nordic-wave-14-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 15,
+      "pr": 1495,
+      "candidateSlug": "reykjavik-rost-old-harbour-reykjavik",
+      "name": "Reykjavík Röst",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Geirsgata 5, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 11,
+      "identitySource": "docs/nordic-wave-15-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "url": "https://visitreykjavik.is/best-breakfast-in-reykjavik",
+        "status": "building-confirmed-unit-unresolved",
+        "officialLocation": "https://reykjavikrost.is/location/",
+        "conflictingAddress": "Geirsgata 5c, 101 Reykjavík",
+        "conflictingSource": "https://guidetoiceland.is/travel-iceland/drive/reykjavik-rost"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "hold-address-unit",
+      "publishEligible": false
+    },
+    {
+      "wave": 15,
+      "pr": 1495,
+      "candidateSlug": "nokka-kanavaranta-helsinki",
+      "name": "Ravintola Nokka",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Kanavaranta 7 F, 00160 Helsinki, Finland",
+      "documentedOfferRows": 21,
+      "identitySource": "docs/nordic-wave-15-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 15,
+      "pr": 1495,
+      "candidateSlug": "frk-barners-kaelder-helgolandsgade-kobenhavn",
+      "name": "Frk. Barners Kælder",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Helgolandsgade 8A, 1653 København, Denmark",
+      "documentedOfferRows": 1,
+      "identitySource": "docs/nordic-wave-15-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 15,
+      "pr": 1495,
+      "candidateSlug": "kajsas-fisk-hotorgshallen-stockholm",
+      "name": "Kajsas Fisk Hötorgshallen",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Hötorgshallen 3, 111 57 Stockholm, Sweden",
+      "documentedOfferRows": 13,
+      "identitySource": "docs/nordic-wave-15-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 16,
+      "pr": 1497,
+      "candidateSlug": "brass-laugavegur-reykjavik",
+      "name": "Brass Kitchen & Bar",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Laugavegur 66–68, Reykjavík, Iceland",
+      "documentedOfferRows": 9,
+      "identitySource": "docs/nordic-wave-16-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 16,
+      "pr": 1497,
+      "candidateSlug": "lappi-annankatu-helsinki",
+      "name": "Lappi Ravintola",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Annankatu 22, 00100 Helsinki, Finland",
+      "documentedOfferRows": 19,
+      "identitySource": "docs/nordic-wave-16-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 16,
+      "pr": 1497,
+      "candidateSlug": "1733-nybrogade-kobenhavn",
+      "name": "Restaurant 1733",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Nybrogade 14, 1203 København K, Denmark",
+      "documentedOfferRows": 75,
+      "identitySource": "docs/nordic-wave-16-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 16,
+      "pr": 1497,
+      "candidateSlug": "riche-birger-jarlsgatan-stockholm",
+      "name": "Riche",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Birger Jarlsgatan 4, 114 34 Stockholm, Sweden",
+      "documentedOfferRows": 103,
+      "identitySource": "docs/nordic-wave-16-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 17,
+      "pr": 1498,
+      "candidateSlug": "kaffi-loki-reykjavik",
+      "name": "Kaffi Loki",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Lokastígur 28, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 31,
+      "identitySource": "docs/nordic-wave-17-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "url": "https://loki.is/",
+        "status": "first-party-street-address-confirmed"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 17,
+      "pr": 1498,
+      "candidateSlug": "elite-etelainen-hesperiankatu-helsinki",
+      "name": "Ravintola Elite",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Eteläinen Hesperiankatu 22, 00100 Helsinki, Finland",
+      "documentedOfferRows": 31,
+      "identitySource": "docs/nordic-wave-17-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 17,
+      "pr": 1498,
+      "candidateSlug": "cafe-oscar-bredgade-kobenhavn",
+      "name": "Café Oscar",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Bredgade 58, 1260 København K, Denmark",
+      "documentedOfferRows": 45,
+      "identitySource": "docs/nordic-wave-17-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 18,
+      "pr": 1500,
+      "candidateSlug": "bar-blasieholmsgatan-stockholm",
+      "name": "B.A.R. Blasieholmens Akvarium & Restaurang",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Blasieholmsgatan 4A, 111 48 Stockholm, Sweden",
+      "documentedOfferRows": 72,
+      "identitySource": "docs/nordic-wave-18-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 18,
+      "pr": 1500,
+      "candidateSlug": "luzette-centralplan-stockholm",
+      "name": "Luzette",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Centralplan 25, 111 20 Stockholm, Sweden",
+      "documentedOfferRows": 50,
+      "identitySource": "docs/nordic-wave-18-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 18,
+      "pr": 1500,
+      "candidateSlug": "kryp-in-prastgatan-stockholm",
+      "name": "Kryp In Gamla stan",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Prästgatan 17, 111 29 Stockholm, Sweden",
+      "documentedOfferRows": 17,
+      "identitySource": "docs/nordic-wave-18-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 19,
+      "pr": 1503,
+      "candidateSlug": "krost-hlemmur-reykjavik",
+      "name": "Kröst",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Hlemmur Food Hall, Laugavegur 107, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 11,
+      "identitySource": "docs/nordic-wave-19-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 19,
+      "pr": 1503,
+      "candidateSlug": "muru-fredrikinkatu-helsinki",
+      "name": "Ravintola Muru",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Fredrikinkatu 41, 00120 Helsinki, Finland",
+      "documentedOfferRows": 1,
+      "identitySource": "docs/nordic-wave-19-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 19,
+      "pr": 1503,
+      "candidateSlug": "alsace-ny-ostergade-kobenhavn",
+      "name": "L’Alsace",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Ny Østergade 9, 1101 København K, Denmark",
+      "documentedOfferRows": 25,
+      "identitySource": "docs/nordic-wave-19-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 19,
+      "pr": 1503,
+      "candidateSlug": "agaton-vasterlanggatan-stockholm",
+      "name": "Agaton",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Västerlånggatan 72, 111 29 Stockholm, Sweden",
+      "documentedOfferRows": 40,
+      "identitySource": "docs/nordic-wave-19-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 20,
+      "pr": 1505,
+      "candidateSlug": "laut-nordic-house-reykjavik",
+      "name": "Laut",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Sæmundargata 11, 102 Reykjavík, Iceland",
+      "documentedOfferRows": 29,
+      "identitySource": "docs/nordic-wave-20-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 20,
+      "pr": 1505,
+      "candidateSlug": "taverna-zorbas-brahenkatu-helsinki",
+      "name": "Taverna Zorbas",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Läntinen Brahenkatu 4, 00510 Helsinki, Finland",
+      "documentedOfferRows": 50,
+      "identitySource": "docs/nordic-wave-20-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 20,
+      "pr": 1505,
+      "candidateSlug": "the-modern-sankt-annae-plads-kobenhavn",
+      "name": "The Modern",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Sankt Annæ Plads 19C, 1250 København K, Denmark",
+      "documentedOfferRows": 61,
+      "identitySource": "docs/nordic-wave-20-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 20,
+      "pr": 1505,
+      "candidateSlug": "bla-porten-djurgardsvagen-stockholm",
+      "name": "Blå Porten",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Djurgårdsvägen 64, 115 21 Stockholm, Sweden",
+      "documentedOfferRows": 10,
+      "identitySource": "docs/nordic-wave-20-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 21,
+      "pr": 1507,
+      "candidateSlug": "public-house-laugavegur-reykjavik",
+      "name": "Public House",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Laugavegur 24, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 1,
+      "identitySource": "docs/nordic-wave-21-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 21,
+      "pr": 1507,
+      "candidateSlug": "oiva-kallio-helsinki",
+      "name": "Ravintola Oiva",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Porthaninkatu 5, 00530 Helsinki, Finland",
+      "documentedOfferRows": 22,
+      "identitySource": "docs/nordic-wave-21-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "url": "https://www.ravintolaoiva.fi/yhteystiedot",
+        "status": "first-party-street-address-confirmed"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 21,
+      "pr": 1507,
+      "candidateSlug": "barr-strandgade-kobenhavn",
+      "name": "Restaurant Barr",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Strandgade 93, 1401 København K, Denmark",
+      "documentedOfferRows": 13,
+      "identitySource": "docs/nordic-wave-21-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 21,
+      "pr": 1507,
+      "candidateSlug": "hermans-stockholm",
+      "name": "Hermans",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Fjällgatan 23B, 116 28 Stockholm, Sweden",
+      "documentedOfferRows": 7,
+      "identitySource": "docs/nordic-wave-21-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "url": "https://hermans.se/kontakt/",
+        "status": "first-party-street-address-confirmed"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 22,
+      "pr": 1509,
+      "candidateSlug": "matur-og-drykkur-myrargata-reykjavik",
+      "name": "Matur og drykkur",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Mýrargata 31, 101 Reykjavík, Iceland",
+      "documentedOfferRows": 1,
+      "identitySource": "docs/nordic-wave-22-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 22,
+      "pr": 1509,
+      "candidateSlug": "bistro-ego-korkeavuorenkatu-helsinki",
+      "name": "Bistro Ego",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Korkeavuorenkatu 27, 00130 Helsinki, Finland",
+      "documentedOfferRows": 17,
+      "identitySource": "docs/nordic-wave-22-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 22,
+      "pr": 1509,
+      "candidateSlug": "cafe-petersborg-bredgade-kobenhavn",
+      "name": "Café Petersborg",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Bredgade 76, 1260 København K, Denmark",
+      "documentedOfferRows": 56,
+      "identitySource": "docs/nordic-wave-22-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 22,
+      "pr": 1509,
+      "candidateSlug": "trattorian-norr-malarstrand-stockholm",
+      "name": "Trattorian",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Norr Mälarstrand, kajplats 464, 112 20 Stockholm, Sweden",
+      "documentedOfferRows": 45,
+      "identitySource": "docs/nordic-wave-22-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 23,
+      "pr": 1510,
+      "candidateSlug": "carelia-mannerheimintie-helsinki",
+      "name": "Carelia",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Mannerheimintie 56, 00260 Helsinki, Finland",
+      "documentedOfferRows": 28,
+      "identitySource": "docs/nordic-wave-23-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 23,
+      "pr": 1510,
+      "candidateSlug": "emo-kasarmikatu-helsinki",
+      "name": "Ravintola Emo",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "address": "Kasarmikatu 44, 00130 Helsinki, Finland",
+      "documentedOfferRows": 22,
+      "identitySource": "docs/nordic-wave-23-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 23,
+      "pr": 1510,
+      "candidateSlug": "vita-store-kongensgade-kobenhavn",
+      "name": "Restaurant Vita",
+      "city": "København",
+      "currency": "DKK",
+      "address": "Store Kongensgade 25, 1264 København K, Denmark",
+      "documentedOfferRows": 29,
+      "identitySource": "docs/nordic-wave-23-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    },
+    {
+      "wave": 24,
+      "pr": 1512,
+      "candidateSlug": "fjallkonan-hafnarstraeti-reykjavik",
+      "name": "Fjallkonan",
+      "city": "Reykjavík",
+      "currency": "ISK",
+      "address": "Hafnarstræti 1–3, Reykjavík, Iceland",
+      "documentedOfferRows": 39,
+      "identitySource": "docs/nordic-wave-24-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "status": "prior-review-address-not-freshly-reverified"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false,
+      "identityWarning": "Shared reviewed address with separate venue candidate; confirm operator/entrance/menu before admission; do not merge automatically."
+    },
+    {
+      "wave": 24,
+      "pr": 1512,
+      "candidateSlug": "hommage-stockholm",
+      "name": "Hommage",
+      "city": "Stockholm",
+      "currency": "SEK",
+      "address": "Krukmakargatan 22, 118 51 Stockholm, Sweden",
+      "documentedOfferRows": 20,
+      "identitySource": "docs/nordic-wave-24-food-review-2026-12-03.json",
+      "addressEvidence": {
+        "url": "https://hommage.se/hitta-hit/",
+        "status": "first-party-street-address-confirmed"
+      },
+      "archiveMatch": {
+        "status": "absent-from-non-oslo-archive"
+      },
+      "admissionState": "new-candidate-not-admitted",
+      "publishEligible": false
+    }
+  ],
+  "notes": [
+    "Published archive was decoded from its actual gzip and checked against SHA-256, gzip size/CRC and manifest counts. All non-Oslo venue tuples were enumerated.",
+    "Candidate list is derived from 23 previously reviewed PR JSON files and price revision overlays. Do not infer actual current availability from row counts.",
+    "Exact matches may only use update path; never append duplicates. PUK, Kvarnen and Taulu are already published with original 110 rows; the normalized 112 are a review representation, not a live replacement.",
+    "No matching current canonical slug for remaining candidate entries; these need admission, not invented canonical IDs. Prior address fields not reverified except five explicitly cited confirmations; Röst unit unresolved.",
+    "Main menu-worker catalog directory has 990 files/entries and no matching city-suffix files for these Nordic candidates; current public archive is the canonical publication comparison.",
+    "Additional candidate observations for Apotek, Blå Dörren, Rolfs Kök, Forréttabarinn and Tranan are outside the core 88; no new publication.",
+    "Kröst and archived Kröns differ by venue name and address (107 vs 74 Laugavegur). Do not conflate.",
+    "Admission still requires source identity, current source proof, service/portion/validity, canonical dish mapping, and existing archive controls."
+  ],
+  "publication": "none"
+}

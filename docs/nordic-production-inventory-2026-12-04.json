@@ -1,0 +1,675 @@
+{
+  "version": 1,
+  "asOf": "2026-12-04",
+  "status": "inventory-only-not-release",
+  "scope": "23 open review PRs (waves 2–24); changed-file lists and JSON additions reviewed; pilot #1317 separately merged",
+  "totals": {
+    "openReviewPRs": 23,
+    "documentedRestaurantEntries": 88,
+    "documentedRows": 2944,
+    "additionalCandidates": 5,
+    "validatedRows": null,
+    "publishedRows": null
+  },
+  "countingRules": [
+    "Count full reviewed JSON arrays once, not PR titles or duplicate validation configs.",
+    "Wave 3 count actual row files rather than source review summary.",
+    "Wave 4 corrected subset replaces old source data, but the duplicate Brie is still counted in documented rows until unique offer reconciliation.",
+    "Wave 9 Fiskmarkaðurinn revised 52 replaces 50.",
+    "Do not treat code presence, review data or historical snapshots as live validation.",
+    "Additions with code-embedded or conflicting observations are deliberately excluded from core total. No global denominator until identity and scope reconciliation."
+  ],
+  "pilot": {
+    "pr": 1317,
+    "merged": true,
+    "reportedVerifiedRows": 124,
+    "status": "archive candidate only, publication not verified"
+  },
+  "waves": [
+    {
+      "wave": 2,
+      "pr": 1320,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "PUK",
+          "documentedRows": 51
+        },
+        {
+          "name": "Kvarnen",
+          "documentedRows": 35
+        },
+        {
+          "name": "Taulu",
+          "documentedRows": 24
+        }
+      ]
+    },
+    {
+      "wave": 3,
+      "pr": 1473,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Aamanns 1921",
+          "documentedRows": 43
+        },
+        {
+          "name": "Prinsen",
+          "documentedRows": 27
+        },
+        {
+          "name": "Kappeli",
+          "documentedRows": 21
+        },
+        {
+          "name": "Harald",
+          "documentedRows": 35
+        },
+        {
+          "name": "Old Iceland",
+          "documentedRows": 16
+        },
+        {
+          "name": "Animo",
+          "documentedRows": 18
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "pr": 1474,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Matarkjallarinn",
+          "documentedRows": 39
+        },
+        {
+          "name": "Kolme Kruunua",
+          "documentedRows": 39
+        },
+        {
+          "name": "Nyhavns Færgekro",
+          "documentedRows": 35
+        },
+        {
+          "name": "Tennstopet",
+          "documentedRows": 27
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "pr": 1477,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Sæta svínið",
+          "documentedRows": 45
+        },
+        {
+          "name": "Salve",
+          "documentedRows": 30
+        },
+        {
+          "name": "Karla",
+          "documentedRows": 74
+        },
+        {
+          "name": "Borgmästar’n",
+          "documentedRows": 24
+        }
+      ]
+    },
+    {
+      "wave": 6,
+      "pr": 1479,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Grillmarkaðurinn",
+          "documentedRows": 55
+        },
+        {
+          "name": "Kuu",
+          "documentedRows": 22
+        },
+        {
+          "name": "Kronborg",
+          "documentedRows": 45
+        },
+        {
+          "name": "Sturehof",
+          "documentedRows": 50
+        }
+      ]
+    },
+    {
+      "wave": 7,
+      "pr": 1480,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Messinn",
+          "documentedRows": 22
+        },
+        {
+          "name": "Sea Horse",
+          "documentedRows": 34
+        },
+        {
+          "name": "Café Sorgenfri",
+          "documentedRows": 28
+        },
+        {
+          "name": "Lisa Elmqvist",
+          "documentedRows": 74
+        }
+      ]
+    },
+    {
+      "wave": 8,
+      "pr": 1484,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Kopar",
+          "documentedRows": 27
+        },
+        {
+          "name": "Zetor",
+          "documentedRows": 42
+        },
+        {
+          "name": "Amalie",
+          "documentedRows": 30
+        },
+        {
+          "name": "Hantverket",
+          "documentedRows": 33
+        }
+      ]
+    },
+    {
+      "wave": 9,
+      "pr": 1486,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Fiskmarkaðurinn",
+          "documentedRows": 52
+        },
+        {
+          "name": "Lasipalatsi",
+          "documentedRows": 21
+        },
+        {
+          "name": "Koefoed",
+          "documentedRows": 38
+        },
+        {
+          "name": "Knut Regeringsgatan",
+          "documentedRows": 27
+        }
+      ]
+    },
+    {
+      "wave": 10,
+      "pr": 1488,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Íslenski Barinn",
+          "documentedRows": 48
+        },
+        {
+          "name": "Zinnkeller",
+          "documentedRows": 40
+        },
+        {
+          "name": "Møntergade",
+          "documentedRows": 39
+        },
+        {
+          "name": "Grodan Grev Ture",
+          "documentedRows": 61
+        }
+      ]
+    },
+    {
+      "wave": 11,
+      "pr": 1490,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Kol",
+          "documentedRows": 41
+        },
+        {
+          "name": "Kosmos",
+          "documentedRows": 31
+        },
+        {
+          "name": "Palægade",
+          "documentedRows": 27
+        },
+        {
+          "name": "Den Gyldene Freden",
+          "documentedRows": 11
+        }
+      ]
+    },
+    {
+      "wave": 12,
+      "pr": 1491,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Bastard Brew & Food",
+          "documentedRows": 29
+        },
+        {
+          "name": "Cella",
+          "documentedRows": 45
+        },
+        {
+          "name": "Kanalen",
+          "documentedRows": 32
+        },
+        {
+          "name": "Bistro Bestick City",
+          "documentedRows": 36
+        }
+      ]
+    },
+    {
+      "wave": 13,
+      "pr": 1493,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Krua Thai",
+          "documentedRows": 53
+        },
+        {
+          "name": "Vltava",
+          "documentedRows": 36
+        },
+        {
+          "name": "Told & Snaps",
+          "documentedRows": 30
+        },
+        {
+          "name": "Konstnärsbaren",
+          "documentedRows": 20
+        }
+      ]
+    },
+    {
+      "wave": 14,
+      "pr": 1494,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Snaps Bistro",
+          "documentedRows": 45
+        },
+        {
+          "name": "Manala",
+          "documentedRows": 55
+        },
+        {
+          "name": "Zeleste",
+          "documentedRows": 45
+        },
+        {
+          "name": "Stadshuskällaren",
+          "documentedRows": 33
+        }
+      ]
+    },
+    {
+      "wave": 15,
+      "pr": 1495,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Reykjavík Röst",
+          "documentedRows": 11
+        },
+        {
+          "name": "Nokka",
+          "documentedRows": 21
+        },
+        {
+          "name": "Frk. Barners Kælder",
+          "documentedRows": 1
+        },
+        {
+          "name": "Kajsas Fisk",
+          "documentedRows": 13
+        }
+      ]
+    },
+    {
+      "wave": 16,
+      "pr": 1497,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Brass",
+          "documentedRows": 9
+        },
+        {
+          "name": "Lappi",
+          "documentedRows": 19
+        },
+        {
+          "name": "Restaurant 1733",
+          "documentedRows": 75
+        },
+        {
+          "name": "Riche",
+          "documentedRows": 94
+        }
+      ]
+    },
+    {
+      "wave": 17,
+      "pr": 1498,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Kaffi Loki",
+          "documentedRows": 31
+        },
+        {
+          "name": "Elite",
+          "documentedRows": 31
+        },
+        {
+          "name": "Café Oscar",
+          "documentedRows": 45
+        }
+      ]
+    },
+    {
+      "wave": 18,
+      "pr": 1500,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "B.A.R.",
+          "documentedRows": 72
+        },
+        {
+          "name": "Luzette",
+          "documentedRows": 50
+        },
+        {
+          "name": "Kryp In",
+          "documentedRows": 17
+        }
+      ]
+    },
+    {
+      "wave": 19,
+      "pr": 1503,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Kröst",
+          "documentedRows": 11
+        },
+        {
+          "name": "Muru",
+          "documentedRows": 1
+        },
+        {
+          "name": "L’Alsace",
+          "documentedRows": 25
+        },
+        {
+          "name": "Agaton",
+          "documentedRows": 40
+        }
+      ]
+    },
+    {
+      "wave": 20,
+      "pr": 1505,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Laut",
+          "documentedRows": 17
+        },
+        {
+          "name": "Taverna Zorbas",
+          "documentedRows": 50
+        },
+        {
+          "name": "The Modern",
+          "documentedRows": 61
+        },
+        {
+          "name": "Blå Porten",
+          "documentedRows": 10
+        }
+      ]
+    },
+    {
+      "wave": 21,
+      "pr": 1507,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Public House",
+          "documentedRows": 1
+        },
+        {
+          "name": "Oiva",
+          "documentedRows": 22
+        },
+        {
+          "name": "Barr",
+          "documentedRows": 13
+        },
+        {
+          "name": "Hermans",
+          "documentedRows": 7
+        }
+      ]
+    },
+    {
+      "wave": 22,
+      "pr": 1509,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Matur og drykkur",
+          "documentedRows": 1
+        },
+        {
+          "name": "Bistro Ego",
+          "documentedRows": 17
+        },
+        {
+          "name": "Café Petersborg",
+          "documentedRows": 56
+        },
+        {
+          "name": "Trattorian",
+          "documentedRows": 45
+        }
+      ]
+    },
+    {
+      "wave": 23,
+      "pr": 1510,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Carelia",
+          "documentedRows": 28
+        },
+        {
+          "name": "Emo",
+          "documentedRows": 22
+        },
+        {
+          "name": "Vita",
+          "documentedRows": 29
+        }
+      ]
+    },
+    {
+      "wave": 24,
+      "pr": 1512,
+      "state": "open",
+      "restaurants": [
+        {
+          "name": "Fjallkonan",
+          "documentedRows": 39
+        },
+        {
+          "name": "Hommage",
+          "documentedRows": 20
+        }
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "pr": 1474,
+      "restaurant": "Matarkjallarinn",
+      "rows": 39,
+      "rule": "Corrected subset supersedes original; same-price Brie duplicated in review, 38 distinct stage offers."
+    },
+    {
+      "pr": 1477,
+      "restaurant": "Borgmästar’n",
+      "rows": 24,
+      "rule": "4 unlabeled variants held; 20 intended probe rows."
+    },
+    {
+      "pr": 1479,
+      "restaurant": "Sturehof",
+      "rows": 50,
+      "rule": "December 1 JSON is historical; December 4 code contains 53 intended offers, not yet reconciled against a single current source. Do not add both."
+    },
+    {
+      "pr": 1480,
+      "restaurant": "Sea Horse",
+      "rows": 34,
+      "rule": "No restaurant-specific source probe found in changed-file list; price and December 7 menu change require review."
+    },
+    {
+      "pr": 1480,
+      "restaurant": "Lisa Elmqvist",
+      "rows": 74,
+      "rule": "All held; revision audit is evidence capture only."
+    },
+    {
+      "pr": 1486,
+      "restaurant": "Fiskmarkaðurinn",
+      "rows": 52,
+      "rule": "Use revised Dec 4 JSON instead of original 50; never sum both."
+    },
+    {
+      "pr": 1493,
+      "restaurant": "Konstnärsbaren",
+      "rows": 20,
+      "rule": "Dated and undated weekly offers require separate validity."
+    },
+    {
+      "pr": 1497,
+      "restaurant": "Brass",
+      "rows": 9,
+      "rule": "Index-only; browser audit not source validation."
+    },
+    {
+      "pr": 1497,
+      "restaurant": "Riche",
+      "rows": 94,
+      "rule": "Later code revision reports 103; reconcile code and data before count replacement."
+    },
+    {
+      "pr": 1500,
+      "restaurant": "Luzette",
+      "rows": 50,
+      "rule": "Expired dated weekly rows must not be counted as live."
+    },
+    {
+      "pr": 1503,
+      "restaurant": "Kröst",
+      "rows": 11,
+      "rule": "Unresolved service; all held."
+    },
+    {
+      "pr": 1505,
+      "restaurant": "Laut",
+      "rows": 17,
+      "rule": "Additional PDF probe overlaps bistro/children and adds dinner; reconcile by service and source before adjusting count."
+    },
+    {
+      "pr": 1505,
+      "restaurant": "Taverna Zorbas",
+      "rows": 50,
+      "rule": "Online ordering not dine-in without confirmation."
+    }
+  ],
+  "additions": [
+    {
+      "pr": 1477,
+      "restaurant": "Tranan",
+      "rows": 42,
+      "status": "text-only; visual hold",
+      "path": "docs/nordic-tranan-text-review-2026-12-04.json"
+    },
+    {
+      "pr": 1484,
+      "restaurant": "Forréttabarinn",
+      "rows": null,
+      "versions": [
+        33,
+        30
+      ],
+      "status": "conflicting versions; do not sum",
+      "path": "docs/nordic-forrettabarinn-version-review-2026-12-04.json"
+    },
+    {
+      "pr": 1484,
+      "restaurant": "Apotek",
+      "rows": 120,
+      "status": "previously reported code-embedded observations; verify actual code data and potential service overlaps",
+      "paths": [
+        "apps/menu-worker/src/nordic-wave-8-apotek-html-probe.ts",
+        "apps/menu-worker/src/nordic-wave-8-apotek-image-audit.ts"
+      ]
+    },
+    {
+      "pr": 1486,
+      "restaurant": "Blå Dörren",
+      "rows": 40,
+      "historicalRows": 32,
+      "status": "previously reported code-embedded observations; same-byte review outstanding",
+      "path": "apps/menu-worker/src/nordic-wave-9-bla-dorren-image-audit.ts"
+    },
+    {
+      "pr": 1486,
+      "restaurant": "Rolfs Kök",
+      "rows": 0,
+      "status": "widget audit only; no price observations",
+      "path": "apps/menu-worker/src/nordic-wave-9-rolfs-kok-widget-audit.ts"
+    }
+  ],
+  "next": [
+    "Reconcile Sea Horse first; obtain current menu and explicit Dec 7 transition before promotion.",
+    "Reconcile code-embedded snapshots and source conflicts into versioned row files.",
+    "Map candidate slugs to canonical archive IDs, deduplicate by service/portion/date.",
+    "Use existing controls for validation and isolated staging; no new workflows.",
+    "Compare validated candidate to public archive manifest before stating published coverage."
+  ]
+}
