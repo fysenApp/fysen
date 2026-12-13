@@ -11,6 +11,8 @@ export const fysenMapFrame = `<!doctype html>
 @media (max-width:720px) and (min-height:440px){
   #map .maplibregl-ctrl-top-right {top:120px}
 }
+.fysen-logo-pin[data-picture] {width:74px;height:62px;border-radius:13px;padding:2px;background:#31583a;border:2px solid #79c987;box-sizing:border-box;box-shadow:0 2px 6px #142b2044;overflow:hidden;color:white;font:600 10px/14px system-ui}
+.fysen-logo-pin[data-picture] img {display:block;height:40px;border-radius:9px;object-fit:cover}
 </style>
 </head><body><div id="map" aria-label="Restaurantkart over Oslo"></div><div id="status" role="status">Laster kart…</div>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.js"></script>
@@ -27,36 +29,50 @@ export const fysenMapFrame = `<!doctype html>
     const visible = new Map(), occupied = [];
     if (map.getZoom() >= 15.5) {
       const bounds = map.getBounds();
+      const points = map.getZoom() >= 17 ? data.features
+        .filter(feature => bounds.contains(feature.geometry.coordinates))
+        .map(feature => map.project(feature.geometry.coordinates)) : [];
       // Prioritize the selected restaurant and use real screen spacing,
       // not grid cells that can overlap across a cell boundary.
       const selected = logos.find(logo => logo.slug === selectedSlug);
       const ordered = selected ? [selected, ...logos.filter(logo => logo.slug !== selectedSlug)] : logos;
       for (const logo of ordered) {
-        if (failedLogoUrls.has(logo.url) || !bounds.contains(logo.coordinates)) continue;
+        if (!bounds.contains(logo.coordinates)) continue;
+        const picture = map.getZoom() >= 17 && logo.picture && !failedLogoUrls.has(logo.picture);
+        const url = picture ? logo.picture : logo.url;
+        if (!url || failedLogoUrls.has(url)) continue;
         const pixel = map.project(logo.coordinates);
-        if (occupied.some(point => Math.abs(point.x - pixel.x) < 54 && Math.abs(point.y - pixel.y) < 38)) continue;
-        occupied.push(pixel);
-        visible.set(logo.slug, logo);
+        const half = picture ? 41 : 27;
+        const height = picture ? 70 : 38;
+        if (picture && points.some(other => Math.abs(other.x - pixel.x) < half + 12 &&
+            other.y < pixel.y - 1 && other.y > pixel.y - height - 28)) continue;
+        if (occupied.some(point => Math.abs(point.x - pixel.x) < point.half + half &&
+            pixel.y - height < point.y && point.y - point.height < pixel.y)) continue;
+        occupied.push({x:pixel.x,y:pixel.y,half,height});
+        visible.set(logo.slug, {...logo,url,isPicture:Boolean(picture)});
         if (visible.size >= 50) break;
       }
     }
     for (const [slug, marker] of logoMarkers) {
-      if (!visible.has(slug)) { marker.remove(); logoMarkers.delete(slug); }
+      if (visible.get(slug)?.url !== marker.getElement().dataset.url) { marker.remove(); logoMarkers.delete(slug); }
     }
     for (const [slug, logo] of visible) {
       if (logoMarkers.has(slug)) continue;
       const button = document.createElement("button");
       button.type = "button"; button.className = "fysen-logo-pin";
-      if (logo.backing === "dark" || logo.backing === "light") button.dataset.backing = logo.backing;
-      button.setAttribute("aria-label", logo.name); button.hidden = true;
+      button.dataset.url = logo.url;
+      if (logo.isPicture) button.dataset.picture = "true";
+      else if (logo.backing === "dark" || logo.backing === "light") button.dataset.backing = logo.backing;
+      button.setAttribute("aria-label", logo.isPicture ? logo.name + " · KI-eksempel: " + logo.dish : logo.name); button.hidden = true;
       const image = document.createElement("img");
       image.alt = ""; image.referrerPolicy = "no-referrer";
       image.onload = () => { button.hidden = false; };
       image.onerror = () => { button.hidden = true; failedLogoUrls.add(logo.url); syncLogos(); };
       button.append(image);
+      if (logo.isPicture) button.append("KI-eksempel");
       button.addEventListener("click", event => { event.stopPropagation(); send("fysen-map-select", {slug}); });
       image.src = logo.url;
-      const marker = new maplibregl.Marker({element:button, anchor:"bottom", offset:[0,-7]}).setLngLat(logo.coordinates).addTo(map);
+      const marker = new maplibregl.Marker({element:button, anchor:"bottom", offset:[0,-16]}).setLngLat(logo.coordinates).addTo(map);
       logoMarkers.set(slug, marker);
     }
   };
