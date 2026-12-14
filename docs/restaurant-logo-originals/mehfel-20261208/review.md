@@ -1,0 +1,5 @@
+# Mehfel — original logo review, 2026-12-08
+
+Pinned [collection run](https://github.com/Paradispartiet/fysen/actions/runs/47997822904), [artifact 16140231789](https://github.com/Paradispartiet/fysen/actions/runs/47997822904/artifacts/16140231789). Independently opened ZIP with exactly two members (manifest.json and mehfel.webp.bin). Source bytes: 62342; SHA-256 37c725ab99eb87dc14fee8111b8b3259595bdee74f344dd39911af8eea7a1366 matched manifest. Pillow full decode: WEBP 640 × 339 RGBA. Visual check: oval spice collage and white Mehfel lettering. Retain entire framing and alpha.
+
+Source https://www.mehfel.no/uploads/32MmI8v5/640x0_640x0/mehfel.logo2-Transparent_204.png serves image/png in HTTP metadata but actual RIFF/WEBP bytes. Preserve actual WebP extension for eventual display candidate. Earlier failure remains in Jaipur/Karachi collection manifest; no need to re-fetch those originals. Exact candidate mehfel-kirkegata-oslo, Kirkegata 15. Archive transfer pending. No public-use permission, marker acceptance or activation inferred; no existing photograph changes.

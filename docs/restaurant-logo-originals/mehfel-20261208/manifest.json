@@ -1,0 +1,24 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "mehfel",
+      "identities": [
+        "mehfel-kirkegata-oslo"
+      ],
+      "url": "https://www.mehfel.no/uploads/32MmI8v5/640x0_640x0/mehfel.logo2-Transparent_204.png",
+      "page": "https://www.mehfel.no/",
+      "activation": false,
+      "rights": "pending",
+      "visualAcceptance": "pending",
+      "finalUrl": "https://www.mehfel.no/uploads/32MmI8v5/640x0_640x0/mehfel.logo2-Transparent_204.png",
+      "contentType": "image/png",
+      "bytes": 62342,
+      "headerHex": "524946467ef3000057454250565038580a00000038000000",
+      "file": "mehfel.webp.bin",
+      "format": "webp",
+      "sha256": "37c725ab99eb87dc14fee8111b8b3259595bdee74f344dd39911af8eea7a1366",
+      "status": "source signature and readback verified; full image decode and visual review required"
+    }
+  ]
+}
