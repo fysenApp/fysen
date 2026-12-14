@@ -3639,6 +3639,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "850b01625065823a93ec0997c78ffb4685aa8d3e6f6a341b9c9e971393660726"
+    },
+    {
+      "id": "paella-valenciana",
+      "label": "Paella valenciana",
+      "query": "paella valenciana",
+      "index": 237,
+      "atlas": "paella-valenciana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "paella-valenciana",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "9cf03de24f25e25a8b0ca11a7004d07276951754c84ac47adc55670756facc47"
+    },
+    {
+      "id": "patatas-bravas",
+      "label": "Patatas bravas",
+      "query": "patatas bravas",
+      "index": 238,
+      "atlas": "patatas-bravas-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "patatas-bravas",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f76ab063b84cb634be6a6b90d5f9522f066b45e4471c34b9042f7acb58eb148b"
+    },
+    {
+      "id": "tortilla-espanola",
+      "label": "Tortilla española",
+      "query": "tortilla espanola",
+      "index": 239,
+      "atlas": "tortilla-espanola-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tortilla-espanola",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2c3c3a77179820d8c44dfc1ae8f392ef7aab2ed60d7b04e4686c830a6d1d2e3b"
+    },
+    {
+      "id": "gazpacho",
+      "label": "Gazpacho",
+      "query": "gazpacho",
+      "index": 240,
+      "atlas": "gazpacho-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "gazpacho",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "bfd6d6cf71914edfe355160cc57f0c450dc0ebe0021f114724340c4438047b95"
     }
   ]
 }
