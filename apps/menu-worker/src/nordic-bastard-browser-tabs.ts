@@ -35,9 +35,9 @@ export async function captureBastardPublicTabs(page:Page):Promise<BastardTabSnap
   // Require the selected panel's known visible text and disappearance of
   // the other panels' distinctive headings. Never trust hidden markup.
   await page.waitForFunction(({expected,others})=>{
-   const norm=(s:string)=>s.normalize("NFKC").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
-   const lines=(document.body?.innerText??"").split("\n").map(norm).filter(Boolean);
-   const heads=[...document.querySelectorAll<HTMLElement>("h2,h3,h4")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible").map(n=>norm(n.innerText));
+   // Inline callbacks avoid compiler-generated __name helpers unavailable in the browser realm.
+   const lines=(document.body?.innerText??"").split("\n").map(s=>s.normalize("NFKC").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase()).filter(Boolean);
+   const heads=[...document.querySelectorAll<HTMLElement>("h2,h3,h4")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible").map(n=>n.innerText.normalize("NFKC").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase());
    return expected.every(t=>lines.includes(t)||heads.includes(t))&&others.every(t=>!heads.includes(t)&&(!/^[23] pcs\.$/u.test(t)||!lines.includes(t)));
   },{expected:[...expected],others},{timeout:8000});
   if(page.url()!==source)throw Error("Bastard tab unexpectedly navigated");
@@ -46,12 +46,11 @@ export async function captureBastardPublicTabs(page:Page):Promise<BastardTabSnap
    const visibleHeadings=[...document.querySelectorAll<HTMLElement>("h2,h3,h4")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible").map(n=>n.innerText);
    // The selected food content is the sole visible grid in the archived
    // menu container. Retain heading boundaries without modifying the DOM.
-   const visible=(n:HTMLElement)=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible"&&!n.closest("[hidden],[aria-hidden='true']");
-   const grids=[...document.querySelectorAll<HTMLElement>(".max-w-5xl.mx-auto.px-6.py-16 .grid.md\\:grid-cols-2.gap-3")].filter(visible);
+   const grids=[...document.querySelectorAll<HTMLElement>(".max-w-5xl.mx-auto.px-6.py-16 .grid.md\\:grid-cols-2.gap-3")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible"&&!n.closest("[hidden],[aria-hidden='true']"));
    let visiblePanelLines:string[]=[];
    if(grids.length===1){
     const grid=grids[0]!;
-    const headings=[...grid.querySelectorAll<HTMLElement>("h3")].filter(visible).map(h=>h.innerText.trim());
+    const headings=[...grid.querySelectorAll<HTMLElement>("h3")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible"&&!n.closest("[hidden],[aria-hidden='true']")).map(h=>h.innerText.trim());
     const lines=grid.innerText.split("\n").map(v=>v.trim()).filter(Boolean);
     // Never drop a card or unrecognized text. If heading boundaries cannot
     // be identified uniquely, the panel cannot be used as priced evidence.
