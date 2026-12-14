@@ -2833,6 +2833,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "5eefdbc7522db5a4c51a90f3cf7e77c85743cac8ba52e6cd75d24d990b5cab2f"
+    },
+    {
+      "id": "momo",
+      "label": "Momo",
+      "query": "momo",
+      "index": 175,
+      "atlas": "momo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "momo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "cdfcf50a6a3f41f7902e10e8afd6869642a213bfba798a4fd63ae5187adb410c"
+    },
+    {
+      "id": "jhol-momo",
+      "label": "Jhol momo",
+      "query": "jhol momo",
+      "index": 176,
+      "atlas": "jhol-momo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "jhol-momo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c739cf5c53429891d698ee454c06bb2543d082b439e8f43175856151465846b4"
+    },
+    {
+      "id": "sekuwa",
+      "label": "Sekuwa",
+      "query": "sekuwa",
+      "index": 177,
+      "atlas": "sekuwa-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "sekuwa",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e4f1b185e57cf9e9e63c3b11188c80c683ff857a06865e685a51231b832ac24a"
+    },
+    {
+      "id": "choila",
+      "label": "Choila",
+      "query": "choila",
+      "index": 178,
+      "atlas": "choila-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "choila",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "fefb25f99ee86fda94ec6b503fc7342ff1bfa39adea0079a03975f586d1bce7b"
     }
   ]
 }
