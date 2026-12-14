@@ -34,6 +34,24 @@ describe("Bastard complete rendered snapshot reconciliation",()=>{
   expect(r.activationAllowed).toBe(false);
   expect(r.publication).toBe("none");
  });
+ it("reconciles two serving prices before seven unpriced Taco fillings",()=>{
+  const s=fixture();
+  const taco=s[2]!;
+  expect(taco.visiblePanelLines).toEqual(["2 pcs.","3390 kr.","3 pcs.","4050 kr."]);
+  taco.visiblePanelLines=["2 pcs.","3.390 kr.","3 pcs.","4.050 kr.",...[
+   "Beef Brisket","Crispy Chicken Tenders","Pulled Pork","Grilled Beef",
+   "Tiger Prawns","Deep Fried Cauliflower","Chili sin Carne"
+  ].flatMap(title=>["fysenheading3 "+title,"Soft tortilla filling"])];
+  digest(taco);
+  const result=reconcileRenderedBastard(rows,s);
+  expect(result.items).toHaveLength(29);
+  expect(result.items.filter(r=>r.section==="Tacos").map(r=>r.priceMinor)).toEqual([339000,405000]);
+  expect(result.activationAllowed).toBe(false);
+  expect(result.readerVerifiedAdded).toBe(0);
+  taco.visiblePanelLines.push("999 kr.");
+  digest(taco);
+  expect(()=>reconcileRenderedBastard(rows,s)).toThrow();
+ });
  it("excludes the exact optional Amaretto surcharge without adding a food offer",()=>{
   const s=fixture();
   s[5]!.visiblePanelLines.splice(1,0,"Baked with caramel and served with whipped cream. Add Amaretto (+900 kr.)");
