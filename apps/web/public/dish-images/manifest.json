@@ -3535,6 +3535,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "23599140f59ca38e24cb800b16536c65149c63fd094901c219c72a28428e957c"
+    },
+    {
+      "id": "kottbullar",
+      "label": "Svenske kjøttboller",
+      "query": "svenske kjøttboller",
+      "index": 229,
+      "atlas": "kottbullar-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kottbullar",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "b9f7291788c69242c7f35a0bfefdaa3a1a96aff30ae173862f55688045ecf4f5"
+    },
+    {
+      "id": "smorrebrod",
+      "label": "Dansk smørrebrød",
+      "query": "dansk smørrebrød",
+      "index": 230,
+      "atlas": "smorrebrod-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "smorrebrod",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ee949a9f6e311b95b30b44f676c275606ba5b4196add85d1a28bad4a227d1972"
+    },
+    {
+      "id": "lohikeitto",
+      "label": "Lohikeitto",
+      "query": "lohikeitto",
+      "index": 231,
+      "atlas": "lohikeitto-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "lohikeitto",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "6ef0c655d58cfbb2aec30c35d42c292094e76a33591ddbb158977a70ad649e9a"
+    },
+    {
+      "id": "plokkfiskur",
+      "label": "Plokkfiskur",
+      "query": "plokkfiskur",
+      "index": 232,
+      "atlas": "plokkfiskur-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "plokkfiskur",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4d20223361b016711f16ea70a02c8552d34fd9bd2124330670e68cc3300fd68b"
     }
   ]
 }
