@@ -359,6 +359,19 @@ def compare(menu,q,count):
     menu_fields,row_fields=review_metadata_fields(q.get("restaurantSlug"),menu["service"])
     require(set(menu)<=menu_fields,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
+    if q.get("restaurantSlug")=="bastard-brew-food-reykjavik" and q.get("sourceMethod")=="six-public-food-tabs":
+        require(menu["service"]=="a-la-carte" and count==29 and q.get("availability")=="service-calendar-unverified","Unexpected rendered Bastard scope")
+        tabs=q.get("tabProof",[])
+        expected_tabs=[("Main Courses","hamborgarar",10),("Grilled Flatbreads","flatbraud",5),("Tacos","taco",2),("Sharing","smarettir",6),("Sides","medlaeti",3),("Desserts","eftirrettir",3)]
+        require([(t.get("section"),t.get("tabValue"),t.get("expectedOffers")) for t in tabs]==expected_tabs,"Incomplete rendered food tab proof")
+        require(all(re.fullmatch(r"[0-9a-f]{64}",t.get("rawSha256","")) for t in tabs) and len({t["rawSha256"] for t in tabs})==6,"Missing or repeated tab digest")
+        observed=datetime.fromisoformat(q["observedAt"].replace("Z","+00:00"))
+        for t in tabs:
+            at=datetime.fromisoformat(t["observedAt"].replace("Z","+00:00"))
+            require(observed.tzinfo is not None and at.tzinfo is not None and abs(observed-at)<=timedelta(minutes=10),"Incoherent tab observation")
+        for x in actual:
+            unit="serving" if x["section"]=="Tacos" else "supplement" if x["name"] in ("Swap fries for salad","Extra Sauce") else "individual"
+            require(x.get("publishEligible") is False and x.get("priceScope")==unit and x.get("activationBlocked")=="rendered-menu-service-and-taco-selection-unverified","Missing rendered price scope or activation hold")
     if q.get("restaurantSlug")=="lisa-elmqvist-nybrogatan-stockholm":
         require(menu["service"]=="a-la-carte" and count==77 and q.get("visualReviewDigest")=="279617e56de3e75a4fa3a66bf911d06fd569b3e4a66fa8a12cca3d4a033b5f54","Unexpected Lisa review")
         for x in actual:
