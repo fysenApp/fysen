@@ -3184,6 +3184,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "63d299762a79e7567874aad992bc06508533aca8817bfe26dfa3d02cd8549cd2"
+    },
+    {
+      "id": "risotto-alla-milanese",
+      "label": "Risotto alla milanese",
+      "query": "risotto alla milanese",
+      "index": 202,
+      "atlas": "risotto-alla-milanese-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "risotto-alla-milanese",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "a4b461aab2a9559625698dd3239b4faf9221a0b01c6445d5600a29c51e40e748"
+    },
+    {
+      "id": "ossobuco",
+      "label": "Ossobuco",
+      "query": "ossobuco",
+      "index": 203,
+      "atlas": "ossobuco-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "ossobuco",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2e2b794c91f4da91eb18802bf48881afbd58d68825324c4b842a1102e6d8b31f"
+    },
+    {
+      "id": "kjottkaker",
+      "label": "Kjøttkaker",
+      "query": "kjøttkaker",
+      "index": 204,
+      "atlas": "kjottkaker-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kjottkaker",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "02922ef352ad840d9b9658148179a89c9ccb50279b5777358b9fa01b8a663601"
     }
   ]
 }
