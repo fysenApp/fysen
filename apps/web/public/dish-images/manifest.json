@@ -3340,6 +3340,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "6464b24df662ba586ab7c56d77deb142f3bff707db1e31fc732cdd9fd96c593b"
+    },
+    {
+      "id": "kung-pao-chicken",
+      "label": "Kung pao chicken",
+      "query": "kung pao chicken",
+      "index": 214,
+      "atlas": "kung-pao-chicken-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kung-pao-chicken",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2e53b62cf7d3368f7afe57bdaa16c65b5dc2523a51aa2f33fc2b4bc2308a1324"
+    },
+    {
+      "id": "char-siu",
+      "label": "Char siu",
+      "query": "char siu",
+      "index": 215,
+      "atlas": "char-siu-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "char-siu",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "60a38d101a904f81d9a4269cc3aa6567f7a73c84b42f03ed5c0a1f3a7919635f"
+    },
+    {
+      "id": "wonton-soup",
+      "label": "Wontonsuppe",
+      "query": "wonton soup",
+      "index": 216,
+      "atlas": "wonton-soup-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "wonton-soup",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c5b3bf9a8c86c435a664fbf149209670ab536466a302429e2a3d0974dc957da4"
+    },
+    {
+      "id": "sweet-and-sour-pork",
+      "label": "Sursøtt svinekjøtt",
+      "query": "sweet and sour pork",
+      "index": 217,
+      "atlas": "sweet-and-sour-pork-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "sweet-and-sour-pork",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "b06a2b5835917535433342ca2e7ecb41032e41a1e16cec0c28a934cfa6395a40"
     }
   ]
 }
