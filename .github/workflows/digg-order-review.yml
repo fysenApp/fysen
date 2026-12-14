@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - chore/nordic-next-import-batch-20261204
+      - chore/nordic-wave-validation-index-20261204
     paths:
       - ".github/workflows/digg-order-review.yml"
       - "apps/menu-worker/src/digg-order-*.ts"
