@@ -3743,6 +3743,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "0438fca21900f85b89e57cad43df562712dc27b0223fe614f1b1cbb54fc8458e"
+    },
+    {
+      "id": "quiche-lorraine",
+      "label": "Quiche lorraine",
+      "query": "quiche lorraine",
+      "index": 245,
+      "atlas": "quiche-lorraine-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "quiche-lorraine",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ab4487a7bb15536b1ffdf0920ba6a5033c4b6330aa9d4f696b977734c5affe07"
+    },
+    {
+      "id": "croque-monsieur",
+      "label": "Croque monsieur",
+      "query": "croque monsieur",
+      "index": 246,
+      "atlas": "croque-monsieur-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "croque-monsieur",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7774622c231b20dcac85217e90b132873408282d5e6dccb0866a03e2e42cf699"
+    },
+    {
+      "id": "gambas-al-ajillo",
+      "label": "Gambas al ajillo",
+      "query": "gambas al ajillo",
+      "index": 247,
+      "atlas": "gambas-al-ajillo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "gambas-al-ajillo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7140b9dad81e86d6bdfa599ca180dd05a0522c03071a4616d2ec90737ed632c2"
+    },
+    {
+      "id": "croquetas",
+      "label": "Croquetas",
+      "query": "croquetas",
+      "index": 248,
+      "atlas": "croquetas-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "croquetas",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "69835737b16c7e533ad605dde527c89fe762d5de8fbf257ab1fe07f114d266eb"
     }
   ]
 }
