@@ -32,14 +32,18 @@ export function parseNyhavnReport(html:string,menus:Menu[],observedAt?:string){
  const weekend=range(0),lunch=range(1),packages=range(2),buffet=range(3),dinner=range(4),theatre=range(5);
  const weekendText=[bs[starts[0]!]!.body,...weekend.map(b=>b.title+" "+b.body)].join(" ");
  const fullCalendar=weekendText.includes(norm("27.-29. november, 4.-6. december og 11.-13. december"));
- const calendarEvidence=fullCalendar?"all-reviewed-weekends":"remaining-weekend-only";
- const observedOverrideDates=fullCalendar?[...overrides]:[overrides[2]];
+ let calendarEvidence=fullCalendar?"all-reviewed-weekends":"remaining-weekend-only";
+ let observedOverrideDates:string[]=fullCalendar?[...overrides]:[overrides[2]];
  if(fullCalendar){
   has(weekendText,"I de tre weekender serverer vi Færgekroens julemenu i hele restauranten");
  }else{
   need(observedAt&&Number.isFinite(Date.parse(observedAt)),"Missing observation date for shortened calendar");
   const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Copenhagen",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
-  need(day>="2026-12-07"&&day<="2026-12-13","Shortened calendar outside final reviewed week");
+  need(day>="2026-12-07","Shortened calendar before final reviewed week");
+  if(day>"2026-12-13"){
+   calendarEvidence="expired-weekend-text-only";
+   observedOverrideDates=[];
+  }
   has(weekendText,"Fredag-søndag til og med 13. december");
   has(weekendText,"I weekenderne serverer vi Færgekroens julemenu i hele restauranten");
  }
@@ -77,7 +81,10 @@ export function parseNyhavnReport(html:string,menus:Menu[],observedAt?:string){
   need(new Set(m.items.map(r=>JSON.stringify([r.section,r.name,r.portion??"",r.priceMinor]))).size===m.items.length,"Duplicate reviewed row");
   if(m.service==="lunch")ordinaryRows(m,lunch);
   if(m.service==="dinner")ordinaryRows(m,dinner);
-  if(m.service==="christmas-weekend")need(JSON.stringify(m.serviceDates)===JSON.stringify(overrides),"Unexpected dated menu scope");
+  if(m.service==="christmas-weekend"){
+   need(calendarEvidence!=="expired-weekend-text-only","Expired Christmas weekend; historical only");
+   need(JSON.stringify(m.serviceDates)===JSON.stringify(overrides),"Unexpected dated menu scope");
+  }
   const items=m.items.map(r=>{
    let priceScope="individual";
    if(m.service==="lunch-buffet"){
