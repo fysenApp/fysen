@@ -1949,6 +1949,19 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "bb69fd91a56efecf2e587d1d5440b971f3174dc1eac61d4adc259a28e95c2d74"
+    },
+    {
+      "id": "banh-xeo",
+      "label": "Bánh xèo",
+      "query": "banh xeo",
+      "index": 107,
+      "atlas": "banh-xeo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "banh-xeo",
+      "variantCaution": "Representativ illustrasjon av bánh xèo med reker. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "407be41320a01be918e0bc6d174dafd6c0eaf924223c4fcfe73c7d67f9a756ba"
     }
   ]
 }
