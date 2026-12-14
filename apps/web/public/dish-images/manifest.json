@@ -2664,6 +2664,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "13fa7cd7e39fac61f511aebf14cc0a82f06119631deffa2ce27cf7831120d027"
+    },
+    {
+      "id": "mandioca-frita",
+      "label": "Mandioca frita",
+      "query": "mandioca frita",
+      "index": 162,
+      "atlas": "mandioca-frita-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "mandioca-frita",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ef71d9816c7b7a0cc47a90e02310b80743370690e768d62cc95f38ef90a7488c"
+    },
+    {
+      "id": "frango-a-passarinho",
+      "label": "Frango a passarinho",
+      "query": "frango a passarinho",
+      "index": 163,
+      "atlas": "frango-a-passarinho-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "frango-a-passarinho",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "58d9181b2f50b60a6f5ab165cfa94d029e805452a71b75d035dcc00a96b3b072"
+    },
+    {
+      "id": "camarao-alho-oleo",
+      "label": "Camarão ao alho e óleo",
+      "query": "camarao ao alho e oleo",
+      "index": 164,
+      "atlas": "camarao-alho-oleo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "camarao-alho-oleo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "caa2b4f79eca671b06a50d0604156db89ac6cc5e912197ab9d1b1631c417e5a9"
     }
   ]
 }
