@@ -2703,6 +2703,84 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "caa2b4f79eca671b06a50d0604156db89ac6cc5e912197ab9d1b1631c417e5a9"
+    },
+    {
+      "id": "pierogi",
+      "label": "Pierogi",
+      "query": "pierogi",
+      "index": 165,
+      "atlas": "pierogi-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pierogi",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "9b75824d5c6954e33f3722cfda5e0660e3ef86b546e0bbcebe55ec9f351d9c66"
+    },
+    {
+      "id": "bigos",
+      "label": "Bigos",
+      "query": "bigos",
+      "index": 166,
+      "atlas": "bigos-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bigos",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "75a15720c4d5bddb9a9821573baa82c5d263e7b6ef093031fc57ede98acd5734"
+    },
+    {
+      "id": "zurek",
+      "label": "Żur",
+      "query": "zur",
+      "index": 167,
+      "atlas": "zurek-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "zurek",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "21f22b6fd00439a152707059d1bdb1a8c115ba764f9614ba46f2080c0c744c11"
+    },
+    {
+      "id": "ghormeh-sabzi",
+      "label": "Ghormeh sabzi",
+      "query": "ghormeh sabzi",
+      "index": 168,
+      "atlas": "ghormeh-sabzi-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "ghormeh-sabzi",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "72147e06c7e443f566da1f58b015ab261ca993bae73810d53895492fb5b4ffe9"
+    },
+    {
+      "id": "koobideh",
+      "label": "Koobideh",
+      "query": "koobideh",
+      "index": 169,
+      "atlas": "koobideh-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "koobideh",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4bd767827da4a896b53f265e091e2357bf285b3330231c9b55c5eb6bc5434a72"
+    },
+    {
+      "id": "zereshk-polo",
+      "label": "Zereshk polo",
+      "query": "zereshk polo",
+      "index": 170,
+      "atlas": "zereshk-polo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "zereshk-polo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "d8184f7f7898ca4f766f538ee234b76128809af71ecca16c01203f9f33ea0ba8"
     }
   ]
 }
