@@ -1962,6 +1962,19 @@
       "variantCaution": "Representativ illustrasjon av bánh xèo med reker. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "407be41320a01be918e0bc6d174dafd6c0eaf924223c4fcfe73c7d67f9a756ba"
+    },
+    {
+      "id": "tteokbokki",
+      "label": "Tteokbokki",
+      "query": "tteokbokki",
+      "index": 108,
+      "atlas": "tteokbokki-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tteokbokki",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "39bbd3848db05fd99bd7dbcac0eea77d87d0aaf5290db8225a5717edb8ca80f7"
     }
   ]
 }
