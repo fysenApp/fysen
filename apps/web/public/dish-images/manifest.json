@@ -3262,6 +3262,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "50691b885b073a04882411ab92bb19f8c5a5c583b572a63968b171411e384865"
+    },
+    {
+      "id": "tempura",
+      "label": "Tempura",
+      "query": "tempura",
+      "index": 208,
+      "atlas": "tempura-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tempura",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "dc012ba99c78ebe7c1b2ea1368817a0f77b2434f68f24fa7617396afd588886e"
+    },
+    {
+      "id": "takoyaki",
+      "label": "Takoyaki",
+      "query": "takoyaki",
+      "index": 209,
+      "atlas": "takoyaki-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "takoyaki",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "314735f26b31fa7571b9e07ce49c53209768a0e396cdda467fc8dba283a3ae4a"
+    },
+    {
+      "id": "sukiyaki",
+      "label": "Sukiyaki",
+      "query": "sukiyaki",
+      "index": 210,
+      "atlas": "sukiyaki-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "sukiyaki",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "30c038000ea657a86a01ae3410f586d373dab50b30474b594f632683b500dc32"
     }
   ]
 }
