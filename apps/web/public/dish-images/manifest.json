@@ -3691,6 +3691,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "bfd6d6cf71914edfe355160cc57f0c450dc0ebe0021f114724340c4438047b95"
+    },
+    {
+      "id": "moussaka",
+      "label": "Moussaka",
+      "query": "moussaka",
+      "index": 241,
+      "atlas": "moussaka-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "moussaka",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "88d6ab0a47f1dd2cea187ce7fe8e91395bbe6ba76af129187a32a58a464a5f7f"
+    },
+    {
+      "id": "souvlaki",
+      "label": "Souvlaki",
+      "query": "souvlaki",
+      "index": 242,
+      "atlas": "souvlaki-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "souvlaki",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "afac0fe9ff2b5470829b538ac5bef82e5db5de48f80e10f39556faafb7ddb283"
+    },
+    {
+      "id": "spanakopita",
+      "label": "Spanakopita",
+      "query": "spanakopita",
+      "index": 243,
+      "atlas": "spanakopita-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "spanakopita",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "313332728cc5b128cc35e988f151deb293839e056dd15b7ae8a85a785c3716c2"
+    },
+    {
+      "id": "pastitsio",
+      "label": "Pastitsio",
+      "query": "pastitsio",
+      "index": 244,
+      "atlas": "pastitsio-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pastitsio",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "0438fca21900f85b89e57cad43df562712dc27b0223fe614f1b1cbb54fc8458e"
     }
   ]
 }
