@@ -3444,6 +3444,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "e783081e49bc22f49568bfbec055c47e08dfe47b6e09caf9ca800a28a28ce13e"
+    },
+    {
+      "id": "rogan-josh",
+      "label": "Rogan josh",
+      "query": "rogan josh",
+      "index": 222,
+      "atlas": "rogan-josh-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "rogan-josh",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4b1bd4f6b639da4b28b10a37dce22b721f231b3088ee217551c0a80e60210596"
+    },
+    {
+      "id": "vindaloo",
+      "label": "Vindaloo",
+      "query": "vindaloo",
+      "index": 223,
+      "atlas": "vindaloo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "vindaloo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "b9ef5a021f1a1a03c0ff0ac620c8da91e8cd0bad8692235da17a90f48971a102"
+    },
+    {
+      "id": "malai-kofta",
+      "label": "Malai kofta",
+      "query": "malai kofta",
+      "index": 224,
+      "atlas": "malai-kofta-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "malai-kofta",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "96c2d04ef60f6ea4e08e8418f3e0e98373a5aace20145d0720fbfb7c7c5bda82"
+    },
+    {
+      "id": "aloo-gobi",
+      "label": "Aloo gobi",
+      "query": "aloo gobi",
+      "index": 225,
+      "atlas": "aloo-gobi-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "aloo-gobi",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e214bae83f675627055b85009a57319b6d377151951fa004c6c70fcc399115fd"
     }
   ]
 }
