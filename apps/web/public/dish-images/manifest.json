@@ -2053,6 +2053,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "b3b4b792d5cf43fc7fe82ce891d7a49f5e1e85d399980d80d6fff817393ea1c0"
+    },
+    {
+      "id": "sfogliatella",
+      "label": "Sfogliatella",
+      "query": "sfogliatella",
+      "index": 115,
+      "atlas": "sfogliatella-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "sfogliatella",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "57d9c75821f3e5d3ee446bf917a90f508e225cf2e4a74f10af46aba934860d82"
+    },
+    {
+      "id": "frittatina",
+      "label": "Frittatina",
+      "query": "frittatina",
+      "index": 116,
+      "atlas": "frittatina-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "frittatina",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "321cdd96af5d6ab0365c4e697fb0d25953333d8a8890b539ee28c5be209804ae"
+    },
+    {
+      "id": "haleem",
+      "label": "Haleem",
+      "query": "haleem",
+      "index": 117,
+      "atlas": "haleem-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "haleem",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e3db9835b8a340a0fcce270bded9998954087a84b83452490c5589769c3ce507"
     }
   ]
 }
