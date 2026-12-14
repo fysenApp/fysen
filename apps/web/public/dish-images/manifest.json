@@ -2365,6 +2365,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "14411be74264665256c4fe69c2a939cb163ca15f91465f37fe6e885bbd3d3f3e"
+    },
+    {
+      "id": "pad-see-ew",
+      "label": "Pad see ew",
+      "query": "pad see ew",
+      "index": 139,
+      "atlas": "pad-see-ew-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pad-see-ew",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "cc517f8035d80a749dd35ecbd143fe4b8bf8ec6932ee3f61d772e491a42bd10f"
+    },
+    {
+      "id": "massaman-curry",
+      "label": "Massaman curry",
+      "query": "massaman curry",
+      "index": 140,
+      "atlas": "massaman-curry-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "massaman-curry",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c5365940b4f270d10141a7685af27064d6fe65596a53be316634c2dd255cf7cc"
+    },
+    {
+      "id": "khao-pad",
+      "label": "Khao pad",
+      "query": "khao pad",
+      "index": 141,
+      "atlas": "khao-pad-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "khao-pad",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "14a8afa3b6df1f8f43a1c7d099f301e1c2361193991035243557930904579a5f"
     }
   ]
 }
