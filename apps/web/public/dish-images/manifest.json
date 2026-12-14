@@ -3301,6 +3301,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "30c038000ea657a86a01ae3410f586d373dab50b30474b594f632683b500dc32"
+    },
+    {
+      "id": "okonomiyaki",
+      "label": "Okonomiyaki",
+      "query": "okonomiyaki",
+      "index": 211,
+      "atlas": "okonomiyaki-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "okonomiyaki",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "fd6070e7fee2608ed7ad6ed9f9782bc87cd87a3a779a5e5c4a4a61e57eea6c24"
+    },
+    {
+      "id": "shabu-shabu",
+      "label": "Shabu-shabu",
+      "query": "shabu shabu",
+      "index": 212,
+      "atlas": "shabu-shabu-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "shabu-shabu",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "980c5945470d68a02e742bb55239daacbedf22e972e587856c5ad5b23b241af2"
+    },
+    {
+      "id": "katsudon",
+      "label": "Katsudon",
+      "query": "katsudon",
+      "index": 213,
+      "atlas": "katsudon-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "katsudon",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "6464b24df662ba586ab7c56d77deb142f3bff707db1e31fc732cdd9fd96c593b"
     }
   ]
 }
