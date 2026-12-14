@@ -3054,6 +3054,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "7cfd2c6f39685a358715fa3d0727f490da8cb701745457ba68ea585f2e7d6eec"
+    },
+    {
+      "id": "tostada",
+      "label": "Tostada",
+      "query": "tostada",
+      "index": 192,
+      "atlas": "tostada-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tostada",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "02ba7533f0a33b9d59f30f0191a071880c53b0dc2063a1721357453aa990a77b"
+    },
+    {
+      "id": "siomai",
+      "label": "Siomai",
+      "query": "siomai",
+      "index": 193,
+      "atlas": "siomai-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "siomai",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "3aa04b65958e7d633c939c2601837d7dc529d297784178b5789b71a74d3c7e1e"
+    },
+    {
+      "id": "nepali-chowmein",
+      "label": "Chowmein",
+      "query": "chowmein",
+      "index": 194,
+      "atlas": "nepali-chowmein-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "nepali-chowmein",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "99d6d4d51a9d660d8df6d0b7eb85aae07b85a2dd8475af6ab19c5ccaf9340ebf"
+    },
+    {
+      "id": "pakistani-mix-grill",
+      "label": "Mix grill",
+      "query": "mix grill",
+      "index": 195,
+      "atlas": "pakistani-mix-grill-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pakistani-mix-grill",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "b1662da49ec9a87393edb46fb7a9fca6726c704e986fdeb9ebc58bc3ed240c7d"
     }
   ]
 }
