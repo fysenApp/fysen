@@ -137,7 +137,7 @@ export function DishPhotoGallery({city="Oslo"}:{city?:string} = {}) {
           />
         ) : null}
       </summary>
-      <div className="dishPhotosInside">
+      <div id="matlyst" className="dishPhotosInside">
         <div className="dishPhotosHeading">
           <div>
             <p>{visualText(locale, "gallery")}</p>
