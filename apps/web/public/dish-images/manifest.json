@@ -2508,6 +2508,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "3347e4d21d4bf111a37f3a4a7cfed2dda7b519ecec47c4d45525419f045c0dba"
+    },
+    {
+      "id": "sisig",
+      "label": "Sisig",
+      "query": "sisig",
+      "index": 150,
+      "atlas": "sisig-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "sisig",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "cc14297519534e3ac7a740bd5dfcc5ef5124a8ea5c66d192affff153fc69023d"
+    },
+    {
+      "id": "pork-adobo",
+      "label": "Pork adobo",
+      "query": "pork adobo",
+      "index": 151,
+      "atlas": "pork-adobo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pork-adobo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c2b4e7480571beacacfcbcc2ec03d6506b849499c56744af24905869178e565b"
+    },
+    {
+      "id": "kare-kare",
+      "label": "Kare-kare",
+      "query": "kare-kare",
+      "index": 152,
+      "atlas": "kare-kare-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kare-kare",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7cd9435a97549395e1a8ec2e78e2179b4c418c62ae4265473ff812117fa90b86"
     }
   ]
 }
