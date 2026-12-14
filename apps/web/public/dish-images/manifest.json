@@ -2248,6 +2248,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "57b24753d5d38297b68778a1f46681de78bac6daf4426d4768c18b23510af20e"
+    },
+    {
+      "id": "saltimbocca",
+      "label": "Saltimbocca",
+      "query": "saltimbocca",
+      "index": 130,
+      "atlas": "saltimbocca-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "saltimbocca",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "5a447e6ac42e79335b4ee03b5683f25b2e4ade616fe76b21e57fc103be8e144f"
+    },
+    {
+      "id": "chicken-tenders",
+      "label": "Chicken tenders",
+      "query": "chicken tenders",
+      "index": 131,
+      "atlas": "chicken-tenders-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chicken-tenders",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "40345a226f1b1da19a2292a828b1d40ef05d63bab9300b2d610b5de0ea663e8b"
+    },
+    {
+      "id": "corn-dog",
+      "label": "Corn dog",
+      "query": "corn dog",
+      "index": 132,
+      "atlas": "corn-dog-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "corn-dog",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7c8e6ab0a3c7f92494b84bb1a75f0340abf22d2cbe79d7c5eb0d33406b2e2ac7"
     }
   ]
 }
