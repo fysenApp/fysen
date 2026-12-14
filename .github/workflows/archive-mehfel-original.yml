@@ -1,0 +1,59 @@
+name: Archive verified Mehfel originals
+on:
+  push:
+    branches: [fysen-logo-mehfel-jaipur-karachi-20261208]
+    paths: ['.github/workflows/archive-mehfel-original.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47997822904'
+          artifact-ids: '16140231789'
+          path: ${{ runner.temp }}/verified-logo-artifact
+      - uses: actions/checkout@v4
+        with:
+          ref: archive/mehfel-original-20261208
+      - name: Verify pinned originals and archive exact bytes
+        env:
+          SOURCE_DIR: ${{ runner.temp }}/verified-logo-artifact
+        run: |
+          python3 - <<'PY'
+          import os, hashlib, json
+          from pathlib import Path
+          src=Path(os.environ['SOURCE_DIR'])
+          dst=Path('docs/restaurant-logo-originals/mehfel-20261208')
+          expected={'mehfel.webp.bin':(62342,'37c725ab99eb87dc14fee8111b8b3259595bdee74f344dd39911af8eea7a1366')}
+          assert dst.is_dir() and (dst/'review.md').is_file()
+          wanted=set(expected)|{'manifest.json'}
+          # A selected artifact may be extracted directly or under its artifact name.
+          children=list(src.iterdir())
+          if len(children)==1 and children[0].is_dir() and children[0].name=='mehfel-format-source-review':
+              src=children[0]
+          actual={p.name for p in src.iterdir()}
+          assert actual==wanted, f'Unexpected artifact layout: {sorted(actual)}'
+          assert all(p.is_file() and not p.is_symlink() for p in src.iterdir()), 'Expected regular source files'
+          raw=(src/'manifest.json').read_bytes()
+          records=json.loads(raw)['records']
+          assert len(records)==1 and {r['file'] for r in records}==set(expected)
+          for r in records:
+              n,digest=expected[r['file']]
+              b=(src/r['file']).read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==digest
+              assert r['bytes']==n and r['sha256']==digest and r['activation'] is False and r['rights']=='pending'
+              with (dst/r['file']).open('xb') as f: f.write(b)
+              assert (dst/r['file']).read_bytes()==b
+          with (dst/'manifest.json').open('xb') as f: f.write(raw)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/restaurant-logo-originals/mehfel-20261208/mehfel.webp.bin docs/restaurant-logo-originals/mehfel-20261208/manifest.json
+          test "$(git diff --cached --name-only | wc -l)" -eq 2
+          git commit -m "Preserve pinned Mehfel original logo bytes"
+          git push origin HEAD:refs/heads/archive/mehfel-original-20261208

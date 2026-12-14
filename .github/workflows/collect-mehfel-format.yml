@@ -1,0 +1,64 @@
+name: Diagnose and collect Mehfel logo response
+on:
+  push:
+    branches: [fysen-logo-mehfel-jaipur-karachi-20261208]
+    paths: ['.github/workflows/collect-mehfel-format.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve only unresolved Mehfel source
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,urllib.request
+          from urllib.parse import urlsplit
+          from pathlib import Path
+          url='https://www.mehfel.no/uploads/32MmI8v5/640x0_640x0/mehfel.logo2-Transparent_204.png'
+          out=Path('logo-review');out.mkdir()
+          record=dict(slug='mehfel',identities=['mehfel-kirkegata-oslo'],url=url,page='https://www.mehfel.no/',activation=False,rights='pending',visualAcceptance='pending')
+          def allowed(u):
+              p=urlsplit(u)
+              return p.scheme=='https' and p.hostname in ('www.mehfel.no','mehfel.no') and p.port in (None,443) and not p.username and not p.password
+          class Redirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  if not allowed(newurl): raise ValueError('redirect outside allowlist')
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          try:
+              assert allowed(url)
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity','Accept':'image/png,image/webp,image/avif,image/jpeg,image/*;q=0.8'})
+              with urllib.request.build_opener(Redirect()).open(req,timeout=15) as r:
+                  raw=r.read(5_000_001)
+                  record.update(finalUrl=r.geturl(),contentType=r.headers.get('Content-Type'),bytes=len(raw))
+              if not 0<len(raw)<=5_000_000: raise ValueError('invalid response size')
+              record['headerHex']=raw[:24].hex()
+              if raw.startswith(b'\x89PNG\r\n\x1a\n'): ext='png'
+              elif raw.startswith(b'\xff\xd8\xff'): ext='jpg'
+              elif raw[:4]==b'RIFF' and raw[8:12]==b'WEBP': ext='webp'
+              elif raw[4:8]==b'ftyp' and raw[8:12] in (b'avif',b'avis'): ext='avif'
+              else: raise ValueError('response not recognized as supported raster')
+              file=out/f'mehfel.{ext}.bin'
+              digest=hashlib.sha256(raw).hexdigest()
+              file.write_bytes(raw)
+              assert hashlib.sha256(file.read_bytes()).hexdigest()==digest
+              record.update(file=file.name,format=ext,sha256=digest,status='source signature and readback verified; full image decode and visual review required')
+          except Exception as e:
+              record.update(error=str(e)[:300],status='retrieval or format recognition failed')
+          (out/'manifest.json').write_text(json.dumps(dict(activation=False,records=[record]),indent=2)+'\n')
+          print(json.dumps(record,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mehfel-format-source-review
+          path: logo-review/
+          retention-days: 30
+      - name: Require recognized raster
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path('logo-review/manifest.json').read_text())['records'][0]
+          assert 'file' in r and 'error' not in r
+          PY

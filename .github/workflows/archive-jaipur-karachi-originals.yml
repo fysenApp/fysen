@@ -1,0 +1,62 @@
+name: Archive verified Jaipur and Karachi originals
+on:
+  push:
+    branches: [fysen-logo-mehfel-jaipur-karachi-20261208]
+    paths: ['.github/workflows/archive-jaipur-karachi-originals.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47997342299'
+          artifact-ids: '16139052676'
+          path: ${{ runner.temp }}/verified-logo-artifact
+      - uses: actions/checkout@v4
+        with:
+          ref: archive/jaipur-karachi-originals-20261208
+      - name: Verify pinned originals and archive exact bytes
+        env:
+          SOURCE_DIR: ${{ runner.temp }}/verified-logo-artifact
+        run: |
+          python3 - <<'PY'
+          import os, hashlib, json
+          from pathlib import Path
+          src=Path(os.environ['SOURCE_DIR'])
+          dst=Path('docs/restaurant-logo-originals/jaipur-karachi-20261208')
+          expected={'jaipur.png.bin':(7543,'70abce7b4e7b4cbde8ed0da1118dc5e327bc47ab020974706d8849430d264df9'), 'karachi-street-food.jpg.bin':(20712,'f327ff123f60ef046525925a1ee09aed51a60b22ae5b0dafea0e58b74934dd64')}
+          assert dst.is_dir() and (dst/'review.md').is_file()
+          wanted=set(expected)|{'manifest.json'}
+          # A selected artifact may be extracted directly or under its artifact name.
+          children=list(src.iterdir())
+          if len(children)==1 and children[0].is_dir() and children[0].name=='mehfel-jaipur-karachi-original-source-review':
+              src=children[0]
+          actual={p.name for p in src.iterdir()}
+          assert actual==wanted, f'Unexpected artifact layout: {sorted(actual)}'
+          assert all(p.is_file() and not p.is_symlink() for p in src.iterdir()), 'Expected regular source files'
+          raw=(src/'manifest.json').read_bytes()
+          records=json.loads(raw)['records']
+          assert len(records)==3 and {r['file'] for r in records if 'file' in r}==set(expected)
+          failures=[r for r in records if 'file' not in r]
+          assert len(failures)==1 and failures[0]['slug']=='mehfel' and 'error' in failures[0] and failures[0]['activation'] is False
+          for r in records:
+              if 'file' not in r: continue
+              n,digest=expected[r['file']]
+              b=(src/r['file']).read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==digest
+              assert r['bytes']==n and r['sha256']==digest and r['activation'] is False and r['rights']=='pending'
+              with (dst/r['file']).open('xb') as f: f.write(b)
+              assert (dst/r['file']).read_bytes()==b
+          with (dst/'manifest.json').open('xb') as f: f.write(raw)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/restaurant-logo-originals/jaipur-karachi-20261208/jaipur.png.bin docs/restaurant-logo-originals/jaipur-karachi-20261208/karachi-street-food.jpg.bin docs/restaurant-logo-originals/jaipur-karachi-20261208/manifest.json
+          test "$(git diff --cached --name-only | wc -l)" -eq 3
+          git commit -m "Preserve pinned Jaipur and Karachi original logo bytes"
+          git push origin HEAD:refs/heads/archive/jaipur-karachi-originals-20261208
