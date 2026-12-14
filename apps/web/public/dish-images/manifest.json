@@ -1884,6 +1884,45 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "cdd09d3ee67207ad99a20b409b4b31c7952dbcea42e5bf469bc64c121f538cfd"
+    },
+    {
+      "id": "cao-lau",
+      "label": "Cao lầu",
+      "query": "cao lau",
+      "index": 102,
+      "atlas": "cao-lau-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "cao-lau",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "dcaa23e693bf29175465a2f834ba79d9b8f0e21965cc07cdf6a6b07e7bb67cee"
+    },
+    {
+      "id": "com-tam",
+      "label": "Cơm tấm",
+      "query": "com tam",
+      "index": 103,
+      "atlas": "com-tam-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "com-tam",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "60510aa33b4ee794a4276a6d918c3cf0c9ce45ef599935657f9666609673ca84"
+    },
+    {
+      "id": "bun-rieu",
+      "label": "Bún riêu",
+      "query": "bun rieu",
+      "index": 104,
+      "atlas": "bun-rieu-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bun-rieu",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "43befdcd53a5e140660b18a3fcd913afb2ef094b2059690bc89c28e14a094f33"
     }
   ]
 }
