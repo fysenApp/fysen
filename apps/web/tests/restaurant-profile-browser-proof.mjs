@@ -109,6 +109,12 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
     await collapse.click();
     await expand.waitFor({state:"visible"});
     assert.equal(await mapCard.evaluate(el => el.scrollTop), 0);
+    // Keep the selection until the camera has had time to focus on the restaurant.
+    if (output) {
+      const camera = page.frameLocator('iframe[title="Fysens restaurantkart"]');
+      await camera.locator(".fysen-logo-pin:not([hidden])").first().waitFor({state:"visible",timeout:10000})
+        .catch(error => { if (error.name !== "TimeoutError") throw error; });
+    }
     await mapCard.getByRole("button",{name:"Lukk restaurantsiden"}).click();
     await mapCard.waitFor({state:"hidden"});
     if (output) {
@@ -123,6 +129,18 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
       if (loaded) {
         await frame.locator(".fysen-logo-pin:not([hidden])").first().waitFor({state:"visible",timeout:6000})
           .catch(error => { if (error.name !== "TimeoutError") throw error; });
+        const pins = frame.locator(".fysen-logo-pin:not([hidden])");
+        const boxes = await pins.evaluateAll(elements => elements.map(el => {
+          const {left,top,right,bottom} = el.getBoundingClientRect();
+          return {left,top,right,bottom};
+        }));
+        for (const [index, a] of boxes.entries()) {
+          for (const b of boxes.slice(index + 1)) {
+            assert.ok(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom,
+              "Artwork overlap on " + viewport.name);
+          }
+        }
+        process.stdout.write(viewport.name + " visible map badges: " + boxes.length + "\n");
         await overflow(page.locator('iframe[title="Fysens restaurantkart"]'));
       }
       process.stdout.write(viewport.name + " map runtime ready: " + loaded + "\n");
