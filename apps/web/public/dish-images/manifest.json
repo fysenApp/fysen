@@ -2885,6 +2885,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "fefb25f99ee86fda94ec6b503fc7342ff1bfa39adea0079a03975f586d1bce7b"
+    },
+    {
+      "id": "jhaneko-dal",
+      "label": "Jhaneko dal",
+      "query": "jhaneko dal",
+      "index": 179,
+      "atlas": "jhaneko-dal-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "jhaneko-dal",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ece6f2560ac8f74ba15b3695882331924a8e527fc9c97a85aa121ffdc6d9eefd"
+    },
+    {
+      "id": "lahori-karahi",
+      "label": "Lahori karahi",
+      "query": "lahori karahi",
+      "index": 180,
+      "atlas": "lahori-karahi-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "lahori-karahi",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "734a3e5f968f024cdbc51a9634fc11d6a089456c7b2fa2b5345847c25419bf63"
+    },
+    {
+      "id": "chapli-kebab",
+      "label": "Chapli kebab",
+      "query": "chapli kebab",
+      "index": 181,
+      "atlas": "chapli-kebab-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chapli-kebab",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2d3a787da9bad3614b03bdb4d342f5c8889a2c539c73ab5dd40aa0b95404bfb8"
+    },
+    {
+      "id": "saag-paneer",
+      "label": "Saag paneer",
+      "query": "saag paneer",
+      "index": 182,
+      "atlas": "saag-paneer-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "saag-paneer",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4d5a164bc33c16b4d2ee4ffa0d92d2d62b8e8d039f3c51057312367ba367a378"
     }
   ]
 }
