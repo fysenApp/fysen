@@ -1975,6 +1975,45 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "39bbd3848db05fd99bd7dbcac0eea77d87d0aaf5290db8225a5717edb8ca80f7"
+    },
+    {
+      "id": "caponata",
+      "label": "Caponata",
+      "query": "caponata",
+      "index": 109,
+      "atlas": "caponata-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "caponata",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "51a63713b4a806a41c62e876c91f7b1bc3b22352a74d9b1e5e61a5b8ea810297"
+    },
+    {
+      "id": "fattoush",
+      "label": "Fattoush",
+      "query": "fattoush",
+      "index": 110,
+      "atlas": "fattoush-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "fattoush",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "9ff22ca87301a72b8e07cb3148f274e5b997cb7545c37b2aab433433a8ea119f"
+    },
+    {
+      "id": "ful-medames",
+      "label": "Ful medames",
+      "query": "ful medames",
+      "index": 111,
+      "atlas": "ful-medames-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "ful-medames",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "73801bbd5867738d0d37582652d7af078f86eb57c18b85174dfe93c29076ca1f"
     }
   ]
 }
