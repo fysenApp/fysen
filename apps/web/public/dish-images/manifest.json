@@ -2625,6 +2625,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "df1c2d2e6669fa33c210f6b935cd301c0b33ad04830545ac7050afdc56a61d1e"
+    },
+    {
+      "id": "bolinhos-de-bacalhau",
+      "label": "Bolinhos de bacalhau",
+      "query": "bolinhos de bacalhau",
+      "index": 159,
+      "atlas": "bolinhos-de-bacalhau-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bolinhos-de-bacalhau",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "9d6339958109b34c9120814cebfed9a827d851886ad4b91d4a3adadacc782cc7"
+    },
+    {
+      "id": "pao-de-queijo",
+      "label": "Pão de queijo",
+      "query": "pao de queijo",
+      "index": 160,
+      "atlas": "pao-de-queijo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pao-de-queijo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4e3dc5e66ad3041c61bc02a01e02dd849556546a58920421f00f4866d90b15a2"
+    },
+    {
+      "id": "coxinha",
+      "label": "Coxinha",
+      "query": "coxinha",
+      "index": 161,
+      "atlas": "coxinha-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "coxinha",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "13fa7cd7e39fac61f511aebf14cc0a82f06119631deffa2ce27cf7831120d027"
     }
   ]
 }
