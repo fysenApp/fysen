@@ -2092,6 +2092,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "e3db9835b8a340a0fcce270bded9998954087a84b83452490c5589769c3ce507"
+    },
+    {
+      "id": "tlacoyo",
+      "label": "Tlacoyo",
+      "query": "tlacoyo",
+      "index": 118,
+      "atlas": "tlacoyo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tlacoyo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "5c7d7cd56b726f684860a74340e7c6396c8d969c6774d9e5876985c2c381531a"
+    },
+    {
+      "id": "sopa-de-lima",
+      "label": "Sopa de lima",
+      "query": "sopa de lima",
+      "index": 119,
+      "atlas": "sopa-de-lima-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "sopa-de-lima",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f3bd0969fa96bc59a9f64669c106253924b1a6c925c2b94c1ba5851782f1929d"
+    },
+    {
+      "id": "papadzules",
+      "label": "Papadzules",
+      "query": "papadzules",
+      "index": 120,
+      "atlas": "papadzules-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "papadzules",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "0b8883d78bbf3dce0aa97b9830c1b59b296ea6bfe89ae46b73844893cdc92684"
     }
   ]
 }
