@@ -1,0 +1,91 @@
+{
+  "status": "exact-head-diagnostic-review-not-publication",
+  "reviewDate": "2026-12-14",
+  "prNumber": 1554,
+  "evidenceHead": "d38cc9cf93038810a2b011910573cbd27797680d",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "osloIntake": {
+    "run": 49213718239,
+    "job": 151399263002,
+    "fullBatchPassed": false,
+    "requested": 20,
+    "generated": 15,
+    "observedItems": 959,
+    "partialValidationAccepted": 15,
+    "partialValidationFailed": 0,
+    "failedSources": [
+      {
+        "slug": "digg-majorstuen-oslo",
+        "error": "Menu fetch returned HTTP 404"
+      },
+      {
+        "slug": "digg-torggata-oslo",
+        "error": "Menu fetch returned HTTP 404"
+      },
+      {
+        "slug": "digg-storo-oslo",
+        "error": "Menu fetch returned HTTP 404"
+      },
+      {
+        "slug": "digg-grunerlokka-oslo",
+        "error": "Menu fetch returned HTTP 404"
+      },
+      {
+        "slug": "digg-bislett-oslo",
+        "error": "Menu fetch returned HTTP 404"
+      }
+    ],
+    "sumo": {
+      "slug": "sumo-hegdehaugsveien-oslo",
+      "previousObserved": 92,
+      "minimumExpectedItems": 97,
+      "latestItemCount": 97,
+      "accepted": true,
+      "missingRequiredDishes": [],
+      "forbiddenDishesPresent": [],
+      "fingerprint": "1b9ec1d699e273c49fe0eba0f336f1ba8bd7b7c8fb449f2d56f137c460bc0644",
+      "source": "https://sumorestaurant.no/en/our-concept",
+      "causeOfPreviousFailure": "not established; retain existing assertions"
+    }
+  },
+  "digg": {
+    "run": 49213712791,
+    "job": 151399140543,
+    "fixtureTestsPassed": 4,
+    "fixtureTestFilesPassed": 2,
+    "liveAllowedFetches": 0,
+    "liveAttempted": 4,
+    "blocked": [
+      {
+        "url": "https://order.ninito.com/no/group/digg/digg-majorstuen",
+        "error": "robots.txt disallows"
+      },
+      {
+        "url": "https://order.ninito.com/no/group/digg/digg-torggata",
+        "error": "robots.txt disallows"
+      },
+      {
+        "url": "https://order.ninito.com/no/group/digg/storo",
+        "error": "robots.txt disallows"
+      },
+      {
+        "url": "https://order.ninito.com/no/group/digg/bislett",
+        "error": "robots.txt disallows"
+      }
+    ],
+    "heldBranch": "digg-grunerlokka-oslo",
+    "heldReason": "address mismatch in prior review; not fetched by this probe",
+    "next": "Obtain authorized source or provider permission; no bypass or substitution of order prices for restaurant prices."
+  },
+  "nordic": {
+    "run": 49213718055,
+    "statusAtReview": "in_progress",
+    "bastardLiveRepairVerified": false
+  },
+  "notes": [
+    "The full intake gate remains failed. Fifteen accepted diagnostic candidates are not production approval.",
+    "This report does not change source configurations or parser assertions. Existing archive totals are not incremented."
+  ]
+}
