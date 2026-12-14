@@ -3223,6 +3223,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "02922ef352ad840d9b9658148179a89c9ccb50279b5777358b9fa01b8a663601"
+    },
+    {
+      "id": "lasagne-alla-bolognese",
+      "label": "Lasagne alla bolognese",
+      "query": "lasagne alla bolognese",
+      "index": 205,
+      "atlas": "lasagne-alla-bolognese-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "lasagne-alla-bolognese",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "bf3fc402c20e0890a2e65999b127bc44f8e7e50986735a21bf87cf4a2e2b7a8d"
+    },
+    {
+      "id": "gnocchi-al-pesto",
+      "label": "Gnocchi al pesto",
+      "query": "gnocchi al pesto",
+      "index": 206,
+      "atlas": "gnocchi-al-pesto-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "gnocchi-al-pesto",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "64659401051eb29aaace53dc846b59a15a750c9637bdf4f8a7dc83d572cdac3a"
+    },
+    {
+      "id": "focaccia",
+      "label": "Focaccia",
+      "query": "focaccia",
+      "index": 207,
+      "atlas": "focaccia-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "focaccia",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "50691b885b073a04882411ab92bb19f8c5a5c583b572a63968b171411e384865"
     }
   ]
 }
