@@ -2014,6 +2014,45 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "73801bbd5867738d0d37582652d7af078f86eb57c18b85174dfe93c29076ca1f"
+    },
+    {
+      "id": "lahmacun",
+      "label": "Lahmacun",
+      "query": "lahmacun",
+      "index": 112,
+      "atlas": "lahmacun-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "lahmacun",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2512137ba6c1c0e052ddfd4027b1a7815672ea92437b5d22fd5aea2c10782fa0"
+    },
+    {
+      "id": "manti",
+      "label": "Mantı",
+      "query": "manti",
+      "index": 113,
+      "atlas": "manti-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "manti",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "50f0b28afe33a123e3823582d3f4015424c1d8f07de48cb14b063eb03e99f3cc"
+    },
+    {
+      "id": "taameya",
+      "label": "Taameya",
+      "query": "taameya",
+      "index": 114,
+      "atlas": "taameya-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "taameya",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "b3b4b792d5cf43fc7fe82ce891d7a49f5e1e85d399980d80d6fff817393ea1c0"
     }
   ]
 }
