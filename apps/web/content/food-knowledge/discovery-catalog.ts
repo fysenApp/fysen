@@ -331,6 +331,7 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   {"id":"bun-moc","name":"Bún mọc","query":"bun moc","aliases":["bún mọc"],"cuisine":"Asiatisk","region":"Vietnam","explorerPriority":80},
   { id: "sinigang-na-baboy", name: "Sinigang na baboy", query: "sinigang na baboy", aliases: ["pork sinigang"], cuisine: "Asiatisk", region: "Filippinene", explorerPriority: 80 },
   { id: "enchiladas-verdes", name: "Enchiladas verdes", query: "enchiladas verdes", aliases: ["green enchiladas"], cuisine: "Meksikansk", region: "Mexico", explorerPriority: 80 },
+  {"id":"lapskaus","name":"Lapskaus","query":"lapskaus","aliases":[],"cuisine":"Norsk","region":"Norge","explorerPriority":80},
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));

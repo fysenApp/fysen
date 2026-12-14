@@ -3158,6 +3158,32 @@
       "largeViewEnabled": false,
       "thumbnailSha256": "ea34e143a32447efa71fb9033f852b6a1714b242c9648463dcf068a8ce5b91cd",
       "catalogId": "enchiladas-verdes"
+    },
+    {
+      "id": "farikal",
+      "label": "Fårikål",
+      "query": "fårikål",
+      "index": 200,
+      "atlas": "farikal-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "farikal",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "9529415418e55b7dde15324bc8d54c7e31e1a59ea29d1ccdb19566e7fa2e89a2"
+    },
+    {
+      "id": "lapskaus",
+      "label": "Lapskaus",
+      "query": "lapskaus",
+      "index": 201,
+      "atlas": "lapskaus-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "lapskaus",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "63d299762a79e7567874aad992bc06508533aca8817bfe26dfa3d02cd8549cd2"
     }
   ]
 }
