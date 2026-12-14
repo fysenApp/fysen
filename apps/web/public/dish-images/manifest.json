@@ -2131,6 +2131,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "0b8883d78bbf3dce0aa97b9830c1b59b296ea6bfe89ae46b73844893cdc92684"
+    },
+    {
+      "id": "panuchos",
+      "label": "Panuchos",
+      "query": "panuchos",
+      "index": 121,
+      "atlas": "panuchos-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "panuchos",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "9cf1bbe9a971cdf17d99ef31682f9a9d40430d6943a9b2e512d00db462da9895"
+    },
+    {
+      "id": "torta-ahogada",
+      "label": "Torta ahogada",
+      "query": "torta ahogada",
+      "index": 122,
+      "atlas": "torta-ahogada-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "torta-ahogada",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ce81fcdf14e3ea0e9ccb277743b572ff54ad06ed05afefc033221100da634186"
+    },
+    {
+      "id": "carne-en-su-jugo",
+      "label": "Carne en su jugo",
+      "query": "carne en su jugo",
+      "index": 123,
+      "atlas": "carne-en-su-jugo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "carne-en-su-jugo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "19cd2a690d81069b8587435befc05bbb91c28f7e17c6815d818d70b08b7e4e83"
     }
   ]
 }
