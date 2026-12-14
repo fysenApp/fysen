@@ -19,7 +19,9 @@ export function bastardSectionRows(rows:readonly Row[],section:string){
 }
 export function reconcileBastardSection(rows:readonly Row[],section:string,priced:readonly Priced[]){
  const scoped=bastardSectionRows(rows,section);
- if(priced.length!==scoped.length||priced.some((p,i)=>i>0&&p.position<=priced[i-1]!.position))fail("Incomplete or duplicate Bastard section");
+ // Retain exact fail-closed matching, but identify the offending visible section.
+ if(priced.length!==scoped.length)fail("Bastard section "+section+": expected "+scoped.length+", observed "+priced.length+"; titles="+JSON.stringify(priced.slice(0,12).map(p=>p.title.slice(0,70))).slice(0,220));
+ if(priced.some((p,i)=>!Number.isSafeInteger(p.position)||p.position<0||i>0&&p.position<=priced[i-1]!.position))fail("Bastard section "+section+": invalid or duplicate price position");
  return scoped.map((r,i)=>{
   const p=priced[i]!;
   const expected=r.section==="Tacos"?"tacos "+r.portion:norm(aliases[r.name]??r.name);
