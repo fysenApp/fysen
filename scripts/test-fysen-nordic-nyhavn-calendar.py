@@ -40,7 +40,7 @@ class CalendarTests(unittest.TestCase):
             localService={"start":"11:00","end":"17:00","timezone":"Europe/Copenhagen"},
             priceScope="individual") for r in ordinary["items"]]
         self.assertEqual(stage["compare"](ordinary,q,14),ordinary["items"])
-        self.assertIn("utløpt", " ".join(stage["labels"](ordinary,ordinary["items"][0],q["items"][0])))
+        self.assertIn("utløpt",stage["labels"](ordinary,ordinary["items"][0],q["items"][0]))
         q["observedAt"]="2026-12-13T22:59:59Z"
         with self.assertRaises(ValueError): stage["compare"](ordinary,q,14)
     def test_reject_inconsistent_or_missing_proof(self):
