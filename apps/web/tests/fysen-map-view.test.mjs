@@ -47,3 +47,23 @@ test("restaurant labels appear earlier and touch selection preserves the map vie
   assert.match(frame, /width:46px;height:30px/);
   assert.doesNotMatch(frame, /point_count|fysen-clusters/);
 });
+
+test("artwork avoids labels, controls, other badges and clipped edges", () => {
+  const body = frame.slice(frame.indexOf("function placeArtwork("), frame.indexOf("const syncLogos ="));
+  const place = new Function(body + "\nreturn placeArtwork;")();
+  const view = {width:390,height:700,top:120};
+  const point = {x:200,y:300};
+  const clear = () => false;
+  const above = place(point,false,view,[],clear);
+  assert.equal(above.offset,-24);
+  const below = place(point,false,view,[],box => box[0][1] < point.y);
+  assert.equal(below.offset,54);
+  assert.equal(place(point,false,view,[above],clear).offset,54);
+  assert.equal(place(point,false,view,[above,below],clear),null);
+  assert.equal(place(point,true,view,[],() => true),null);
+  assert.equal(place({x:20,y:300},false,view,[],clear),null);
+  assert.equal(place({x:200,y:180},true,view,[],clear).offset,86);
+  assert.equal(place({x:200,y:650},true,view,[],clear).offset,-24);
+  assert.equal(place({x:355,y:300},true,view,[],clear),null);
+  assert.ok(place({x:355,y:300},false,view,[],clear));
+});
