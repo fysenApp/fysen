@@ -41,6 +41,36 @@ class ReviewMetadataTests(unittest.TestCase):
             self.assertTrue(set(menu)<=menu_fields)
             self.assertTrue(all(set(row)<=row_fields for row in menu["items"]))
 
+    def test_bastard_rendered_tab_proof_is_exact_and_held(self):
+        slug="bastard-brew-food-reykjavik"
+        _,menu,_=stage["review"](12,slug,"a-la-carte")
+        at="2026-12-14T05:30:00Z"
+        specs=[("Main Courses","hamborgarar",10),("Grilled Flatbreads","flatbraud",5),
+               ("Tacos","taco",2),("Sharing","smarettir",6),("Sides","medlaeti",3),("Desserts","eftirrettir",3)]
+        tabs=[dict(section=s,tabValue=v,expectedOffers=n,rawSha256=format(i+1,"064x"),observedAt=at)
+              for i,(s,v,n) in enumerate(specs)]
+        rows=[dict(r,priceScope="serving" if r["section"]=="Tacos" else "supplement" if r["name"] in ("Swap fries for salad","Extra Sauce") else "individual",
+                   activationBlocked="rendered-menu-service-and-taco-selection-unverified") for r in menu["items"]]
+        proof=dict(restaurantSlug=slug,sourceMethod="six-public-food-tabs",availability="service-calendar-unverified",observedAt=at,tabProof=tabs,items=rows)
+        self.assertEqual(stage["compare"](menu,proof,29),menu["items"])
+        invalid=[
+            dict(proof,tabProof=tabs[:-1]),
+            dict(proof,tabProof=list(reversed(tabs))),
+            dict(proof,tabProof=[dict(tabs[0],expectedOffers=9)]+tabs[1:]),
+            dict(proof,tabProof=[dict(tabs[0],rawSha256=tabs[1]["rawSha256"])]+tabs[1:]),
+            dict(proof,tabProof=[dict(tabs[0],rawSha256="bad")]+tabs[1:]),
+            dict(proof,tabProof=[dict(tabs[0],observedAt="2026-12-14T05:00:00Z")]+tabs[1:]),
+            dict(proof,tabProof=[dict(tabs[0],observedAt="2026-12-14T05:30:00")]+tabs[1:]),
+            dict(proof,items=[dict(rows[0],activationBlocked="")]+rows[1:]),
+            dict(proof,items=[dict(r,priceScope="individual") for r in rows]),
+            dict(proof,items=[dict(rows[0],priceMinor=1)]+rows[1:]),
+            dict(proof,items=rows[:-1]),
+            dict(proof,availability="confirmed")
+        ]
+        for i,bad in enumerate(invalid):
+            with self.subTest(case=i),self.assertRaises(ValueError):
+                stage["compare"](menu,bad,29)
+
     def test_seahorse_scopes_pass_exact_proof_and_reject_drift(self):
         slug="sea-horse-kapteeninkatu-helsinki"
         for service,count in (("starters",10),("ordinary-main-courses",11),("side-dishes",2),("desserts",7),("set-menu",2)):
