@@ -3106,6 +3106,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "b1662da49ec9a87393edb46fb7a9fca6726c704e986fdeb9ebc58bc3ed240c7d"
+    },
+    {
+      "id": "kebab-india",
+      "label": "Kebab",
+      "query": "kebab",
+      "index": 196,
+      "atlas": "kebab-india-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kebab-india",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "44d0e461f791ba66972ef1473357a953ca2542453bd4c8b78fed393b49637c67"
+    },
+    {
+      "id": "chicken-tikka-masala-pakistan",
+      "label": "Kylling tikka masala",
+      "query": "kylling tikka masala",
+      "index": 197,
+      "atlas": "chicken-tikka-masala-pakistan-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chicken-tikka-masala-pakistan",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e2a2361edfd4bc2e24d6dd48f475b0d14ffdf49c9e263f29606734d8ff1ae995"
+    },
+    {
+      "id": "sinigang-na-baboy",
+      "label": "Sinigang na baboy",
+      "query": "sinigang na baboy",
+      "index": 198,
+      "atlas": "sinigang-na-baboy-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2763f23e23e10e53a8cf99fe68a32d6699674684bb79469679939480c643f814",
+      "catalogId": "sinigang-na-baboy"
+    },
+    {
+      "id": "enchiladas-verdes",
+      "label": "Enchiladas verdes",
+      "query": "enchiladas verdes",
+      "index": 199,
+      "atlas": "enchiladas-verdes-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ea34e143a32447efa71fb9033f852b6a1714b242c9648463dcf068a8ce5b91cd",
+      "catalogId": "enchiladas-verdes"
     }
   ]
 }
