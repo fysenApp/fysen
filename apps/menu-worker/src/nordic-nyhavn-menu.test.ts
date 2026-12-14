@@ -104,7 +104,14 @@ describe("Nyhavns Færgekro reviewed menu scopes",()=>{
     expect(row).toMatchObject({activationBlocked:hold,calendarEvidence:"remaining-weekend-only",christmasOverrideDates:overrides,observedOverrideDates:[overrides[2]]});
    }
   }
-  for(const at of [undefined,"invalid","2026-12-06T22:59:59Z","2026-12-13T23:00:00Z"])expect(()=>parseNyhavnReport(html,menus,at)).toThrow();
+  for(const at of [undefined,"invalid","2026-12-06T22:59:59Z"])expect(()=>parseNyhavnReport(html,menus,at)).toThrow();
+  const expired=parseNyhavnReport(html,menus,"2026-12-13T23:00:00Z");
+  expect(expired.errors.map(e=>e.service)).toEqual(["christmas-weekend"]);
+  expect(expired.services.flatMap(m=>m.items)).toHaveLength(33);
+  for(const row of expired.services.flatMap(m=>m.items)){
+   expect(row).toMatchObject({activationBlocked:hold,calendarEvidence:"expired-weekend-text-only",observedOverrideDates:[]});
+   expect(row).not.toHaveProperty("serviceDates");
+  }
   expect(()=>parseNyhavnReport(html.replace("13. december","20. december"),menus,"2026-12-07T12:00:00Z")).toThrow();
   expect(()=>parseNyhavnReport(html.replace("i hele restauranten","i en del af restauranten"),menus,"2026-12-07T12:00:00Z")).toThrow();
  });
