@@ -1923,6 +1923,32 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "43befdcd53a5e140660b18a3fcd913afb2ef094b2059690bc89c28e14a094f33"
+    },
+    {
+      "id": "samgyeopsal",
+      "label": "Samgyeopsal",
+      "query": "samgyeopsal",
+      "index": 105,
+      "atlas": "samgyeopsal-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "samgyeopsal",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f0bc0abfc8ae92c9bff872807c248d79867a869d489f7a631dcc70dfa89cb845"
+    },
+    {
+      "id": "pozole-rojo",
+      "label": "Pozole rojo",
+      "query": "pozole rojo",
+      "index": 106,
+      "atlas": "pozole-rojo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pozole-rojo",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "bb69fd91a56efecf2e587d1d5440b971f3174dc1eac61d4adc259a28e95c2d74"
     }
   ]
 }
