@@ -3143,7 +3143,8 @@
       "kind": "KI-illustrasjon",
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
-      "thumbnailSha256": "2763f23e23e10e53a8cf99fe68a32d6699674684bb79469679939480c643f814"
+      "thumbnailSha256": "2763f23e23e10e53a8cf99fe68a32d6699674684bb79469679939480c643f814",
+      "catalogId": "sinigang-na-baboy"
     },
     {
       "id": "enchiladas-verdes",
@@ -3155,7 +3156,8 @@
       "kind": "KI-illustrasjon",
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
-      "thumbnailSha256": "ea34e143a32447efa71fb9033f852b6a1714b242c9648463dcf068a8ce5b91cd"
+      "thumbnailSha256": "ea34e143a32447efa71fb9033f852b6a1714b242c9648463dcf068a8ce5b91cd",
+      "catalogId": "enchiladas-verdes"
     }
   ]
 }
