@@ -168,9 +168,16 @@ async function main(){
         try{
          const rendered=await new BrowserMenuClient(client).fetchBastardTabs({url:s.source,userAgent:"FysenMenuBot/0.1"});
          let revisionEvidence:object;
-         try{revisionEvidence=reconcileRenderedBastard(m.items,rendered.tabs);}
+         let matched:ReturnType<typeof reconcileRenderedBastard>|undefined;
+         try{matched=reconcileRenderedBastard(m.items,rendered.tabs);revisionEvidence=matched;}
          catch(error:unknown){revisionEvidence={status:"rendered-candidate-held-mismatch",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:error instanceof Error?error.message:String(error)};}
          held.push({restaurantSlug:s.slug,service:s.service,sourceUrl:s.source,observedAt:rendered.source.fetchedAt,rawSha256:rendered.source.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,candidateOffers:29,status:"public-tab-snapshots-not-reader-proof",tabSnapshots:rendered.tabs,revisionEvidence});
+         // Successful same-run visible reconciliation is source evidence,
+         // not reader proof. Keep the six raw snapshots for audit.
+         if(matched&&matched.sourceMatchesCandidate===true&&matched.items.length===29){
+          restaurants.push({restaurantSlug:s.slug,city:r.city,currency:s.currency,service:s.service,sourceUrl:s.source,observedAt:rendered.source.fetchedAt,rawSha256:rendered.source.rawSha256,availability:"service-calendar-unverified",sourceMethod:"six-public-food-tabs",tabProof:rendered.tabs.map(t=>({section:t.section,tabValue:t.tabValue,expectedOffers:t.expectedOffers,rawSha256:t.rawSha256,observedAt:t.observedAt})),items:matched.items.map(item=>({...item,activationBlocked:"rendered-menu-service-and-taco-selection-unverified"}))});
+          continue;
+         }
         }catch(error:unknown){held.push({restaurantSlug:s.slug,service:s.service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,status:"public-tab-browser-held",error:error instanceof Error?error.message:String(error)});}
        }
        throw e;
