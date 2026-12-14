@@ -2586,6 +2586,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "dabc3aad3d12cb53ee1560561ec5f243da678963ebdc2e931e3918ead415ea48"
+    },
+    {
+      "id": "doro-wat",
+      "label": "Doro wat",
+      "query": "doro wet",
+      "index": 156,
+      "atlas": "doro-wat-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "doro-wat",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "834bf63b87378180f89d86e04a0908a5b4df0cf24aa8f92dc2a89c97962773f1"
+    },
+    {
+      "id": "tibs",
+      "label": "Tibs",
+      "query": "tibis",
+      "index": 157,
+      "atlas": "tibs-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tibs",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "dd324d4f4b4d349d6615b26fe08eb5b3df025c594876547071ce38c16e889bb0"
+    },
+    {
+      "id": "shiro",
+      "label": "Shiro",
+      "query": "shiro w salad",
+      "index": 158,
+      "atlas": "shiro-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "shiro",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "df1c2d2e6669fa33c210f6b935cd301c0b33ad04830545ac7050afdc56a61d1e"
     }
   ]
 }
