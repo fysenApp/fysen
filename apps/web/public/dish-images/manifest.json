@@ -2781,6 +2781,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "d8184f7f7898ca4f766f538ee234b76128809af71ecca16c01203f9f33ea0ba8"
+    },
+    {
+      "id": "kashke-bademjan",
+      "label": "Kashke bademjan",
+      "query": "kashke bademjan",
+      "index": 171,
+      "atlas": "kashke-bademjan-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kashke-bademjan",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c62db7869adee92740f5a2036f41ee8fa8a022c43e40edf7ca89c27202186bbf"
+    },
+    {
+      "id": "mirza-ghasemi",
+      "label": "Mirza ghasemi",
+      "query": "mirza ghasemi",
+      "index": 172,
+      "atlas": "mirza-ghasemi-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "mirza-ghasemi",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f43f0d2ace2dae0f1ac7f9ed90fe0049cca0b9f48b64f9104ad47b1cdd90109b"
+    },
+    {
+      "id": "joojeh",
+      "label": "Joojeh",
+      "query": "joojeh",
+      "index": 173,
+      "atlas": "joojeh-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "joojeh",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7237e9df86b8c9251e8b51016694f151fdb216503c9935d062284a4c0ff36c82"
+    },
+    {
+      "id": "baghali-polo",
+      "label": "Baghali polo",
+      "query": "baghali polo",
+      "index": 174,
+      "atlas": "baghali-polo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "baghali-polo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "5eefdbc7522db5a4c51a90f3cf7e77c85743cac8ba52e6cd75d24d990b5cab2f"
     }
   ]
 }
