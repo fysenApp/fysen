@@ -2170,6 +2170,84 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "19cd2a690d81069b8587435befc05bbb91c28f7e17c6815d818d70b08b7e4e83"
+    },
+    {
+      "id": "mirchi-ka-salan",
+      "label": "Mirchi ka salan",
+      "query": "mirchi ka salan",
+      "index": 124,
+      "atlas": "mirchi-ka-salan-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "mirchi-ka-salan",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "5ac9333c751b17eae02711173d363169ce47908ba4e00919876f31b2d5364477"
+    },
+    {
+      "id": "fattah",
+      "label": "Fattah",
+      "query": "fattah",
+      "index": 125,
+      "atlas": "fattah-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "fattah",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f4295a09bc9abd9528ff7562ca55eaf4ae362240e7e9537a83d7b444f268183e"
+    },
+    {
+      "id": "shrimp-taco",
+      "label": "Shrimp taco",
+      "query": "shrimp taco",
+      "index": 126,
+      "atlas": "shrimp-taco-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "shrimp-taco",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f32b0d6f2d9f3d435d232d3a5bbf4c5326b2bcd082c05be24f070ed1bfb4559e"
+    },
+    {
+      "id": "hot-chicken",
+      "label": "Hot chicken",
+      "query": "hot chicken",
+      "index": 127,
+      "atlas": "hot-chicken-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "hot-chicken",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "53fefa67f2dc0ccc7076dd5216cb0e32ad17f32e61d1f0e831aa9933f6d083a7"
+    },
+    {
+      "id": "chili-dog",
+      "label": "Chili dog",
+      "query": "chili dog",
+      "index": 128,
+      "atlas": "chili-dog-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chili-dog",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e722ada014f838ded9ca7bab920264e892c8fbb76a59accf01e2871d4b7cd156"
+    },
+    {
+      "id": "che-dau-do",
+      "label": "Chè đậu đỏ",
+      "query": "che dau do",
+      "index": 129,
+      "atlas": "che-dau-do-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "che-dau-do",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "57b24753d5d38297b68778a1f46681de78bac6daf4426d4768c18b23510af20e"
     }
   ]
 }
