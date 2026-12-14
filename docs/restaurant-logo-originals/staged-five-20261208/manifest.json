@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "sourceMain": "a69ff0b9b9f813706d8fe8f0dedbb836015d62a1",
+  "sourceSvgRun": 47912505511,
+  "sourceArtifact": 16104509250,
+  "activation": false,
+  "rights": "pending",
+  "cards": [
+    {
+      "slug": "linns-sushi-frogner-oslo",
+      "name": "Linns Sushi",
+      "address": "Bygdøy allé 62A, 0265 Oslo",
+      "source": "docs/restaurant-logo-originals/six-candidates-20261207/linns-sushi-frogner-oslo-1.jpg.bin",
+      "sourceUrl": "https://landing-data.orderaapp.com/linnsushi/logo.jpg",
+      "sourceSha256": "52112e8b0f77843b7f0afefc4c6516d96065f0dfd06cb60fc3f555dacaf7acba",
+      "stagedPath": "docs/restaurant-logo-originals/staged-five-20261208/linns-sushi-frogner-oslo/logo.jpg",
+      "publicPath": "/restaurants/linns-sushi-frogner-oslo/logo.jpg",
+      "sha256": "52112e8b0f77843b7f0afefc4c6516d96065f0dfd06cb60fc3f555dacaf7acba",
+      "dimensions": [
+        312,
+        196
+      ],
+      "backing": "light",
+      "marker": null,
+      "derivative": null,
+      "activation": false,
+      "rights": "pending",
+      "status": "staged and verified"
+    },
+    {
+      "slug": "jamals-falafel-gronland-oslo",
+      "name": "Jamal’s Falafel",
+      "address": "Heimdalsgata 2C, 0561 Oslo",
+      "source": "docs/restaurant-logo-originals/six-candidates-20261207/jamals-falafel-gronland-oslo-1.png.bin",
+      "sourceUrl": "https://assets.cdn.filesafe.space/oTr8cRlAElMoJ2mxmMAd/media/6884ab765463162ea6109fb7.png",
+      "sourceSha256": "a454f27a6fd616d886719893cdf4ec927d90871af788f40be758035bbf65b357",
+      "stagedPath": "docs/restaurant-logo-originals/staged-five-20261208/jamals-falafel-gronland-oslo/logo.png",
+      "publicPath": "/restaurants/jamals-falafel-gronland-oslo/logo.png",
+      "sha256": "a454f27a6fd616d886719893cdf4ec927d90871af788f40be758035bbf65b357",
+      "dimensions": [
+        620,
+        403
+      ],
+      "backing": "dark",
+      "marker": null,
+      "derivative": null,
+      "activation": false,
+      "rights": "pending",
+      "status": "staged and verified"
+    },
+    {
+      "slug": "joemi-sushi-wok-lambertseter-oslo",
+      "name": "Joemi Sushi & Wok",
+      "address": "Mikrobølgen 27, 1150 Oslo",
+      "source": "docs/restaurant-logo-originals/six-candidates-20261207/joemi-sushi-wok-lambertseter-oslo-1.png.bin",
+      "sourceUrl": "https://landing-data.orderaapp.com/joemisushiwok/logo.png",
+      "sourceSha256": "40d51a5021619c59eb1a88ddc91f2a8b8f9e5ce79de54e9b736347e96b9af251",
+      "stagedPath": "docs/restaurant-logo-originals/staged-five-20261208/joemi-sushi-wok-lambertseter-oslo/logo.png",
+      "publicPath": "/restaurants/joemi-sushi-wok-lambertseter-oslo/logo.png",
+      "sha256": "40d51a5021619c59eb1a88ddc91f2a8b8f9e5ce79de54e9b736347e96b9af251",
+      "dimensions": [
+        873,
+        600
+      ],
+      "backing": "light",
+      "marker": null,
+      "derivative": null,
+      "activation": false,
+      "rights": "pending",
+      "status": "staged and verified"
+    },
+    {
+      "slug": "noods-klingenberggata-oslo",
+      "name": "Noods Oslo",
+      "address": "Klingenberggata 4, 0161 Oslo",
+      "source": "docs/restaurant-logo-originals/six-candidates-20261207/noods-klingenberggata-oslo-1.svg.bin",
+      "sourceUrl": "https://cdn.prod.website-files.com/693bf32e2917c9232e0a1f91/693bf32e2917c9232e0a200c_noods_logo_white.svg",
+      "sourceSha256": "8c46e4fc0b6a193dc6455b90a6651fcda39ffd779e631c2c69cbec62a9a61624",
+      "stagedPath": "docs/restaurant-logo-originals/staged-five-20261208/noods-klingenberggata-oslo/logo.png",
+      "publicPath": "/restaurants/noods-klingenberggata-oslo/logo.png",
+      "sha256": "91b41883add2efb88a9458f87fd299ced6cd644079c0b7a8d9d7f2c40ab31dc4",
+      "dimensions": [
+        512,
+        105
+      ],
+      "backing": "dark",
+      "marker": null,
+      "derivative": "strict path-only SVG rendered to PNG",
+      "activation": false,
+      "rights": "pending",
+      "status": "staged and verified"
+    },
+    {
+      "slug": "kompis-lillo-gard-oslo",
+      "name": "Kompis Lillo Gård",
+      "address": "Sandakerveien 102D, 0484 Oslo",
+      "source": "docs/restaurant-logo-originals/six-candidates-20261207/kompis-lillo-gard-oslo-1.svg.bin",
+      "sourceUrl": "https://www.kompisnorge.no/contentassets/81ffbc61790a4f60a121027599b5fb62/kompis-logo-hvit.svg",
+      "sourceSha256": "524d6a0b91ddae8f56aeac0b2884c642182f89f27402fa8a721bc652e3f848f5",
+      "stagedPath": "docs/restaurant-logo-originals/staged-five-20261208/kompis-lillo-gard-oslo/logo.png",
+      "publicPath": "/restaurants/kompis-lillo-gard-oslo/logo.png",
+      "sha256": "80ec705d6368a1138e5d616e5362932231f3da3a83d4e18f8ddfc8b8ac4bf4c4",
+      "dimensions": [
+        512,
+        201
+      ],
+      "backing": "dark",
+      "marker": null,
+      "derivative": "strict path-only SVG rendered to PNG",
+      "activation": false,
+      "rights": "pending",
+      "status": "staged and verified"
+    }
+  ],
+  "hold": {
+    "slug": "pizza-baronen-hauketo-oslo",
+    "reason": "Exact catalog match only; external branch address confirmation pending."
+  },
+  "verification": {
+    "fiveCardFiles": 5,
+    "exactIdentities": 5,
+    "combinedCandidates": 45,
+    "activation": false
+  }
+}
