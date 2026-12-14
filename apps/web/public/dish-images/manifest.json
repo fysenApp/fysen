@@ -2547,6 +2547,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "7cd9435a97549395e1a8ec2e78e2179b4c418c62ae4265473ff812117fa90b86"
+    },
+    {
+      "id": "chicken-inasal",
+      "label": "Chicken inasal",
+      "query": "chicken inasal",
+      "index": 153,
+      "atlas": "chicken-inasal-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chicken-inasal",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c195fd9c6e44da364134f3378f4a809d4ecda0c432761d5bdb74a3e565c576ac"
+    },
+    {
+      "id": "sinuglaw",
+      "label": "Sinuglaw",
+      "query": "sinuglaw",
+      "index": 154,
+      "atlas": "sinuglaw-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "sinuglaw",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "efc027fb725a20c6e94423517f86f3bcbe51fa783b56f60f2c667d7678cb88a2"
+    },
+    {
+      "id": "pinakbet",
+      "label": "Pinakbet",
+      "query": "pinakbet",
+      "index": 155,
+      "atlas": "pinakbet-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pinakbet",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "dabc3aad3d12cb53ee1560561ec5f243da678963ebdc2e931e3918ead415ea48"
     }
   ]
 }
