@@ -20,11 +20,16 @@ function mock(options:{badControl?:boolean;unavailable?:boolean;timeout?:boolean
     click:async()=>{current=control!.tabValue!;clicked.push(current);}
    };
   },
-  waitForFunction:async(_callback:unknown,gate:{expected:string[];others:string[]})=>{
+  waitForFunction:async(callback:()=>unknown,gate:{expected:string[];others:string[]})=>{
+   // Playwright serializes callbacks into a different JavaScript realm.
+   expect(callback.toString()).not.toMatch(/\b__name\s*\(/u);
    gates.push(gate);
    if(options.timeout)throw Error("Tab did not become visible");
   },
-  evaluate:async()=>({visibleText:options.oversize?"x".repeat(33000):options.repeat?"same":current,visibleHeadings:[],visiblePanelLines:[]})
+  evaluate:async(callback:()=>unknown)=>{
+   expect(callback.toString()).not.toMatch(/\b__name\s*\(/u);
+   return {visibleText:options.oversize?"x".repeat(33000):options.repeat?"same":current,visibleHeadings:[],visiblePanelLines:[]};
+  }
  } as unknown as Page;
  return {fake,clicked,gates};
 }
