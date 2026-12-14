@@ -3392,6 +3392,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "b06a2b5835917535433342ca2e7ecb41032e41a1e16cec0c28a934cfa6395a40"
+    },
+    {
+      "id": "burrito",
+      "label": "Burrito",
+      "query": "burrito",
+      "index": 218,
+      "atlas": "burrito-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "burrito",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4863ce3421bdf5f3ee93ad1630afc156eee55db6252615d68c4412a93bafae2a"
+    },
+    {
+      "id": "tamales",
+      "label": "Tamales",
+      "query": "tamales",
+      "index": 219,
+      "atlas": "tamales-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tamales",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "b4b5275ac2f845b7d472b20f5d47900ffa95d07e6290b9ec7bd91c1660455d61"
+    },
+    {
+      "id": "chilaquiles",
+      "label": "Chilaquiles",
+      "query": "chilaquiles",
+      "index": 220,
+      "atlas": "chilaquiles-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chilaquiles",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "910ef8b69443d15a246552116e41fcfd5c7e386b0ffc4e55e0e5b9a86a438a56"
+    },
+    {
+      "id": "mole-poblano",
+      "label": "Mole poblano",
+      "query": "mole poblano",
+      "index": 221,
+      "atlas": "mole-poblano-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "mole-poblano",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e783081e49bc22f49568bfbec055c47e08dfe47b6e09caf9ca800a28a28ce13e"
     }
   ]
 }
