@@ -1858,6 +1858,32 @@
       "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "3f0dbe724ae1d58c3a3df3582e77a25ce2b46c8004acf84f4018bc5f40a6ec0b"
+    },
+    {
+      "id": "aji-de-gallina",
+      "label": "Ají de gallina",
+      "query": "aji de gallina",
+      "index": 100,
+      "atlas": "aji-de-gallina-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "aji-de-gallina",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "bbab5e08810d1b270214892517da2d46face8f5102930ddcd01ef6eb191166ea"
+    },
+    {
+      "id": "papa-a-la-huancaina",
+      "label": "Papa a la huancaína",
+      "query": "papa a la huancaina",
+      "index": 101,
+      "atlas": "papa-a-la-huancaina-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "papa-a-la-huancaina",
+      "variantCaution": "Representativ KI-illustrasjon av retten. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "cdd09d3ee67207ad99a20b409b4b31c7952dbcea42e5bf469bc64c121f538cfd"
     }
   ]
 }
