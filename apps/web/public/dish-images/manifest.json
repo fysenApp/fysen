@@ -2443,6 +2443,71 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "09ce65cc6e87add820dfefa6e54f7f9bcfd5f084ac483ae295079fb10dedbb06"
+    },
+    {
+      "id": "nasi-goreng",
+      "label": "Nasi goreng",
+      "query": "nasi goreng",
+      "index": 145,
+      "atlas": "nasi-goreng-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "nasi-goreng",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ad53a673506e2548a7e8df23b3970f16bf956b53bc7361ccd29ab0d2df89dae7"
+    },
+    {
+      "id": "rendang",
+      "label": "Rendang",
+      "query": "rendang",
+      "index": 146,
+      "atlas": "rendang-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "rendang",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "a23591f8482ea27f7273d398e06370e8fbec4569cc71abb974b4129f71681963"
+    },
+    {
+      "id": "satay",
+      "label": "Satay",
+      "query": "satay",
+      "index": 147,
+      "atlas": "satay-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "satay",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "dc3400f8bef153284a760eecb3aab278a85d49b615de9c211d9ed2f19fcd7dac"
+    },
+    {
+      "id": "laksa",
+      "label": "Laksa",
+      "query": "laksa",
+      "index": 148,
+      "atlas": "laksa-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "laksa",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "a2e146353d80d5aca546bb809ad1b5d4c37197c88f0524a7de5258ed7e75d01f"
+    },
+    {
+      "id": "nasi-lemak",
+      "label": "Nasi lemak",
+      "query": "nasi lemak",
+      "index": 149,
+      "atlas": "nasi-lemak-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "nasi-lemak",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "3347e4d21d4bf111a37f3a4a7cfed2dda7b519ecec47c4d45525419f045c0dba"
     }
   ]
 }
