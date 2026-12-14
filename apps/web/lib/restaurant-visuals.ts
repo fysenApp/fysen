@@ -320,6 +320,7 @@ const dognvillBranches: ReadonlyArray<readonly [string, RegExp]> = [
 
 const lorry = {
  logo: "/restaurants/lorry/logo.png",
+ markerBacking: "dark",
  exterior: "/restaurants/lorry/exterior-filter-v1.webp",
  exteriorOriginal: "/restaurants/lorry/exterior.jpg",
  photoTreatment: "filter",

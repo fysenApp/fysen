@@ -130,24 +130,60 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
         await frame.locator(".fysen-logo-pin:not([hidden])").first().waitFor({state:"visible",timeout:6000})
           .catch(error => { if (error.name !== "TimeoutError") throw error; });
         const pins = frame.locator(".fysen-logo-pin:not([hidden])");
-        const boxes = await pins.evaluateAll(elements => elements.map(el => {
-          const {left,top,right,bottom} = el.getBoundingClientRect();
-          return {left,top,right,bottom};
-        }));
-        for (const [index, a] of boxes.entries()) {
-          for (const b of boxes.slice(index + 1)) {
-            assert.ok(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom,
-              "Artwork overlap on " + viewport.name);
-          }
+        await page.waitForLoadState("networkidle", {timeout:5000})
+          .catch(error => { if (error.name !== "TimeoutError") throw error; });
+        await checkBadges(pins, viewport, "catalog");
+        const lorryPin = frame.locator('.fysen-logo-pin[data-url$="/restaurants/lorry/logo.png"]:not([hidden])');
+        if (await lorryPin.count()) {
+          assert.equal(await lorryPin.first().evaluate(el => el.ownerDocument.defaultView.getComputedStyle(el).backgroundColor), "rgb(36, 36, 36)");
         }
-        process.stdout.write(viewport.name + " visible map badges: " + boxes.length + "\n");
         await overflow(page.locator('iframe[title="Fysens restaurantkart"]'));
       }
       process.stdout.write(viewport.name + " map runtime ready: " + loaded + "\n");
       await page.screenshot({path:path.join(output,viewport.name+(loaded ? "-map-ready.png" : "-map-unavailable.png")),animations:"disabled"});
+      if (loaded) await checkCrowdedMap(page, frame, viewport);
     }
     process.stdout.write("PASS " + viewport.name + ": restaurant directory and map, real logo, identity warning, fixture menu and controls, no overflow\n");
   } finally {
     await page.unroute(pattern,handle);
   }
+}
+
+async function checkBadges(pins, viewport, mode) {
+  const boxes = await pins.evaluateAll(elements => elements.map(el => {
+    const {left,top,right,bottom} = el.getBoundingClientRect();
+    return {left,top,right,bottom};
+  }));
+  for (const [index, a] of boxes.entries()) {
+    for (const b of boxes.slice(index + 1)) {
+      assert.ok(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom,
+        "Artwork overlap on " + viewport.name);
+    }
+  }
+  process.stdout.write(viewport.name + " visible map badges (" + mode + "): " + boxes.length + "\n");
+  return boxes.length;
+}
+
+// After capturing the real catalog, exercise the same frame with a local fixture.
+// Three entries share a point with room for at most two badges. Two are separate.
+async function checkCrowdedMap(page, frame, viewport) {
+  const iframe = page.locator('iframe[title="Fysens restaurantkart"]');
+  await iframe.evaluate(el => {
+    const center = [10.752,59.921];
+    const logos = [0,0,0,-0.0012,0.0012].map((dx,i) => ({
+      coordinates:[center[0]+dx,center[1]], name:"Test " + i, slug:"test-" + i,
+      url:new URL("/restaurants/lorry/logo.png", el.ownerDocument.baseURI).href, backing:"dark"
+    }));
+    const features = logos.map(({slug,name,coordinates}) => ({
+      type:"Feature", properties:{slug,name}, geometry:{type:"Point",coordinates}
+    }));
+    el.contentWindow.postMessage({type:"fysen-map-data", features:{type:"FeatureCollection",features}, logos}, "*");
+    el.contentWindow.postMessage({type:"fysen-map-area",center,zoom:16}, "*");
+  });
+  const pins = frame.locator('.fysen-logo-pin[aria-label^="Test "]:not([hidden])');
+  await pins.nth(2).waitFor({state:"visible",timeout:10000});
+  await page.waitForLoadState("networkidle",{timeout:5000})
+    .catch(error => { if (error.name !== "TimeoutError") throw error; });
+  const count = await checkBadges(pins, viewport, "fixture");
+  assert.ok(count >= 3 && count <= 4, "Expected 3 or 4 non-overlapping badges, got " + count);
 }

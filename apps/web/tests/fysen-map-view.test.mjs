@@ -56,6 +56,7 @@ test("artwork avoids labels, controls, other badges and clipped edges", () => {
   const clear = () => false;
   const above = place(point,false,view,[],clear);
   assert.equal(above.offset,-24);
+  assert.equal(place(point,false,view,[],box => box[1][1] > 274).offset,-32);
   const below = place(point,false,view,[],box => box[0][1] < point.y);
   assert.equal(below.offset,54);
   assert.equal(place(point,false,view,[above],clear).offset,54);

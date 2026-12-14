@@ -30,7 +30,8 @@ export const fysenMapFrame = `<!doctype html>
     const height = picture ? 62 : 30;
     const left = pixel.x - half - 4, right = pixel.x + half + 4;
     if (left < 0 || right > viewport.width) return null;
-    for (const offset of [-24, 24 + height]) {
+    // A two-line name can need a little more clearance beside the icon.
+    for (const offset of [-24, -32, 24 + height, 32 + height]) {
       const top = pixel.y + offset - height - 4;
       const bottom = pixel.y + offset + 4;
       if (top < viewport.top || bottom > viewport.height - 26) continue;
