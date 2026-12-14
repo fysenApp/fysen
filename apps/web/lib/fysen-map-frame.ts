@@ -3,7 +3,7 @@
 export const fysenMapFrame = `<!doctype html>
 <html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.1/dist/maplibre-gl.css">
-<style>html,body,#map{height:100%;width:100%;margin:0;background:#faf9f7}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:46px;height:30px;padding:3px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin:has(img[src$="/restaurants/delicatessen/logo.svg"],img[src$="/restaurants/olivia/logo.svg"],img[src$="/restaurants/frognerseteren/logo.png"]){background:#242424}button.fysen-logo-pin[data-backing="dark"]{background:#242424}button.fysen-logo-pin[data-backing="light"]{background:#f5f4ed}.fysen-logo-pin[hidden]{display:none}.fysen-logo-pin:focus-visible{outline:3px solid #31583a;outline-offset:2px}.fysen-home-control button{width:32px;height:32px;font:22px system-ui;color:#24352c;background:#fff}.fysen-home-control button:focus-visible{outline:2px solid #31583a;outline-offset:-3px}
+<style>html,body,#map{height:100%;width:100%;margin:0;background:#faf9f7}#status{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:16px system-ui;color:#24352c;pointer-events:none}#status[hidden]{display:none}.fysen-logo-pin{display:block;width:46px;height:30px;box-sizing:border-box;padding:3px;border:1px solid #38513a;border-radius:5px;background:#f5f4ed;cursor:pointer}.fysen-logo-pin img{width:100%;height:100%;object-fit:contain}.fysen-logo-pin:has(img[src$="/restaurants/delicatessen/logo.svg"],img[src$="/restaurants/olivia/logo.svg"],img[src$="/restaurants/frognerseteren/logo.png"]){background:#242424}button.fysen-logo-pin[data-backing="dark"]{background:#242424}button.fysen-logo-pin[data-backing="light"]{background:#f5f4ed}.fysen-logo-pin[hidden]{display:none}.fysen-logo-pin:focus-visible{outline:3px solid #31583a;outline-offset:2px}.fysen-home-control button{width:32px;height:32px;font:22px system-ui;color:#24352c;background:#fff}.fysen-home-control button:focus-visible{outline:2px solid #31583a;outline-offset:-3px}
 @media (max-width:720px){
   #map .maplibregl-ctrl-group {border-radius:22px;box-shadow:0 2px 8px #17371e35}
   #map .maplibregl-ctrl-group button {width:44px;height:44px;color:#31583a}
@@ -24,43 +24,76 @@ export const fysenMapFrame = `<!doctype html>
   const failedLogoUrls = new Set();
   const send = (type, extra = {}) => parent.postMessage({type, ...extra}, "*");
   const fail = () => { status.hidden = false; status.textContent = "Kartet er ikke tilgjengelig. Bruk restaurantlisten."; send("fysen-map-error"); };
+  // Measure in CSS pixels, matching the border boxes of the two marker variants.
+  function placeArtwork(pixel, picture, viewport, occupied, hitsLabel) {
+    const half = picture ? 37 : 23;
+    const height = picture ? 62 : 30;
+    const left = pixel.x - half - 4, right = pixel.x + half + 4;
+    if (left < 0 || right > viewport.width) return null;
+    for (const offset of [-24, 24 + height]) {
+      const top = pixel.y + offset - height - 4;
+      const bottom = pixel.y + offset + 4;
+      if (top < viewport.top || bottom > viewport.height - 26) continue;
+      if (occupied.some(b => left < b.right && right > b.left && top < b.bottom && bottom > b.top)) continue;
+      if (hitsLabel([[left, top], [right, bottom]])) continue;
+      return {left, right, top, bottom, offset};
+    }
+    return null;
+  }
   const syncLogos = () => {
-    if (!ready || !map) return;
+    if (!ready || !map || map.isMoving()) return;
     const visible = new Map(), occupied = [];
     if (map.getZoom() >= 15.5) {
       const bounds = map.getBounds();
-      const points = map.getZoom() >= 17 ? data.features
-        .filter(feature => bounds.contains(feature.geometry.coordinates))
-        .map(feature => map.project(feature.geometry.coordinates)) : [];
+      const canvas = map.getCanvas();
+      const viewport = {width:canvas.clientWidth, height:canvas.clientHeight,
+        top:canvas.clientWidth <= 720 && canvas.clientHeight >= 440 ? 120 : 0};
+      const origin = canvas.getBoundingClientRect();
+      for (const control of map.getContainer().querySelectorAll(".maplibregl-ctrl")) {
+        const rect = control.getBoundingClientRect();
+        occupied.push({left:rect.left-origin.left, right:rect.right-origin.left,
+          top:rect.top-origin.top, bottom:rect.bottom-origin.top});
+      }
+      const hitsLabel = box => map.queryRenderedFeatures(box, {
+        layers:["fysen-names","fysen-selected","fysen-points"]
+      }).length > 0;
       // Prioritize the selected restaurant and use real screen spacing,
       // not grid cells that can overlap across a cell boundary.
       const selected = logos.find(logo => logo.slug === selectedSlug);
       const ordered = selected ? [selected, ...logos.filter(logo => logo.slug !== selectedSlug)] : logos;
       for (const logo of ordered) {
         if (!bounds.contains(logo.coordinates)) continue;
-        const picture = map.getZoom() >= 17 && logo.picture && !failedLogoUrls.has(logo.picture);
-        const url = picture ? logo.picture : logo.url;
-        if (!url || failedLogoUrls.has(url)) continue;
         const pixel = map.project(logo.coordinates);
-        const half = picture ? 41 : 27;
-        const height = picture ? 70 : 38;
-        if (picture && points.some(other => Math.abs(other.x - pixel.x) < half + 12 &&
-            other.y < pixel.y - 1 && other.y > pixel.y - height - 28)) continue;
-        if (occupied.some(point => Math.abs(point.x - pixel.x) < point.half + half &&
-            pixel.y - height < point.y && point.y - point.height < pixel.y)) continue;
-        occupied.push({x:pixel.x,y:pixel.y,half,height});
-        visible.set(logo.slug, {...logo,url,isPicture:Boolean(picture)});
+        const candidates = map.getZoom() >= 17 && logo.picture ? [logo.picture, logo.url] : [logo.url];
+        for (const url of candidates) {
+          if (!url || failedLogoUrls.has(url)) continue;
+          const isPicture = url === logo.picture;
+          const box = placeArtwork(pixel, isPicture, viewport, occupied, hitsLabel);
+          if (!box) continue;
+          occupied.push(box);
+          visible.set(logo.slug, {...logo,url,isPicture,offset:box.offset});
+          break;
+        }
         if (visible.size >= 50) break;
       }
     }
     for (const [slug, marker] of logoMarkers) {
-      if (visible.get(slug)?.url !== marker.getElement().dataset.url) { marker.remove(); logoMarkers.delete(slug); }
+      const next = visible.get(slug);
+      const element = marker.getElement();
+      if (!next || next.url !== element.dataset.url) {
+        marker.remove();
+        logoMarkers.delete(slug);
+      } else if (element.dataset.offset !== String(next.offset)) {
+        marker.setOffset([0,next.offset]);
+        element.dataset.offset = String(next.offset);
+      }
     }
     for (const [slug, logo] of visible) {
       if (logoMarkers.has(slug)) continue;
       const button = document.createElement("button");
       button.type = "button"; button.className = "fysen-logo-pin";
       button.dataset.url = logo.url;
+      button.dataset.offset = String(logo.offset);
       if (logo.isPicture) button.dataset.picture = "true";
       else if (logo.backing === "dark" || logo.backing === "light") button.dataset.backing = logo.backing;
       button.setAttribute("aria-label", logo.isPicture ? logo.name + " · KI-eksempel: " + logo.dish : logo.name); button.hidden = true;
@@ -72,7 +105,7 @@ export const fysenMapFrame = `<!doctype html>
       if (logo.isPicture) button.append("KI-eksempel");
       button.addEventListener("click", event => { event.stopPropagation(); send("fysen-map-select", {slug}); });
       image.src = logo.url;
-      const marker = new maplibregl.Marker({element:button, anchor:"bottom", offset:[0,-16]}).setLngLat(logo.coordinates).addTo(map);
+      const marker = new maplibregl.Marker({element:button, anchor:"bottom", offset:[0,logo.offset]}).setLngLat(logo.coordinates).addTo(map);
       logoMarkers.set(slug, marker);
     }
   };
@@ -209,6 +242,8 @@ export const fysenMapFrame = `<!doctype html>
           map.touchZoomRotate.disableRotation();
           map.touchPitch.disable();
           map.keyboard.disableRotation?.();
+          // The final label positions are known only after symbol placement settles.
+          map.on("idle",syncLogos);
           map.on("movestart",()=>send("fysen-map-moving"));
           map.on("moveend",() => { syncLogos(); reportViewport(); });
           map.on("resize",() => { syncLogos(); reportViewport(); });
