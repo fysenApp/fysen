@@ -2326,6 +2326,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "693c8b33dbb6ee86f0a71b6ee071873d9348e23c88eb6da9239e8bf4c6fd8544"
+    },
+    {
+      "id": "fried-chicken",
+      "label": "Fried chicken",
+      "query": "fried chicken",
+      "index": 136,
+      "atlas": "fried-chicken-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "fried-chicken",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "db6c415a8d162d5c79323365b7118c402fdb1e5379ba84bd1c5c82a7415595f8"
+    },
+    {
+      "id": "hot-dog",
+      "label": "Hot dog",
+      "query": "hot dog",
+      "index": 137,
+      "atlas": "hot-dog-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "hot-dog",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "65f480f9c554ab93e9a07dc41c9aaff0b0ddce4973816a5ecae9471a99f4608e"
+    },
+    {
+      "id": "doner",
+      "label": "Döner",
+      "query": "doner",
+      "index": 138,
+      "atlas": "doner-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "doner",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "14411be74264665256c4fe69c2a939cb163ca15f91465f37fe6e885bbd3d3f3e"
     }
   ]
 }
