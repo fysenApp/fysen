@@ -2937,6 +2937,71 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "4d5a164bc33c16b4d2ee4ffa0d92d2d62b8e8d039f3c51057312367ba367a378"
+    },
+    {
+      "id": "uzbek-plov",
+      "label": "Usbekisk plov",
+      "query": "usbekisk plov",
+      "index": 183,
+      "atlas": "uzbek-plov-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "uzbek-plov",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "a8c3d5c2eee921b4286b3a0d93d787b892e8fdb8e4231a443565f6a610559a57"
+    },
+    {
+      "id": "lagman",
+      "label": "Lagman",
+      "query": "lagman",
+      "index": 184,
+      "atlas": "lagman-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "lagman",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "35edfa915a4c354b4964ceb30c28569f30d87f7d1947926f867802cebb9595e7"
+    },
+    {
+      "id": "qazon-kebab",
+      "label": "Qazon kebab",
+      "query": "qazon kebab",
+      "index": 185,
+      "atlas": "qazon-kebab-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "qazon-kebab",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "5069cb4a7bf3dcd30c16fd98af1f88a5b4480c0f326e7f98156cd9d883b0bb2e"
+    },
+    {
+      "id": "manty",
+      "label": "Manty",
+      "query": "manty",
+      "index": 186,
+      "atlas": "manty-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "manty",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "37e17ef6f77ac117aa8267f0fe6cf3f73458461d77568c0f8016a2edf19ddf77"
+    },
+    {
+      "id": "uzbek-samosa",
+      "label": "Samosa",
+      "query": "samosa",
+      "index": 187,
+      "atlas": "uzbek-samosa-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "uzbek-samosa",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e0ea0e40b7c32cb3ce5f8f06b0eac4be44ffc6765169b2b7b0fc2d475a12ea53"
     }
   ]
 }
