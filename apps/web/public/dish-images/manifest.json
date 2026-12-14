@@ -2404,6 +2404,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "14a8afa3b6df1f8f43a1c7d099f301e1c2361193991035243557930904579a5f"
+    },
+    {
+      "id": "panang-curry",
+      "label": "Panang curry",
+      "query": "panang curry",
+      "index": 142,
+      "atlas": "panang-curry-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "panang-curry",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "672b14e84f34e1f1177b5e41f88b5c21f2edf9413342d513aab4b01fdd55e7a8"
+    },
+    {
+      "id": "som-tam",
+      "label": "Som tam",
+      "query": "som tam",
+      "index": 143,
+      "atlas": "som-tam-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "som-tam",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c975d0bfe0c86ac4387d9c04cb13abee0cdfefc177e98604c4f8a3b0067f743d"
+    },
+    {
+      "id": "tom-kha-gai",
+      "label": "Tom kha gai",
+      "query": "tom kha gai",
+      "index": 144,
+      "atlas": "tom-kha-gai-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tom-kha-gai",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "09ce65cc6e87add820dfefa6e54f7f9bcfd5f084ac483ae295079fb10dedbb06"
     }
   ]
 }
