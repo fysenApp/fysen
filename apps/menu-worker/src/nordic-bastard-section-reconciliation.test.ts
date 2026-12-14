@@ -24,6 +24,12 @@ describe("Bastard six food sections",()=>{
    cursor+=count;
   }
  });
+ it("identifies the exact failing section and rejects invalid price positions",()=>{
+  const mains=fixture().slice(0,10);
+  expect(()=>reconcileBastardSection(rows,"Main Courses",mains.slice(0,9))).toThrow(/Main Courses: expected 10, observed 9/u);
+  mains[0]!.position=NaN;
+  expect(()=>reconcileBastardSection(rows,"Main Courses",mains)).toThrow(/Main Courses: invalid or duplicate price position/u);
+ });
  it("rejects changed amount, heading, serving, portion, condition, ordering and incomplete inventory",()=>{
   for(const mutate of [
    (v:ReturnType<typeof fixture>)=>{v[0]!.price++},
