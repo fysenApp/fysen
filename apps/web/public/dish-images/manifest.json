@@ -3496,6 +3496,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "e214bae83f675627055b85009a57319b6d377151951fa004c6c70fcc399115fd"
+    },
+    {
+      "id": "kofte",
+      "label": "Köfte",
+      "query": "kofte",
+      "index": 226,
+      "atlas": "kofte-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kofte",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ae2acd775d7d4f586f99e84b61e6121e52cd0e46836299826aeb6f62167ee50f"
+    },
+    {
+      "id": "baba-ganoush",
+      "label": "Baba ganoush",
+      "query": "baba ganoush",
+      "index": 227,
+      "atlas": "baba-ganoush-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "baba-ganoush",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c30ea4be0650ff71846ba1c11988ed417d73eb6dfe6c091176ddd33e35a3b9d5"
+    },
+    {
+      "id": "tabbouleh",
+      "label": "Tabbouleh",
+      "query": "tabbouleh",
+      "index": 228,
+      "atlas": "tabbouleh-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tabbouleh",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "23599140f59ca38e24cb800b16536c65149c63fd094901c219c72a28428e957c"
     }
   ]
 }
