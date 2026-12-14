@@ -2287,6 +2287,45 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "7c8e6ab0a3c7f92494b84bb1a75f0340abf22d2cbe79d7c5eb0d33406b2e2ac7"
+    },
+    {
+      "id": "chicken-burger",
+      "label": "Kyllingburger",
+      "query": "chicken burger",
+      "index": 133,
+      "atlas": "chicken-burger-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chicken-burger",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "61329d240f758e63cbffb9521618312e9d8f224604ac1dae80f530a4c8c5e498"
+    },
+    {
+      "id": "veggie-burger",
+      "label": "Vegetarburger",
+      "query": "veggie burger",
+      "index": 134,
+      "atlas": "veggie-burger-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "veggie-burger",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7698c647959c02af2a18c9b8a55439384e989a95adf93645bd3766e3a557f7ef"
+    },
+    {
+      "id": "chicken-wings",
+      "label": "Chicken wings",
+      "query": "chicken wings",
+      "index": 135,
+      "atlas": "chicken-wings-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chicken-wings",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "693c8b33dbb6ee86f0a71b6ee071873d9348e23c88eb6da9239e8bf4c6fd8544"
     }
   ]
 }
