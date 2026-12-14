@@ -41,7 +41,7 @@ export async function captureBastardPublicTabs(page:Page):Promise<BastardTabSnap
    return expected.every(t=>lines.includes(t)||heads.includes(t))&&others.every(t=>!heads.includes(t)&&(!/^[23] pcs\.$/u.test(t)||!lines.includes(t)));
   },{expected:[...expected],others},{timeout:8000});
   if(page.url()!==source)throw Error("Bastard tab unexpectedly navigated");
-  const captured=await page.evaluate(()=>{
+  const captured=await page.evaluate((isTacos)=>{
    const visibleText=document.body?.innerText??"";
    const visibleHeadings=[...document.querySelectorAll<HTMLElement>("h2,h3,h4")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible").map(n=>n.innerText);
    // The selected food content is the sole visible grid in the archived
@@ -50,8 +50,21 @@ export async function captureBastardPublicTabs(page:Page):Promise<BastardTabSnap
    let visiblePanelLines:string[]=[];
    if(grids.length===1){
     const grid=grids[0]!;
-    const headings=[...grid.querySelectorAll<HTMLElement>("h3")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible"&&!n.closest("[hidden],[aria-hidden='true']")).map(h=>h.innerText.trim());
-    const lines=grid.innerText.split("\n").map(v=>v.trim()).filter(Boolean);
+    let scope:HTMLElement|null=grid;
+    if(isTacos){
+     // Serving prices precede the unpriced filling cards. Find the smallest
+     // visible ancestor containing both exact serving labels and the grid.
+     // Never leave the already reviewed menu container.
+     const boundary=grid.closest<HTMLElement>(".max-w-5xl.mx-auto.px-6.py-16");
+     while(scope&&boundary&&boundary.contains(scope)){
+      const labels=scope.innerText.split("\n").map(v=>v.trim().toLowerCase());
+      if(labels.filter(v=>v==="2 pcs.").length===1&&labels.filter(v=>v==="3 pcs.").length===1)break;
+      scope=scope===boundary?null:scope.parentElement;
+     }
+     if(!scope||!boundary||!boundary.contains(scope))return {visibleText,visibleHeadings,visiblePanelLines};
+    }
+    const headings=[...scope.querySelectorAll<HTMLElement>("h3")].filter(n=>n.getClientRects().length>0&&getComputedStyle(n).visibility==="visible"&&!n.closest("[hidden],[aria-hidden='true']")).map(h=>h.innerText.trim());
+    const lines=scope.innerText.split("\n").map(v=>v.trim()).filter(Boolean);
     // Never drop a card or unrecognized text. If heading boundaries cannot
     // be identified uniquely, the panel cannot be used as priced evidence.
     if(headings.length&&new Set(headings).size===headings.length&&headings.every(h=>lines.filter(v=>v===h).length===1)){
@@ -59,7 +72,7 @@ export async function captureBastardPublicTabs(page:Page):Promise<BastardTabSnap
     }
    }
    return {visibleText,visibleHeadings,visiblePanelLines};
-  });
+  },tab.tabValue==="taco");
   if(!captured.visibleText||new TextEncoder().encode(captured.visibleText).length>32768||captured.visibleHeadings.length>80||captured.visiblePanelLines.length>400)throw Error("Bastard visible snapshot exceeds bounds");
   const rawSha256=sha256(JSON.stringify(captured));
   if(snapshots.some(s=>s.rawSha256===rawSha256))throw Error("Bastard repeated rendered snapshot");
