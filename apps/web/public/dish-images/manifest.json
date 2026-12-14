@@ -3002,6 +3002,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "e0ea0e40b7c32cb3ce5f8f06b0eac4be44ffc6765169b2b7b0fc2d475a12ea53"
+    },
+    {
+      "id": "mandu",
+      "label": "Mandu",
+      "query": "mandu",
+      "index": 188,
+      "atlas": "mandu-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "mandu",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f2655f5a3a522a1ee3fbe67ee44b17353c1cd063d833f16003277ba1da83c61f"
+    },
+    {
+      "id": "kotlet-schabowy",
+      "label": "Kotlet schabowy",
+      "query": "kotlet schabowy",
+      "index": 189,
+      "atlas": "kotlet-schabowy-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kotlet-schabowy",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "0234aa6f39bfa8cbb07f412cc53b02f73b318d3368d294bd0e64e1dfb6b356ef"
+    },
+    {
+      "id": "nalesniki",
+      "label": "Naleśniki",
+      "query": "nalesniki",
+      "index": 190,
+      "atlas": "nalesniki-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "nalesniki",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4e9945486b175de4bda4a41c383a6c1b0974e02c047e4138ee8e32e892db61cc"
+    },
+    {
+      "id": "kielbasa",
+      "label": "Kiełbasa",
+      "query": "kielbasa",
+      "index": 191,
+      "atlas": "kielbasa-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kielbasa",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7cfd2c6f39685a358715fa3d0727f490da8cb701745457ba68ea585f2e7d6eec"
     }
   ]
 }
