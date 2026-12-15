@@ -4523,6 +4523,84 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "64aefe2b3986ceff34e7adbed7e1fbb84d18198bf00e29eb343cfd66e5645875"
+    },
+    {
+      "id": "lechon",
+      "label": "Lechon",
+      "query": "lechon",
+      "index": 305,
+      "atlas": "lechon-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "lechon",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "27e8fc318353a1d83560200ac32db24d5534eef3adc942e2557306b851d690ce"
+    },
+    {
+      "id": "pancit",
+      "label": "Pancit",
+      "query": "pancit",
+      "index": 306,
+      "atlas": "pancit-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pancit",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "8379f375be4fdf3bb73627a41c8935137f63099e1799bd3c6ff57145be0eaacd"
+    },
+    {
+      "id": "injera",
+      "label": "Injera",
+      "query": "injera",
+      "index": 307,
+      "atlas": "injera-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "injera",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "dce3bf82d1e4fa345065345090087bf42a8d427bda31d186a4da4e970625684c"
+    },
+    {
+      "id": "kitfo",
+      "label": "Kitfo",
+      "query": "kitfo",
+      "index": 308,
+      "atlas": "kitfo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kitfo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "6da047f3c9b1f7c3aa1defad9f36e7be9e2dcae499fa071796ca29240ac5f0ea"
+    },
+    {
+      "id": "zigni",
+      "label": "Zigni",
+      "query": "zigni",
+      "index": 309,
+      "atlas": "zigni-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "zigni",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "3cd9bc9a1c49a44fdfc2e081fff43dfc2581da3a5db4bed36f631273e9f84a97"
+    },
+    {
+      "id": "mesir-wat",
+      "label": "Mesir wat",
+      "query": "meser wet",
+      "index": 310,
+      "atlas": "mesir-wat-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "mesir-wat",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "cae140c58b0b7eac206447f5717bcd12751810113811098d5c188f23dd1512e1"
     }
   ]
 }
