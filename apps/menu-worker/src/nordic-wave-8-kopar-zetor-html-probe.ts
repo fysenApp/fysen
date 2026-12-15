@@ -154,13 +154,16 @@ async function main(){
       catch(error:unknown){
        if(spec.slug===kopar&&linesOf(visibleText).includes("christmas adventure menu")){
         try{
-         const candidate=JSON.parse(readFileSync(new URL("../../../docs/nordic-kopar-seasonal-revision-2026-12-10.json",import.meta.url),"utf8")) as {status:string;publication:string;activationAllowed:boolean;restaurantSlug:string;currency:string;service:string;source:string;baselineBlobSha:string;current:Parameters<typeof verifyKoparSeasonal>[1]} & KoparRevision;
+         const candidateRaw=readFileSync(new URL("../../../docs/nordic-kopar-seasonal-revision-2026-12-10.json",import.meta.url));
+         const candidateBlobSha=createHash("sha1").update("blob "+candidateRaw.length+"\0").update(candidateRaw).digest("hex");
+         if(candidateBlobSha!=="df3b3eb8120cb1fc4b746f984ef48b93d984a6f2")fail("Unreviewed seasonal revision");
+         const candidate=JSON.parse(candidateRaw.toString("utf8")) as {status:string;publication:string;activationAllowed:boolean;restaurantSlug:string;currency:string;service:string;source:string;baselineBlobSha:string;current:Parameters<typeof verifyKoparSeasonal>[1]} & KoparRevision;
          const raw=readFileSync(new URL("../../../docs/nordic-wave-8-food-review-2026-12-01.json",import.meta.url));
          const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
          if(candidate.status!=="seasonal-source-revision-candidate-not-reader-proof"||candidate.publication!=="none"||candidate.activationAllowed!==false||candidate.restaurantSlug!==spec.slug||candidate.currency!==spec.currency||candidate.service!==menu.service||candidate.source!==spec.source||candidate.baselineBlobSha!==sha)fail("Invalid seasonal revision identity");
          verifyKoparSeasonal(linesOf(visibleText),candidate.current);
          const summary=reconcileKoparRevision(candidate,menu.items);
-         held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,...summary});
+         held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,...summary,candidateBlobSha,observations:candidate.current});
         }catch(e:unknown){held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,error:e instanceof Error?e.message:String(e)});}
        }
        throw error;
