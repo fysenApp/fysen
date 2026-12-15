@@ -4900,6 +4900,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "c697e5c283310394bf9115bedd1c875c8b9b79a825e251daea9a5566312d27c1"
+    },
+    {
+      "id": "olla-de-pava-con-pelotas",
+      "label": "Olla de pava con pelotas",
+      "query": "olla de pava con pelotas",
+      "index": 334,
+      "atlas": "olla-de-pava-con-pelotas-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "olla-de-pava-con-pelotas",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "42c2aad7eb57086169c658db340175fedee37d494ee2a792d775a39456d3c02c"
     }
   ]
 }

@@ -378,6 +378,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "zarangollo-murciano", name: "Zarangollo murciano", query: "zarangollo murciano", aliases: ["zarangollo"], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/descubrir-espana/platos-gastronomia-tradicional-espana/
   { id: "michirones", name: "Michirones", query: "michirones", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/olla-pava-con-pelotas/
+  { id: "olla-de-pava-con-pelotas", name: "Olla de pava con pelotas", query: "olla de pava con pelotas", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
