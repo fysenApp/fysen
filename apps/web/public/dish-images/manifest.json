@@ -4653,6 +4653,32 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "4942118c01033b82c91d0b155917b4f4ce2f56b351a7f16ce145e35a4e5eeebb"
+    },
+    {
+      "id": "escalivada",
+      "label": "Escalivada",
+      "query": "escalivada",
+      "index": 315,
+      "atlas": "escalivada-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "escalivada",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "eed2b9ef8a5f12c375e6c667a38cbe074f73c23cb81219eb58a80f07b3dad8ff"
+    },
+    {
+      "id": "migas-en-perolico",
+      "label": "Migas en perolico",
+      "query": "migas en perolico",
+      "index": 316,
+      "atlas": "migas-en-perolico-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "migas-en-perolico",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "348fcee6a9f979f89b34d3d536ecb10339177e7c370e355b6f9ee82e97807ef0"
     }
   ]
 }
