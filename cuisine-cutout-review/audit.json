@@ -8,18 +8,22 @@
       "source": "ramen-thumb-512.avif",
       "source_sha256": "53a1791a3ff29a0174a0c88016f08062f3053a9a9b4c119db7bebaf2c823ffa9",
       "file": "ramen.webp",
-      "sha256": "10460004dfe6d4dae7d60db2715cbc09ec6e2156cefe4b09dd9e12040c552d1e",
-      "clear_fraction": 0.513,
-      "solid_fraction": 0.4655
+      "sha256": "87a6aa4bb402df51931e8366fd41e22248941d5fcb602c2754533d3c902d31d8",
+      "clear_fraction": 0.3246,
+      "solid_fraction": 0.6745,
+      "initial_sha256": "10460004dfe6d4dae7d60db2715cbc09ec6e2156cefe4b09dd9e12040c552d1e",
+      "refinement": "source-connected silhouette"
     },
     {
       "category": "Indisk",
       "source": "butter-chicken-thumb-512.avif",
       "source_sha256": "b7be86f5ac08f68277033c4575fb8a70987be699bffa65c2cd4eb5e824d8ef55",
       "file": "butter-chicken.webp",
-      "sha256": "aa867d962f13640c07d845b3598d2e3b6b6e5d175671b58612669faac805c4d2",
-      "clear_fraction": 0.5794,
-      "solid_fraction": 0.402
+      "sha256": "b1f62863207bd9de74b8ba4b4312474499d1161e02eb6b366b1d051c78ef795a",
+      "clear_fraction": 0.3961,
+      "solid_fraction": 0.6039,
+      "initial_sha256": "aa867d962f13640c07d845b3598d2e3b6b6e5d175671b58612669faac805c4d2",
+      "refinement": "source-connected silhouette"
     },
     {
       "category": "Fast food",
@@ -71,27 +75,33 @@
       "source": "cuisine-fransk-thumb-512.webp",
       "source_sha256": "f4e1a952e1ba4bad6014fc345c57ec9430e72db0d1ebd37a4ea91fc7ceb92656",
       "file": "cuisine-fransk.webp",
-      "sha256": "1eeb15a65b2551a0ad6cbde6f4adea0dd1d83f5d7fa6a6af33cf3be39795e133",
-      "clear_fraction": 0.7536,
-      "solid_fraction": 0.2328
+      "sha256": "c56a1fc342cc6e08bc2d7f3adc0ff84874b4ac7d0b2cf01e620276839d996ad2",
+      "clear_fraction": 0.5423,
+      "solid_fraction": 0.4506,
+      "initial_sha256": "1eeb15a65b2551a0ad6cbde6f4adea0dd1d83f5d7fa6a6af33cf3be39795e133",
+      "refinement": "hand-traced vessel contour"
     },
     {
       "category": "Spansk",
       "source": "cuisine-spansk-thumb-512.webp",
       "source_sha256": "cd51252555849670d48ac8c623051bf6f39f7a1a87a061a50f8a7d761762e168",
       "file": "cuisine-spansk.webp",
-      "sha256": "ce55cabecc419c1a197f206ec34a055f5be96f6100e67861d0d7f958e9968f7a",
-      "clear_fraction": 0.5174,
-      "solid_fraction": 0.4284
+      "sha256": "ed58d46f963b3eefc772e735084027422620e13b7f82833d6a38939c578397cd",
+      "clear_fraction": 0.492,
+      "solid_fraction": 0.4925,
+      "initial_sha256": "ce55cabecc419c1a197f206ec34a055f5be96f6100e67861d0d7f958e9968f7a",
+      "refinement": "hand-traced vessel contour"
     },
     {
       "category": "Gresk",
       "source": "cuisine-gresk-thumb-512.webp",
       "source_sha256": "c6e56401db71b546dd58d412d8c5f5759854626db36e600b397681541b55f020",
       "file": "cuisine-gresk.webp",
-      "sha256": "21120e2047d88d532181e0e1753f193ecb47fff0f94ea0e80ee080cf1b841640",
-      "clear_fraction": 0.5992,
-      "solid_fraction": 0.3786
+      "sha256": "ee5b7a8d7015cd42e06ebc8b8257a41aa1bfb50afdcb0d1b1d193f6c4e8439be",
+      "clear_fraction": 0.4423,
+      "solid_fraction": 0.5522,
+      "initial_sha256": "21120e2047d88d532181e0e1753f193ecb47fff0f94ea0e80ee080cf1b841640",
+      "refinement": "hand-traced vessel contour"
     },
     {
       "category": "Amerikansk",
@@ -111,5 +121,6 @@
       "clear_fraction": 0.6599,
       "solid_fraction": 0.3268
     }
-  ]
+  ],
+  "refinement_review": "Five serving vessels restored; original, first cutout, revised light, revised black."
 }
