@@ -4874,6 +4874,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "abd04155a8e3fbdbb20356684ec84841716114bdaf0463c6f74aef7c14e6fe59"
+    },
+    {
+      "id": "zarangollo-murciano",
+      "label": "Zarangollo murciano",
+      "query": "zarangollo murciano",
+      "index": 332,
+      "atlas": "zarangollo-murciano-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "zarangollo-murciano",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "eb623fabbd495070aa60902b53dde76f127496ab87eeff42978a0104e4abfed1"
     }
   ]
 }
