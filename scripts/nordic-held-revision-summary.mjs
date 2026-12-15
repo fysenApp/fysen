@@ -9,6 +9,41 @@ function safeResponseShape(shape){
  if(!integer(shape.status,200,599)||!integer(shape.byteCount,0,25*1024*1024)||!integer(shape.durationMs,0,600000)||!["html","plain-text","xhtml","other-or-missing"].includes(shape.mediaType)||!/^[a-f0-9]{64}$/u.test(shape.visibleTextSha256??"")||!["short-response-with-no-anchors","other-anchor-failure"].includes(shape.observation))return undefined;
  return {status:shape.status,mediaType:shape.mediaType,byteCount:shape.byteCount,durationMs:shape.durationMs,visibleTextSha256:shape.visibleTextSha256,observation:shape.observation};
 }
+// Keep secondary document results visible in the compact CI summary, but
+// do not upgrade the parent source status or copy raw menu text.
+function secondaryDocumentAudit(h){
+ const authorized=x=>x&&typeof x==="object"&&!Array.isArray(x)&&x.publication==="none"&&x.activationAllowed===false&&x.readerVerifiedAdded===0;
+ const digest=x=>typeof x==="string"&&/^[a-f0-9]{64}$/u.test(x);
+ const dated=x=>typeof x==="string"&&Number.isFinite(Date.parse(x));
+ const m=h.localizedAudit;
+ if(h.restaurantSlug==="messinn-laekjargata-reykjavik"&&h.service==="a-la-carte"&&authorized(m)){
+  if(m.status==="localized-document-audit-held")return {kind:"messinn",status:m.status,precedence:"unresolved"};
+  if(m.status!=="localized-document-audit-not-effective-menu-proof"||m.precedence!=="unresolved"||!Array.isArray(m.documents)||m.documents.length!==2)return undefined;
+  const documents=[];
+  for(const [language,count,url] of [["en",22,"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf"],["is",19,"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf"]]){
+   const matches=m.documents.filter(d=>d?.language===language&&d.sourceUrl===url);
+   if(matches.length!==1)return undefined;
+   const d=matches[0];
+   if(d.expectedRows!==count||typeof d.amountMultisetMatches!=="boolean"||![0,language==="en"?22:0].includes(d.exactHistoricalRows))return undefined;
+   if(d.status==="source-observation-held"){
+    if(d.exactHistoricalRows!==0||d.amountMultisetMatches)return undefined;
+    documents.push({language,expectedRows:count,status:d.status,amountMultisetMatches:false,exactHistoricalRows:0});
+    continue;
+   }
+   if(!digest(d.rawSha256)||!dated(d.observedAt)||!Number.isSafeInteger(d.observedAmounts)||d.observedAmounts<0||d.observedAmounts>180)return undefined;
+   const expectedStatus=d.exactHistoricalRows===22?"historical-english-document-reconciled":d.amountMultisetMatches?"amount-multiset-only-not-row-proof":"amount-evidence-held";
+   if(d.status!==expectedStatus||(d.exactHistoricalRows===22&&!d.amountMultisetMatches)||(d.amountMultisetMatches&&d.observedAmounts!==count))return undefined;
+   documents.push({language,expectedRows:count,status:d.status,amountMultisetMatches:d.amountMultisetMatches,exactHistoricalRows:d.exactHistoricalRows,observedAmounts:d.observedAmounts,rawSha256:d.rawSha256,observedAt:d.observedAt});
+  }
+  return {kind:"messinn",status:m.status,precedence:"unresolved",documents};
+ }
+ const b=h.bilingualEvidence;
+ if(h.restaurantSlug==="borgmastarn-stora-nygatan-stockholm"&&h.service==="a-la-carte"&&authorized(b)){
+  if(b.status==="bilingual-source-migration-held")return {kind:"borgmastarn",status:b.status,...(typeof b.error==="string"?{error:b.error.slice(0,160)}:{})};
+  if(b.status==="bilingual-source-migration-reconciled"&&b.sourceUrl==="https://borgmastarn.se/en/meny"&&digest(b.rawSha256)&&dated(b.observedAt)&&b.reviewBlobSha==="d757e97e0a733212a7f4e5dafa3ae4cec3bf4d24"&&b.observedCurrentRows===22&&b.bilingualPriceMatches===22&&b.ordinaryMatches===20&&b.unresolvedUnitRows===2&&b.absentSecondAmounts===2)return {kind:"borgmastarn",status:b.status,bilingualPriceMatches:22,ordinaryMatches:20,unresolvedUnitRows:2,absentSecondAmounts:2,rawSha256:b.rawSha256,observedAt:b.observedAt};
+ }
+ return undefined;
+}
 // Report held diagnostic evidence without making it a successful source report.
 export function summarizeHeldRevisions(records){
  const results=[],seen=new Set();
@@ -29,7 +64,8 @@ export function summarizeHeldRevisions(records){
    const fields=["candidateOffers","candidateRows","ordinaryCandidates","matchingHistoricalOffers","matchingAmounts","priceChanges","changedAmounts","identityChanges","newOffers","absentOffers","observedCurrentRows","ordinaryMatches","unresolvedUnitRows","absentSecondAmounts","heldEveningOffers","historicalObservations","lineCount"];
    const counts=Object.fromEntries(fields.filter(k=>Number.isSafeInteger(e[k])&&e[k]>=0).map(k=>[k,e[k]]));
    const shape=safe&&h.diagnosticOnly===true&&e.status==="source-anchor-check-held"?safeResponseShape(e.responseShape):undefined;
-   results.push({...(shape?{responseShape:shape}:{}),file,restaurantSlug:slug,service,sourceUrl:source,observedAt:h.observedAt??null,rawSha256:digest,status:safe?String(e.status??"diagnostic-only").slice(0,100):"invalid-diagnostic-authority",sourceMatchesCandidate:safe&&e.sourceMatchesCandidate===true,counts:safe?counts:{},...(safe&&typeof e.currentDaySpecialObserved==="boolean"?{currentDaySpecialObserved:e.currentDaySpecialObserved}:{}),...(typeof e.error==="string"?{error:e.error.slice(0,400)}:{}),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+   const secondary=safe&&h.diagnosticOnly===true?secondaryDocumentAudit(h):undefined;
+   results.push({...(secondary?{secondaryDocumentAudit:secondary}:{}),...(shape?{responseShape:shape}:{}),file,restaurantSlug:slug,service,sourceUrl:source,observedAt:h.observedAt??null,rawSha256:digest,status:safe?String(e.status??"diagnostic-only").slice(0,100):"invalid-diagnostic-authority",sourceMatchesCandidate:safe&&e.sourceMatchesCandidate===true,counts:safe?counts:{},...(safe&&typeof e.currentDaySpecialObserved==="boolean"?{currentDaySpecialObserved:e.currentDaySpecialObserved}:{}),...(typeof e.error==="string"?{error:e.error.slice(0,400)}:{}),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
   }
  }
  const byFingerprint=new Map();
