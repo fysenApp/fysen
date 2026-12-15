@@ -4471,6 +4471,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "b6ab74ed6c427e1c3cf6eeef4769b0a53905d7ba42fa9481f8d4bebc1def1755"
+    },
+    {
+      "id": "palak-paneer",
+      "label": "Palak paneer",
+      "query": "palak paneer",
+      "index": 301,
+      "atlas": "palak-paneer-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "palak-paneer",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "cbab5b841488c7f1aae3c65c4dc5620bedceaad8db70bc1a6a109768c09b4d40"
+    },
+    {
+      "id": "chow-mein",
+      "label": "Chow mein",
+      "query": "chow mein",
+      "index": 302,
+      "atlas": "chow-mein-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chow-mein",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c479799a6611e4610322f1fdb716fbbea91e15c00d178e982348c48727e45628"
+    },
+    {
+      "id": "enchiladas",
+      "label": "Enchiladas",
+      "query": "enchiladas",
+      "index": 303,
+      "atlas": "enchiladas-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "enchiladas",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2e06e58a8d69a1f41b5aefe568a077b37493a4bb97cf4b6574a2c30e8311530a"
+    },
+    {
+      "id": "sinigang",
+      "label": "Sinigang",
+      "query": "sinigang",
+      "index": 304,
+      "atlas": "sinigang-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "sinigang",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "64aefe2b3986ceff34e7adbed7e1fbb84d18198bf00e29eb343cfd66e5645875"
     }
   ]
 }
