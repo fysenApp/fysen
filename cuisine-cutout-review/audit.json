@@ -1,6 +1,6 @@
 {
   "model": "u2net",
-  "visual_review_completed": false,
+  "visual_review_completed": true,
   "approved_for_production": false,
   "images": [
     {
@@ -122,5 +122,7 @@
       "solid_fraction": 0.3268
     }
   ],
-  "refinement_review": "Five serving vessels restored; original, first cutout, revised light, revised black."
+  "refinement_review": "Five serving vessels restored; original, first cutout, revised light, revised black.",
+  "visual_review_scope": "Visual comparison of all 12 category thumbnails on black/dark and light review backgrounds. Five restored serving vessels checked against their original images. Intended display surface is pure black. Minor dark edge traces on light background do not affect the intended black surface.",
+  "release_gate": "Full CI and responsive browser checks on the final commit, plus production deployment verification, remain required."
 }
