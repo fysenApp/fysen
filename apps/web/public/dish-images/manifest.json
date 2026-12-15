@@ -4614,6 +4614,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "9089106bf06dbd72f17db6687b063f40a7187c557cab91d2b08affa53dc997bd"
+    },
+    {
+      "id": "bacalao-al-pil-pil",
+      "label": "Bacalao al pil-pil",
+      "query": "bacalao al pil pil",
+      "index": 312,
+      "atlas": "bacalao-al-pil-pil-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bacalao-al-pil-pil",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "0156f207aded92f8557d67bf1a5e25d69a8f529a4786d8f17a95744fa7a85b21"
     }
   ]
 }
