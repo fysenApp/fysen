@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {hommageRevisionRows} from "./nordic-hommage-revision.js";
 import {load} from "cheerio";
-import {hommageOfferMatches} from "./nordic-hommage-label.js";
+import {hommageOfferMatches,hommageHeldHorsDoeuvres} from "./nordic-hommage-label.js";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 type Row={section:string;name:string;priceMinor:number;portion?:string;publishEligible:false};
@@ -12,7 +12,7 @@ const hold="holiday-closure-and-service-review-required";
 const norm=(s:string)=>s.normalize("NFKC").replace(/[’‘]/gu,"'").replace(/[“”"]/gu,"").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
 function need(v:unknown,m:string):asserts v{if(!v)throw Error(m);}
 const ordinary=(r:Row)=>norm(r.name+" "+r.priceMinor/100+" kr");
-function reconcile(html:string,rows:Row[],closureNotice="24 December through 2 January"){
+function reconcile(html:string,rows:Row[],closureNotice="24 December through 2 January",diagnosticHold=false){
  need(rows.length===20&&rows.every(r=>r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0),"Invalid review rows");
  const $=load(stripExplicitlyHiddenHtmlContent(html));
  $("script,style,template,noscript,svg,[hidden],[aria-hidden='true']").remove();
@@ -49,14 +49,15 @@ function reconcile(html:string,rows:Row[],closureNotice="24 December through 2 J
  const match=hommageOfferMatches;
  for(const sec of sections){
   const lines=blocks.get(norm(sec))!;
-  const wanted=[...new Set(rows.flatMap((r,i)=>r.section===sec?[expected[i]!]:[]))];
-  const consumed=new Set<number>();
+  const holdRow=(r:Row)=>diagnosticHold&&r.section==="Hors d'oeuvres"&&["Manzanillaoliver","Tre sorters charcuterier"].includes(r.name);
+  const wanted=[...new Set(rows.flatMap((r,i)=>r.section===sec&&!holdRow(r)?[expected[i]!]:[]))];
+  const consumed=new Set<number>(diagnosticHold&&sec==="Hors d'oeuvres"?hommageHeldHorsDoeuvres(lines):[]);
   for(const label of wanted){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Missing or ambiguous offer: "+JSON.stringify({section:sec,expected:label,matchingCount:hits.length,observedSection:lines.slice(0,20).map(v=>v.slice(0,220))}));consumed.add(hits[0]!);}
   const exclusions=sec==="Les Plats Principaux"?["canard se tavla","poisson se tavla"]:sec==="Les Desserts"?["ktc - kaffe, tryffel, cognac 160 kr"]:[];
   for(const label of exclusions){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Changed excluded offer");consumed.add(hits[0]!);}
   need(consumed.size===lines.length,"Unreviewed food row: "+sec);
  }
- return rows.map(r=>({...r,priceScope:r.portion==="per person"?"per-person":r.portion==="1 pc"||r.portion==="per piece"?"per-piece":r.portion?"portion-specific":"individual",activationBlocked:hold,closureNotice}));
+ return rows.filter(r=>!(diagnosticHold&&r.section==="Hors d'oeuvres"&&["Manzanillaoliver","Tre sorters charcuterier"].includes(r.name))).map(r=>({...r,priceScope:r.portion==="per person"?"per-person":r.portion==="1 pc"||r.portion==="per piece"?"per-piece":r.portion?"portion-specific":"individual",activationBlocked:hold,closureNotice}));
 }
 async function main(){
  const d=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-24-food-review-2026-12-03.json",import.meta.url),"utf8")) as {status:string;restaurants:{restaurantSlugCandidate:string;city:string;currency:string;address:string;addressSource:string;menus:Menu[]}[]};
@@ -81,7 +82,18 @@ async function main(){
   const digest=createHash("sha1").update("blob "+baseline.length+"\0").update(baseline).digest("hex");
   const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-09-islenski-hommage.json",import.meta.url),"utf8"));
   const revised=hommageRevisionRows(report,m.items,digest);
-  const observed=reconcile(page.body,revised,"24 December through 4 January");
+  let observed:ReturnType<typeof reconcile>;
+  try{
+   observed=reconcile(page.body,revised,"24 December through 4 January");
+  }catch(error:unknown){
+   let partial:ReturnType<typeof reconcile>=[];
+   let diagnosticError:string|null=null;
+   try{partial=reconcile(page.body,revised,"24 December through 4 January",true);}
+   catch(e:unknown){diagnosticError=(e instanceof Error?e.message:String(e)).slice(0,400);}
+   console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:"Hommage revised menu still held"}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityRawSha256:id.rawSha256,identityObservedAt:id.fetchedAt,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,status:"hommage-extra-revision-held",error:JSON.stringify({strictError:(error instanceof Error?error.message:String(error)).slice(0,240),diagnosticError}).slice(0,400),closureNotice:"24 December through 4 January",candidateRows:partial.length,matchingHistoricalOffers:partial.filter(row=>m.items.some(old=>old.section===row.section&&old.name===row.name&&old.priceMinor===row.priceMinor&&old.portion===row.portion)).length,observations:partial,heldNames:["Manzanillaoliver","Tre sorters charcuterier"]}]},null,2));
+   process.exitCode=1;
+   return;
+  }
   console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",activationAllowed:false,restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:"Revised menu identity and closure require baseline revision"}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityRawSha256:id.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,revisionEvidence:{status:"revision-candidate-not-historical-reader-proof",candidateOffers:observed.length,matchingHistoricalOffers:observed.length-1,identityChanges:1,sourceMatchesCandidate:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0},observedCount:observed.length,observations:observed,identityChange:{previous:"Légumes",observed:"Tartiflette",priceMinor:29500},closureNotice:"24 December through 4 January"}]},null,2));
   process.exitCode=1;
   return;
