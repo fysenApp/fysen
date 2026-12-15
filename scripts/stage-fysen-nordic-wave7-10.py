@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build append-only, explicitly scoped historical archive candidates, waves 3–25.
 
-Only whole reviewed service menus with exact source evidence are accepted.
+Whole reviewed services require exact evidence; one pinned Fishmarket drift exception is isolated.
 No release authorization, no network access, no writes to input archive.
 Unknown metadata, missing evidence or any verification failure holds a restaurant.
 """
@@ -523,6 +523,8 @@ def legacy_labels(slug,menu,row):
 
 def labels(menu,row,observed):
     result=[LABEL[menu["service"]],row["section"]]
+    if observed.get("activationBlocked")=="fishmarket-partial-price-observation-not-current-availability":
+        result.append("Delvis menyhistorikk: uendret pris; én endret rett utelatt; tilgjengelighet ikke bekreftet")
     if row.get("portion"): result.append("Porsjon/variant: "+row["portion"])
     if row.get("variant"): result.append("Variant: "+row["variant"])
     if row.get("note"): result.append("Menyvilkår: "+row["note"])
@@ -790,6 +792,47 @@ def reader_progress(groups,expected,staged,partial_staged):
             "unresolvedRestaurantGroups":len(pending),
             "readerPriorityQueue":sorted(pending,key=lambda x:(-x["unresolvedReaderOffers"],x["wave"],x["restaurantSlug"]))}
 
+def fishmarket_unchanged_evidence(directory,menu,city,currency,now=None):
+    """Exact, isolated 51-row exception. Never treat a revised price as historical proof."""
+    slug="fiskmarkadurinn-adalstraeti-reykjavik"
+    source="https://www.fiskmarkadurinn.is/menu"
+    require(menu["service"]=="dinner" and menu["source"]==source and city=="Reykjavík" and currency=="ISK" and len(menu["items"])==52,"Unexpected fishmarket scope")
+    base=ROOT/"docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"
+    candidate=ROOT/"docs/nordic-fishmarket-current-revision-2026-12-10.json"
+    blob=lambda b:hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+    require(blob(base.read_bytes())=="02d1e3b65ebdfb37aef06ded2147cfd0d2e934e3" and blob(candidate.read_bytes())=="2b61fd56df6b7964fdf4d01e3b62ac49b269b866","Unreviewed fishmarket baseline or revision")
+    _,reviewed,_=review(9,slug,"dinner")
+    require(menu==reviewed,"Changed fishmarket baseline")
+    # Never resolve ambiguous or conflicting successful service evidence by a fallback.
+    for p in sorted(directory.glob("wave-9-probe-*.json")):
+        data=load(p)
+        require(not any(r.get("restaurantSlug")==slug and r.get("service")=="dinner" for r in data.get("restaurants",[])),"Conflicting successful fishmarket report")
+    hits=[]
+    for p in sorted(directory.glob("diagnostic-wave-9-probe-*.json")):
+        data=load(p)
+        for h in data.get("held",[]):
+            if h.get("restaurantSlug")==slug and h.get("service")=="dinner":
+                hits.append((p,data,h))
+    require(len(hits)==1,"Missing or ambiguous fishmarket diagnostic")
+    p,data,h=hits[0]
+    require(data.get("status")=="partial-review-not-published" and data.get("publication")=="none","Invalid diagnostic envelope")
+    errors=[e for e in data.get("errors",[]) if e.get("restaurantSlug")==slug]
+    require(errors==[{"restaurantSlug":slug,"service":"dinner","error":"Fishmarket price drift; complete service remains held pending review"}],"Unexpected fishmarket failure")
+    require(not any(r.get("restaurantSlug")==slug for r in data.get("restaurants",[])),"Conflicting fishmarket report")
+    drift={"section":"Sashimi tartar","name":"Redfish crudo","portion":None,"reviewedPriceMinor":469000,"observedPriceMinor":529000,"activationAllowed":False}
+    require(h.get("sourceUrl")==source and h.get("diagnosticOnly") is True and h.get("publication")=="none" and h.get("activationAllowed") is False and h.get("readerVerifiedAdded")==0 and h.get("reviewed")==52 and h.get("matchingAmounts")==51 and h.get("changedAmounts")==1 and h.get("drifts")==[drift],"Unexpected drift evidence")
+    require(h.get("candidateEvidence")=={"status":"candidate-matches-machine-diagnostic-not-published","sourceMatchesCandidate":True,"reviewed":52,"matchingAmounts":51,"changedAmounts":1,"readerVerifiedAdded":0,"activationAllowed":False,"publication":"none"},"Missing exact revision reconciliation")
+    require(re.fullmatch(r"[a-f0-9]{64}",h.get("rawSha256","")),"Missing fishmarket source digest")
+    observed=datetime.fromisoformat(h["observedAt"].replace("Z","+00:00"))
+    now=now or datetime.now(timezone.utc)
+    require(observed.tzinfo is not None and timedelta(0)<=now-observed<=timedelta(hours=2),"Stale or future fishmarket diagnostic")
+    rows=[r for r in menu["items"] if (r["section"],r["name"],r.get("portion"))!=("Sashimi tartar","Redfish crudo",None)]
+    require(len(rows)==51,"Unexpected unchanged row count")
+    q={"restaurantSlug":slug,"city":city,"currency":currency,"service":"dinner","sourceUrl":source,"rawSha256":h["rawSha256"],"observedAt":h["observedAt"],"items":[dict(r,activationBlocked="fishmarket-partial-price-observation-not-current-availability") for r in rows]}
+    subset=dict(menu,items=rows)
+    compare(subset,q,51)
+    return p,subset,rows,q
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ("archive","evidence","output"): p.add_argument(arg,type=Path)
@@ -811,7 +854,15 @@ def main():
                 require(identity is None or identity==r,"Inconsistent restaurant identity")
                 identity=r
                 try:
-                    path,q=evidence(evidence_dir,wave,slug,m,r["currency"],r["city"])
+                    try:
+                        path,q=evidence(evidence_dir,wave,slug,m,r["currency"],r["city"])
+                    except ValueError as exc:
+                        if slug!="fiskmarkadurinn-adalstraeti-reykjavik" or service!="dinner" or n!=52 or str(exc)!="Missing or ambiguous successful source proof":
+                            raise
+                        path,subset,rows,q=fishmarket_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
+                        menus.append((subset,rows,q,path,review_name))
+                        omitted.append({"service":service,"sourceUrl":m["source"],"offers":1,"reason":"Redfish crudo price drift: historical 4690 ISK; observed 5290 ISK; separate revision held"})
+                        continue
                     if r.get("addressSource"):
                         identity_proof=q.get("identityProof",{})
                         require(identity_proof.get("url")==r["addressSource"] and re.fullmatch(r"[0-9a-f]{64}",identity_proof.get("rawSha256","")),"Missing address proof")
