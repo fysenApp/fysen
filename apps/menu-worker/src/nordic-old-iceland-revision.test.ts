@@ -1,0 +1,43 @@
+import {describe,it,expect} from "vitest";
+import {readFileSync} from "node:fs";
+import {auditOldIcelandRevision} from "./nordic-old-iceland-revision.js";
+import {verifyWave3Food,type Wave3Row} from "./nordic-wave-3-food-preview.js";
+const data=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-3-food-rows-2026-12-01.json",import.meta.url),"utf8")) as {restaurants:{parser:string;items:Wave3Row[]}[]};
+const rows=data.restaurants.find(r=>r.parser==="old-iceland")!.items;
+const source=(()=>{
+ const lines:string[]=[];
+ let section="";
+ for(const r of rows){
+  if(section!==r.section){section=r.section;lines.push(section);}
+  if(r.name==="Ceviche"){lines.push("Cod cheeks kr. 3.790","Description","3,390 kr.");continue;}
+  if(r.name==="Cured lamb"){lines.push("Cured Icelandic wild goose (GF) kr. 3.790","Description","3,790 kr.");continue;}
+  if(r.name==="Rhubarb & oats"){lines.push("Chocolate and marengie","Description","2,990 kr.");continue;}
+  const amount=r.priceMinor/100;
+  lines.push(r.name+" kr. "+String(amount).replace(/(\d)(\d{3})$/u,"$1.$2"));
+  if(amount>=1000)lines.push(String(amount).replace(/(\d)(\d{3})$/u,"$1,$2")+" kr.");
+ }
+ lines.push("Drinks / Drykkir","Laugavegur 72","101 Reykjavik");
+ return lines.join("\n");
+})();
+describe("Old Iceland exact replacement diagnostics",()=>{
+ it("retains 13 unchanged rows but refuses historical full-menu proof",()=>{
+  expect(()=>verifyWave3Food(source,"old-iceland",rows)).toThrow();
+  const a=auditOldIcelandRevision(source,rows);
+  expect(a).toMatchObject({matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+  expect(a.observations.map(r=>r.name)).not.toContain("Ceviche");
+  expect(a.observations.map(r=>r.name)).not.toContain("Cured lamb");
+  expect(a.observations.map(r=>r.name)).not.toContain("Rhubarb & oats");
+ });
+ it("rejects additional drift and changed replacement evidence",()=>{
+  for(const altered of [
+   source.replace("Cod cheeks kr. 3.790","Cod cheeks kr. 3.890"),
+   source.replace("Cod cheeks kr. 3.790\nDescription\n3,390 kr.","Cod cheeks kr. 3.790\nDescription\n3,790 kr."),
+   source.replace("Chocolate and marengie\nDescription\n2,990 kr.","Chocolate and marengie\nUnexpected kr. 2.990\n2,990 kr."),
+   source.replace("Cured Icelandic wild goose (GF) kr. 3.790","Cured Icelandic wild goose (GF) kr. 3.890"),
+   source.replace("Wild mushroom soup kr. 3.390","Wild mushroom soup kr. 3.490"),
+   source.replace("Laugavegur 72","Laugavegur 73"),
+   source.replace("Main courses / Aðalréttir","Unknown section"),
+   source.replace("Cod cheeks kr. 3.790","Cod cheeks kr. 3.790\nCod cheeks kr. 3.790")
+  ])expect(()=>auditOldIcelandRevision(altered,rows)).toThrow();
+ });
+});
