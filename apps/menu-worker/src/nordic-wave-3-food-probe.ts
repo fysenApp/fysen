@@ -1,4 +1,6 @@
 import {load} from "cheerio";
+import {auditOldIcelandRevision} from "./nordic-old-iceland-revision.js";
+import {createHash} from "node:crypto";
 import {verifyAamanns,verifyPrinsenPdf,type FinalRow} from "./nordic-wave-3-food-final.js";
 import {readFileSync} from "node:fs";
 import {HttpMenuClient} from "./http-client.js";
@@ -58,7 +60,22 @@ async function main(){
  if(!r)throw new Error("Expected one of the six reviewed wave-three sources");
  const response=await new HttpMenuClient().fetchSource({url:r.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null});
  if(response.kind!=="content")throw new Error("Expected complete source");
- const items=verifyWave3Food(extractHtmlVisibleText(response.body),r.parser,r.items);
+ const text=extractHtmlVisibleText(response.body);
+ let items:ReturnType<typeof verifyWave3Food>;
+ try{items=verifyWave3Food(text,r.parser,r.items);}
+ catch(error:unknown){
+  if(r.parser!=="old-iceland")throw error;
+  let evidence:object;
+  try{
+   const raw=readFileSync(new URL("../../../docs/nordic-wave-3-food-rows-2026-12-01.json",import.meta.url));
+   const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+   if(sha!=="490ebbd41905e4f71e0441cdf1d9f94ddb589006")throw Error("Unreviewed Old Iceland baseline");
+   evidence={...auditOldIcelandRevision(text,r.items),baselineBlobSha:sha};
+  }catch(e:unknown){evidence={status:"old-iceland-revision-held",error:(e instanceof Error?e.message:String(e)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0};}
+  console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",restaurants:[],errors:[{restaurantSlug:r.restaurantSlug,service:"a-la-carte",error:"Old Iceland historical source differs"}],held:[{restaurantSlug:r.restaurantSlug,service:"a-la-carte",sourceUrl:r.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,...evidence}]}));
+  process.exitCode=1;
+  return;
+ }
  console.log(JSON.stringify({status:"reviewed-ordinary-menu-not-published",publication:"none",restaurantSlug:r.restaurantSlug,city:r.city,currency:r.currency,sourceUrl:r.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,items},null,2));
 }
 void main().catch((e:unknown)=>{console.error(e instanceof Error?e.message:String(e));process.exitCode=1;});
