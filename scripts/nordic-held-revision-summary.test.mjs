@@ -61,3 +61,29 @@ test("summarizes identical short response fingerprints without credit or causal 
  assert.equal(summarize([rec([{...a,activationAllowed:true}])]).diagnostics[0].responseShape,undefined);
  assert.deepEqual(summarize([rec([a,{...b,responseShape:{...shape,observation:"other-anchor-failure"}}])]).sharedShortResponseFingerprints,[]);
 });
+
+test("secondary localized evidence remains separate from historical reader credit",()=>{
+ const {revisionEvidence,...base}=h;
+ const parent={...base,restaurantSlug:"messinn-laekjargata-reykjavik",service:"a-la-carte",diagnosticOnly:true,status:"competing-localized-menu-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const doc={language:"en",sourceUrl:"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf",expectedRows:22,observedAmounts:22,rawSha256:"b".repeat(64),observedAt:base.observedAt,exactHistoricalRows:22,amountMultisetMatches:true,status:"historical-english-document-reconciled",lines:["not retained"]};
+ const other={language:"is",sourceUrl:"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf",expectedRows:19,observedAmounts:19,rawSha256:"c".repeat(64),observedAt:base.observedAt,exactHistoricalRows:0,amountMultisetMatches:true,status:"amount-multiset-only-not-row-proof"};
+ const audit={status:"localized-document-audit-not-effective-menu-proof",precedence:"unresolved",publication:"none",activationAllowed:false,readerVerifiedAdded:0,documents:[doc,other]};
+ const result=summarize([rec([{...parent,localizedAudit:audit}])]);
+ assert.equal(result.diagnostics[0].secondaryDocumentAudit.documents[0].exactHistoricalRows,22);
+ assert.equal(result.diagnostics[0].secondaryDocumentAudit.documents[1].exactHistoricalRows,0);
+ assert.equal(result.diagnostics[0].sourceMatchesCandidate,false);
+ assert.equal(result.readerVerifiedAdded,0);
+ assert.ok(!JSON.stringify(result).includes("not retained"));
+ for(const patch of [{precedence:"english"},{activationAllowed:true},{readerVerifiedAdded:22},{documents:[doc,doc]},{documents:[doc,{...other,exactHistoricalRows:22}]},{documents:[{...doc,observedAmounts:21},other]}])assert.equal(summarize([rec([{...parent,localizedAudit:{...audit,...patch}}])]).diagnostics[0].secondaryDocumentAudit,undefined);
+});
+test("reports bilingual migration results without historical source equivalence",()=>{
+ const {revisionEvidence,...base}=h;
+ const parent={...base,restaurantSlug:"borgmastarn-stora-nygatan-stockholm",service:"a-la-carte",diagnosticOnly:true,summary:{publication:"none",activationAllowed:false,readerVerifiedAdded:0,observedCurrentRows:22}};
+ const evidence={status:"bilingual-source-migration-reconciled",sourceUrl:"https://borgmastarn.se/en/meny",rawSha256:"b".repeat(64),observedAt:base.observedAt,reviewBlobSha:"d757e97e0a733212a7f4e5dafa3ae4cec3bf4d24",observedCurrentRows:22,bilingualPriceMatches:22,ordinaryMatches:20,unresolvedUnitRows:2,absentSecondAmounts:2,publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const result=summarize([rec([{...parent,bilingualEvidence:evidence}])]);
+ assert.equal(result.diagnostics[0].secondaryDocumentAudit.ordinaryMatches,20);
+ assert.equal(result.diagnostics[0].sourceMatchesCandidate,false);
+ assert.equal(result.readerVerifiedAdded,0);
+ assert.equal(summarize([rec([{...parent,bilingualEvidence:{...evidence,ordinaryMatches:22}}])]).diagnostics[0].secondaryDocumentAudit,undefined);
+ assert.equal(summarize([rec([{...parent,bilingualEvidence:{...evidence,activationAllowed:true}}])]).diagnostics[0].secondaryDocumentAudit,undefined);
+});
