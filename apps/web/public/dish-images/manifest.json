@@ -4679,6 +4679,32 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "348fcee6a9f979f89b34d3d536ecb10339177e7c370e355b6f9ee82e97807ef0"
+    },
+    {
+      "id": "pisto-manchego",
+      "label": "Pisto manchego",
+      "query": "pisto manchego",
+      "index": 317,
+      "atlas": "pisto-manchego-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pisto-manchego",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "fc1bb7f4d687dc782c268897c398790fb0e89e6e37b76cd400ff628106d1d08f"
+    },
+    {
+      "id": "marmitako",
+      "label": "Marmitako",
+      "query": "marmitako",
+      "index": 318,
+      "atlas": "marmitako-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "marmitako",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "d3c4034fa5da943b2c928e5f33daab2f009c41145a1fd7801f6bab063ba96e45"
     }
   ]
 }
