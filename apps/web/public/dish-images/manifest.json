@@ -3899,6 +3899,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "bd85a8d1221b8ea571329eebeda45354b4ee5d35a88bf0a7ee623a745099d08e"
+    },
+    {
+      "id": "bacalhau-a-bras",
+      "label": "Bacalhau à Brás",
+      "query": "bacalhau a bras",
+      "index": 257,
+      "atlas": "bacalhau-a-bras-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bacalhau-a-bras",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "69839885433ab1cdad1d8de58d5e98f4affd1ba20d67ad7ef91db19b09b58ce2"
+    },
+    {
+      "id": "caldo-verde",
+      "label": "Caldo verde",
+      "query": "caldo verde",
+      "index": 258,
+      "atlas": "caldo-verde-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "caldo-verde",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "d661beb2be40fb2a202cfc64260812d5e0ba4e2f34ed453beb04389ae998edde"
+    },
+    {
+      "id": "francesinha",
+      "label": "Francesinha",
+      "query": "francesinha",
+      "index": 259,
+      "atlas": "francesinha-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "francesinha",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "0dc475c5fec367940a9d73da9c1c5eede63bed7cbe68de07edb6501ad89df7a6"
+    },
+    {
+      "id": "pastel-de-nata",
+      "label": "Pastel de nata",
+      "query": "pastel de nata",
+      "index": 260,
+      "atlas": "pastel-de-nata-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pastel-de-nata",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "5d9790dd05e7e1f5b33ed9f6e68dafb7747fe868375fff23f63eb159cd5140d6"
     }
   ]
 }
