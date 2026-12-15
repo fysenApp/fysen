@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { hantverketWeek51, type HantverketRevision } from "./nordic-hantverket-weekly-revision.js";
+import { hantverketWeek51, hantverketHolidayObservation, type HantverketRevision } from "./nordic-hantverket-weekly-revision.js";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
@@ -90,7 +90,10 @@ async function main(){
             if(candidateBlobSha!=="5a94e24371a14473fc5d4bb0809eb32b3739ba79")throw Error("Unreviewed weekly revision");
             const next=hantverketWeek51(JSON.parse(revisedRaw.toString("utf8")) as HantverketRevision,menu,baselineSha);
             const verified=reconcile(text,next,spec,response.fetchedAt,51);
-            evidence={status:"weekly-revision-candidate-matches-source-not-historical-reader-proof",sourceMatchesCandidate:true,candidateRows:16,matchingHistoricalIdentitiesAndAmounts:15,identityChanges:1,sourceDeclaredWeek:51,validFrom:next.validFrom,validUntil:next.validUntil,candidateBlobSha,observations:verified.items};
+            let holidayEvidence:object;
+            try{holidayEvidence={status:"closure-observed",...hantverketHolidayObservation(text)};}
+            catch(e:unknown){holidayEvidence={status:"closure-held",error:(e instanceof Error?e.message:String(e)).slice(0,160),activationAllowed:false};}
+            evidence={status:"weekly-revision-candidate-matches-source-not-historical-reader-proof",sourceMatchesCandidate:true,candidateRows:16,matchingHistoricalIdentitiesAndAmounts:15,identityChanges:1,sourceDeclaredWeek:51,validFrom:next.validFrom,validUntil:next.validUntil,candidateBlobSha,observations:verified.items,holidayEvidence};
           }catch(e:unknown){
             evidence={status:"weekly-revision-held",error:(e instanceof Error?e.message:String(e)).slice(0,400)};
           }
