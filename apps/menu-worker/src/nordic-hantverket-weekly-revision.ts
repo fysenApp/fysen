@@ -20,3 +20,13 @@ export function hantverketWeek51(report:HantverketRevision,baseline:Menu,baselin
  need(changed===1&&new Set(items.map(r=>JSON.stringify([r.section,r.name,r.portion??null]))).size===16,"Missing replacement or duplicate");
  return {service:"lunch",source:baseline.source,sourceDeclaredWeek:51,validFrom:report.validFrom,validUntil:report.validUntil,items};
 }
+
+// Confirm the explicitly displayed closure independently of the weekly prices.
+// The year is contextual; never infer exact reopening hours or availability.
+export function hantverketHolidayObservation(text:string){
+ const lines=text.normalize("NFKC").replace(/[–—]/gu,"-").split(/\r?\n/u).map(l=>l.replace(/\s+/gu," ").trim().toLowerCase()).filter(Boolean);
+ const headings=lines.flatMap((l,i)=>l==="jul/nyårshelgerna:"?[i]:[]);
+ const closures=lines.flatMap((l,i)=>/^\d{1,2}\/\d{1,2}\s*-\s*\d{1,2}\/\d{1,2}:\s*stängt$/u.test(l)?[i]:[]);
+ if(headings.length!==1||closures.length!==1||closures[0]!==headings[0]!+1||!/^23\/12\s*-\s*4\/1:\s*stängt$/u.test(lines[closures[0]!]!))throw Error("Holiday closure missing or changed");
+ return {sourceDeclaredText:lines[closures[0]!],from:"2026-12-23",through:"2027-01-04",yearContext:"week-51-2026",inclusive:true,activationAllowed:false as const};
+}
