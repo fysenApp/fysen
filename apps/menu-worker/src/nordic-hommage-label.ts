@@ -34,3 +34,20 @@ export function hommageHeldHorsDoeuvres(lines:readonly string[]){
  if(olives.length!==1||charcuterie.length!==1||olives[0]===charcuterie[0])throw Error("Changed or ambiguous withheld Hommage rows");
  return [olives[0]!,charcuterie[0]!];
 }
+
+// Candidate labels from the earlier held-menu investigation. Exact price and
+// per-piece unit are required. They are exclusions, never historical matches.
+export function hommageExtraHeldStarters(lines:readonly string[]){
+ const specs=[
+  {name:"Rökt laxrillette",label:"rökt laxrillette",priceMinor:4500,portion:"per piece"},
+  {name:"Anklevermousse, vinteräpplen",label:"anklevermousse, vinteräpplen",priceMinor:5500,portion:"per piece"}
+ ] as const;
+ const indices=specs.map(s=>{
+  const expected=[s.label+s.priceMinor/100+"/st",s.label+" "+s.priceMinor/100+"/st"];
+  const hits=lines.flatMap((v,i)=>expected.includes(v)?[i]:[]);
+  if(hits.length!==1)throw Error("Missing or ambiguous extra held starter: "+s.name);
+  return hits[0]!;
+ });
+ if(new Set(indices).size!==2)throw Error("Overlapping extra held starters");
+ return indices;
+}
