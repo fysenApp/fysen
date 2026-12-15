@@ -25,3 +25,12 @@ export function hommageOfferMatches(actual:string,expected:string):boolean{
   return (remainder===anchor||/^[ ,.;]/u.test(remainder.slice(anchor.length)))&&!additionalPrice(remainder);
  });
 }
+
+// Exact observed alternatives from run 49548241297. These two rows are
+// deliberately withheld, not accepted as equivalent historical identities.
+export function hommageHeldHorsDoeuvres(lines:readonly string[]){
+ const olives=lines.flatMap((v,i)=>["manzanillaoliver65⠀","manzanillaoliver65 kr","manzanillaoliver 65 kr"].includes(v)?[i]:[]);
+ const charcuterie=lines.flatMap((v,i)=>v==="charcuterier75/pp"||v==="charcuterier 75/pp"?[i]:[]);
+ if(olives.length!==1||charcuterie.length!==1||olives[0]===charcuterie[0])throw Error("Changed or ambiguous withheld Hommage rows");
+ return [olives[0]!,charcuterie[0]!];
+}
