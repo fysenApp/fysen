@@ -40,3 +40,37 @@ export function borgmastarnFoodPanel(blocks:readonly SourceSection[]){
 export function borgmastarnHeldMigration(blocks:readonly SourceSection[],addressMatches:boolean,error:unknown){
  return {status:"source-migration-held",diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,addressMatches,lineCount:blocks.length,headings:blocks.slice(0,30).map(b=>b.section.slice(0,120)),truncated:blocks.length>30||blocks.some(b=>b.section.length>120),error:(error instanceof Error?error.message:String(error)).slice(0,400)};
 }
+
+export type BilingualMigrationRow=MigrationRow&{swedishTitle:string;englishTitle:string;swedishPriceMinor:number;englishPriceMinor:number;priceUnitVerified:boolean};
+const englishSections:Record<string,string>={"före maten":"Before the Meal","förrätt":"Starter","fisk":"Fish","pasta & sallad":"Pasta & Salad","vegan":"Vegan","kött":"Meat","alltid hos borgmästar'n":"Always at Borgmästar’n"};
+export function reconcileBorgmastarnEnglish(blocks:readonly SourceSection[],rows:readonly BilingualMigrationRow[],migration:readonly MigrationRow[]){
+ const need=(v:unknown,m:string)=>{if(!v)throw Error(m);};
+ const start=blocks.flatMap((b,i)=>norm(b.section)==="before the meal"?[i]:[]);
+ const end=blocks.flatMap((b,i)=>norm(b.section)==="cocktails before the meal"?[i]:[]);
+ need(start.length===1&&end.length===1&&start[0]!<end[0]!,"English food boundary changed");
+ const food=blocks.slice(start[0]!,end[0]!);
+ const current=migration.filter(r=>r.status!=="second-amount-not-displayed");
+ need(migration.length===24&&current.length===22&&rows.length===22,"Invalid bilingual scope");
+ const key=(r:MigrationRow)=>JSON.stringify([r.section,r.name,r.portion]);
+ const map=new Map(rows.map(r=>[key(r),r]));
+ need(map.size===22,"Duplicate bilingual identity");
+ for(const r of current){
+  const b=map.get(key(r));
+  need(b&&b.publishEligible===false&&b.historicalPriceMinor===r.historicalPriceMinor&&b.observedName===r.observedName&&b.observedPriceMinor===r.observedPriceMinor&&b.status===r.status&&b.swedishTitle===r.observedName&&b.swedishPriceMinor===r.observedPriceMinor&&b.englishPriceMinor===r.observedPriceMinor&&b.priceUnitVerified===(r.status==="ordinary-amount-matches")&&typeof b.englishTitle==="string"&&b.englishTitle.trim(),"Bilingual baseline mismatch");
+ }
+ const sections=[...new Set(current.map(r=>r.section))];
+ need(food.length===sections.length&&food.every((b,i)=>norm(b.section)===norm(englishSections[norm(sections[i]!)]??"")),"English section order changed");
+ for(const [i,b] of food.entries()){
+  const expected=current.filter(r=>r.section===sections[i]).map(r=>map.get(key(r))!);
+  const text=norm(b.text);
+  const prices=[...text.matchAll(/(?<![\p{L}\d])sek\s*(\d{2,4})(?!\d)/gu)];
+  need(prices.length===expected.length,"English price count changed: "+b.section);
+  let offset=0;
+  for(const [j,r] of expected.entries()){
+   const p=prices[j]!,prefix=text.slice(offset,p.index).trim(),label=norm(r.englishTitle);
+   need((prefix===label||prefix.endsWith(" "+label))&&Number(p[1])*100===r.englishPriceMinor,"English title or amount changed: "+r.name);
+   offset=p.index!+p[0].length;
+  }
+ }
+ return {status:"bilingual-source-migration-reconciled",observedCurrentRows:22,bilingualPriceMatches:22,ordinaryMatches:20,unresolvedUnitRows:2,absentSecondAmounts:2,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
+}
