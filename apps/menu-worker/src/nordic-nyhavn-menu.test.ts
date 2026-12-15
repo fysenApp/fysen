@@ -115,6 +115,20 @@ describe("Nyhavns Færgekro reviewed menu scopes",()=>{
   expect(()=>parseNyhavnReport(html.replace("13. december","20. december"),menus,"2026-12-07T12:00:00Z")).toThrow();
   expect(()=>parseNyhavnReport(html.replace("i hele restauranten","i en del af restauranten"),menus,"2026-12-07T12:00:00Z")).toThrow();
  });
+ it("preserves 33 ordinary observations with the extended weekend calendar, never the old weekend rows",()=>{
+  const html=fixture().replace("Fredag–søndag den 27.–29. november, 4.–6. december og 11.–13. december","Fredag–søndag til og med 27. december").replace("I de tre weekender serverer vi Færgekroens julemenu i hele restauranten","I weekenderne serverer vi Færgekroens julemenu i hele restauranten");
+  const report=parseNyhavnReport(html,menus,"2026-12-15T08:00:00Z");
+  expect(report.errors.map(e=>e.service)).toEqual(["christmas-weekend"]);
+  const rows=report.services.flatMap(m=>m.items);
+  expect(rows).toHaveLength(33);
+  for(const row of rows){
+   expect(row).toMatchObject({activationBlocked:hold,calendarEvidence:"extended-weekend-calendar-held",declaredExtendedWeekendThrough:"2026-12-27",observedOverrideDates:[],christmasOverrideDates:overrides});
+   expect(row).not.toHaveProperty("serviceDates");
+  }
+  for(const at of ["2026-12-13T22:59:59Z","2026-12-27T23:00:00Z"])expect(()=>parseNyhavnReport(html,menus,at)).toThrow();
+  expect(()=>parseNyhavnReport(html.replace("27. december","28. december"),menus,"2026-12-15T08:00:00Z")).toThrow();
+  expect(()=>parseNyhavnReport(html.replace("i hele restauranten","i en del af restauranten"),menus,"2026-12-15T08:00:00Z")).toThrow();
+ });
  it("rejects changes to the exclusive Christmas service and reservation terms",()=>{
   for(const html of [
    fixture().replace("11.–13. december","12.–13. december"),
