@@ -354,6 +354,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "merluza-en-salsa-verde", name: "Merluza en salsa verde", query: "merluza en salsa verde", aliases: [], cuisine: "Spansk", region: "Baskerland, Spania", explorerPriority: 80 },
   // https://www.catalunya.com/en/continguts/article/catalan-cream-sweet-essence-1747398662894
   { id: "crema-catalana", name: "Crema catalana", query: "crema catalana", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/cherne-encebollado-con-papas-arrugas/
+  { id: "papas-arrugadas", name: "Papas arrugadas", query: "papas arrugadas", aliases: [], cuisine: "Spansk", region: "Kanariøyene, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
