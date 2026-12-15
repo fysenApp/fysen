@@ -4770,6 +4770,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "3be97eb3fdcd04d2029d41a999dc13b054ae3e81deda4c1a6019e3b6d757f6cc"
+    },
+    {
+      "id": "ajoblanco",
+      "label": "Ajoblanco",
+      "query": "ajoblanco",
+      "index": 324,
+      "atlas": "ajoblanco-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "ajoblanco",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c7506bf53a8dd089592636e7d161a9beb7de062d9a78383152296d2b15049158"
     }
   ]
 }
