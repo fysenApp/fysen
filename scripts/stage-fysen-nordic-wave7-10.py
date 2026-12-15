@@ -525,6 +525,8 @@ def legacy_labels(slug,menu,row):
 
 def labels(menu,row,observed):
     result=[LABEL[menu["service"]],row["section"]]
+    if observed.get("activationBlocked")=="bestick-partial-price-observation-not-current-availability":
+        result.append("Delvis menyhistorikk: uendret pris og identitet; én erstattet rett utelatt; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="islenski-partial-price-observation-not-current-availability":
         result.append("Delvis menyhistorikk: uendret pris og identitet; 17 endrede oppføringer utelatt; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="fishmarket-partial-price-observation-not-current-availability":
@@ -895,6 +897,63 @@ def islenski_unchanged_evidence(directory,menu,city,currency,now=None):
     compare(subset,q,31)
     return p,subset,rows,q
 
+def bestick_unchanged_evidence(directory,menu,city,currency,now=None):
+    """Only a fully reconciled pinned 21-row revision can support 20 unchanged rows."""
+    slug="bistro-bestick-bryggargatan-stockholm"
+    source="https://bistrobestick.se/a-la-carte"
+    require(menu["service"]=="a-la-carte" and menu["source"]==source and city=="Stockholm" and currency=="SEK" and len(menu["items"])==21,"Unexpected Bestick scope")
+    base=ROOT/"docs/nordic-wave-12-bestick-review-2026-12-07.json"
+    candidate=ROOT/"docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json"
+    blob=lambda b:hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+    require(blob(base.read_bytes())=="bf323d6c3ea47faa0eff77d83c9878d5a0f1ee" and blob(candidate.read_bytes())=="4356d75f5a1cbbc263e0cec5cfc261e5422547ff","Unreviewed Bestick baseline or revision")
+    _,reviewed,_=review(12,slug,"a-la-carte")
+    require(menu==reviewed,"Changed Bestick baseline")
+    for p in sorted(directory.glob("wave-12-probe-*.json")):
+        require(not any(r.get("restaurantSlug")==slug and r.get("service")=="a-la-carte" for r in load(p).get("restaurants",[])),"Conflicting successful Bestick report")
+    hits=[]
+    for p in sorted(directory.glob("diagnostic-wave-12-probe-*.json")):
+        data=load(p)
+        for h in data.get("held",[]):
+            if h.get("restaurantSlug")==slug and h.get("service")=="a-la-carte":
+                hits.append((p,data,h))
+    require(len(hits)==1,"Missing or ambiguous Bestick diagnostic")
+    p,data,h=hits[0]
+    require(data.get("status")=="partial-review-not-published" and data.get("publication")=="none" and not any(r.get("restaurantSlug")==slug and r.get("service")=="a-la-carte" for r in data.get("restaurants",[])),"Invalid Bestick diagnostic envelope")
+    errors=[e for e in data.get("errors",[]) if e.get("restaurantSlug")==slug and e.get("service") in ("all","a-la-carte",None)]
+    require(len(errors)==1 and errors[0].get("service")=="a-la-carte" and errors[0].get("error")=="Changed Bistro offer: bistrons svamptoast","Unexpected Bestick failure")
+    require(h.get("sourceUrl")==source and h.get("diagnosticOnly") is True and h.get("publication","none")=="none" and h.get("activationAllowed",False) is False and h.get("readerVerifiedAdded",0)==0,"Invalid Bestick diagnostic authority")
+    e=h.get("revisionEvidence",{})
+    expected_summary={"status":"revision-candidate-not-historical-reader-proof","candidateOffers":21,"matchingHistoricalOffers":20,"identityChanges":1,"readerVerifiedAdded":0,"publication":"none","activationAllowed":False,"sourceMatchesCandidate":True}
+    require(all(e.get(k)==v for k,v in expected_summary.items()),"Missing complete Bestick revision reconciliation")
+    require(re.fullmatch(r"[a-f0-9]{64}",h.get("rawSha256","")),"Missing Bestick digest")
+    observed=datetime.fromisoformat(h["observedAt"].replace("Z","+00:00"))
+    now=now or datetime.now(timezone.utc)
+    require(observed.tzinfo is not None and timedelta(0)<=now-observed<=timedelta(hours=2),"Stale or future Bestick diagnostic")
+    groups=[g for g in load(candidate)["groups"] if g["slug"]==slug and g["service"]=="a-la-carte"]
+    require(len(groups)==1,"Ambiguous Bestick revision group")
+    candidates=groups[0]["rows"]
+    key=lambda r:(r["section"],r["name"],r.get("portion"))
+    baseline={key(r):r for r in menu["items"]}
+    observations=e.get("observations",[])
+    actual={key(r):r for r in observations}
+    require(len(baseline)==len(candidates)==len(observations)==len(actual)==21,"Incomplete Bestick row identities")
+    require(len({key(c) for c in candidates})==21,"Duplicate Bestick revision identity")
+    rows=[]
+    for c in candidates:
+        r=baseline[key(c)]
+        require(c["reviewedPriceMinor"]==r["priceMinor"]==c["priceMinor"] and c.get("note")==r.get("note") and c.get("publishEligible") is False and r.get("publishEligible") is False,"Historical Bestick row differs")
+        o=actual.get((c["section"],c["observedName"],c.get("portion")),{})
+        expected=dict(r,name=c["observedName"],priceMinor=c["observedPriceMinor"])
+        require(all(o.get(k)==v for k,v in expected.items()) and set(o)==set(expected)|{"priceScope"} and o.get("priceScope")==("set-menu-per-person" if r["section"]=="Menyer" else "individual"),"Observed Bestick row differs from pinned revision")
+        if c["status"]=="amount-matches":
+            require(c["observedName"]==r["name"] and c["observedPriceMinor"]==r["priceMinor"],"Changed Bestick row marked unchanged")
+            rows.append(r)
+    require(len(rows)==20,"Unexpected unchanged Bestick count")
+    subset=dict(menu,items=rows)
+    q={"restaurantSlug":slug,"city":city,"currency":currency,"service":"a-la-carte","sourceUrl":source,"rawSha256":h["rawSha256"],"observedAt":h["observedAt"],"items":[dict(r,priceScope="set-menu-per-person" if r["section"]=="Menyer" else "individual",activationBlocked="bestick-partial-price-observation-not-current-availability") for r in rows]}
+    compare(subset,q,20)
+    return p,subset,rows,q
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ("archive","evidence","output"): p.add_argument(arg,type=Path)
@@ -927,6 +986,9 @@ def main():
                         elif slug=="islenski-barinn-ingolfsstraeti-reykjavik" and service=="a-la-carte" and n==48:
                             path,subset,rows,q=islenski_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="15 changed prices and 2 changed identities; separate revision held"
+                        elif slug=="bistro-bestick-bryggargatan-stockholm" and service=="a-la-carte" and n==21:
+                            path,subset,rows,q=bestick_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
+                            reason="Mushroom toast identity changed; separate revision held"
                         else:
                             raise
                         menus.append((subset,rows,q,path,review_name))
