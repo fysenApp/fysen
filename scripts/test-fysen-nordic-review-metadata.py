@@ -165,6 +165,38 @@ class ReviewMetadataTests(unittest.TestCase):
             for bad in [dict(data,held=[h,h]),dict(data,errors=[]),dict(data,restaurants=[dict(restaurantSlug=slug,service="a-la-carte")])]:
                 with self.assertRaises(ValueError): check(bad)
 
+    def test_kopar_unchanged_isolated_scope(self):
+        from tempfile import TemporaryDirectory
+        from datetime import datetime,timezone
+        import copy
+        slug="kopar-geirsgata-reykjavik"
+        service="a-la-carte-and-set-menus"
+        venue,menu,_=stage["review"](8,slug,service)
+        candidate=json.loads((ROOT/"docs/nordic-kopar-seasonal-revision-2026-12-10.json").read_text(encoding="utf-8"))
+        h=dict(restaurantSlug=slug,service=service,sourceUrl=menu["source"],observedAt="2026-12-15T13:40:21Z",rawSha256="a"*64,diagnosticOnly=True,status="seasonal-candidate-matches-source-not-historical-reader-proof",candidateRows=28,matchingHistoricalOffers=13,absentOffers=14,newOffers=15,sourceMatchesCandidate=True,publication="none",activationAllowed=False,readerVerifiedAdded=0,candidateBlobSha="df3b3eb8120cb1fc4b746f984ef48b93d984a6f2",observations=candidate["current"])
+        data=dict(status="partial-review-not-published",publication="none",restaurants=[],errors=[dict(restaurantSlug=slug,error="Changed Kopar section boundaries: reviewed seasonal headings")],held=[h])
+        now=datetime(2026,12,15,13,45,tzinfo=timezone.utc)
+        with TemporaryDirectory() as temp:
+            root=Path(temp)
+            file=root/"diagnostic-wave-8-probe-3.json"
+            def check(value):
+                file.write_text(json.dumps(value),encoding="utf-8")
+                return stage["kopar_unchanged_evidence"](root,menu,venue["city"],venue["currency"],now)
+            p,subset,rows,q=check(data)
+            self.assertEqual(p,file)
+            self.assertEqual(len(rows),13)
+            self.assertEqual(stage["compare"](subset,q,13),rows)
+            self.assertTrue(all(r["activationBlocked"]=="kopar-seasonal-price-observation-not-current-availability" for r in q["items"]))
+            self.assertIn("14 historiske",stage["labels"](subset,rows[0],q["items"][0]))
+            self.assertIn("Seafood adventure",{r["name"] for r in rows})
+            self.assertNotIn("Adventure menu",{r["name"] for r in rows})
+            for field,value in [("sourceMatchesCandidate",False),("matchingHistoricalOffers",14),("absentOffers",13),("readerVerifiedAdded",1),("observations",candidate["current"][:-1]),("candidateBlobSha","b"*40),("rawSha256","invalid"),("observedAt","2026-12-15T11:44:59Z"),("activationAllowed",True)]:
+                bad=copy.deepcopy(data)
+                bad["held"][0][field]=value
+                with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
+            for bad in [dict(data,held=[h,h]),dict(data,errors=[]),dict(data,restaurants=[dict(restaurantSlug=slug)])]:
+                with self.assertRaises(ValueError): check(bad)
+
     def test_fishmarket_unchanged_isolated_scope(self):
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone
