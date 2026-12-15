@@ -42,3 +42,22 @@ test("outer record cannot override safe nested diagnostic authority",()=>{
   assert.equal(result.readerVerifiedAdded,0);
  }
 });
+
+test("summarizes identical short response fingerprints without credit or causal inference",()=>{
+ const {revisionEvidence,...base}=h;
+ const shape={status:200,mediaType:"html",byteCount:150,durationMs:42,visibleTextSha256:"b".repeat(64),observation:"short-response-with-no-anchors",privateBody:"never retained"};
+ const a={...base,diagnosticOnly:true,status:"source-anchor-check-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,responseShape:shape};
+ const b={...a,restaurantSlug:"second",rawSha256:"c".repeat(64)};
+ const result=summarize([rec([a,b])]);
+ assert.equal(result.diagnosticCount,2);
+ assert.equal(result.diagnostics[0].responseShape.byteCount,150);
+ assert.deepEqual(result.sharedShortResponseFingerprints,[{visibleTextSha256:"b".repeat(64),restaurantSlugs:["demo","second"],interpretation:"same-normalized-visible-text-not-common-cause-proof"}]);
+ assert.ok(!JSON.stringify(result).includes("never retained"));
+ assert.equal(result.readerVerifiedAdded,0);
+ assert.deepEqual(summarize([rec([a,{...a,rawSha256:"d".repeat(64)}])]).sharedShortResponseFingerprints,[]);
+ for(const patch of [{status:999},{byteCount:-1},{durationMs:Infinity},{mediaType:"raw header"},{visibleTextSha256:"bad"},{observation:"unknown"}]){
+  assert.equal(summarize([rec([{...a,responseShape:{...shape,...patch}}])]).diagnostics[0].responseShape,undefined);
+ }
+ assert.equal(summarize([rec([{...a,activationAllowed:true}])]).diagnostics[0].responseShape,undefined);
+ assert.deepEqual(summarize([rec([a,{...b,responseShape:{...shape,observation:"other-anchor-failure"}}])]).sharedShortResponseFingerprints,[]);
+});
