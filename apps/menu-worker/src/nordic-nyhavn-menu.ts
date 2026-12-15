@@ -40,11 +40,18 @@ export function parseNyhavnReport(html:string,menus:Menu[],observedAt?:string){
   need(observedAt&&Number.isFinite(Date.parse(observedAt)),"Missing observation date for shortened calendar");
   const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Copenhagen",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
   need(day>="2026-12-07","Shortened calendar before final reviewed week");
-  if(day>"2026-12-13"){
-   calendarEvidence="expired-weekend-text-only";
+  const extended=weekendText.includes(norm("Fredag-søndag til og med 27. december"));
+  if(extended){
+   need(day>"2026-12-13"&&day<="2026-12-27","Extended calendar outside reviewed observation window");
+   calendarEvidence="extended-weekend-calendar-held";
    observedOverrideDates=[];
+  }else{
+   if(day>"2026-12-13"){
+    calendarEvidence="expired-weekend-text-only";
+    observedOverrideDates=[];
+   }
+   has(weekendText,"Fredag-søndag til og med 13. december");
   }
-  has(weekendText,"Fredag-søndag til og med 13. december");
   has(weekendText,"I weekenderne serverer vi Færgekroens julemenu i hele restauranten");
  }
  has(weekendText,"Alle priser er pr. person");
@@ -82,7 +89,7 @@ export function parseNyhavnReport(html:string,menus:Menu[],observedAt?:string){
   if(m.service==="lunch")ordinaryRows(m,lunch);
   if(m.service==="dinner")ordinaryRows(m,dinner);
   if(m.service==="christmas-weekend"){
-   need(calendarEvidence!=="expired-weekend-text-only","Expired Christmas weekend; historical only");
+   need(calendarEvidence!=="expired-weekend-text-only"&&calendarEvidence!=="extended-weekend-calendar-held","Historical Christmas weekend dates no longer current");
    need(JSON.stringify(m.serviceDates)===JSON.stringify(overrides),"Unexpected dated menu scope");
   }
   const items=m.items.map(r=>{
@@ -125,6 +132,7 @@ export function parseNyhavnReport(html:string,menus:Menu[],observedAt?:string){
    }
    return {...r,priceScope,activationBlocked:hold,
     christmasOverrideDates:[...overrides],calendarEvidence,observedOverrideDates,
+    ...(calendarEvidence==="extended-weekend-calendar-held"?{declaredExtendedWeekendThrough:"2026-12-27"}:{}),
     ...(m.service==="lunch"||m.service==="lunch-buffet"?{localService:{start:"11:00",end:"17:00",timezone:"Europe/Copenhagen"}}:m.service==="dinner"?{localService:{start:"17:00",end:"21:00",timezone:"Europe/Copenhagen"}}:{}),
     ...(m.service==="christmas-lunch-package"?{minimumPersons:2,wholePartyRequired:true,allDay:true}:{}),
     ...(m.service==="christmas-weekend"?{serviceDates:[...overrides]}:{}),
