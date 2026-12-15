@@ -150,7 +150,7 @@ async function main(){
       {key:"starters",needle:"alkuruoat",kind:"contains"},
       {key:"mainCourses",needle:"pääruoat",kind:"contains"},
       {key:"desserts",needle:"jälkiruoat",kind:"contains"}
-     ],error);
+     ],error,response);
      held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...diagnostic});
     }
     if(spec.slug==="montergade-kobenhavn"&&spec.service==="dinner"){
