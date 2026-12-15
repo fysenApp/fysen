@@ -4705,6 +4705,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "d3c4034fa5da943b2c928e5f33daab2f009c41145a1fd7801f6bab063ba96e45"
+    },
+    {
+      "id": "fideua",
+      "label": "Fideuà",
+      "query": "fideua",
+      "index": 319,
+      "atlas": "fideua-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "fideua",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "a34f205223bc449e1e5a1b7147ef6ab7ca0006af9ad771adf2ba4e05c0b4e798"
     }
   ]
 }
