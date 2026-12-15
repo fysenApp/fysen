@@ -4861,6 +4861,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "b3929ca75fe4d5ab7941657aba42224b211d65fe8d75f4b0ea0ee4395d33bb3b"
+    },
+    {
+      "id": "empanada-de-millo-con-berberechos",
+      "label": "Empanada de millo con berberechos",
+      "query": "empanada de millo con berberechos",
+      "index": 331,
+      "atlas": "empanada-de-millo-con-berberechos-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "empanada-de-millo-con-berberechos",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "abd04155a8e3fbdbb20356684ec84841716114bdaf0463c6f74aef7c14e6fe59"
     }
   ]
 }
