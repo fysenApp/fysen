@@ -91,8 +91,43 @@ export async function checkRestaurantProfiles({ page, base, output, viewport }) 
     await mapCard.getByRole("heading",{name:"Om restauranten"}).waitFor({state:"visible"});
     await overflow(mapCard);
     if(output) await page.screenshot({path:path.join(output,viewport.name+"-restaurant-map-fixture.png"),animations:"disabled"});
+    const expand = mapCard.getByRole("button", {name:"Vis hele kortet",exact:true});
+    const collapse = mapCard.getByRole("button", {name:"Vis mer kart",exact:true});
+    await expand.click();
+    await collapse.waitFor({state:"visible"});
+    assert.equal(await collapse.getAttribute("aria-expanded"), "true");
+    await overflow(mapCard);
+    await collapse.click();
+    await expand.waitFor({state:"visible"});
+    await mapCard.getByRole("button", {name:"Meny",exact:true}).click();
+    await collapse.waitFor({state:"visible"});
+    const mapMenu = mapCard.getByRole("region", {name:"Meny og priser",exact:true});
+    await mapMenu.getByText("Grillet laks", {exact:true}).first().waitFor({state:"visible"});
+    await mapMenu.getByText("123 kr", {exact:true}).first().waitFor({state:"visible"});
+    await overflow(mapCard);
+    if (output) await page.screenshot({path:path.join(output,viewport.name+"-map-menu-open.png"),animations:"disabled"});
+    await collapse.click();
+    await expand.waitFor({state:"visible"});
+    assert.equal(await mapCard.evaluate(el => el.scrollTop), 0);
     await mapCard.getByRole("button",{name:"Lukk restaurantsiden"}).click();
     await mapCard.waitFor({state:"hidden"});
+    if (output) {
+      // External tiles may be offline. Keep the local interaction checks deterministic,
+      // and distinguish missing tiles/runtime from an actual loaded screenshot.
+      const frame = page.frameLocator('iframe[title="Fysens restaurantkart"]');
+      const loaded = await frame.locator("#status[hidden]").waitFor({state:"attached",timeout:20000})
+        .then(() => true, error => {
+          if (error.name !== "TimeoutError") throw error;
+          return false;
+        });
+      if (loaded) {
+        await frame.locator(".fysen-logo-pin:not([hidden])").first().waitFor({state:"visible",timeout:6000})
+          .catch(error => { if (error.name !== "TimeoutError") throw error; });
+        await overflow(page.locator('iframe[title="Fysens restaurantkart"]'));
+      }
+      process.stdout.write(viewport.name + " map runtime ready: " + loaded + "\n");
+      await page.screenshot({path:path.join(output,viewport.name+(loaded ? "-map-ready.png" : "-map-unavailable.png")),animations:"disabled"});
+    }
     process.stdout.write("PASS " + viewport.name + ": restaurant directory and map, real logo, identity warning, fixture menu and controls, no overflow\n");
   } finally {
     await page.unroute(pattern,handle);

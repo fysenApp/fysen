@@ -2,18 +2,18 @@
 export const FYSEN_MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/liberty";
 // A calm daylight restaurant map on the original Liberty geography.
 export const FYSEN_MAP_COLORS = Object.freeze({
-  background: "#f5f2ec",
-  park: "#cce4b7",
-  grass: "#d7e8c2",
-  forest: "#b7d5a6",
+  background: "#faf9f7",
+  park: "#abe9c7",
+  grass: "#c9f0d7",
+  forest: "#94d7b0",
   water: "#a9d5e8",
-  residential: "#d5d3cf",
-  building: "#bcb9b3",
+  residential: "#efedef",
+  building: "#dddfe2",
   street: "#ffffff",
-  casing: "#ded8ce",
-  mainRoad: "#fff3d7",
-  mainCasing: "#e5d3b0",
-  motorway: "#f4dcb0",
+  casing: "#c5cfd6",
+  mainRoad: "#fff9e8",
+  mainCasing: "#b8c6d1",
+  motorway: "#fae7b7",
   restaurant: "#28734b",
   ink: "#24352c",
 });
@@ -83,6 +83,7 @@ export function fysenBaseStyle(style) {
       later(16);
       delete next.maxzoom;
       paint["fill-color"] = c.building;
+      paint["fill-opacity"] = ["interpolate", ["linear"], ["zoom"], 16, 0.25, 18, 0.85];
       paint["fill-outline-color"] = c.building;
     }
     if (source === "transportation" && layer.type === "line") {
@@ -103,8 +104,9 @@ export function fysenBaseStyle(style) {
     }
     if (id === "highway-name-major" || id === "highway-name-minor" || id === "highway-name-path") {
       later(id === "highway-name-major" ? 13.8 : id === "highway-name-minor" ? 16 : 17);
-      paint["text-color"] = "#797970";
-      paint["text-halo-color"] = c.background;
+      paint["text-color"] = "#526471";
+      paint["text-halo-color"] = "#ffffff";
+      paint["text-halo-width"] = 1.5;
       next.layout = { ...layer.layout, "text-padding": 6, "symbol-spacing": 400 };
     }
     if (id === "label_other") later(14.5);

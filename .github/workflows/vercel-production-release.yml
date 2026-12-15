@@ -185,11 +185,9 @@ jobs:
 
           oslo_day_start_seconds="$(TZ=Europe/Oslo date -d "$(TZ=Europe/Oslo date +%F) 00:00:00" +%s)"
           oslo_day_start_ms="$((oslo_day_start_seconds * 1000))"
-          releases_today="$(jq -n \
-            --argjson web "$web_deployments" \
-            --argjson api "$api_deployments" \
+          releases_today="$(printf '%s\n' "$web_deployments" "$api_deployments" | jq -s \
             --argjson since "$oslo_day_start_ms" '
-              [($web.deployments + $api.deployments)[]
+              [(.[0].deployments + .[1].deployments)[]
                 | select((.createdAt // 0) >= $since)
                 | (.meta.fysenReleaseBatch // .meta.fysenSourceSha // .meta.githubCommitSha // .uid)]
               | unique
