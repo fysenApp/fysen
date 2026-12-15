@@ -182,7 +182,7 @@ async function main(){
               const candidate=revisedSwedishRows(revision,"bestick",menu.items,sha,response.fetchedAt);
               const observed=bestick(response.body,{...menu,items:candidate.items},response.fetchedAt);
               if(observed.length!==candidate.summary.candidateOffers)throw Error("Incomplete revised source");
-              revisionEvidence={...candidate.summary,sourceMatchesCandidate:true};
+              revisionEvidence={...candidate.summary,sourceMatchesCandidate:true,observations:observed};
             }catch(e:unknown){revisionEvidence={status:"revision-held",error:e instanceof Error?e.message:String(e),publication:"none",activationAllowed:false};}
             const ls=lines(response.body),observations:object[]=[];
             const sections=["tilltugg","förrätter","varmrätter","desserter","3-rätters","5-rätters","vinpaket"];
