@@ -4601,6 +4601,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "cae140c58b0b7eac206447f5717bcd12751810113811098d5c188f23dd1512e1"
+    },
+    {
+      "id": "fabada",
+      "label": "Fabada asturiana",
+      "query": "fabada asturiana",
+      "index": 311,
+      "atlas": "fabada-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "fabada",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "9089106bf06dbd72f17db6687b063f40a7187c557cab91d2b08affa53dc997bd"
     }
   ]
 }
