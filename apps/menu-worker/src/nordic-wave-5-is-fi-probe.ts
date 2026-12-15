@@ -3,6 +3,7 @@ import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText} from "./html-extractor.js";
 import {matchesRaflaamoDishTitle} from "./nordic-wave-3-food-finnish.js";
 import {hasSalveSetComponents} from "./nordic-visible-price-layout.js";
+import {captureAnchorDiagnostic} from "./nordic-source-anchor-diagnostic.js";
 import {verifySaeta} from "./nordic-saeta-menu-reconciliation.js";
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
 type Menu={source:string;service:string;items:Row[]};
@@ -41,7 +42,7 @@ function verifySalve(lines:string[],rows:Row[]){
 async function main(){
  const d=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-5-food-review-2026-12-01.json",import.meta.url),"utf8")) as {status:string;restaurants:Restaurant[]};
  if(d.status!=="manual-source-review-only-not-production")fail("Invalid review state");
- const client=new HttpMenuClient(),reports=[],errors:{restaurantSlug:string;error:string}[]=[];
+ const client=new HttpMenuClient(),reports=[],held:object[]=[],errors:{restaurantSlug:string;error:string}[]=[];
  for(const [slug,count] of [["saeta-svinid-hafnarstraeti-reykjavik",45],["salve-hietalahdenranta-helsinki",30]] as const){
   try{
   const r=d.restaurants.find(x=>x.restaurantSlugCandidate===slug);
@@ -51,11 +52,27 @@ async function main(){
   const response=await client.fetchSource({url:menu.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null});
   if(response.kind!=="content")fail("Expected fresh complete source");
   const lines=extractHtmlVisibleText(response.body).split(/\r?\n/u).map(norm).filter(Boolean);
-  if(slug.startsWith("saeta"))verifySaeta(lines,menu.items);else verifySalve(lines,menu.items);
+  try{
+   if(slug.startsWith("saeta"))verifySaeta(lines,menu.items);else verifySalve(lines,menu.items);
+  }catch(error:unknown){
+   if(slug.startsWith("saeta")){
+    const diagnostic=captureAnchorDiagnostic(lines,[
+     {key:"snacks",needle:"snacks",kind:"line"},
+     {key:"smallCourses",needle:"small courses",kind:"line"},
+     {key:"mainCourses",needle:"main courses",kind:"line"},
+     {key:"desserts",needle:"desserts",kind:"line"},
+     {key:"openingText",needle:"open 11.30",kind:"contains"},
+     {key:"dinnerTime",needle:"dinner menu is served from 17.00",kind:"contains"},
+     {key:"address",needle:"hafnarstræti 1-3",kind:"contains"}
+    ],error);
+    held.push({restaurantSlug:slug,service:menu.service,sourceUrl:menu.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...diagnostic});
+   }
+   throw error;
+  }
   reports.push({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:menu.source,service:menu.service,observedAt:response.fetchedAt,rawSha256:response.rawSha256,items:menu.items});
   }catch(error:unknown){errors.push({restaurantSlug:slug,error:error instanceof Error?error.message:String(error)});}
  }
- console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors},null,2));
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors,held},null,2));
  if(errors.length)process.exitCode=1;
 }
 void main().catch((e:unknown)=>{console.error(e instanceof Error?e.message:String(e));process.exitCode=1});
