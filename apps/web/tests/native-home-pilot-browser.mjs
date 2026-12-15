@@ -1,4 +1,5 @@
 import console from "node:console";
+import { Buffer } from "node:buffer";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { createServer } from "node:http";
@@ -42,6 +43,10 @@ try {
     });
     await page.goto(base);
     await page.getByRole("heading", { name:"Hva har du lyst på?" }).waitFor();
+    await page.getByText("Personvern og lokale data",{exact:true}).click();
+    await page.getByText("By og søkeord sendes til Fysens tjeneste",{exact:false}).waitFor();
+    await page.getByText("Posisjon er valgfri.",{exact:false}).waitFor();
+    await page.getByText("Personvern og lokale data",{exact:true}).click();
     await page.getByText("Menydata er utilgjengelige.", { exact:false }).waitFor();
     offline = false;
     await page.getByRole("button", { name:"Prøv igjen", exact:true }).click();
@@ -97,11 +102,21 @@ try {
     await page.getByRole("heading",{name:"Restauranter i Oslo"}).waitFor();
     await page.getByRole("navigation",{name:"Appnavigasjon"}).getByRole("link",{name:"Min mat"}).click();
     await page.getByRole("heading",{name:"Min mat",exact:true}).waitFor();
+    const theme=await page.locator(".minMatPage").evaluate(root=>{
+      const style=(element)=>root.ownerDocument.defaultView.getComputedStyle(element);
+      const get=(sel)=>style(root.querySelector(sel));
+      return {background:style(root).backgroundColor,ink:style(root).color,card:get(".minMatPanel").backgroundColor,field:get('input[name="query"]').backgroundColor,fieldInk:get('input[name="query"]').color,scheme:style(root).colorScheme};
+    });
+    assert.deepEqual(theme,{background:"rgb(6, 7, 6)",ink:"rgb(241, 244, 239)",card:"rgb(9, 10, 9)",field:"rgb(11, 12, 11)",fieldInk:"rgb(241, 244, 239)",scheme:"dark"});
+    assert.equal(await page.locator("html").evaluate(root=>root.scrollWidth<=root.clientWidth),true);
     await page.locator('input[name="query"]').fill("sushi");
     await page.getByRole("button",{name:"Lagre favoritt"}).click();
     await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
+    const marker="FYSEN_LOCAL_ONLY_QA_7FD3E1";
+    let markerLeaks=0;
+    page.on("request",request=>{if(request.url().includes(marker)||(request.postData()??"").includes(marker))markerLeaks++;});
     await page.locator('input[name="dish"]').fill("Ramen");
-    await page.locator('input[name="restaurant"]').fill("QA");
+    await page.locator('input[name="restaurant"]').fill(marker);
     await page.locator('input[name="date"]').fill("2020-01-01");
     await page.getByRole("button",{name:"Lagre måltid"}).click();
     await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
@@ -115,6 +130,23 @@ try {
     await page.getByRole("button",{name:"Importer og slå sammen"}).click();
     await page.getByText("Sikkerhetskopien er importert.",{exact:true}).waitFor();
     await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
+    const incoming={...backup,favorites:[...backup.favorites,{name:"Taco",query:"taco"}]};
+    const file={name:"fysen-test.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(incoming))};
+    await page.getByLabel("Velg sikkerhetskopifil").setInputFiles(file);
+    await page.getByText("Forhåndsvisning: 2 favoritter og 1 måltider. Nye: 1 favoritter og 0 måltider.",{exact:true}).waitFor();
+    page.once("dialog",dialog=>dialog.dismiss());
+    await page.getByRole("button",{name:"Importer og slå sammen"}).click();
+    await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
+    page.once("dialog",dialog=>dialog.accept());
+    await page.getByRole("button",{name:"Importer og slå sammen"}).click();
+    await page.getByRole("heading",{name:"Favoritter (2)"}).waitFor();
+    await page.getByLabel("Velg sikkerhetskopifil").setInputFiles({name:"bad.json",mimeType:"application/json",buffer:Buffer.from("{}")});
+    await page.getByText("Filen kunne ikke importeres. Samlingen og tidligere tekst er beholdt.",{exact:true}).waitFor();
+    await page.reload();
+    await page.getByRole("heading",{name:"Favoritter (2)"}).waitFor();
+    await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
+    if(process.env.FYSEN_QA_OUTPUT_DIR) await page.screenshot({path:path.join(process.env.FYSEN_QA_OUTPUT_DIR,"min-mat-"+viewport.width+".png")});
+    assert.equal(markerLeaks,0,"Synthetic local meal marker must not appear in observed browser requests");
     await page.close();
   }
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }

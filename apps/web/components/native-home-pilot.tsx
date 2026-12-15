@@ -44,7 +44,7 @@ export function NativeHomePilot() {
   },[]);
   useEffect(()=>registerDeviceBack(()=>{
     const dialog=document.querySelector<HTMLDialogElement>("dialog[open]");
-    const disclosure=document.querySelector<HTMLDetailsElement>("details.cityMenu[open],details.siteMenu[open]");
+    const disclosure=document.querySelector<HTMLDetailsElement>("details.cityMenu[open],details.siteMenu[open],details.nativePrivacy[open]");
     const target=backTarget(window.history.state,Boolean(dialog||disclosure),window.location.pathname==="/"&&!new URLSearchParams(window.location.search).has("screen")&&!window.location.hash);
     if(target==="overlay"){if(dialog){const allowed=dialog.dispatchEvent(new Event("cancel",{cancelable:true}));if(allowed&&dialog.open)dialog.close();}else if(disclosure)disclosure.open=false;return;}
     if(target==="history"){window.history.back();return;}
@@ -128,10 +128,15 @@ export function NativeHomePilot() {
   return (
     <div className="nativeAppShell" onClickCapture={onClick} onSubmitCapture={onSubmit}>
       <aside className="nativeQaStatus" role="status">
-        Fysen QA · lokal forside, søk og restaurantkart. {status === "loading" ? "Henter data …" : status === "error" ? "Menydata er utilgjengelige." : "Datagrunnlag mottatt."}
+        {process.env.NEXT_PUBLIC_FYSEN_NATIVE_STORE_BUILD==="1"?"Fysen · ":"Fysen QA · lokal forside, søk og restaurantkart. "}{status === "loading" ? "Henter data …" : status === "error" ? "Menydata er utilgjengelige." : "Datagrunnlag mottatt."}
         {status === "error" ? <button type="button" onClick={retry}>Prøv igjen</button> : null}
-        {notice ? <span> · Denne navigasjonen er ikke flyttet til pilotappen ennå.</span> : null}
+        {notice ? <span> · Denne funksjonen er ikke tilgjengelig i appen ennå.</span> : null}
       </aside>
+      <details className="nativeQaStatus nativePrivacy"><summary>Personvern og lokale data</summary>
+        <p>By og søkeord sendes til Fysens tjeneste for å finne menyer. Min mat lagres på enheten. Sikkerhetskopier kan inneholde personlige måltidsopplysninger.</p>
+        <p>Posisjon er valgfri. Kartbakgrunn hentes fra en ekstern karttjeneste. Du kan endre posisjonstillatelsen og slette lokale appdata i enhetens innstillinger. Ta vare på sikkerhetskopien før sletting.</p>
+        {process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL ? <a href={process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL}>Personvernerklæring</a> : <p>Fullstendig personvernerklæring er ikke publiseringsgodkjent for denne kandidaten.</p>}
+      </details>
       {minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} />}
       <NativeBottomNav active={minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={city}/>
     </div>
