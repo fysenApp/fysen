@@ -4003,6 +4003,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "de4b4ed4dce3a91447a74ff22473ab66e47a2d5547c7d40ebba09a5a5f5f61e4"
+    },
+    {
+      "id": "tajine",
+      "label": "Tajine",
+      "query": "tajine",
+      "index": 265,
+      "atlas": "tajine-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tajine",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e574b85a960481baf6466bcdd4ea42c723218a93251e26a8752832e0dc6c1972"
+    },
+    {
+      "id": "couscous",
+      "label": "Couscous",
+      "query": "couscous",
+      "index": 266,
+      "atlas": "couscous-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "couscous",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "013734733e441ed8cfa137efa47928942e114440789483bb4e170adb2a3ac66a"
+    },
+    {
+      "id": "kibbeh",
+      "label": "Kibbeh",
+      "query": "kibbeh",
+      "index": 267,
+      "atlas": "kibbeh-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kibbeh",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "38cdd42d0191dbcec58e95651f2794e24aae669edc308ef49b69f1ebd19f4e4f"
+    },
+    {
+      "id": "fesenjan",
+      "label": "Fesenjan",
+      "query": "fesenjan",
+      "index": 268,
+      "atlas": "fesenjan-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "fesenjan",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "06294aeb318a96d4135855215dae8464f44df8db4bac098875507a80f5cebacd"
     }
   ]
 }
