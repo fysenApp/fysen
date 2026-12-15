@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {readFileSync} from "node:fs";
-import {hantverketWeek51,type HantverketRevision} from "./nordic-hantverket-weekly-revision.js";
+import {hantverketWeek51,hantverketHolidayObservation,type HantverketRevision} from "./nordic-hantverket-weekly-revision.js";
 const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-8-hantverket-review-2026-12-07.json",import.meta.url),"utf8"));
 const baseline=review.restaurants[0].menus.find((m:{service:string})=>m.service==="lunch");
 const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-hantverket-week-51-revision-2026-12-15.json",import.meta.url),"utf8")) as HantverketRevision;
@@ -28,5 +28,15 @@ describe("Hantverket weekly revision is separate from historical menu",()=>{
     revision.items.filter((_,i)=>i!==0),
     revision.items.map(r=>r.name==="Västerbottensostgratinerad torsk"?{...r,name:"Bakad torsk"}:r)
   ])expect(()=>hantverketWeek51({...revision,items},baseline,sha)).toThrow();
+ });
+});
+
+describe("Hantverket holiday observation",()=>{
+ const text="Öppettider\nJul/nyårshelgerna:\n23/12–4/1: Stängt\n5/1: 17:00–23:00";
+ it("records only the explicitly stated inclusive closure",()=>{
+  expect(hantverketHolidayObservation(text)).toMatchObject({from:"2026-12-23",through:"2027-01-04",inclusive:true,activationAllowed:false});
+ });
+ it("holds different, missing, duplicate or out-of-context closures",()=>{
+  for(const value of [text.replace("4/1","2/1"),text.replace("23/12","24/12"),text.replace("Jul/nyårshelgerna:","Other"),text+"\n24/12–2/1: Stängt",text.replace("23/12–4/1: Stängt","")])expect(()=>hantverketHolidayObservation(value)).toThrow();
  });
 });
