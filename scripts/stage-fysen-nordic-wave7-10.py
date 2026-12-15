@@ -525,6 +525,8 @@ def legacy_labels(slug,menu,row):
 
 def labels(menu,row,observed):
     result=[LABEL[menu["service"]],row["section"]]
+    if observed.get("activationBlocked")=="islenski-partial-price-observation-not-current-availability":
+        result.append("Delvis menyhistorikk: uendret pris og identitet; 17 endrede oppføringer utelatt; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="fishmarket-partial-price-observation-not-current-availability":
         result.append("Delvis menyhistorikk: uendret pris; én endret rett utelatt; tilgjengelighet ikke bekreftet")
     if row.get("portion"): result.append("Porsjon/variant: "+row["portion"])
@@ -838,6 +840,61 @@ def fishmarket_unchanged_evidence(directory,menu,city,currency,now=None):
     compare(subset,q,51)
     return p,subset,rows,q
 
+def islenski_unchanged_evidence(directory,menu,city,currency,now=None):
+    """Only a fully reconciled pinned 48-row revision can support 31 unchanged rows."""
+    slug="islenski-barinn-ingolfsstraeti-reykjavik"
+    source="https://islenskibarinn.is/"
+    require(menu["service"]=="a-la-carte" and menu["source"]==source and city=="Reykjavík" and currency=="ISK" and len(menu["items"])==48,"Unexpected Islenski scope")
+    base=ROOT/"docs/nordic-wave-10-food-review-2026-12-01.json"
+    candidate=ROOT/"docs/nordic-source-revision-candidates-2026-12-10-islenski.json"
+    blob=lambda b:hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+    require(blob(base.read_bytes())=="c31a4b801799e9828b48610dde0beaf75980d2ea" and blob(candidate.read_bytes())=="040aaf6b175f3f957296b0b914c8a2d66cf443b7","Unreviewed Islenski baseline or revision")
+    _,reviewed,_=review(10,slug,"a-la-carte")
+    require(menu==reviewed,"Changed Islenski baseline")
+    for p in sorted(directory.glob("wave-10-probe-*.json")):
+        require(not any(r.get("restaurantSlug")==slug for r in load(p).get("restaurants",[])),"Conflicting successful Islenski report")
+    hits=[]
+    for p in sorted(directory.glob("diagnostic-wave-10-probe-*.json")):
+        data=load(p)
+        for h in data.get("held",[]):
+            if h.get("restaurantSlug")==slug and h.get("service")=="a-la-carte":
+                hits.append((p,data,h))
+    require(len(hits)==1,"Missing or ambiguous Islenski diagnostic")
+    p,data,h=hits[0]
+    require(data.get("status")=="partial-review-not-published" and data.get("publication")=="none" and not any(r.get("restaurantSlug")==slug for r in data.get("restaurants",[])),"Invalid Islenski diagnostic envelope")
+    errors=[e for e in data.get("errors",[]) if e.get("restaurantSlug")==slug]
+    require(len(errors)==1 and errors[0].get("service")=="a-la-carte" and str(errors[0].get("error","")).startswith("ISK price evidence mismatch: "),"Unexpected Islenski failure")
+    require(h.get("sourceUrl")==source and h.get("diagnosticOnly") is True and h.get("publication")=="none" and h.get("activationAllowed") is False and h.get("readerVerifiedAdded",0)==0 and h.get("expectedOffers")==48,"Invalid Islenski diagnostic authority")
+    e=h.get("revisionEvidence",{})
+    expected_summary={"status":"revision-candidate-not-historical-reader-proof","candidateOffers":48,"matchingHistoricalOffers":31,"priceChanges":15,"identityChanges":2,"readerVerifiedAdded":0,"publication":"none","activationAllowed":False,"sourceMatchesCandidate":True}
+    require(all(e.get(k)==v for k,v in expected_summary.items()),"Missing complete Islenski revision reconciliation")
+    require(re.fullmatch(r"[a-f0-9]{64}",h.get("rawSha256","")),"Missing Islenski digest")
+    observed=datetime.fromisoformat(h["observedAt"].replace("Z","+00:00"))
+    now=now or datetime.now(timezone.utc)
+    require(observed.tzinfo is not None and timedelta(0)<=now-observed<=timedelta(hours=2),"Stale or future Islenski diagnostic")
+    candidates=load(candidate)["groups"][0]["rows"]
+    key=lambda r:(r["section"],r["name"],r.get("portion"))
+    baseline={key(r):r for r in menu["items"]}
+    observations=e.get("observations",[])
+    actual={key(r):r for r in observations}
+    require(len(baseline)==len(candidates)==len(observations)==len(actual)==48,"Incomplete Islenski row identities")
+    require(len({key(c) for c in candidates})==48,"Duplicate Islenski revision identity")
+    rows=[]
+    for c in candidates:
+        r=baseline[key(c)]
+        require(c["reviewedPriceMinor"]==r["priceMinor"]==c["priceMinor"] and c.get("note")==r.get("note") and c.get("publishEligible") is False and r.get("publishEligible") is False,"Historical Islenski row differs")
+        o=actual[(c["section"],c["observedName"],c.get("portion"))]
+        expected=dict(r,name=c["observedName"],priceMinor=c["observedPriceMinor"])
+        require(all(o.get(k)==v for k,v in expected.items()) and set(o)==set(expected)|{"sourceTitle","priceScope"} and o.get("priceScope")==("add-on" if r["section"]=="Sauces" else "individual") and isinstance(o.get("sourceTitle"),str) and o["sourceTitle"].strip(),"Observed Islenski row differs from pinned revision")
+        if c["status"]=="amount-matches":
+            require(c["observedName"]==r["name"] and c["observedPriceMinor"]==r["priceMinor"],"Changed Islenski row marked unchanged")
+            rows.append(r)
+    require(len(rows)==31,"Unexpected unchanged Islenski count")
+    subset=dict(menu,items=rows)
+    q={"restaurantSlug":slug,"city":city,"currency":currency,"service":"a-la-carte","sourceUrl":source,"rawSha256":h["rawSha256"],"observedAt":h["observedAt"],"items":[dict(r,activationBlocked="islenski-partial-price-observation-not-current-availability") for r in rows]}
+    compare(subset,q,31)
+    return p,subset,rows,q
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ("archive","evidence","output"): p.add_argument(arg,type=Path)
@@ -862,11 +919,18 @@ def main():
                     try:
                         path,q=evidence(evidence_dir,wave,slug,m,r["currency"],r["city"])
                     except ValueError as exc:
-                        if slug!="fiskmarkadurinn-adalstraeti-reykjavik" or service!="dinner" or n!=52 or str(exc)!="Missing or ambiguous successful source proof":
+                        if str(exc)!="Missing or ambiguous successful source proof":
                             raise
-                        path,subset,rows,q=fishmarket_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
+                        if slug=="fiskmarkadurinn-adalstraeti-reykjavik" and service=="dinner" and n==52:
+                            path,subset,rows,q=fishmarket_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
+                            reason="Redfish crudo price drift: historical 4690 ISK; observed 5290 ISK; separate revision held"
+                        elif slug=="islenski-barinn-ingolfsstraeti-reykjavik" and service=="a-la-carte" and n==48:
+                            path,subset,rows,q=islenski_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
+                            reason="15 changed prices and 2 changed identities; separate revision held"
+                        else:
+                            raise
                         menus.append((subset,rows,q,path,review_name))
-                        omitted.append({"service":service,"sourceUrl":m["source"],"offers":1,"reason":"Redfish crudo price drift: historical 4690 ISK; observed 5290 ISK; separate revision held"})
+                        omitted.append({"service":service,"sourceUrl":m["source"],"offers":n-len(rows),"reason":reason})
                         continue
                     if r.get("addressSource"):
                         identity_proof=q.get("identityProof",{})
