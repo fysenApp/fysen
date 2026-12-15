@@ -4822,6 +4822,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "866d24a5d96d39983e03810488c1fbbb718b7768a9517f8bc50daac7e72425d9"
+    },
+    {
+      "id": "caldo-gallego",
+      "label": "Caldo gallego",
+      "query": "caldo gallego",
+      "index": 328,
+      "atlas": "caldo-gallego-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "caldo-gallego",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e10e78fa13bdd397efdc283821ad5a94796ff72f999fa03013416cdd43c2ed6e"
     }
   ]
 }
