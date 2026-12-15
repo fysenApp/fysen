@@ -110,6 +110,24 @@ try {
       assert.equal(await page.locator(".cuisineBrowseList").isVisible(), true);
       assert.equal(await page.locator(".cuisineBrowseChoice").count(), 12,
         "Opening the accordion must preserve all twelve cuisines");
+      // Check rendered colors, not just CSS source: the old tinted surfaces must not leak through.
+      const blackSurfaces = await page.evaluate(() => {
+        const selectors = ["html", "body", ".globalHeader", ".cuisineBrowseDisclosure",
+          ".cuisineBrowseInside", ".cuisineBrowseChoice", ".dishPhotos"];
+        return selectors.map((selector) => {
+          const element = document.querySelector(selector);
+          const style = element && window.getComputedStyle(element);
+          return { selector, color: style?.backgroundColor, image: style?.backgroundImage };
+        });
+      });
+      for (const surface of blackSurfaces) {
+        assert.equal(surface.color, "rgb(0, 0, 0)", viewport.name + " " + surface.selector);
+        assert.equal(surface.image, "none", viewport.name + " " + surface.selector);
+      }
+      const choiceColors = await page.locator(".cuisineBrowseChoice").evaluateAll((choices) =>
+        choices.map((choice) => window.getComputedStyle(choice).backgroundColor));
+      assert.deepEqual(choiceColors, Array(12).fill("rgb(0, 0, 0)"));
+      if (output) await kitchenMenu.screenshot({ path: path.join(output, viewport.name + "-black-cuisine.png"), animations: "disabled" });
       const kitchenHorizontalOverflow = await page.evaluate(() =>
         document.documentElement.scrollWidth > document.documentElement.clientWidth + 2
       );
