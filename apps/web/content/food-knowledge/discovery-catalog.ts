@@ -350,6 +350,10 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "marmitako", name: "Marmitako", query: "marmitako", aliases: [], cuisine: "Spansk", region: "Baskerland, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/fideua/
   { id: "fideua", name: "Fideuà", query: "fideua", aliases: [], cuisine: "Spansk", region: "Valencia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/merluza-salsa-verde/
+  { id: "merluza-en-salsa-verde", name: "Merluza en salsa verde", query: "merluza en salsa verde", aliases: [], cuisine: "Spansk", region: "Baskerland, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/en/continguts/article/catalan-cream-sweet-essence-1747398662894
+  { id: "crema-catalana", name: "Crema catalana", query: "crema catalana", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));

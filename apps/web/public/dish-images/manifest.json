@@ -4718,6 +4718,32 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "a34f205223bc449e1e5a1b7147ef6ab7ca0006af9ad771adf2ba4e05c0b4e798"
+    },
+    {
+      "id": "merluza-en-salsa-verde",
+      "label": "Merluza en salsa verde",
+      "query": "merluza en salsa verde",
+      "index": 320,
+      "atlas": "merluza-en-salsa-verde-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "merluza-en-salsa-verde",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2670e22365ed48c42769d6ebf520f49a1db816060b9ded6687879048cb8230bf"
+    },
+    {
+      "id": "crema-catalana",
+      "label": "Crema catalana",
+      "query": "crema catalana",
+      "index": 321,
+      "atlas": "crema-catalana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "crema-catalana",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "bba53e738d6cd9f406cceaf7655c2ecf4c2bbb04b694db289ae82eefc6546745"
     }
   ]
 }
