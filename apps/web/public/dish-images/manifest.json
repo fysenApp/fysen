@@ -4848,6 +4848,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "029737cc54e501f038dfa330f14d4dddefed721af1a163d83c66c9c0544f4954"
+    },
+    {
+      "id": "escudella-catalana",
+      "label": "Escudella catalana",
+      "query": "escudella catalana",
+      "index": 330,
+      "atlas": "escudella-catalana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "escudella-catalana",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "b3929ca75fe4d5ab7941657aba42224b211d65fe8d75f4b0ea0ee4395d33bb3b"
     }
   ]
 }
