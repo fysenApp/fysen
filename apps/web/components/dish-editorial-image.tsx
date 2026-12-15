@@ -1,5 +1,6 @@
 import { LocalizedEditorialImg, EditorialCreditLabel } from "./localized-editorial-img";
 import { withPublicBasePath } from "../lib/public-path";
+import { transparentDishFile } from "../lib/transparent-dish-images";
 import manifest from "../public/dish-images/manifest.json";
 
 type DishImageEntry = {
@@ -63,7 +64,7 @@ export function DishEditorialImage({ dishId, query, className = "", priority = f
   const image = findDishImage(dishId, query);
   if (!image) return null;
   const master = image.largeViewEnabled === true && image.largeSource;
-  const file = thumbnail ? image.atlas : master || image.atlas;
+  const file = thumbnail ? (transparentDishFile(image) ?? image.atlas) : master || image.atlas;
   return (
     <figure className={`dishEditorialFigure ${className}`}>
       {/* The approved native-resolution AVIF is displayed in place, not opened in another tab. */}

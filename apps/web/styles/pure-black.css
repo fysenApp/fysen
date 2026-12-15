@@ -70,3 +70,13 @@ body,
 .cuisineExploreDishIdentity .dishPhotoSmall {
   background-color: #000000;
 }
+
+/* A reviewed cutout is a complete, standalone image, never an atlas crop. */
+.dishPhotoSmall.dishPhotoCutout,
+.cuisineExploreDishIdentity .dishPhotoSmall.dishPhotoCutout {
+  background-color: transparent;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  border-radius: 0;
+}
