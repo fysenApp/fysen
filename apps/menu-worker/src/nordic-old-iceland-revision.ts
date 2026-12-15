@@ -29,7 +29,17 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
   // The first subsequent standalone duplicate must belong to this heading.
   // Never skip an intervening named priced entry or another replacement label.
   const j=lines.findIndex((v,k)=>k>i&&k<to&&(/^[\d,]+\s+kr\.?$/u.test(v)||/\s+(?:kr\.\s*)?(?:\d{1,3}(?:\.\d{3})+|\d{2,3})$/u.test(v)||specs.some(s=>s.heading===v)));
-  need(j>i&&lines[j]===spec.duplicate&&!remove.has(i)&&!remove.has(j),"Changed replacement price evidence: "+spec.old);
+  if(!(j>i&&lines[j]===spec.duplicate&&!remove.has(i)&&!remove.has(j))){
+   // Report the observed amount token, not the description or raw page.
+   const next=j>i?lines[j]!:"";
+   const amount=/(?:^|\s)(\d{1,3}(?:[.,]\d{3})+|\d{2,3})(?:\s+kr\.?)?$/u.exec(next)?.[1]??null;
+   const expectedHits=lines.slice(i+1,to).filter(v=>v===spec.duplicate).length;
+   throw Error("Changed replacement price evidence: "+spec.old+" "+JSON.stringify({
+    expected:spec.duplicate,nextAmountToken:amount,
+    nextKind:j<=i?"missing":/^[\d,]+\s+kr\.?$/u.test(next)?"standalone-price":specs.some(s=>s.heading===next)?"replacement-heading":"other-priced-line",
+    distance:j>i?j-i:null,expectedHitsInRemainingSection:expectedHits
+   }));
+  }
   remove.add(i);remove.add(j);
  }
  const unchanged=baseline.filter(r=>!specs.some(s=>s.old===r.name));
