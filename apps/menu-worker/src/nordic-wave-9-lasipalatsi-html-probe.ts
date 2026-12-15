@@ -72,6 +72,29 @@ export function reconcile(text:string,menu:Menu,spec:Spec,observedAt:string){
  const excluded=new Set<string>();
  for(let i=0;i<scope.length;i++){
   const line=scope[i]!;
+  // Source observation 2026-12-15: the three known non-food packages
+  // may form a separate final section, in a different order.
+  if(!seasonal && line==="viinipaketit menuille"){
+   if(pending||currentSection!=="menut"||result.length!==menu.items.length||excluded.size!==0)throw Error("Misplaced or mixed wine package section");
+   const tail=scope.slice(i+1);
+   while(tail[0]==="viinipaketit menuille")tail.shift();
+   let cursor=0;
+   const seen=new Set<string>();
+   while(cursor<tail.length){
+    const p=pairings.find(x=>x.lines[0]===tail[cursor]);
+    if(!p||seen.has(p.after))throw Error("Unexpected or repeated separate wine package");
+    const components=p.lines.slice(1,-1).join(" ");
+    let end=cursor+1;
+    const descriptions:string[]=[];
+    while(end<tail.length&&!tail[end]!.startsWith("hinta:")&&descriptions.length<3){
+     descriptions.push(tail[end]!);end++;
+    }
+    if(descriptions.join(" ")!==components||tail[end]!==p.lines.at(-1))throw Error("Changed separate wine package content or price");
+    seen.add(p.after);cursor=end+1;
+   }
+   if(seen.size!==3)throw Error("Incomplete separate wine package section");
+   break;
+  }
   const pairing=!seasonal&&!pending&&currentSection==="menut"?pairings.find(p=>!excluded.has(p.after)&&result.at(-1)?.name===p.after&&(p.before===null?result.length===menu.items.length&&i+p.lines.length===scope.length:menu.items[result.length]?.name===p.before&&matchesRaflaamoDishTitle(scope[i+p.lines.length]??"",p.before))&&p.lines.every((value,offset)=>scope[i+offset]===value)):undefined;
   if(pairing){
    excluded.add(pairing.after);
