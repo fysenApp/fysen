@@ -1,0 +1,127 @@
+{
+  "status": "manual-web-text-revision-not-reader-proof",
+  "reviewDate": "2026-12-15",
+  "restaurantSlug": "old-iceland-laugavegur-reykjavik",
+  "source": "https://www.oldiceland.is/menu",
+  "currency": "ISK",
+  "baselinePath": "docs/nordic-wave-3-food-rows-2026-12-01.json",
+  "baselineBlobSha": "490ebbd41905e4f71e0441cdf1d9f94ddb589006",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "counts": {
+    "historical": 16,
+    "unchanged": 13,
+    "changedIdentities": 3,
+    "conflictingPriceRows": 1
+  },
+  "unchanged": [
+    {
+      "section": "Starters / Forréttir",
+      "name": "Wild mushroom soup",
+      "priceMinor": 339000,
+      "publishEligible": false
+    },
+    {
+      "section": "Starters / Forréttir",
+      "name": "Creamy shellfish soup",
+      "priceMinor": 359000,
+      "publishEligible": false
+    },
+    {
+      "section": "Starters / Forréttir",
+      "name": "Cured salmon",
+      "priceMinor": 349000,
+      "publishEligible": false
+    },
+    {
+      "section": "Starters / Forréttir",
+      "name": "Mussels’ salad",
+      "priceMinor": 329000,
+      "publishEligible": false
+    },
+    {
+      "section": "Starters / Forréttir",
+      "name": "Extra bucket of bread",
+      "priceMinor": 65000,
+      "note": "Bread supplement",
+      "publishEligible": false
+    },
+    {
+      "section": "Main courses / Aðalréttir",
+      "name": "Pan fried Arctic char",
+      "priceMinor": 619000,
+      "publishEligible": false
+    },
+    {
+      "section": "Main courses / Aðalréttir",
+      "name": "Fish of the day",
+      "priceMinor": 609000,
+      "note": "Dagens fangst",
+      "publishEligible": false
+    },
+    {
+      "section": "Main courses / Aðalréttir",
+      "name": "Fillet of cod",
+      "priceMinor": 629000,
+      "publishEligible": false
+    },
+    {
+      "section": "Main courses / Aðalréttir",
+      "name": "Beef cheek",
+      "priceMinor": 699000,
+      "publishEligible": false
+    },
+    {
+      "section": "Main courses / Aðalréttir",
+      "name": "Lamb ribeye",
+      "priceMinor": 729000,
+      "publishEligible": false
+    },
+    {
+      "section": "Main courses / Aðalréttir",
+      "name": "Baked cauliflower",
+      "priceMinor": 569000,
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts / Eftirréttir",
+      "name": "1947",
+      "priceMinor": 299000,
+      "note": "Kleinur med rabarbrakrem",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts / Eftirréttir",
+      "name": "Skyr & blueberries",
+      "priceMinor": 299000,
+      "publishEligible": false
+    }
+  ],
+  "replacements": [
+    {
+      "previous": "Ceviche",
+      "observed": "Cod cheeks",
+      "headingPriceMinor": 379000,
+      "duplicatePriceMinor": 339000,
+      "reason": "conflicting displayed amounts"
+    },
+    {
+      "previous": "Cured lamb",
+      "observed": "Cured Icelandic wild goose",
+      "headingPriceMinor": 379000,
+      "duplicatePriceMinor": 379000,
+      "reason": "changed dish identity"
+    },
+    {
+      "previous": "Rhubarb & oats",
+      "observed": "Chocolate and marengie",
+      "headingPriceMinor": null,
+      "duplicatePriceMinor": 299000,
+      "reason": "changed dish identity and missing heading price"
+    }
+  ],
+  "notes": [
+    "Official menu web text observed December 15; no same-byte worker proof. Cod cheeks heading 3790 ISK conflicts with repeated displayed price 3390 ISK. Chocolate and marengie has only a standalone 2990 ISK amount. Preserve historical rows; do not infer equivalence or activate current menu."
+  ]
+}
