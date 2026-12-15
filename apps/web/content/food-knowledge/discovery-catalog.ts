@@ -364,6 +364,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "flamenquin", name: "Flamenquín", query: "flamenquin", aliases: [], cuisine: "Spansk", region: "Córdoba, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/cocido-madrileno/
   { id: "cocido-madrileno", name: "Cocido madrileño", query: "cocido madrileno", aliases: [], cuisine: "Spansk", region: "Madrid, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/rabo-toro/
+  { id: "rabo-de-toro", name: "Rabo de toro", query: "rabo de toro", aliases: [], cuisine: "Spansk", region: "Córdoba, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));

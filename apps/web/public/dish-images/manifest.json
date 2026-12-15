@@ -4809,6 +4809,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "ba72ef23170fd2b8a106ed444c146e4375824c285f4d34b4034d72cabb06d11a"
+    },
+    {
+      "id": "rabo-de-toro",
+      "label": "Rabo de toro",
+      "query": "rabo de toro",
+      "index": 327,
+      "atlas": "rabo-de-toro-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "rabo-de-toro",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "866d24a5d96d39983e03810488c1fbbb718b7768a9517f8bc50daac7e72425d9"
     }
   ]
 }
