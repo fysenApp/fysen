@@ -89,8 +89,13 @@ async function main(){
  for(const r of selected){
   const menus=[];
   for(const menu of r.menus){
+   const tennstopet=r.restaurantSlugCandidate==="tennstopet-dalagatan-stockholm"&&r.currency==="SEK";
    if(menu.sourcePage){
-    const page=await client.fetchSource({...state,url:menu.sourcePage});
+    const sourcePage=menu.sourcePage;
+    const fetchPage=()=>client.fetchSource({...state,url:sourcePage});
+    // A transport error may occur at either the landing page or PDF.
+    // Retry the exact same URL once; the address and linked-PDF gates still run.
+    const page=await (tennstopet?retryMatarkjallarinnNetwork(fetchPage):fetchPage());
     if(page.kind!=="content")fail("Missing official menu page");
     const $=load(page.body);
     const urls=$("a[href]").toArray().map(a=>new URL($(a).attr("href")!,menu.sourcePage).href);
@@ -98,7 +103,7 @@ async function main(){
     if(!urls.includes(menu.source))fail("Reviewed Tennstopet PDF URL no longer linked by the official menu page");
    }
    const fetchMenu=()=>client.fetchSource({...state,url:menu.source},{maxResponseBytes:8*1024*1024});
-   const response=r.restaurantSlugCandidate.startsWith("matarkjallarinn-")&&r.currency==="ISK"
+   const response=(r.restaurantSlugCandidate.startsWith("matarkjallarinn-")&&r.currency==="ISK")||tennstopet
      ?await retryMatarkjallarinnNetwork(fetchMenu):await fetchMenu();
    if(response.kind!=="content")fail("Missing fresh source");
    if(r.currency==="ISK"&&!norm(extractHtmlVisibleText(response.body)).includes("aðalstræti 2"))fail("Restaurant identity changed");
