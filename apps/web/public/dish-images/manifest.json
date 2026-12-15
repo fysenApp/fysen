@@ -4055,6 +4055,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "06294aeb318a96d4135855215dae8464f44df8db4bac098875507a80f5cebacd"
+    },
+    {
+      "id": "shakshuka",
+      "label": "Shakshuka",
+      "query": "shakshuka",
+      "index": 269,
+      "atlas": "shakshuka-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "shakshuka",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c230d9aa6abd608d55998e8f683d5e5bcb6f09239ca7fb806328ed573e393e54"
+    },
+    {
+      "id": "merguez",
+      "label": "Merguez",
+      "query": "merguez",
+      "index": 270,
+      "atlas": "merguez-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "merguez",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "cae6d47c700803913cbffd6d4002fbf814039d563ed12e87bde3a34eecc4ee97"
+    },
+    {
+      "id": "acaraje",
+      "label": "Acarajé",
+      "query": "acaraje",
+      "index": 271,
+      "atlas": "acaraje-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "acaraje",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e4900c3dd445587762ae59e2611d02e7792aa06b0b5f3d68830f2baa82f428ae"
+    },
+    {
+      "id": "brigadeiro",
+      "label": "Brigadeiro",
+      "query": "brigadeiro",
+      "index": 272,
+      "atlas": "brigadeiro-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "brigadeiro",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "8b97bb0553e8d085ac0d79a544df4195dc003d21975bd61d1bf37d0d6023c475"
     }
   ]
 }
