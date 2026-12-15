@@ -21,7 +21,8 @@ test("black theme is the final global stylesheet with matching browser and PWA c
   assert.doesNotMatch(css, /--color-brand:/u, "preserve existing green brand");
 });
 test("food categories remain black during interaction with transparent image wrappers", () => {
-  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/gu)];
+  const uncommented = css.replace(/\/\*[\s\S]*?\*\//gu, "");
+  const rules = [...uncommented.matchAll(/([^{}]+)\{([^{}]*)\}/gu)];
   for (const selector of [".cuisineExplorer .cuisineBrowseDisclosure",".cuisineBrowseChoice",
     ".cuisineBrowseChoice:hover",".cuisineExplorer .dishPhotos",".dishPhotos .dishPhotoCard"]) {
     const matching = rules.filter(([, names])=>names.split(",").some((name)=>name.trim()===selector));

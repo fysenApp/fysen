@@ -14,8 +14,8 @@ test("Fysen can be added to iPhone and iPad Home Screen without Apple signing", 
   assert.equal(manifest.start_url, "/");
   assert.equal(manifest.scope, "/");
   assert.equal(manifest.id, "/");
-  assert.equal(manifest.theme_color, "#090b09");
-  assert.equal(manifest.background_color, "#090b09");
+  assert.equal(manifest.theme_color, "#000000");
+  assert.equal(manifest.background_color, "#000000");
   assert.deepEqual(manifest.icons, [
     { src: "/fysen-wordmark-icon-320.png", sizes: "320x320", type: "image/png", purpose: "any" },
     { src: "/fysen-wordmark-icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
@@ -32,7 +32,7 @@ test("Fysen iOS web app reuses its native brand icon and declares Apple metadata
   assert.match(page, /capable: true/);
   assert.match(page, /title: "Fysen"/);
   assert.match(page, /apple: "\/fysen-wordmark-icon-320.png"/);
-  assert.match(page, /themeColor: "#090b09"/);
+  assert.match(page, /themeColor: "#000000"/);
 });
 
 test("shared Fysen wordmark is the food-free vector on every GlobalHeader", () => {
