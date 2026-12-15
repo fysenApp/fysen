@@ -4913,6 +4913,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "42c2aad7eb57086169c658db340175fedee37d494ee2a792d775a39456d3c02c"
+    },
+    {
+      "id": "paparajotes",
+      "label": "Paparajotes",
+      "query": "paparajotes",
+      "index": 335,
+      "atlas": "paparajotes-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "paparajotes",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "bfc02bda18880efc250fb499a319452b09033c6fcdab432ce31a99419eea8f2a"
     }
   ]
 }
