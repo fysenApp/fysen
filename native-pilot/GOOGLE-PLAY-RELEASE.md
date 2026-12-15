@@ -1,0 +1,11 @@
+# Fysen Google Play release
+
+The production package is no.fysen.app, the same identity as the legacy Expo app, not the separate QA package. Confirm the existing Play listing (or absence), upload certificate and greatest prior version code before signing. Never create a new key for an existing listing without using the Play upload-key reset procedure. The new workflow does not upload to Play or roll out automatically.
+
+PR candidate: unsigned AAB, API 36, local Next.js UI, no remote WebView server, no background location, Android automatic app backup disabled. Verify its generated manifest, compiled assets, no native shared libraries, exact source and hash. This is not an installable APK nor a signed store bundle.
+
+Manual signed build from main: first confirm exact source, V14 migration and real-device acceptance, Play package ownership, version code, data safety and privacy policy URL. Configure a protected GitHub environment named google-play with required reviewers and secrets FYSEN_PLAY_UPLOAD_KEYSTORE_BASE64, FYSEN_PLAY_UPLOAD_STORE_PASSWORD, FYSEN_PLAY_UPLOAD_KEY_PASSWORD and FYSEN_PLAY_UPLOAD_KEY_ALIAS; configure FYSEN_PLAY_UPLOAD_CERT_SHA256 as the independently verified Play upload certificate fingerprint. Do not send keys or passwords in chat. Supply the exact approved main SHA, next unused version code and public version name. The job rechecks public endpoints and signs the verified candidate with the expected certificate. Download the signed AAB, then upload to Play Console internal testing manually.
+
+Existing Expo app: the new app has the same package ID, but different private data keys. Confirm real signed upgrade path and preserve old data via explicit backup export/import BEFORE rollout. QA has a separate ID and is not proof of update migration. Do not uninstall the existing app to make a release work. Existing Play upload key and app-signing identity must match the listing.
+
+Store checklist: physical Android devices, backup transfer, version code, Play app-signing, internal test, privacy policy and Data safety, app access, content rating, target audience, ads declaration, developer verification and store listing assets. Personal accounts created after November 13, 2023 may require 12 opted-in testers for 14 consecutive days before applying for production access. No automatic public rollout. 
