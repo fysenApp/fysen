@@ -348,6 +348,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "pisto-manchego", name: "Pisto manchego", query: "pisto manchego", aliases: [], cuisine: "Spansk", region: "Castilla-La Mancha, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/marmitako/
   { id: "marmitako", name: "Marmitako", query: "marmitako", aliases: [], cuisine: "Spansk", region: "Baskerland, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/fideua/
+  { id: "fideua", name: "Fideuà", query: "fideua", aliases: [], cuisine: "Spansk", region: "Valencia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
