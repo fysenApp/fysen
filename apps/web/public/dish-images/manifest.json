@@ -4419,6 +4419,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "4bc06e2b8fa18d762a8b8aae580d073e50a194d2dac801a4c7e413d7741011bf"
+    },
+    {
+      "id": "key-wat",
+      "label": "Key wat",
+      "query": "key wet",
+      "index": 297,
+      "atlas": "key-wat-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "key-wat",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "aff65671711dfc607d83f8b1ed6e7242555902aa7de655212dcec24a340c6abe"
+    },
+    {
+      "id": "awaze-tibs",
+      "label": "Awaze tibs",
+      "query": "awaze tibis",
+      "index": 298,
+      "atlas": "awaze-tibs-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "awaze-tibs",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "1a9669a624cb6772262e2902d9a45f6a780b35019436745f19acc25223011e4b"
+    },
+    {
+      "id": "gored-gored",
+      "label": "Gored gored",
+      "query": "gored gored",
+      "index": 299,
+      "atlas": "gored-gored-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "gored-gored",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "41b105155ee01aa5acebecc7f8ad7b9354167d1f0c832648f0e76a1084fb9eef"
+    },
+    {
+      "id": "firfir",
+      "label": "Firfir",
+      "query": "firfir",
+      "index": 300,
+      "atlas": "firfir-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "firfir",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "b6ab74ed6c427e1c3cf6eeef4769b0a53905d7ba42fa9481f8d4bebc1def1755"
     }
   ]
 }
