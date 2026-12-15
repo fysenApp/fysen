@@ -4627,6 +4627,32 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "0156f207aded92f8557d67bf1a5e25d69a8f529a4786d8f17a95744fa7a85b21"
+    },
+    {
+      "id": "salmorejo",
+      "label": "Salmorejo",
+      "query": "salmorejo",
+      "index": 313,
+      "atlas": "salmorejo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "salmorejo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4c71d2a0fb5a67650da795508b58f3cc1b23e6cc920e8766d0113d8a258467e6"
+    },
+    {
+      "id": "pulpo-a-feira",
+      "label": "Pulpo a feira",
+      "query": "pulpo a feira",
+      "index": 314,
+      "atlas": "pulpo-a-feira-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pulpo-a-feira",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4942118c01033b82c91d0b155917b4f4ce2f56b351a7f16ce145e35a4e5eeebb"
     }
   ]
 }
