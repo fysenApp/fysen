@@ -905,7 +905,7 @@ def bestick_unchanged_evidence(directory,menu,city,currency,now=None):
     base=ROOT/"docs/nordic-wave-12-bestick-review-2026-12-07.json"
     candidate=ROOT/"docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json"
     blob=lambda b:hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
-    require(blob(base.read_bytes())=="bf323d6c3ea47faa0eff77d83c9878d5a0f1ee" and blob(candidate.read_bytes())=="4356d75f5a1cbbc263e0cec5cfc261e5422547ff","Unreviewed Bestick baseline or revision")
+    require(blob(base.read_bytes())=="bf323d6c3ea47faa15eff77d83c9878d5a15f1ee" and blob(candidate.read_bytes())=="4356d75f5a1cbbc263e0cec5cfc261e5422547ff","Unreviewed Bestick baseline or revision")
     _,reviewed,_=review(12,slug,"a-la-carte")
     require(menu==reviewed,"Changed Bestick baseline")
     for p in sorted(directory.glob("wave-12-probe-*.json")):
