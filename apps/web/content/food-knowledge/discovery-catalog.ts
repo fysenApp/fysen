@@ -336,6 +336,10 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "fabada", name: "Fabada asturiana", query: "fabada asturiana", aliases: [], cuisine: "Spansk", region: "Asturias, Spania", explorerPriority: 80 },
   // https://www.spain.info/en/recipe/cod-pil-pil/
   { id: "bacalao-al-pil-pil", name: "Bacalao al pil-pil", query: "bacalao al pil pil", aliases: [], cuisine: "Spansk", region: "Baskerland, Spania", explorerPriority: 80 },
+  // https://www.spain.info/en/recipe/salmorejo/
+  { id: "salmorejo", name: "Salmorejo", query: "salmorejo", aliases: [], cuisine: "Spansk", region: "Andalusia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/en/recipe/pulpo-feira/
+  { id: "pulpo-a-feira", name: "Pulpo a feira", query: "pulpo a feira", aliases: [], cuisine: "Spansk", region: "Galicia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
