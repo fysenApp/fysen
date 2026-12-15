@@ -36,18 +36,18 @@ import { FoodIllustration } from "./food-illustration";
 import { CuisineCountryFlag } from "./cuisine-country-flag";
 
 const cuisineChoiceImages: Readonly<Record<string, string>> = {
-  Asiatisk: "/dish-images/ramen-thumb-512.avif",
-  Indisk: "/dish-images/butter-chicken-thumb-512.avif",
-  "Fast food": "/dish-images/cheeseburger-thumb-512.avif",
-  Italiensk: "/dish-images/pizza-margherita-thumb-512.avif",
-  Midtøsten: "/dish-images/hummus-thumb-512.avif",
-  Mexicansk: "/dish-images/tacos-al-pastor-thumb-512.avif",
-  Afrikansk: "/dish-images/koshari-thumb-512.avif",
-  Fransk: "/dish-images/cuisine-fransk-thumb-512.webp",
-  Spansk: "/dish-images/cuisine-spansk-thumb-512.webp",
-  Gresk: "/dish-images/cuisine-gresk-thumb-512.webp",
-  Amerikansk: "/dish-images/grillet-biff-thumb-512.avif",
-  Nordisk: "/dish-images/rekesmorbrod-thumb-512.avif",
+  Asiatisk: "/dish-images/cuisine-cutouts/ramen.webp",
+  Indisk: "/dish-images/cuisine-cutouts/butter-chicken.webp",
+  "Fast food": "/dish-images/cuisine-cutouts/cheeseburger.webp",
+  Italiensk: "/dish-images/cuisine-cutouts/pizza-margherita.webp",
+  Midtøsten: "/dish-images/cuisine-cutouts/hummus.webp",
+  Mexicansk: "/dish-images/cuisine-cutouts/tacos-al-pastor.webp",
+  Afrikansk: "/dish-images/cuisine-cutouts/koshari.webp",
+  Fransk: "/dish-images/cuisine-cutouts/cuisine-fransk.webp",
+  Spansk: "/dish-images/cuisine-cutouts/cuisine-spansk.webp",
+  Gresk: "/dish-images/cuisine-cutouts/cuisine-gresk.webp",
+  Amerikansk: "/dish-images/cuisine-cutouts/grillet-biff.webp",
+  Nordisk: "/dish-images/cuisine-cutouts/rekesmorbrod.webp",
 };
 
 type RestaurantExample = DishBrowseRestaurantExample & {

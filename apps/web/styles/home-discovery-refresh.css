@@ -451,7 +451,8 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: contain;
-  border-radius: 8px;
+  background: transparent;
+  border-radius: 0;
 }
 .cuisineBrowseChoiceName {
   max-width: 100%;

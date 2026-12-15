@@ -1,0 +1,128 @@
+{
+  "model": "u2net",
+  "visual_review_completed": true,
+  "approved_for_production": false,
+  "images": [
+    {
+      "category": "Asiatisk",
+      "source": "ramen-thumb-512.avif",
+      "source_sha256": "53a1791a3ff29a0174a0c88016f08062f3053a9a9b4c119db7bebaf2c823ffa9",
+      "file": "ramen.webp",
+      "sha256": "87a6aa4bb402df51931e8366fd41e22248941d5fcb602c2754533d3c902d31d8",
+      "clear_fraction": 0.3246,
+      "solid_fraction": 0.6745,
+      "initial_sha256": "10460004dfe6d4dae7d60db2715cbc09ec6e2156cefe4b09dd9e12040c552d1e",
+      "refinement": "source-connected silhouette"
+    },
+    {
+      "category": "Indisk",
+      "source": "butter-chicken-thumb-512.avif",
+      "source_sha256": "b7be86f5ac08f68277033c4575fb8a70987be699bffa65c2cd4eb5e824d8ef55",
+      "file": "butter-chicken.webp",
+      "sha256": "b1f62863207bd9de74b8ba4b4312474499d1161e02eb6b366b1d051c78ef795a",
+      "clear_fraction": 0.3961,
+      "solid_fraction": 0.6039,
+      "initial_sha256": "aa867d962f13640c07d845b3598d2e3b6b6e5d175671b58612669faac805c4d2",
+      "refinement": "source-connected silhouette"
+    },
+    {
+      "category": "Fast food",
+      "source": "cheeseburger-thumb-512.avif",
+      "source_sha256": "e8ba0db729ab14196194a3edd225e5ff251ad1b42dbc77a543d712d377d24b30",
+      "file": "cheeseburger.webp",
+      "sha256": "30d53ae400c9b9aaa935153bc13ee6ef626b7cdeabcfb28dc4daec5f8b2c419f",
+      "clear_fraction": 0.6721,
+      "solid_fraction": 0.3055
+    },
+    {
+      "category": "Italiensk",
+      "source": "pizza-margherita-thumb-512.avif",
+      "source_sha256": "2ab41fc6d037f3ee2bbd194f00fda7204c6f03b483538350bfd3302fd118aa77",
+      "file": "pizza-margherita.webp",
+      "sha256": "cce2cd6a6c79cdc5c1cce362aac43379b1ebe820bb70629b70cc37502b1870c2",
+      "clear_fraction": 0.3737,
+      "solid_fraction": 0.6097
+    },
+    {
+      "category": "Midtøsten",
+      "source": "hummus-thumb-512.avif",
+      "source_sha256": "cbca8677c8ef68c65a80455148849bf54b66a585b453613e1d85f4ac992b2c0c",
+      "file": "hummus.webp",
+      "sha256": "2dea46a27282573ac65485e4534b3d811d8171a83e4b6971240e519af1c9d736",
+      "clear_fraction": 0.5748,
+      "solid_fraction": 0.4117
+    },
+    {
+      "category": "Mexicansk",
+      "source": "tacos-al-pastor-thumb-512.avif",
+      "source_sha256": "ad13d5142cc6a5bd99da1455fcf7d8081a9b6d675c20ef94ce552b987f28bc77",
+      "file": "tacos-al-pastor.webp",
+      "sha256": "0d2d56ebc232c95e940bd62056a622017f0adf4eac4adf0137b8839d94ed1998",
+      "clear_fraction": 0.7304,
+      "solid_fraction": 0.2579
+    },
+    {
+      "category": "Afrikansk",
+      "source": "koshari-thumb-512.avif",
+      "source_sha256": "6e50be49a3bc672e55588585c5657d554d058d3f4eddfdfe32820b45666e8976",
+      "file": "koshari.webp",
+      "sha256": "0f93d283e9d95a1945f5aa08206f9c12706cc54bff6fff60a27fb1adb5a728ab",
+      "clear_fraction": 0.5763,
+      "solid_fraction": 0.4105
+    },
+    {
+      "category": "Fransk",
+      "source": "cuisine-fransk-thumb-512.webp",
+      "source_sha256": "f4e1a952e1ba4bad6014fc345c57ec9430e72db0d1ebd37a4ea91fc7ceb92656",
+      "file": "cuisine-fransk.webp",
+      "sha256": "c56a1fc342cc6e08bc2d7f3adc0ff84874b4ac7d0b2cf01e620276839d996ad2",
+      "clear_fraction": 0.5423,
+      "solid_fraction": 0.4506,
+      "initial_sha256": "1eeb15a65b2551a0ad6cbde6f4adea0dd1d83f5d7fa6a6af33cf3be39795e133",
+      "refinement": "hand-traced vessel contour"
+    },
+    {
+      "category": "Spansk",
+      "source": "cuisine-spansk-thumb-512.webp",
+      "source_sha256": "cd51252555849670d48ac8c623051bf6f39f7a1a87a061a50f8a7d761762e168",
+      "file": "cuisine-spansk.webp",
+      "sha256": "ed58d46f963b3eefc772e735084027422620e13b7f82833d6a38939c578397cd",
+      "clear_fraction": 0.492,
+      "solid_fraction": 0.4925,
+      "initial_sha256": "ce55cabecc419c1a197f206ec34a055f5be96f6100e67861d0d7f958e9968f7a",
+      "refinement": "hand-traced vessel contour"
+    },
+    {
+      "category": "Gresk",
+      "source": "cuisine-gresk-thumb-512.webp",
+      "source_sha256": "c6e56401db71b546dd58d412d8c5f5759854626db36e600b397681541b55f020",
+      "file": "cuisine-gresk.webp",
+      "sha256": "ee5b7a8d7015cd42e06ebc8b8257a41aa1bfb50afdcb0d1b1d193f6c4e8439be",
+      "clear_fraction": 0.4423,
+      "solid_fraction": 0.5522,
+      "initial_sha256": "21120e2047d88d532181e0e1753f193ecb47fff0f94ea0e80ee080cf1b841640",
+      "refinement": "hand-traced vessel contour"
+    },
+    {
+      "category": "Amerikansk",
+      "source": "grillet-biff-thumb-512.avif",
+      "source_sha256": "0028e46a461919bf701f5f1f11d2e83c7c85e5e8c54564ac158a2c517269b9a5",
+      "file": "grillet-biff.webp",
+      "sha256": "cd6c59b54269ac2cdc518c7e0a1a0af198ba5c862c9b63a6de50b009b4be4b50",
+      "clear_fraction": 0.6978,
+      "solid_fraction": 0.2802
+    },
+    {
+      "category": "Nordisk",
+      "source": "rekesmorbrod-thumb-512.avif",
+      "source_sha256": "6a604b5cb15876d8a9d18c45fd4cc87372aa54395455da5c72ba252acf8a96be",
+      "file": "rekesmorbrod.webp",
+      "sha256": "48e6057a0b9882f014e1982541989641e00fbad3fe85e3530c9406e349ed6818",
+      "clear_fraction": 0.6599,
+      "solid_fraction": 0.3268
+    }
+  ],
+  "refinement_review": "Five serving vessels restored; original, first cutout, revised light, revised black.",
+  "visual_review_scope": "Visual comparison of all 12 category thumbnails on black/dark and light review backgrounds. Five restored serving vessels checked against their original images. Intended display surface is pure black. Minor dark edge traces on light background do not affect the intended black surface.",
+  "release_gate": "Full CI and responsive browser checks on the final commit, plus production deployment verification, remain required."
+}
