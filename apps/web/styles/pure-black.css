@@ -1,0 +1,72 @@
+/* Fysen OLED palette: real black behind food; preserve green actions and focus.
+   Deliberately loaded after older themes. Maps, photos and logo artwork are not recolored. */
+:root {
+  --color-bg: #000000;
+  --color-paper: #000000;
+  --color-surface-2: #0a0a0a;
+  --color-surface-3: #141414;
+  --color-ink: #ffffff;
+  --color-muted: #b8b8b8;
+  --color-soft: #9b9b9b;
+  --color-body-copy: #d8d8d8;
+  --color-header: #000000;
+}
+
+html,
+body,
+.globalHeader {
+  background: #000000;
+}
+
+/* No tinted backdrop or gradient on the food discovery surfaces. */
+.cuisineExplorer .cuisineBrowseDisclosure,
+.cuisineExplorer .cuisineCardInteractive,
+.cuisineExplorer .dishPhotos,
+.cuisineBrowseInside,
+.cuisineBrowseChoice,
+.cuisineBrowseChoice:hover,
+.cuisineBrowsePreview:hover,
+.dishPhotosPreview:hover,
+.dishPhotos .dishPhotoCard,
+.matlystFeaturedCard,
+.matlystPopularCard,
+.matlystMoodBlock,
+.matlystCuisineDirectory,
+.matlystCuisineDirectoryCard,
+.dishKnowledgeNote,
+.dishKnowledgeDialog,
+.dishKnowledgeRecipe,
+.dishKnowledgeFocusGrid > section,
+.cuisineExploreDialog,
+.cuisineExploreFilterGroup .cuisineExploreFilter,
+.cuisineExploreDish,
+.cuisineExploreDish li a,
+.dishLearningCard {
+  background: #000000;
+}
+
+.cuisineBrowseChoice {
+  border-color: transparent;
+}
+
+.cuisineBrowseChoice:hover {
+  border-color: var(--color-brand);
+}
+
+.cuisineBrowseChoice:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: -2px;
+}
+
+/* A transparent image inherits the black card; older thumbnails keep a black
+   backing while the asset migration is underway. No blending or darkening. */
+.cuisineBrowseChoiceImage,
+.dishEditorialImage,
+.dishPhotosCover {
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.cuisineExploreDishIdentity .dishPhotoSmall {
+  background-color: #000000;
+}
