@@ -356,6 +356,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "crema-catalana", name: "Crema catalana", query: "crema catalana", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/cherne-encebollado-con-papas-arrugas/
   { id: "papas-arrugadas", name: "Papas arrugadas", query: "papas arrugadas", aliases: [], cuisine: "Spansk", region: "Kanariøyene, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/patatas-la-riojana/
+  { id: "patatas-a-la-riojana", name: "Patatas a la riojana", query: "patatas a la riojana", aliases: [], cuisine: "Spansk", region: "La Rioja, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
