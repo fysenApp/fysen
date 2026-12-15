@@ -43,6 +43,21 @@ class CalendarTests(unittest.TestCase):
         self.assertIn("utløpt",stage["labels"](ordinary,ordinary["items"][0],q["items"][0]))
         q["observedAt"]="2026-12-13T22:59:59Z"
         with self.assertRaises(ValueError): stage["compare"](ordinary,q,14)
+    def test_extended_calendar_retains_ordinary_price_only(self):
+        _,ordinary,_=stage["review"](4,slug,"lunch")
+        q={"restaurantSlug":slug,"observedAt":"2026-12-15T08:00:00Z","items":[dict(r,activationBlocked=hold,christmasOverrideDates=dates,calendarEvidence="extended-weekend-calendar-held",observedOverrideDates=[],declaredExtendedWeekendThrough="2026-12-27",localService={"start":"11:00","end":"17:00","timezone":"Europe/Copenhagen"},priceScope="individual") for r in ordinary["items"]]}
+        self.assertEqual(stage["compare"](ordinary,q,14),ordinary["items"])
+        self.assertIn("27.12.2026",stage["labels"](ordinary,ordinary["items"][0],q["items"][0]))
+        for at in ("2026-12-13T22:59:59Z","2026-12-27T23:00:00Z"):
+            with self.assertRaises(ValueError): stage["compare"](ordinary,dict(q,observedAt=at),14)
+        for field,value in (("declaredExtendedWeekendThrough","2026-12-28"),("observedOverrideDates",dates),("serviceDates",dates),("activationBlocked",None)):
+            bad=copy.deepcopy(q)
+            bad["items"][0][field]=value
+            with self.assertRaises(ValueError): stage["compare"](ordinary,bad,14)
+        weekend=fixture("extended-weekend-calendar-held","2026-12-15T08:00:00Z")
+        for row in weekend["items"]:
+            row.update(observedOverrideDates=[],declaredExtendedWeekendThrough="2026-12-27")
+        with self.assertRaises(ValueError): stage["compare"](menu,weekend,2)
     def test_reject_inconsistent_or_missing_proof(self):
         for field,value in [("calendarEvidence","unknown"),("observedOverrideDates",dates),("activationBlocked",None),("christmasOverrideDates",dates[2:]),("serviceDates",dates[2:]),("priceMinor",1)]:
             q=copy.deepcopy(fixture())
