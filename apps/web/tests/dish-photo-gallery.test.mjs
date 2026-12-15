@@ -959,8 +959,12 @@ test("Reused 15 dish photos retain exact identity, separate 512px thumbnails and
 
 test("New image slots use canonical identities, registered thumbnails and verified image sources", () => {
   const discoveryCatalog = readFileSync(path.join(web, "content/food-knowledge/discovery-catalog.ts"), "utf8");
+  const extendedDiscoveryCatalog = readFileSync(
+    path.join(web, "content/food-knowledge/matlyst-discovery-catalog.ts"),
+    "utf8",
+  );
   const catalogIds = new Set(
-    [catalog, discoveryCatalog].flatMap((source) =>
+    [catalog, discoveryCatalog, extendedDiscoveryCatalog].flatMap((source) =>
       [...source.matchAll(/(?:\bid|"id")\s*:\s*"([^"]+)"/gu)].map((match) => match[1])),
   );
   assert.match(gallery, /image\.catalogId === dishId && image\.id === dishId/u);
