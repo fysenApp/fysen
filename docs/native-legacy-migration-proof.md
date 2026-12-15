@@ -1,0 +1,7 @@
+# Fysen legacy-to-unified migration rehearsal
+
+Source audit (main ee3150466b35caf7ca4eed95bf5dd3431629d7e0): the legacy app already has “Eksporter privat sikkerhetskopi” in Min mat. It reads AsyncStorage keys fysen:native:favorites:v1 and fysen:native:meal-journal:v1, validates the shared fysen-local-food v1 schema, and shares text explicitly. The unified app uses different persistence and explicit import. The added test runs the actual extracted legacy serialization function through the unified repository. It does not access real data.
+
+On a physical phone, first check that the installed old app actually has the export action. If missing, do not overwrite or uninstall it. Establish a compatible signed upgrade with export or another documented recovery mechanism. Use synthetic test data and a private backup destination (not GitHub or a public share). Export while no writes are in progress; compare favorites and diary counts before upgrading. Install the approved signed update, then paste text or import a JSON/TXT file, review the preview, confirm merge and reload. Compare each field, ID, date and rating. Repeat import to check idempotence. Confirm conflicts do not mutate storage.
+
+The new tests are fixture evidence only. They cannot prove signing identity, Android sandbox migration, actual share-sheet behavior, user-installed version, AHA collection, restaurant-map lists, or physical device data retention. Do not mark the release migration gate approved solely from these tests.
