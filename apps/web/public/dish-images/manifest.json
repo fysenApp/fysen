@@ -3951,6 +3951,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "5d9790dd05e7e1f5b33ed9f6e68dafb7747fe868375fff23f63eb159cd5140d6"
+    },
+    {
+      "id": "arroz-de-marisco",
+      "label": "Arroz de marisco",
+      "query": "arroz de marisco",
+      "index": 261,
+      "atlas": "arroz-de-marisco-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "arroz-de-marisco",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "6e99c72bceb7ad8bf3650e05fd9874f5a092cf8dd05d5eed735d990b016fdc7f"
+    },
+    {
+      "id": "bifana",
+      "label": "Bifana",
+      "query": "bifana",
+      "index": 262,
+      "atlas": "bifana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bifana",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "749413c6b187595c314449ac330298425ef90ceacc4a70bf2002ae9891dbeb60"
+    },
+    {
+      "id": "harira",
+      "label": "Harira",
+      "query": "harira",
+      "index": 263,
+      "atlas": "harira-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "harira",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "3147dbf1447f29f0f657dec7dc98d7dc2294a7fa932e87f14734d694b465afa7"
+    },
+    {
+      "id": "pastilla",
+      "label": "Pastilla",
+      "query": "pastilla",
+      "index": 264,
+      "atlas": "pastilla-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pastilla",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "de4b4ed4dce3a91447a74ff22473ab66e47a2d5547c7d40ebba09a5a5f5f61e4"
     }
   ]
 }
