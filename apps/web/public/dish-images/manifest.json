@@ -4835,6 +4835,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "e10e78fa13bdd397efdc283821ad5a94796ff72f999fa03013416cdd43c2ed6e"
+    },
+    {
+      "id": "tarta-de-santiago",
+      "label": "Tarta de Santiago",
+      "query": "tarta de santiago",
+      "index": 329,
+      "atlas": "tarta-de-santiago-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tarta-de-santiago",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "029737cc54e501f038dfa330f14d4dddefed721af1a163d83c66c9c0544f4954"
     }
   ]
 }
