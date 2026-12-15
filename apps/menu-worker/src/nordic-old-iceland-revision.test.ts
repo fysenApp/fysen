@@ -41,3 +41,18 @@ describe("Old Iceland exact replacement diagnostics",()=>{
   ])expect(()=>auditOldIcelandRevision(altered,rows)).toThrow();
  });
 });
+
+describe("Old Iceland failed price-boundary diagnostics",()=>{
+ it("reports the price token and rejects the altered row",()=>{
+  const changed=source.replace("Cod cheeks kr. 3.790\nDescription\n3,390 kr.","Cod cheeks kr. 3.790\nDescription\n3,790 kr.");
+  expect(()=>auditOldIcelandRevision(changed,rows)).toThrow(/"nextAmountToken":"3,790","nextKind":"standalone-price"/u);
+ });
+ it("never exposes an intervening description and still fails closed",()=>{
+  const changed=source.replace("Cod cheeks kr. 3.790\nDescription","Cod cheeks kr. 3.790\nprivate-description 3.999");
+  let message="";
+  try{auditOldIcelandRevision(changed,rows);}catch(e:unknown){message=e instanceof Error?e.message:String(e);}
+  expect(message).toContain('"nextAmountToken":"3.999"');
+  expect(message).toContain('"nextKind":"other-priced-line"');
+  expect(message).not.toContain("private-description");
+ });
+});
