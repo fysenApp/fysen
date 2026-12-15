@@ -4367,6 +4367,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "ba4da1ffd1d2c14b829e9bd9fa27734279ccc89f6cc9cc2a046328eb9033834f"
+    },
+    {
+      "id": "pastel-de-choclo",
+      "label": "Pastel de choclo",
+      "query": "pastel de choclo",
+      "index": 293,
+      "atlas": "pastel-de-choclo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pastel-de-choclo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "acd3cfd346390d28e0d2097e5627311b736ada99b1db24fc90d0d0d7fb08007a"
+    },
+    {
+      "id": "masgouf",
+      "label": "Masgouf",
+      "query": "masgouf",
+      "index": 294,
+      "atlas": "masgouf-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "masgouf",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "e1add65e386ada417900063dbaa2c395981ad406b7d4f9e804f302f1a554071e"
+    },
+    {
+      "id": "kabsa",
+      "label": "Kabsa",
+      "query": "kabsa",
+      "index": 295,
+      "atlas": "kabsa-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kabsa",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "7f53f99fb0ddcd1f665be6b725835edef98757f65fad08011227879087e59133"
+    },
+    {
+      "id": "mandi",
+      "label": "Mandi",
+      "query": "mandi",
+      "index": 296,
+      "atlas": "mandi-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "mandi",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4bc06e2b8fa18d762a8b8aae580d073e50a194d2dac801a4c7e413d7741011bf"
     }
   ]
 }
