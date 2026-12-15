@@ -11,7 +11,7 @@ export function auditMessinnLocalized(observations:readonly LocalizedObservation
  need(versions.length===2&&observations.length===2&&new Set(observations.map(o=>o.sourceUrl)).size===2,"Missing or duplicate localized evidence");
  const landing=Date.parse(landingObservedAt);
  need(Number.isFinite(landing),"Invalid landing time");
- const results=[["en",en,22],["is",is,19]].map(([language,url,count])=>{
+ const results=([["en",en,22],["is",is,19]] as const).map(([language,url,count])=>{
   const v=versions.find(v=>v.language===language&&v.source===url),o=observations.find(o=>o.sourceUrl===url);
   if(!v||!o)throw Error("Unexpected localized source");
   need(v.pageCount===1&&v.items.length===count&&v.items.every(r=>r.page===1&&r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0),"Invalid pinned menu");
