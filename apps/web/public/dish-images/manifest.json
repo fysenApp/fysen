@@ -4211,6 +4211,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "9da7c5543953452e3fdddea8f19cc92eaa0110dca44c6dc38cba77a4a87584c9"
+    },
+    {
+      "id": "dolma",
+      "label": "Dolma",
+      "query": "dolma",
+      "index": 281,
+      "atlas": "dolma-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "dolma",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "04c50bcc2b9d020509a12cf88aa1fd21677fc1831b2d49a2bb0cbdcacd8dafbc"
+    },
+    {
+      "id": "chelo-kebab",
+      "label": "Chelo kebab",
+      "query": "chelo kebab",
+      "index": 282,
+      "atlas": "chelo-kebab-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "chelo-kebab",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "a7edf4ec15ecd13f9ac7cfb36820164c5145c79e47628127de01674059fd1350"
+    },
+    {
+      "id": "kabuli-palaw",
+      "label": "Kabuli palaw",
+      "query": "kabuli palaw",
+      "index": 283,
+      "atlas": "kabuli-palaw-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "kabuli-palaw",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "222064a20c15707e4e7419d0a5e82471a0ca1e51836d9449d9fc2a1f2189f039"
+    },
+    {
+      "id": "ashak",
+      "label": "Ashak",
+      "query": "ashak",
+      "index": 284,
+      "atlas": "ashak-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "ashak",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4d95bcc61c373c6e8f0d7d4da8de949618a9c97a6242f0e8773580748afc2eb9"
     }
   ]
 }
