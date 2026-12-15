@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {load} from "cheerio";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
-import {reconcileBorgmastarnMigration,borgmastarnFoodPanel,borgmastarnHeldMigration,type MigrationRow} from "./nordic-borgmastarn-migration.js";
+import {reconcileBorgmastarnMigration,borgmastarnFoodPanel,borgmastarnHeldMigration,reconcileBorgmastarnEnglish,type BilingualMigrationRow,type MigrationRow} from "./nordic-borgmastarn-migration.js";
 
 import {HttpMenuClient} from "./http-client.js";
 import {unresolvedPricePairs} from "./nordic-held-source-diagnostics.js";
@@ -31,7 +31,30 @@ async function borgmastarnMigrationDiagnostic(client:HttpMenuClient){
    else if(blocks.length)blocks[blocks.length-1]!.text+=" "+line;
   }
   const summary=reconcileBorgmastarnMigration(borgmastarnFoodPanel(blocks),report.rows);
-  return {...metadata,diagnosticOnly:true,summary};
+  let bilingualEvidence:object;
+  try{
+   const bilingualRaw=readFileSync(new URL("../../../docs/nordic-borgmastarn-bilingual-recheck-2026-12-13.json",import.meta.url));
+   const bilingualSha=createHash("sha1").update("blob "+bilingualRaw.length+"\0").update(bilingualRaw).digest("hex");
+   if(bilingualSha!=="d757e97e0a733212a7f4e5dafa3ae4cec3bf4d24")throw Error("Unreviewed bilingual report");
+   const bilingual=JSON.parse(bilingualRaw.toString("utf8")) as {rows:BilingualMigrationRow[]};
+   const englishUrl="https://borgmastarn.se/en/meny";
+   const en=await client.fetchSource({url:englishUrl,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
+   if(en.kind!=="content")throw Error("English source unavailable");
+   const english=load(stripExplicitlyHiddenHtmlContent(en.body));
+   english("script,style,template,noscript,svg,[hidden],[aria-hidden='true']").remove();
+   if(!borgmastarnPostalIdentity(extractHtmlVisibleText(english.html())))throw Error("English postal identity missing");
+   if(Math.abs(Date.parse(en.fetchedAt)-Date.parse(response.fetchedAt))>600000)throw Error("Bilingual observations too far apart");
+   english("h2").each((_,e)=>{english(e).replaceWith(english("<div>").text("FYSEN_MIGRATION_HEADING "+english(e).text()));});
+   const englishBlocks:{section:string;text:string}[]=[];
+   for(const line of extractHtmlVisibleText(english.html()).split("\n")){
+    if(line.startsWith("FYSEN_MIGRATION_HEADING "))englishBlocks.push({section:line.slice("FYSEN_MIGRATION_HEADING ".length).trim(),text:""});
+    else if(englishBlocks.length)englishBlocks[englishBlocks.length-1]!.text+=" "+line;
+   }
+   bilingualEvidence={...reconcileBorgmastarnEnglish(englishBlocks,bilingual.rows,report.rows),sourceUrl:englishUrl,observedAt:en.fetchedAt,rawSha256:en.rawSha256,reviewBlobSha:bilingualSha};
+  }catch(e:unknown){
+   bilingualEvidence={status:"bilingual-source-migration-held",error:(e instanceof Error?e.message:String(e)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+  }
+  return {...metadata,diagnosticOnly:true,summary,bilingualEvidence};
  }catch(e:unknown){
   return {...metadata,...borgmastarnHeldMigration(blocks,addressMatches,e)};
  }
