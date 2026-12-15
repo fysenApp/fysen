@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import {captureAnchorDiagnostic} from "./nordic-source-anchor-diagnostic.js";
 import {compareMontergadeDinner} from "./nordic-montergade-dinner-diagnostic.js";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
@@ -141,6 +142,17 @@ async function main(){
    let items:ReturnType<typeof montergade>|ReturnType<typeof zinnkeller>;
    try{items=spec.parse(response.body,menu);}
    catch(error:unknown){
+    if(spec.slug==="zinnkeller-meritullinkatu-helsinki"){
+     const lines=extractHtmlVisibleText(response.body).split(/\r?\n/u).map(norm).filter(Boolean);
+     const diagnostic=captureAnchorDiagnostic(lines,[
+      {key:"address",needle:"meritullinkatu 25",kind:"contains"},
+      {key:"takeaway",needle:"-10 %",kind:"contains"},
+      {key:"starters",needle:"alkuruoat",kind:"contains"},
+      {key:"mainCourses",needle:"pääruoat",kind:"contains"},
+      {key:"desserts",needle:"jälkiruoat",kind:"contains"}
+     ],error);
+     held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...diagnostic});
+    }
     if(spec.slug==="montergade-kobenhavn"&&spec.service==="dinner"){
      const visible=load(stripExplicitlyHiddenHtmlContent(response.body));
      visible("script,style,noscript,template,svg,[hidden],[aria-hidden='true']").remove();
