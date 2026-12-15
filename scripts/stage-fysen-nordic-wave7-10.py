@@ -334,7 +334,9 @@ def check_nyhavn(menu,q):
         mode=row.get("calendarEvidence")
         require((mode=="all-reviewed-weekends" and row.get("observedOverrideDates")==NYHAVN_OVERRIDES) or
                 (mode=="remaining-weekend-only" and "2026-12-07"<=day<="2026-12-13" and row.get("observedOverrideDates")==NYHAVN_OVERRIDES[2:]) or
-                (mode=="expired-weekend-text-only" and day>"2026-12-13" and menu["service"]!="christmas-weekend" and row.get("observedOverrideDates")==[]),"Unverified Christmas calendar or expired service")
+                (mode=="expired-weekend-text-only" and day>"2026-12-13" and menu["service"]!="christmas-weekend" and row.get("observedOverrideDates")==[]) or
+                (mode=="extended-weekend-calendar-held" and "2026-12-14"<=day<="2026-12-27" and menu["service"]!="christmas-weekend" and row.get("observedOverrideDates")==[] and row.get("declaredExtendedWeekendThrough")=="2026-12-27" and "serviceDates" not in row),"Unverified Christmas calendar or expired service")
+        require(mode=="extended-weekend-calendar-held" or "declaredExtendedWeekendThrough" not in row,"Unexpected extended calendar metadata")
         service=menu["service"]
         if service in ("lunch","lunch-buffet","dinner"):
             expected={"start":"17:00" if service=="dinner" else "11:00","end":"21:00" if service=="dinner" else "17:00","timezone":"Europe/Copenhagen"}
@@ -614,6 +616,9 @@ def labels(menu,row,observed):
         if observed.get("calendarEvidence")=="remaining-weekend-only":
             require(observed.get("observedOverrideDates")==NYHAVN_OVERRIDES[2:],"Unexpected remaining weekend")
             result.append("Siste julehelg 11.–13.12.2026 bekreftet i kilden; 27.–29.11. og 4.–6.12. er tidligere menyhistorikk")
+        elif observed.get("calendarEvidence")=="extended-weekend-calendar-held":
+            require(observed.get("observedOverrideDates")==[] and observed.get("declaredExtendedWeekendThrough")=="2026-12-27" and not observed.get("serviceDates"),"Unverified extended weekend")
+            result.append("Julemeny fredag–søndag oppgitt til 27.12.2026; tidligere datoer beholdes som historikk; ordinær tilgjengelighet ikke bekreftet")
         elif observed.get("calendarEvidence")=="expired-weekend-text-only":
             require(observed.get("observedOverrideDates")==[] and not observed.get("serviceDates"),"Expired Christmas service cannot be staged")
             result.append("Julehelgene er utløpt; kildeteksten er historisk. Ingen bekreftet tilgjengelighet eller aktivering")
