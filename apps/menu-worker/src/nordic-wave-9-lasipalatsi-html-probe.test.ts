@@ -138,3 +138,25 @@ describe("Lasipalatsi December 13 Christmas menu wording and separate drinks",()
   ["changed food price",source.replace("Hinta: 67,00 €","Hinta: 68,00 €")]
  ])("rejects %s",(_label,html)=>expect(()=>reconcile(html,christmas,specs[1],date)).toThrow());
 });
+
+describe("Lasipalatsi separate wine packages, December 15 layout",()=>{
+ const tail=[
+  "Viinipaketit menuille",
+  "Viinipaketti Menu Lasipalatsille","Wolfberger Riesling Signature, Ranska Masi Campofiorin, Italia Château Violet Lamathe Sauternes, Ranska","Hinta: 41,00 €",
+  "Viinipaketti Klassikkomenulle","Wolfberger Pinot Noir, Ranska Kein Name Grüner Veltliner Trocken, Itävalta Château Violet Lamothe Sauternes, Ranska","Hinta: 39,00 €",
+  "Viinipaketti Menu Amokselle","Wolfberger Crémant d'Alsace Brut, Ranska Wolfberger Pinot Noir, Ranska Fontanafredda Brachetto d'Acqui, Italia","Hinta: 32,00 €"
+ ].join("\n");
+ const source=fixture(false).replace("VL = vähälaktoosinen",tail+"\nVL = vähälaktoosinen");
+ it("retains 17 food rows and excludes exactly three separately sectioned packages",()=>{
+  expect(reconcile(source,menu,spec,date).map(({section,name,priceMinor})=>({section,name,priceMinor}))).toEqual(menu.items.map(({section,name,priceMinor})=>({section,name,priceMinor})));
+ });
+ it.each([
+  ["changed package amount",source.replace("Hinta: 41,00 €","Hinta: 42,00 €")],
+  ["changed package component",source.replace("Masi Campofiorin, Italia","Unknown component")],
+  ["unknown price",source.replace("Hinta: 32,00 €","Hinta: 32,00 €\nHinta: 11,00 €")],
+  ["missing food amount",source.replace("Hinta: 53,00 €\n","")],
+  ["mixed layouts",fixture().replace("VL = vähälaktoosinen",tail+"\nVL = vähälaktoosinen")],
+  ["duplicate package",source.replace("Viinipaketti Menu Amokselle","Viinipaketti Klassikkomenulle")],
+  ["wrong heading",source.replace("Viinipaketit menuille","Muut tuotteet")]
+ ])("rejects %s",(_label,html)=>expect(()=>reconcile(html,menu,spec,date)).toThrow());
+});
