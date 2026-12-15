@@ -41,6 +41,41 @@ class ReviewMetadataTests(unittest.TestCase):
             self.assertTrue(set(menu)<=menu_fields)
             self.assertTrue(all(set(row)<=row_fields for row in menu["items"]))
 
+    def test_fishmarket_unchanged_isolated_scope(self):
+        from tempfile import TemporaryDirectory
+        from datetime import datetime,timezone
+        import copy
+        slug="fiskmarkadurinn-adalstraeti-reykjavik"
+        venue,menu,_=stage["review"](9,slug,"dinner")
+        now=datetime(2026,12,15,8,0,tzinfo=timezone.utc)
+        drift=dict(section="Sashimi tartar",name="Redfish crudo",portion=None,reviewedPriceMinor=469000,observedPriceMinor=529000,activationAllowed=False)
+        candidate=dict(status="candidate-matches-machine-diagnostic-not-published",sourceMatchesCandidate=True,reviewed=52,matchingAmounts=51,changedAmounts=1,readerVerifiedAdded=0,activationAllowed=False,publication="none")
+        h=dict(restaurantSlug=slug,service="dinner",sourceUrl=menu["source"],observedAt="2026-12-15T07:59:00Z",rawSha256="a"*64,diagnosticOnly=True,publication="none",activationAllowed=False,readerVerifiedAdded=0,reviewed=52,matchingAmounts=51,changedAmounts=1,drifts=[drift],candidateEvidence=candidate)
+        data=dict(status="partial-review-not-published",publication="none",restaurants=[],errors=[dict(restaurantSlug=slug,service="dinner",error="Fishmarket price drift; complete service remains held pending review")],held=[h])
+        with TemporaryDirectory() as temp:
+            root=Path(temp)
+            file=root/"diagnostic-wave-9-probe-1.json"
+            def check(value):
+                file.write_text(json.dumps(value),encoding="utf-8")
+                return stage["fishmarket_unchanged_evidence"](root,menu,venue["city"],venue["currency"],now)
+            p,subset,rows,q=check(data)
+            self.assertEqual(p,file)
+            self.assertEqual(len(rows),51)
+            self.assertEqual(rows,[r for r in menu["items"] if r["name"]!="Redfish crudo"])
+            self.assertTrue(all(r["activationBlocked"]=="fishmarket-partial-price-observation-not-current-availability" for r in q["items"]))
+            self.assertEqual(stage["compare"](subset,q,51),rows)
+            self.assertIn("Delvis menyhistorikk",stage["labels"](subset,rows[0],q["items"][0]))
+            for k,v in [("observedAt","2026-12-15T05:59:59Z"),("observedAt","2026-12-15T08:01:00Z"),("rawSha256","bad"),("matchingAmounts",52),("activationAllowed",True),("drifts",[]),("candidateEvidence",dict(candidate,sourceMatchesCandidate=False)),("drifts",[dict(drift,observedPriceMinor=530000)]),("sourceUrl","https://example.org/menu")]:
+                bad=copy.deepcopy(data)
+                bad["held"][0][k]=v
+                with self.subTest(field=k,value=v),self.assertRaises(ValueError):
+                    check(bad)
+            for bad in [dict(data,errors=[]),dict(data,held=[h,h]),dict(data,restaurants=[dict(restaurantSlug=slug,service="dinner")])]:
+                with self.assertRaises(ValueError): check(bad)
+            check(data)
+            (root/"wave-9-probe-1.json").write_text(json.dumps(dict(restaurants=[dict(restaurantSlug=slug,service="dinner")])),encoding="utf-8")
+            with self.assertRaises(ValueError): check(data)
+
     def test_bastard_rendered_tab_proof_is_exact_and_held(self):
         slug="bastard-brew-food-reykjavik"
         _,menu,_=stage["review"](12,slug,"a-la-carte")
