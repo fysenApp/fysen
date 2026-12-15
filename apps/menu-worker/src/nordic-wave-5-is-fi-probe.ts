@@ -64,7 +64,7 @@ async function main(){
      {key:"openingText",needle:"open 11.30",kind:"contains"},
      {key:"dinnerTime",needle:"dinner menu is served from 17.00",kind:"contains"},
      {key:"address",needle:"hafnarstræti 1-3",kind:"contains"}
-    ],error);
+    ],error,response);
     held.push({restaurantSlug:slug,service:menu.service,sourceUrl:menu.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...diagnostic});
    }
    throw error;
