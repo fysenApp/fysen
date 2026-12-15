@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { auditMessinnLocalized, type LocalizedObservation } from "./nordic-messinn-localized-audit.js";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractPdfMenu } from "./pdf-extractor.js";
@@ -114,7 +116,7 @@ async function main() {
     const evidence=messinnHeldLinkEvidence(menuLinks,menu.source,addressMatches);
     // Collect only the known competing public PDFs, with the existing
     // HTTP client, byte limits and robots policy. Keep each hash separate.
-    const localizedObservations:object[]=[];
+    const localizedObservations:LocalizedObservation[]=[];
     for(const url of messinnKnownConflictSources(menuLinks,menu.source,addressMatches)){
       try{
         const pdf=await fetchSource(url,10*1024*1024);
@@ -131,9 +133,19 @@ async function main() {
         localizedObservations.push({sourceUrl:url,error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
       }
     }
+    let localizedAudit:object;
+    try{
+      const raw=readFileSync(new URL("../../../docs/nordic-messinn-localized-pdf-recheck-2026-12-13.json",import.meta.url));
+      const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+      if(sha!=="3bb2729120da7ea28f8c558867dad82d787e075c")throw Error("Unreviewed localized reference");
+      const reference=JSON.parse(raw.toString("utf8"));
+      localizedAudit=auditMessinnLocalized(localizedObservations,reference.versions,page.fetchedAt);
+    }catch(error:unknown){
+      localizedAudit={status:"localized-document-audit-held",error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+    }
     console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",restaurants:[],
       errors:[{restaurantSlug:slug,service:menu.service,error:evidence.error}],
-      held:[{restaurantSlug:slug,service:menu.service,sourceUrl:landing,observedAt:page.fetchedAt,rawSha256:page.rawSha256,...evidence,localizedObservations}]}));
+      held:[{restaurantSlug:slug,service:menu.service,sourceUrl:landing,observedAt:page.fetchedAt,rawSha256:page.rawSha256,...evidence,localizedObservations,localizedAudit}]}));
     process.exitCode=1;
     return;
   }
