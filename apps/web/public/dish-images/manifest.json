@@ -4263,6 +4263,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "4d95bcc61c373c6e8f0d7d4da8de949618a9c97a6242f0e8773580748afc2eb9"
+    },
+    {
+      "id": "bolani",
+      "label": "Bolani",
+      "query": "bolani",
+      "index": 285,
+      "atlas": "bolani-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bolani",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f1b4476c07fdf56dcc46ca68475a0cfab6d4837129034749e283064851ff4fb5"
+    },
+    {
+      "id": "mac-and-cheese",
+      "label": "Mac and cheese",
+      "query": "mac and cheese",
+      "index": 286,
+      "atlas": "mac-and-cheese-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "mac-and-cheese",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "1dd6de0797b5f8352160cc786f6f3ee448328420d063e383d2ba91eeea72b6ad"
+    },
+    {
+      "id": "buffalo-wings",
+      "label": "Buffalo wings",
+      "query": "buffalo wings",
+      "index": 287,
+      "atlas": "buffalo-wings-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "buffalo-wings",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "8bf83d5326f58a61ce1108af74e354549408f2301e8fa345153c7c089b23aac6"
+    },
+    {
+      "id": "pulled-pork",
+      "label": "Pulled pork",
+      "query": "pulled pork",
+      "index": 288,
+      "atlas": "pulled-pork-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pulled-pork",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "9fafb194ac31e0c17d94de0a6c0a044b6193d454ca1b3a0b7fcb3c731e046147"
     }
   ]
 }
