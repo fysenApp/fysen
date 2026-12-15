@@ -4744,6 +4744,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "bba53e738d6cd9f406cceaf7655c2ecf4c2bbb04b694db289ae82eefc6546745"
+    },
+    {
+      "id": "papas-arrugadas",
+      "label": "Papas arrugadas",
+      "query": "papas arrugadas",
+      "index": 322,
+      "atlas": "papas-arrugadas-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "papas-arrugadas",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2cd2d8792ce45630630ab094eb73bfcce446f7559c005a3e55e26a0b4a5b0433"
     }
   ]
 }
