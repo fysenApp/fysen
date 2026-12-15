@@ -41,6 +41,46 @@ class ReviewMetadataTests(unittest.TestCase):
             self.assertTrue(set(menu)<=menu_fields)
             self.assertTrue(all(set(row)<=row_fields for row in menu["items"]))
 
+    def test_wave3_independent_build_preserves_other_restaurants(self):
+        from datetime import datetime,timezone
+        import copy
+        builder=runpy.run_path(str(ROOT/"scripts/build-fysen-nordic-wave3-subset.py"))
+        docs=[json.loads((ROOT/"docs"/("nordic-wave-3-"+n+"-2026-12-01.json")).read_text(encoding="utf-8")) for n in ("source-review","food-rows","final-rows")]
+        identity={r["restaurantSlug"]:r for r in docs[0]["restaurants"]}
+        reviews={r["parser"]:r for d in docs[1:] for r in d["restaurants"]}
+        expected=builder["EXPECTED"]
+        reviews={k:reviews[k] for k in expected}
+        reports={}
+        for k,r in reviews.items():
+            reports[k]={"status":"reviewed-ordinary-menu-not-published","publication":"none","restaurantSlug":r["restaurantSlug"],"city":r["city"],"currency":r["currency"],"sourceUrl":r["source"],"observedAt":"2026-12-15T08:00:00Z","rawSha256":"a"*64,"items":[dict(x,currency=r["currency"],priceKind="exact",priceMaxMinor=None) for x in r["items"]]}
+            for field in ("validFrom","validUntil"):
+                if field in r: reports[k][field]=r[field]
+        now=datetime(2026,12,15,8,1,tzinfo=timezone.utc)
+        meta=dict(version=2,archiveDate="2026-12-01",restaurants=0,sources=0,dishes=0)
+        index=dict(version=2,archiveDate="2026-12-01",restaurants=[],sources=[],items=[])
+        stage3=builder["stage"]
+        full_meta,full_index,_=stage3(meta,index,identity,reviews,reports,now)
+        self.assertEqual(full_meta["dishes"],104)
+        current_meta,current_index=meta,index
+        for k in ("animo","aamanns","prinsen"):
+            previous=copy.deepcopy(current_index)
+            current_meta,current_index,proof=stage3(current_meta,current_index,identity,{k:reviews[k]},{k:reports[k]},now,k)
+            self.assertEqual(proof[0]["count"],expected[k])
+            for field in ("restaurants","sources","items"):
+                self.assertEqual(current_index[field][:len(previous[field])],previous[field])
+        self.assertEqual((current_meta["restaurants"],current_meta["sources"],current_meta["dishes"]),(3,4,88))
+        k="old-iceland"
+        bad=copy.deepcopy(reports[k])
+        bad["items"][0]["priceMinor"]+=100
+        with self.assertRaises(ValueError):
+            stage3(current_meta,current_index,identity,{k:reviews[k]},{k:bad},now,k)
+        with self.assertRaises(ValueError):
+            stage3(meta,index,identity,{"animo":reviews["animo"]},{"animo":reports["animo"]},now)
+        with self.assertRaises(ValueError):
+            stage3(meta,index,identity,reviews,reports,now,"unknown")
+        self.assertEqual(current_meta["dishes"],88)
+        self.assertEqual(index["items"],[])
+
     def test_fishmarket_unchanged_isolated_scope(self):
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone
