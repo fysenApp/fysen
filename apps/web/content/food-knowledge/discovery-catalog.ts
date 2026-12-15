@@ -374,6 +374,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "escudella-catalana", name: "Escudella catalana", query: "escudella catalana", aliases: ["escudella i carn d'olla"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/empanada-millo-con-berberechos/
   { id: "empanada-de-millo-con-berberechos", name: "Empanada de millo con berberechos", query: "empanada de millo con berberechos", aliases: [], cuisine: "Spansk", region: "Galicia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/esqueixada-bacalao/
+  { id: "esqueixada-catalana", name: "Esqueixada catalana", query: "esqueixada catalana", aliases: ["esqueixada de bacallà", "esqueixada de bacalao"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
