@@ -3847,6 +3847,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "83a1652768553b8502f9a6f602fe8dc8a1ad5ceff0f216b7844159abb56a912c"
+    },
+    {
+      "id": "feijoada",
+      "label": "Feijoada",
+      "query": "feijoada",
+      "index": 253,
+      "atlas": "feijoada-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "feijoada",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2678b05f6b3502a1bb18a84072c2c3790c710fe769cbecfbf98cb9b60f743d0c"
+    },
+    {
+      "id": "moqueca",
+      "label": "Moqueca",
+      "query": "moqueca",
+      "index": 254,
+      "atlas": "moqueca-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "moqueca",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "59842decdb3509b232faac969c1e94e95737456f4a6fc1e02a0bde89ce5deb4d"
+    },
+    {
+      "id": "empanadas",
+      "label": "Empanadas",
+      "query": "empanadas",
+      "index": 255,
+      "atlas": "empanadas-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "empanadas",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "a45aa83a85b76389c61e7575b9a40ed6f8bd526040496cd6ca6f96869c220ecd"
+    },
+    {
+      "id": "asado",
+      "label": "Asado",
+      "query": "asado",
+      "index": 256,
+      "atlas": "asado-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "asado",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "bd85a8d1221b8ea571329eebeda45354b4ee5d35a88bf0a7ee623a745099d08e"
     }
   ]
 }
