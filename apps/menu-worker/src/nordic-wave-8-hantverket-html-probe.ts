@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { hantverketWeek51, type HantverketRevision } from "./nordic-hantverket-weekly-revision.js";
 import { HttpMenuClient } from "./http-client.js";
 import { extractHtmlVisibleText } from "./html-extractor.js";
 
@@ -26,7 +28,7 @@ function stockholmDate(iso:string):string {
   const part = (type:string)=>parts.find(p=>p.type===type)?.value;
   return [part("year"),part("month"),part("day")].join("-");
 }
-function reconcile(text:string,menu:Menu,spec:typeof specs[number],observedAt:string) {
+function reconcile(text:string,menu:Menu,spec:typeof specs[number],observedAt:string,week:50|51=50) {
   if(menu.service!==spec.service || menu.source!==spec.source || menu.items.length!==spec.count || menu.items.some(r=>r.publishEligible!==false || !Number.isSafeInteger(r.priceMinor) || r.priceMinor<=0)) throw new Error("Unexpected review scope");
   if(!norm(text).includes("sturegatan 15") || !norm(text).includes("köket håller stängt 14:00 till 17:00 måndag till fredag")) throw new Error("Restaurant identity or service conditions changed");
   const lines=text.split(/\r?\n/u).map(norm).filter(Boolean);
@@ -36,10 +38,11 @@ function reconcile(text:string,menu:Menu,spec:typeof specs[number],observedAt:st
   const scope=lines.slice(start+1,end);
   let validity: {sourceDeclaredWeek:number;validFrom:string;validUntil:string}|undefined;
   if(spec.service==="lunch"){
-    if(menu.sourceDeclaredWeek!==50 || menu.validFrom!=="2026-12-07" || menu.validUntil!=="2026-12-13") throw new Error("Unexpected review validity");
+    const from=week===50?"2026-12-07":"2026-12-14",until=week===50?"2026-12-13":"2026-12-20";
+    if(menu.sourceDeclaredWeek!==week || menu.validFrom!==from || menu.validUntil!==until) throw new Error("Unexpected review validity");
     const day=stockholmDate(observedAt);
-    if(day<menu.validFrom || day>menu.validUntil || !/^(?:v\.|vecka\s*)\s*50$/u.test(scope.shift()??"")) throw new Error("Lunch snapshot expired or changed; collect current week");
-    validity={sourceDeclaredWeek:50,validFrom:menu.validFrom,validUntil:menu.validUntil};
+    if(day<menu.validFrom || day>menu.validUntil || !new RegExp("^(?:v\\.|vecka\\s*)\\s*"+week+"$","u").test(scope.shift()??"")) throw new Error("Lunch snapshot expired or changed; collect current week");
+    validity={sourceDeclaredWeek:week,validFrom:menu.validFrom,validUntil:menu.validUntil};
   }
   const items: (Row & {sourceTitle:string; sourceExcerpt:string})[]=[];
   let pending:string[]=[];
@@ -65,7 +68,7 @@ async function main(){
   const restaurant=review.restaurants.find(r=>r.restaurantSlugCandidate===slug);
   if(!restaurant || restaurant.currency!=="SEK" || review.status!=="manual-source-review-only-not-production" || restaurant.menus.length!==2) throw new Error("Invalid review identity");
   const client=new HttpMenuClient();
-  const reports=[];
+  const reports=[],held:object[]=[];
   const errors: {restaurantSlug:string;service:string;error:string}[]=[];
   for(const spec of specs){
     try {
@@ -73,13 +76,34 @@ async function main(){
       if(!menu) throw new Error("Reviewed menu missing");
       const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null});
       if(response.kind!=="content") throw new Error("Source unavailable");
-      const staged=reconcile(extractHtmlVisibleText(response.body),menu,spec,response.fetchedAt);
+      const text=extractHtmlVisibleText(response.body);
+      let staged:ReturnType<typeof reconcile>;
+      try{staged=reconcile(text,menu,spec,response.fetchedAt);}
+      catch(error:unknown){
+        if(spec.service==="lunch"){
+          let evidence:object;
+          try{
+            const raw=readFileSync(new URL("../../../docs/nordic-wave-8-hantverket-review-2026-12-07.json",import.meta.url));
+            const baselineSha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+            const revisedRaw=readFileSync(new URL("../../../docs/nordic-hantverket-week-51-revision-2026-12-15.json",import.meta.url));
+            const candidateBlobSha=createHash("sha1").update("blob "+revisedRaw.length+"\0").update(revisedRaw).digest("hex");
+            if(candidateBlobSha!=="5a94e24371a14473fc5d4bb0809eb32b3739ba79")throw Error("Unreviewed weekly revision");
+            const next=hantverketWeek51(JSON.parse(revisedRaw.toString("utf8")) as HantverketRevision,menu,baselineSha);
+            const verified=reconcile(text,next,spec,response.fetchedAt,51);
+            evidence={status:"weekly-revision-candidate-matches-source-not-historical-reader-proof",sourceMatchesCandidate:true,candidateRows:16,matchingHistoricalIdentitiesAndAmounts:15,identityChanges:1,sourceDeclaredWeek:51,validFrom:next.validFrom,validUntil:next.validUntil,candidateBlobSha,observations:verified.items};
+          }catch(e:unknown){
+            evidence={status:"weekly-revision-held",error:(e instanceof Error?e.message:String(e)).slice(0,400)};
+          }
+          held.push({restaurantSlug:slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,...evidence,publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+        }
+        throw error;
+      }
       reports.push({restaurantSlug:slug,city:restaurant.city,currency:"SEK",service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...staged,sectionLabels:"editorial-not-source-headings",availability:"service-calendar-unverified"});
     } catch(error:unknown){
       errors.push({restaurantSlug:slug,service:spec.service,error:error instanceof Error?error.message:String(error)});
     }
   }
-  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors},null,2));
+  console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants:reports,errors,held},null,2));
   if(errors.length) process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
