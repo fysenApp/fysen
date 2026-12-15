@@ -19,3 +19,22 @@ describe("bounded source-anchor diagnostics",()=>{
   expect(r.lineCount).toBe(3);
  });
 });
+
+describe("response fingerprint diagnostics",()=>{
+ it("distinguishes short anchorless response shape without retaining body text",()=>{
+  const response={status:200,contentType:"text/html; charset=utf-8",bodyBytes:new Uint8Array(80),durationMs:15};
+  const a=captureAnchorDiagnostic(["short placeholder response"],specs,"missing anchors",response);
+  const b=captureAnchorDiagnostic(["short placeholder response"],specs,"another failure",{...response,bodyBytes:new Uint8Array(90)});
+  expect(a.responseShape).toMatchObject({status:200,mediaType:"html",byteCount:80,durationMs:15,observation:"short-response-with-no-anchors"});
+  expect(a.responseShape?.visibleTextSha256).toMatch(/^[a-f0-9]{64}$/u);
+  expect(a.responseShape?.visibleTextSha256).toBe(b.responseShape?.visibleTextSha256);
+  expect(JSON.stringify(a)).not.toContain("short placeholder response");
+  expect(a).toMatchObject({publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+ });
+ it("does not classify a present anchor or longer response as anchorless",()=>{
+  const response={status:200,contentType:null,bodyBytes:new Uint8Array(200),durationMs:25};
+  for(const lines of [["alkuruoat"],["x".repeat(129)],["one","two"]]){
+   expect(captureAnchorDiagnostic(lines,specs,"held",response).responseShape?.observation).toBe("other-anchor-failure");
+  }
+ });
+});
