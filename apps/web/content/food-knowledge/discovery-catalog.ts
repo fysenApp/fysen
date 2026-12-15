@@ -340,6 +340,10 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "salmorejo", name: "Salmorejo", query: "salmorejo", aliases: [], cuisine: "Spansk", region: "Andalusia, Spania", explorerPriority: 80 },
   // https://www.spain.info/en/recipe/pulpo-feira/
   { id: "pulpo-a-feira", name: "Pulpo a feira", query: "pulpo a feira", aliases: [], cuisine: "Spansk", region: "Galicia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/escalivada/
+  { id: "escalivada", name: "Escalivada", query: "escalivada", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/migas-perolico/
+  { id: "migas-en-perolico", name: "Migas en perolico", query: "migas en perolico", aliases: [], cuisine: "Spansk", region: "Aragón, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
