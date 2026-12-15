@@ -3795,6 +3795,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "69835737b16c7e533ad605dde527c89fe762d5de8fbf257ab1fe07f114d266eb"
+    },
+    {
+      "id": "xiaolongbao",
+      "label": "Xiaolongbao",
+      "query": "xiaolongbao",
+      "index": 249,
+      "atlas": "xiaolongbao-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "xiaolongbao",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c8b0fbfcc83d1b0736fc8c40df9ae9ec1a9493b11d72eafee7e2300b5d47dfe6"
+    },
+    {
+      "id": "gyros",
+      "label": "Gyros",
+      "query": "gyros",
+      "index": 250,
+      "atlas": "gyros-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "gyros",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "aaec7997192c434a20cab643e7ad0f3547b085ed72b0de25e2f991d3d53a1a9a"
+    },
+    {
+      "id": "tzatziki",
+      "label": "Tzatziki",
+      "query": "tzatziki",
+      "index": 251,
+      "atlas": "tzatziki-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tzatziki",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "05954f0c541312bdd310199fa0198cd6067e2fc6751bb0b1d15b5af02123e16e"
+    },
+    {
+      "id": "mie-goreng",
+      "label": "Mie goreng",
+      "query": "mie goreng",
+      "index": 252,
+      "atlas": "mie-goreng-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "mie-goreng",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "83a1652768553b8502f9a6f602fe8dc8a1ad5ceff0f216b7844159abb56a912c"
     }
   ]
 }
