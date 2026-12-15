@@ -525,6 +525,8 @@ def legacy_labels(slug,menu,row):
 
 def labels(menu,row,observed):
     result=[LABEL[menu["service"]],row["section"]]
+    if observed.get("activationBlocked")=="kopar-seasonal-price-observation-not-current-availability":
+        result.append("Sesongmeny: uendret pris og identitet; 14 historiske retter ikke vist; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="bestick-partial-price-observation-not-current-availability":
         result.append("Delvis menyhistorikk: uendret pris og identitet; én erstattet rett utelatt; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="islenski-partial-price-observation-not-current-availability":
@@ -954,6 +956,52 @@ def bestick_unchanged_evidence(directory,menu,city,currency,now=None):
     compare(subset,q,20)
     return p,subset,rows,q
 
+def kopar_unchanged_evidence(directory,menu,city,currency,now=None):
+    """Only the pinned, fully reconciled seasonal candidate supports the 13 common rows."""
+    slug="kopar-geirsgata-reykjavik"
+    source="https://koparrestaurant.is/en/menus"
+    service="a-la-carte-and-set-menus"
+    require(menu["service"]==service and menu["source"]==source and city=="Reykjavík" and currency=="ISK" and len(menu["items"])==27,"Unexpected Kopar scope")
+    base=ROOT/"docs/nordic-wave-8-food-review-2026-12-01.json"
+    candidate=ROOT/"docs/nordic-kopar-seasonal-revision-2026-12-10.json"
+    blob=lambda b:hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
+    require(blob(base.read_bytes())=="d651e395f8a201f604e7359d945800e75726f327" and blob(candidate.read_bytes())=="df3b3eb8120cb1fc4b746f984ef48b93d984a6f2","Unreviewed Kopar baseline or revision")
+    _,reviewed,_=review(8,slug,service)
+    require(menu==reviewed,"Changed Kopar baseline")
+    for p in sorted(directory.glob("wave-8-probe-*.json")):
+        require(not any(r.get("restaurantSlug")==slug for r in load(p).get("restaurants",[])),"Conflicting successful Kopar report")
+    hits=[]
+    for p in sorted(directory.glob("diagnostic-wave-8-probe-*.json")):
+        data=load(p)
+        for h in data.get("held",[]):
+            if h.get("restaurantSlug")==slug and h.get("service")==service:
+                hits.append((p,data,h))
+    require(len(hits)==1,"Missing or ambiguous Kopar diagnostic")
+    p,data,h=hits[0]
+    require(data.get("status")=="partial-review-not-published" and data.get("publication")=="none" and not any(r.get("restaurantSlug")==slug for r in data.get("restaurants",[])),"Invalid Kopar diagnostic envelope")
+    errors=[e for e in data.get("errors",[]) if e.get("restaurantSlug")==slug]
+    require(len(errors)==1 and str(errors[0].get("error","")).startswith("Changed Kopar section boundaries: "),"Unexpected Kopar failure")
+    expected={"status":"seasonal-candidate-matches-source-not-historical-reader-proof","candidateRows":28,"matchingHistoricalOffers":13,"absentOffers":14,"newOffers":15,"sourceMatchesCandidate":True,"publication":"none","activationAllowed":False,"readerVerifiedAdded":0}
+    require(h.get("sourceUrl")==source and h.get("diagnosticOnly") is True and all(h.get(k)==v for k,v in expected.items()),"Missing complete Kopar seasonal reconciliation")
+    require(re.fullmatch(r"[a-f0-9]{64}",h.get("rawSha256","")),"Missing Kopar digest")
+    observed=datetime.fromisoformat(h["observedAt"].replace("Z","+00:00"))
+    now=now or datetime.now(timezone.utc)
+    require(observed.tzinfo is not None and timedelta(0)<=now-observed<=timedelta(hours=2),"Stale or future Kopar diagnostic")
+    report=load(candidate)
+    require(h.get("candidateBlobSha")=="df3b3eb8120cb1fc4b746f984ef48b93d984a6f2" and h.get("observations")==report["current"],"Missing exact pinned Kopar observations")
+    norm=lambda x:unicodedata.normalize("NFKC",x).replace("’","'").replace("‘","'").lower().strip()
+    key=lambda r:json.dumps([norm(r["section"]),norm(r["name"]),r.get("portion")],ensure_ascii=False,separators=(",",":"))
+    old={key(r):r for r in menu["items"]}
+    current={key(r):r for r in report["current"]}
+    require(len(old)==27 and len(current)==28,"Duplicate Kopar identity")
+    rows=[r for k,r in old.items() if k in current and current[k]["priceMinor"]==r["priceMinor"]]
+    require(len(rows)==13 and {key(r) for r in rows}==set(report["matchingKeys"]) and len(set(old)-set(current))==14 and len(set(current)-set(old))==15,"Unexpected Kopar delta")
+    subset=dict(menu,items=rows)
+    q={"restaurantSlug":slug,"city":city,"currency":currency,"service":service,"sourceUrl":source,"rawSha256":h["rawSha256"],"observedAt":h["observedAt"],"items":[dict(r,activationBlocked="kopar-seasonal-price-observation-not-current-availability") for r in rows]}
+    compare(subset,q,13)
+    return p,subset,rows,q
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for arg in ("archive","evidence","output"): p.add_argument(arg,type=Path)
@@ -986,6 +1034,9 @@ def main():
                         elif slug=="islenski-barinn-ingolfsstraeti-reykjavik" and service=="a-la-carte" and n==48:
                             path,subset,rows,q=islenski_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="15 changed prices and 2 changed identities; separate revision held"
+                        elif slug=="kopar-geirsgata-reykjavik" and service=="a-la-carte-and-set-menus" and n==27:
+                            path,subset,rows,q=kopar_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
+                            reason="14 historical titles absent from seasonal menu; separate revision held"
                         elif slug=="bistro-bestick-bryggargatan-stockholm" and service=="a-la-carte" and n==21:
                             path,subset,rows,q=bestick_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="Mushroom toast identity changed; separate revision held"
