@@ -360,6 +360,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "patatas-a-la-riojana", name: "Patatas a la riojana", query: "patatas a la riojana", aliases: [], cuisine: "Spansk", region: "La Rioja, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/ajoblanco/
   { id: "ajoblanco", name: "Ajoblanco", query: "ajoblanco", aliases: [], cuisine: "Spansk", region: "Andalusia, Spania", explorerPriority: 80 },
+  // https://turismoyaceite.dopriegodecordoba.es/wp-content/uploads/2023/04/recetario-turismo-y-aceite-2023.pdf#page=81
+  { id: "flamenquin", name: "Flamenquín", query: "flamenquin", aliases: [], cuisine: "Spansk", region: "Córdoba, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
