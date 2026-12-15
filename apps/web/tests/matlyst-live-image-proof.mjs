@@ -8,6 +8,11 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(fileURLToPath(new URL("../../..", import.meta.url)));
 const webRoot = path.join(repoRoot, "apps/web");
 const manifest = JSON.parse(readFileSync(path.join(webRoot, "public/dish-images/manifest.json"), "utf8"));
+const cutoutAudit = JSON.parse(readFileSync(path.join(repoRoot, "cuisine-cutout-review/audit.json"), "utf8"));
+assert.equal(cutoutAudit.visual_review_completed, true);
+assert.equal(cutoutAudit.images.length, 12);
+const cutoutPaths = cutoutAudit.images.map((image) => "/dish-images/cuisine-cutouts/" + image.file);
+assert.equal(new Set(cutoutPaths).size, 12);
 const base = (process.env.FYSEN_PUBLIC_WEB_URL || "https://fysen.vercel.app").replace(/\/$/, "");
 
 async function fetchWithRetry(uri, validate, tries = 15) {
@@ -39,9 +44,40 @@ for (const atlas of atlases) {
   });
 }
 
+// Verify exact approved derivatives, not only the older opaque AVIF gallery.
+for (const image of cutoutAudit.images) {
+  const file = "cuisine-cutouts/" + image.file;
+  const expected = readFileSync(path.join(webRoot, "public/dish-images", file));
+  assert.equal(hash(expected), image.sha256, file + " differs from visual review");
+  await fetchWithRetry(base + "/dish-images/" + file, async (response) => {
+    const actual = Buffer.from(await response.arrayBuffer());
+    assert.equal(hash(actual), image.sha256, "Public cutout differs from reviewed bytes: " + file);
+  });
+}
+await fetchWithRetry(base + "/manifest.webmanifest", async (response) => {
+  const manifest = await response.json();
+  assert.equal(manifest.theme_color, "#000000");
+  assert.equal(manifest.background_color, "#000000");
+});
+
 await fetchWithRetry(`${base}/`, async (response) => {
   const html = (await response.text()).replaceAll("<!-- -->", "");
   assert.ok(html.includes("Hva frister?"), "The Matlyst gallery heading is missing");
+  const meta = [...html.matchAll(/<meta\b[^>]*>/gu)].map((match) => match[0]);
+  assert.ok(meta.some((tag) => /\bname="theme-color"/u.test(tag) && /\bcontent="#000000"/u.test(tag)),
+    "Production browser theme color must be black");
+  const thumbnails = [...html.matchAll(/<img\b[^>]*>/gu)]
+    .map((match) => match[0])
+    .filter((tag) => /\bclass="cuisineBrowseChoiceImage"/u.test(tag));
+  assert.equal(thumbnails.length, 12, "Expected twelve rendered cuisine thumbnails");
+  const renderedSources = thumbnails.map((tag) => tag.match(/\bsrc="([^"]+)"/u)?.[1]);
+  assert.deepEqual([...renderedSources].sort(), [...cutoutPaths].sort(),
+    "All twelve category images must use the exact reviewed cutouts");
+  const cover = [...html.matchAll(/<img\b[^>]*>/gu)].map((match) => match[0])
+    .find((tag) => /\bclass="dishPhotosCover"/u.test(tag));
+  assert.ok(cover, "Missing rotating cover image");
+  const coverSource = cover.match(/\bsrc="([^"]+)"/u)?.[1];
+  assert.ok(cutoutPaths.includes(coverSource), "Rotating cover must use a reviewed transparent file");
   // The full catalog is available in the DOM, but intentionally not shown
   // until the user opens the native details control. A home-page image wall
   // is a design regression even if all original files are still served.
@@ -59,4 +95,4 @@ await fetchWithRetry(`${base}/`, async (response) => {
     assert.ok(html.includes(entry.label), `Missing dish image card: ${entry.id}`);
   }
 });
-console.log(`Verified ${manifest.images.length} Matlyst images in a closed-by-default gallery and ${atlases.length} public atlases at ${base}`);
+console.log(`Verified ${manifest.images.length} Matlyst images, ${atlases.length} public atlases, twelve exact reviewed cutouts and pure-black theme metadata at ${base}`);

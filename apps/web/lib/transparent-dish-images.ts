@@ -65,7 +65,8 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
 export function transparentDishFile(image: { id: string; atlas: string }): string | undefined {
   if (!Object.hasOwn(transparentDishImages, image.id)) return undefined;
   const registered = transparentDishImages[image.id];
-  return registered.source === image.atlas ? registered.file : undefined;
+  if (!registered || registered.source !== image.atlas) return undefined;
+  return registered.file;
 }
 
 export function transparentDishCovers<T extends { id: string; atlas: string }>(
