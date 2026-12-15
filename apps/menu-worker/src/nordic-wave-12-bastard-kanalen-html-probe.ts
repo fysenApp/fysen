@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
+import { retryMatarkjallarinnNetwork } from "./nordic-matarkjallarinn-retry.js";
 import { BrowserMenuClient } from "./browser-client.js";
 import { reconcileRenderedBastard } from "./nordic-bastard-rendered-reconciliation.js";
 import { reconcileBastardInventory } from "./nordic-bastard-section-reconciliation.js";
@@ -157,7 +158,10 @@ async function main(){
       const r=review.restaurants.find(r=>r.restaurantSlugCandidate===s.slug);
       const m=r?.menus.find(m=>m.service===s.service);
       if(!r||r.currency!==s.currency||!m||m.source!==s.source)throw new Error("Unexpected review identity");
-      const response=await client.fetchSource({url:s.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
+      const fetchSource=()=>client.fetchSource({url:s.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
+      // Kanalen timed out in the 2026-12-15 consolidated run. Reuse the
+      // bounded same-source transport retry; never retry a policy or parser failure.
+      const response=await (s.slug==="kanalen-wilders-plads-kobenhavn"?retryMatarkjallarinnNetwork(fetchSource):fetchSource());
       if(response.kind!=="content")throw new Error("Source unavailable");
       try{
        restaurants.push({restaurantSlug:s.slug,city:r.city,currency:s.currency,service:s.service,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items:s.parse(response.body,m)});
