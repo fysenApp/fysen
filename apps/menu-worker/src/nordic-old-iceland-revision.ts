@@ -1,0 +1,40 @@
+import {verifyWave3Food,type Wave3Row} from "./nordic-wave-3-food-preview.js";
+// Diagnostic only. Remove exactly three observed replacement labels and their
+// paired price fields, then independently reconcile the thirteen old rows.
+const norm=(s:string)=>s.normalize("NFKC").replace(/[\u200b-\u200f\ufeff]/gu,"").replace(/[\u2018\u2019]/gu,"'").replace(/\s+/gu," ").trim().toLowerCase();
+const specs=[
+ {section:"starters / forréttir",old:"Ceviche",heading:"cod cheeks kr. 3.790",duplicate:"3,390 kr."},
+ {section:"starters / forréttir",old:"Cured lamb",heading:"cured icelandic wild goose (gf) kr. 3.790",duplicate:"3,790 kr."},
+ {section:"desserts / eftirréttir",old:"Rhubarb & oats",heading:"chocolate and marengie",duplicate:"2,990 kr."}
+] as const;
+export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]){
+ const need=(v:unknown,m:string)=>{if(!v)throw Error(m);};
+ const lines=text.split(/\r?\n/u).map(norm).filter(Boolean);
+ need(lines.join(" ").includes("laugavegur 72")&&lines.join(" ").includes("101 reykjavik"),"Old Iceland address missing");
+ need(baseline.length===16&&baseline.every(r=>r.publishEligible===false)&&new Set(baseline.map(r=>r.section+"|"+r.name)).size===16,"Invalid historical scope");
+ const headings=["starters / forréttir","main courses / aðalréttir","desserts / eftirréttir"];
+ const starts=headings.map(h=>{
+  const hits=lines.flatMap((v,i)=>v===h?[i]:[]);
+  need(hits.length===1,"Missing or ambiguous section: "+h);
+  return hits[0]!;
+ });
+ const end=lines.findIndex((v,i)=>i>starts[2]!&&(v.startsWith("dietary & allergen key")||v==="drinks / drykkir"));
+ need(starts[0]!<starts[1]!&&starts[1]!<starts[2]!&&end>starts[2]!,"Changed food boundaries");
+ const remove=new Set<number>();
+ for(const spec of specs){
+  const si=headings.indexOf(spec.section),from=starts[si]!,to=starts[si+1]??end;
+  const hits=lines.flatMap((v,i)=>i>from&&i<to&&v===spec.heading?[i]:[]);
+  need(hits.length===1,"Missing or ambiguous replacement: "+spec.old);
+  const i=hits[0]!;
+  // The first subsequent standalone duplicate must belong to this heading.
+  // Never skip an intervening named priced entry or another replacement label.
+  const j=lines.findIndex((v,k)=>k>i&&k<to&&(/^[\d,]+\s+kr\.?$/u.test(v)||/\s+(?:kr\.\s*)?(?:\d{1,3}(?:\.\d{3})+|\d{2,3})$/u.test(v)||specs.some(s=>s.heading===v)));
+  need(j>i&&lines[j]===spec.duplicate&&!remove.has(i)&&!remove.has(j),"Changed replacement price evidence: "+spec.old);
+  remove.add(i);remove.add(j);
+ }
+ const unchanged=baseline.filter(r=>!specs.some(s=>s.old===r.name));
+ need(unchanged.length===13&&specs.every(s=>baseline.some(r=>r.name===s.old&&norm(r.section)===s.section)),"Unexpected historical delta");
+ const items=verifyWave3Food(lines.filter((_,i)=>!remove.has(i)).join("\n"),"old-iceland",unchanged);
+ need(items.length===13,"Incomplete unchanged observations");
+ return {status:"old-iceland-revision-diagnostic-only",matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,observations:items,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
+}
