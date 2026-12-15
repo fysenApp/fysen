@@ -4887,6 +4887,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "eb623fabbd495070aa60902b53dde76f127496ab87eeff42978a0104e4abfed1"
+    },
+    {
+      "id": "michirones",
+      "label": "Michirones",
+      "query": "michirones",
+      "index": 333,
+      "atlas": "michirones-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "michirones",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "c697e5c283310394bf9115bedd1c875c8b9b79a825e251daea9a5566312d27c1"
     }
   ]
 }

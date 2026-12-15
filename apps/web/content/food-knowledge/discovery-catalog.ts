@@ -376,6 +376,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "empanada-de-millo-con-berberechos", name: "Empanada de millo con berberechos", query: "empanada de millo con berberechos", aliases: [], cuisine: "Spansk", region: "Galicia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/zarangollo-murciano/
   { id: "zarangollo-murciano", name: "Zarangollo murciano", query: "zarangollo murciano", aliases: ["zarangollo"], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/descubrir-espana/platos-gastronomia-tradicional-espana/
+  { id: "michirones", name: "Michirones", query: "michirones", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
