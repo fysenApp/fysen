@@ -4796,6 +4796,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "d1eda600e6570cee688fa92bd33398ceb4cbf83048597c3fd6661493988fc688"
+    },
+    {
+      "id": "cocido-madrileno",
+      "label": "Cocido madrileño",
+      "query": "cocido madrileno",
+      "index": 326,
+      "atlas": "cocido-madrileno-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "cocido-madrileno",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ba72ef23170fd2b8a106ed444c146e4375824c285f4d34b4034d72cabb06d11a"
     }
   ]
 }
