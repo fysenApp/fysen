@@ -64,16 +64,43 @@ def main():
     for group,count,builder,verifier in groups:
         target = out / group
         record = {"group":group,"expectedOffers":count}
+        if group == "wave3":
+            reports = out / "wave3-input"
+            reports.mkdir()
+            parts = []
+            verified = 0
+            for task,name,offers in [(1,"old-iceland",16),(2,"animo",18),(5,"aamanns",43),(6,"prinsen",27)]:
+                part_target=out/("wave3-"+name)
+                part={"parser":name,"expectedOffers":offers}
+                try:
+                    _,data=proof(3,task)
+                    write(reports/(name+".json"),data)
+                    execute(builder,current,reports,part_target,"--parser",name)
+                    verification=execute(verifier,current,part_target,reports,name)
+                    prior=load(current/"manifest.json")
+                    after=load(part_target/"manifest.json")
+                    if after["dishes"]-prior["dishes"]!=offers:
+                        raise ValueError("Independent candidate count differs from reviewed scope")
+                    part.update(status="staged-reader-verified-not-published",candidate=part_target.name,verification=verification)
+                    current=part_target
+                    verified+=offers
+                except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:
+                    part.update(status="held",reason=str(exc)[:2500])
+                    if part_target.exists():
+                        part_target.rename(out/("rejected-wave3-"+name))
+                parts.append(part)
+            if verified==count:
+                record.update(status="staged-reader-verified-not-published",candidate=current.name)
+            elif verified:
+                record.update(status="partial-reader-verified-not-published",candidate=current.name,partialOffers=verified)
+            else:
+                record.update(status="held",reason="No independently verified wave-three restaurant")
+            record["restaurants"]=parts
+            staged+=verified
+            results.append(record)
+            continue
         try:
-            if group == "wave3":
-                reports = out / "wave3-input"
-                reports.mkdir()
-                for task, name in [(1,"old-iceland"),(2,"animo"),(5,"aamanns"),(6,"prinsen")]:
-                    _, data = proof(3, task)
-                    write(reports / (name + ".json"), data)
-                build_args = [current,reports,target]
-                verify_args = [current,target,reports]
-            elif group in ("wave4-matarkjallarinn","wave4-tennstopet"):
+            if group in ("wave4-matarkjallarinn","wave4-tennstopet"):
                 task,slug = {"wave4-matarkjallarinn":(1,"matarkjallarinn-adalstraeti-reykjavik"),"wave4-tennstopet":(4,"tennstopet-dalagatan-stockholm")}[group]
                 report,_ = proof(4,task)
                 build_args = [current,report,target,slug]
