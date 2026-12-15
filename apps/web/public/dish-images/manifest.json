@@ -4757,6 +4757,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "2cd2d8792ce45630630ab094eb73bfcce446f7559c005a3e55e26a0b4a5b0433"
+    },
+    {
+      "id": "patatas-a-la-riojana",
+      "label": "Patatas a la riojana",
+      "query": "patatas a la riojana",
+      "index": 323,
+      "atlas": "patatas-a-la-riojana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "patatas-a-la-riojana",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "3be97eb3fdcd04d2029d41a999dc13b054ae3e81deda4c1a6019e3b6d757f6cc"
     }
   ]
 }
