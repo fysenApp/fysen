@@ -123,6 +123,48 @@ class ReviewMetadataTests(unittest.TestCase):
             for bad in [dict(data,held=[h,h]),dict(data,errors=[]),dict(data,restaurants=[dict(restaurantSlug=slug)])]:
                 with self.assertRaises(ValueError): check(bad)
 
+    def test_bestick_unchanged_isolated_scope(self):
+        from tempfile import TemporaryDirectory
+        from datetime import datetime,timezone
+        import copy
+        slug="bistro-bestick-bryggargatan-stockholm"
+        venue,menu,_=stage["review"](12,slug,"a-la-carte")
+        candidates=json.loads((ROOT/"docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json").read_text(encoding="utf-8"))["groups"][0]["rows"]
+        key=lambda r:(r["section"],r["name"],r.get("portion"))
+        base={key(r):r for r in menu["items"]}
+        observations=[dict(base[key(c)],name=c["observedName"],priceMinor=c["observedPriceMinor"],priceScope="set-menu-per-person" if c["section"]=="Menyer" else "individual") for c in candidates]
+        summary=dict(status="revision-candidate-not-historical-reader-proof",candidateOffers=21,matchingHistoricalOffers=20,identityChanges=1,readerVerifiedAdded=0,publication="none",activationAllowed=False,sourceMatchesCandidate=True,observations=observations)
+        h=dict(restaurantSlug=slug,service="a-la-carte",sourceUrl=menu["source"],observedAt="2026-12-15T09:59:00Z",rawSha256="a"*64,diagnosticOnly=True,publication="none",activationAllowed=False,revisionEvidence=summary)
+        data=dict(status="partial-review-not-published",publication="none",restaurants=[],errors=[dict(restaurantSlug=slug,service="a-la-carte",error="Changed Bistro offer: bistrons svamptoast")],held=[h])
+        now=datetime(2026,12,15,10,0,tzinfo=timezone.utc)
+        with TemporaryDirectory() as temp:
+            root=Path(temp)
+            file=root/"diagnostic-wave-12-probe-2.json"
+            def check(value):
+                file.write_text(json.dumps(value),encoding="utf-8")
+                return stage["bestick_unchanged_evidence"](root,menu,venue["city"],venue["currency"],now)
+            p,subset,rows,q=check(data)
+            self.assertEqual(p,file)
+            self.assertEqual(len(rows),20)
+            self.assertEqual({key(r) for r in rows},{key(c) for c in candidates if c["status"]=="amount-matches"})
+            self.assertTrue(all(r["activationBlocked"]=="bestick-partial-price-observation-not-current-availability" for r in q["items"]))
+            self.assertEqual(stage["compare"](subset,q,20),rows)
+            self.assertIn("én erstattet",stage["labels"](subset,rows[0],q["items"][0]))
+            for field,value in [("sourceMatchesCandidate",False),("matchingHistoricalOffers",21),("identityChanges",0),("readerVerifiedAdded",1),("observations",observations[:-1]),("observations",[observations[0]]*21)]:
+                bad=copy.deepcopy(data)
+                bad["held"][0]["revisionEvidence"][field]=value
+                with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
+            for field,value in [("priceMinor",1),("priceScope","wrong"),("publishEligible",True)]:
+                bad=copy.deepcopy(data)
+                bad["held"][0]["revisionEvidence"]["observations"][0][field]=value
+                with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
+            for field,value in [("rawSha256","invalid"),("observedAt","2026-12-15T07:59:59Z"),("activationAllowed",True)]:
+                bad=copy.deepcopy(data)
+                bad["held"][0][field]=value
+                with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
+            for bad in [dict(data,held=[h,h]),dict(data,errors=[]),dict(data,restaurants=[dict(restaurantSlug=slug,service="a-la-carte")])]:
+                with self.assertRaises(ValueError): check(bad)
+
     def test_fishmarket_unchanged_isolated_scope(self):
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone
