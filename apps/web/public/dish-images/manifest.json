@@ -4783,6 +4783,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "c7506bf53a8dd089592636e7d161a9beb7de062d9a78383152296d2b15049158"
+    },
+    {
+      "id": "flamenquin",
+      "label": "Flamenquín",
+      "query": "flamenquin",
+      "index": 325,
+      "atlas": "flamenquin-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "flamenquin",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "d1eda600e6570cee688fa92bd33398ceb4cbf83048597c3fd6661493988fc688"
     }
   ]
 }
