@@ -4315,6 +4315,58 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "9fafb194ac31e0c17d94de0a6c0a044b6193d454ca1b3a0b7fcb3c731e046147"
+    },
+    {
+      "id": "jambalaya",
+      "label": "Jambalaya",
+      "query": "jambalaya",
+      "index": 289,
+      "atlas": "jambalaya-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "jambalaya",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "369da50ed2530022ffac846b9763f8935e19bc91cc84e4f8ca4628ac1908da08"
+    },
+    {
+      "id": "gumbo",
+      "label": "Gumbo",
+      "query": "gumbo",
+      "index": 290,
+      "atlas": "gumbo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "gumbo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "21b8addc16374c07ea8b3d97f9118c0081db35d5ea5354ce850895522e955416"
+    },
+    {
+      "id": "philly-cheesesteak",
+      "label": "Philly cheesesteak",
+      "query": "philly cheesesteak",
+      "index": 291,
+      "atlas": "philly-cheesesteak-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "philly-cheesesteak",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "2acda04e9476a1278525f20679c8ef15a434d1becfe2dcbf8d7c2359f34000e6"
+    },
+    {
+      "id": "anticuchos",
+      "label": "Anticuchos",
+      "query": "anticuchos",
+      "index": 292,
+      "atlas": "anticuchos-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "anticuchos",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ba4da1ffd1d2c14b829e9bd9fa27734279ccc89f6cc9cc2a046328eb9033834f"
     }
   ]
 }
