@@ -101,7 +101,7 @@ async function main(){
     // anchors, exact units and the explicit SEK declaration; no new fetch.
     // The combined main-course price and alcoholic/unpriced extras remain held.
     const extras:Row[]=[{"section":"Hors d'oeuvres","name":"Manzanillaoliver","priceMinor":6500,"publishEligible":false},{"section":"Hors d'oeuvres","name":"Charcuterier","priceMinor":7500,"portion":"per person","publishEligible":false},{"section":"Hors d'oeuvres","name":"Rökt laxrillette","priceMinor":4500,"portion":"per piece","publishEligible":false},{"section":"Hors d'oeuvres","name":"Anklevermousse, vinteräpplen","priceMinor":5500,"portion":"per piece","publishEligible":false},{"section":"Les Entrées","name":"Petit tartare","priceMinor":16500,"publishEligible":false},{"section":"Les Entrées","name":"Blinier","priceMinor":18500,"portion":"per person","publishEligible":false},{"section":"Les Desserts","name":"Kvällens urval av glass eller sorbet","priceMinor":5500,"publishEligible":false}];
-    const observedRows=[...partial.map(({priceScope,activationBlocked,closureNotice,...row})=>row),...extras];
+    const observedRows=[...partial.map(({section,name,priceMinor,portion,publishEligible})=>({section,name,priceMinor,...(portion?{portion}:{}),publishEligible})),...extras];
     const current=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-24-hommage-review-2026-12-16.json",import.meta.url),"utf8")) as typeof d;
     const rr=current.restaurants[0],mm=rr?.menus[0];
     const canonical=(r:Row)=>JSON.stringify([r.section,r.name,r.priceMinor,r.portion??null,r.publishEligible]);
