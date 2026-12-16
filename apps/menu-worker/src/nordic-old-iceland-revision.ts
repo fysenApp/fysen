@@ -21,6 +21,7 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
  const end=lines.findIndex((v,i)=>i>starts[2]!&&(v.startsWith("dietary & allergen key")||v==="drinks / drykkir"));
  need(starts[0]!<starts[1]!&&starts[1]!<starts[2]!&&end>starts[2]!,"Changed food boundaries");
  const remove=new Set<number>();
+ let codCheeksDuplicateStatus:"conflicting-duplicate-observed"|"duplicate-absent-before-reviewed-next-heading"="conflicting-duplicate-observed";
  for(const spec of specs){
   const si=headings.indexOf(spec.section),from=starts[si]!,to=starts[si+1]??end;
   const hits=lines.flatMap((v,i)=>i>from&&i<to&&v===spec.heading?[i]:[]);
@@ -34,6 +35,15 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
    const next=j>i?lines[j]!:"";
    const amount=/(?:^|\s)(\d{1,3}(?:[.,]\d{3})+|\d{2,3})(?:\s+kr\.?)?$/u.exec(next)?.[1]??null;
    const expectedHits=lines.slice(i+1,to).filter(v=>v===spec.duplicate).length;
+   // On 16 Dec the live worker saw the next reviewed Mussels' salad
+   // heading instead of the conflicting standalone Cod cheeks amount.
+   // Isolate only that exact omission; never remove or reassign the next
+   // dish's price. The remaining thirteen still undergo strict reconciliation.
+   if(spec.old==="Ceviche"&&j>i&&next==="mussels' salad (gf) kr. 3.290"&&expectedHits===0&&!remove.has(i)&&!remove.has(j)){
+    codCheeksDuplicateStatus="duplicate-absent-before-reviewed-next-heading";
+    remove.add(i);
+    continue;
+   }
    throw Error("Changed replacement price evidence: "+spec.old+" "+JSON.stringify({
     expected:spec.duplicate,nextAmountToken:amount,
     nextKind:j<=i?"missing":/^[\d,]+\s+kr\.?$/u.test(next)?"standalone-price":specs.some(s=>s.heading===next)?"replacement-heading":"other-priced-line",
@@ -46,5 +56,5 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
  need(unchanged.length===13&&specs.every(s=>baseline.some(r=>r.name===s.old&&norm(r.section)===s.section)),"Unexpected historical delta");
  const items=verifyWave3Food(lines.filter((_,i)=>!remove.has(i)).join("\n"),"old-iceland",unchanged);
  need(items.length===13,"Incomplete unchanged observations");
- return {status:"old-iceland-revision-diagnostic-only",matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,observations:items,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
+ return {status:"old-iceland-revision-diagnostic-only",matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,codCheeksDuplicateStatus,observations:items,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
 }

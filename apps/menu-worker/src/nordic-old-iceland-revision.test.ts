@@ -56,3 +56,22 @@ describe("Old Iceland failed price-boundary diagnostics",()=>{
   expect(message).not.toContain("private-description");
  });
 });
+
+describe("Old Iceland bounded omission of conflicting duplicate",()=>{
+ const withoutDuplicate=source.replace("Cod cheeks kr. 3.790\nDescription\n3,390 kr.\nMussels’ salad kr. 3.290","Cod cheeks kr. 3.790\nDescription\nMussels’ salad (GF) kr. 3.290");
+ it("isolates Cod cheeks only and independently reconciles the thirteen unchanged offers",()=>{
+  expect(withoutDuplicate).not.toBe(source);
+  const a=auditOldIcelandRevision(withoutDuplicate,rows);
+  expect(a).toMatchObject({matchingHistoricalOffers:13,heldHistoricalOffers:3,codCheeksDuplicateStatus:"duplicate-absent-before-reviewed-next-heading",publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+  expect(a.observations.some(x=>x.name==="Mussels’ salad"&&x.priceMinor===329000)).toBe(true);
+  expect(a.observations.some(x=>x.name==="Ceviche"||x.name==="Cod cheeks")).toBe(false);
+ });
+ it("rejects different next headings, changed prices and extra price tokens",()=>{
+  for(const changed of [
+   withoutDuplicate.replace("Mussels’ salad (GF) kr. 3.290","Mussels’ salad (GF) kr. 3.390"),
+   withoutDuplicate.replace("Mussels’ salad (GF) kr. 3.290","Unknown starter kr. 3.290"),
+   withoutDuplicate.replace("Cod cheeks kr. 3.790\nDescription","Cod cheeks kr. 3.790\nDescription\n3,790 kr."),
+   withoutDuplicate.replace("Mussels’ salad (GF) kr. 3.290\n3,290 kr.","Mussels’ salad (GF) kr. 3.290\n3,390 kr.")
+  ])expect(()=>auditOldIcelandRevision(changed,rows)).toThrow();
+ });
+});
