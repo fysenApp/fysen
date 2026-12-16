@@ -38,7 +38,7 @@ class ReviewMetadataTests(unittest.TestCase):
             bad["items"][0]["priceScope"]="wrong"
             with self.assertRaises(ValueError): stage["compare"](menu,bad,count)
             if service!="lunch":
-                self.assertIn("kjøkkenet stenger kl. 21.00"," ".join(stage["labels"](menu,rows[0],rows[0])))
+                self.assertIn("kjøkkenet stenger kl. 21.00",stage["labels"](menu,rows[0],rows[0]))
                 for field,value in [("activationBlocked",None),("kitchenClosing","22:00"),("venueClosing","21:00")]:
                     bad=copy.deepcopy(proof)
                     bad["items"][0][field]=value
