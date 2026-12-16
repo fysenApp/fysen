@@ -138,7 +138,7 @@ function parse(html:string,menus:Menu[],observedAt:string){
  return {errors,dailyEvidence:captureRicheDailyEvidence(split),menus:successful.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.note==="Total for two"?"total-for-two":r.section==="Sides"?"supplement":r.portion?"portion-specific":"individual",...(m.service==="weekday-lunch-special"?{localService:{days:[1,2,3,4,5],start:"11:30",end:"14:00",timezone:"Europe/Stockholm"},activationBlocked:"daily-menu-recheck-required",sourceObservationDate:"2026-12-16",sourceServiceLabel:r.note==="Daily special"?"dagens":"veckans"}:m.service==="weekend-brunch"?{localService:{days:[6,7],end:"16:00",start:"unverified",timezone:"Europe/Stockholm"},activationBlocked:"weekend-service-calendar-review-required"}:{})}))}))};
 }
 async function main(){
- const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-16-riche-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-16-riche-current-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
  const r=review.restaurants.find(r=>r.restaurantSlugCandidate===slug);
  if(!r||r.currency!=="SEK"||r.menus.some(m=>m.source!==source))throw new Error("Unexpected Riche identity");
@@ -152,7 +152,7 @@ async function main(){
  if(parsed.errors.some(e=>e.service==="weekday-lunch-special")){
   held.push({restaurantSlug:slug,service:"weekday-lunch-special",sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...parsed.dailyEvidence,error:parsed.errors.find(e=>e.service==="weekday-lunch-special")?.error});
  }
- console.log(JSON.stringify({status:parsed.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-16",supersedesReviewDate:"2026-12-07",restaurants:parsed.menus.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Roslagslåda"}],errors:parsed.errors,held},null,2));
+ console.log(JSON.stringify({status:parsed.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-16",supersedesReviewDate:"2026-12-07",restaurants:parsed.menus.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Roslagslåda"},{service:"weekday-lunch-special",name:"Pannbiff"}],errors:parsed.errors,held},null,2));
  if(parsed.errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});

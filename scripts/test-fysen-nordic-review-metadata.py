@@ -231,6 +231,14 @@ class ReviewMetadataTests(unittest.TestCase):
         self.assertIn([slug,"a-la-carte"],stage["HISTORICAL_ONLY"])
         self.assertEqual([m for m in venue["menus"] if m["service"]!="a-la-carte"],[m for m in prior["menus"] if m["service"]!="a-la-carte"])
 
+    def test_riche_revised_daily_identity_preserves_other_rows(self):
+        slug="riche-birger-jarlsgatan-stockholm"
+        venue,menu,_=stage["review"](16,slug,"weekday-lunch-special")
+        old=json.loads((ROOT/"docs/nordic-wave-16-riche-review-2026-12-16.json").read_text(encoding="utf-8"))["restaurants"][0]
+        self.assertEqual([(r["name"],r["priceMinor"]) for r in menu["items"]],[("Boeuf Bourguignon",27000),("Pytt Riche på oxfilé",31500)])
+        self.assertEqual([m for m in venue["menus"] if m["service"]!="weekday-lunch-special"],[m for m in old["menus"] if m["service"]!="weekday-lunch-special"])
+        self.assertEqual(menu["scope"],next(m for m in old["menus"] if m["service"]=="weekday-lunch-special")["scope"])
+
     def test_riche_dated_lunch_scope_reaches_reader_comparison(self):
         import copy
         slug="riche-birger-jarlsgatan-stockholm"
