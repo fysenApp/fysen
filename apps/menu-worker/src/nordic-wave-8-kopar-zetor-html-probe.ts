@@ -163,7 +163,14 @@ async function main(){
          if(candidate.status!=="seasonal-source-revision-candidate-not-reader-proof"||candidate.publication!=="none"||candidate.activationAllowed!==false||candidate.restaurantSlug!==spec.slug||candidate.currency!==spec.currency||candidate.service!==menu.service||candidate.source!==spec.source||candidate.baselineBlobSha!==sha)fail("Invalid seasonal revision identity");
          verifyKoparSeasonal(linesOf(visibleText),candidate.current);
          const summary=reconcileKoparRevision(candidate,menu.items);
-         held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,...summary,candidateBlobSha,observations:candidate.current});
+         if(!summary.sourceMatchesCandidate)fail("Incomplete seasonal reconciliation");
+         const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-8-kopar-seasonal-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
+         const rv=revision.restaurants[0],rm=rv?.menus[0];
+         if(revision.status!==review.status||revision.restaurants.length!==1||rv?.restaurantSlugCandidate!==spec.slug||rv.currency!==spec.currency||rv.city!==r.city||rv.menus.length!==1||rm?.service!==spec.service||rm.source!==spec.source)throw Error("Invalid current seasonal review");
+         const expected=candidate.current.map(({portion,...row})=>({...row,...(portion?{portion}:{}),...(row.section==="Set menus"?{note:row.name==="Seafood adventure"?"Per person":"Per person; whole table and at least one hour before kitchen closing"}:row.name==="Dessert delight"?{note:"Serves 2–3; total listed price"}:{})}));
+         if(JSON.stringify(rm.items)!==JSON.stringify(expected))fail("Changed current seasonal inventory");
+         reports.push({restaurantSlug:spec.slug,city:r.city,currency:spec.currency,sourceUrl:spec.source,service:spec.service,observedAt:response.fetchedAt,rawSha256:response.rawSha256,items:rm.items.map(row=>({...row,priceScope:row.section==="Set menus"?"set-menu-per-person":row.name==="Dessert delight"?"sharing-total":"individual",activationBlocked:"kopar-revised-seasonal-menu-not-current-availability"})),availability:"seasonal-service-not-verified",candidateBlobSha});
+         continue;
         }catch(e:unknown){held.push({restaurantSlug:spec.slug,service:spec.service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,error:e instanceof Error?e.message:String(e)});}
        }
        throw error;

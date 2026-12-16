@@ -382,13 +382,24 @@ class ReviewMetadataTests(unittest.TestCase):
                 bad["held"][0][field]=value
                 with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
 
+    def test_kopar_current_review_requires_full_seasonal_proof(self):
+        slug="kopar-geirsgata-reykjavik"
+        _,menu,_=stage["review"](8,slug,"a-la-carte-and-set-menus")
+        self.assertEqual(len(menu["items"]),28)
+        self.assertEqual(sum(r["section"]=="Set menus" for r in menu["items"]),3)
+        proof=dict(restaurantSlug=slug,candidateBlobSha="df3b3eb8120cb1fc4b746f984ef48b93d984a6f2",items=[dict(r,activationBlocked="kopar-revised-seasonal-menu-not-current-availability",priceScope="set-menu-per-person" if r["section"]=="Set menus" else "sharing-total" if r["name"]=="Dessert delight" else "individual") for r in menu["items"]])
+        self.assertEqual(stage["compare"](menu,proof,28),menu["items"])
+        proof["items"][0]["priceScope"]="individual"
+        with self.assertRaises(ValueError): stage["compare"](menu,proof,28)
+
     def test_kopar_unchanged_isolated_scope(self):
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone
         import copy
         slug="kopar-geirsgata-reykjavik"
         service="a-la-carte-and-set-menus"
-        venue,menu,_=stage["review"](8,slug,service)
+        venue=next(r for r in json.loads((ROOT/"docs/nordic-wave-8-food-review-2026-12-01.json").read_text(encoding="utf-8"))["restaurants"] if r["restaurantSlugCandidate"]==slug)
+        menu=venue["menus"][0]
         candidate=json.loads((ROOT/"docs/nordic-kopar-seasonal-revision-2026-12-10.json").read_text(encoding="utf-8"))
         h=dict(restaurantSlug=slug,service=service,sourceUrl=menu["source"],observedAt="2026-12-15T13:40:21Z",rawSha256="a"*64,diagnosticOnly=True,status="seasonal-candidate-matches-source-not-historical-reader-proof",candidateRows=28,matchingHistoricalOffers=13,absentOffers=14,newOffers=15,sourceMatchesCandidate=True,publication="none",activationAllowed=False,readerVerifiedAdded=0,candidateBlobSha="df3b3eb8120cb1fc4b746f984ef48b93d984a6f2",observations=candidate["current"])
         data=dict(status="partial-review-not-published",publication="none",restaurants=[],errors=[dict(restaurantSlug=slug,error="Changed Kopar section boundaries: reviewed seasonal headings")],held=[h])

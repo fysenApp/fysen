@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # Each tuple pins wave, restaurant, service, expected reviewed row count.
 SCOPE = [
  (7,"messinn-laekjargata-reykjavik","a-la-carte",22),
- (8,"kopar-geirsgata-reykjavik","a-la-carte-and-set-menus",27),
+ (8,"kopar-geirsgata-reykjavik","a-la-carte-and-set-menus",28),
  (8,"zetor-mannerheimintie-helsinki","a-la-carte",42),
  (8,"amalie-amaliegade-kobenhavn","lunch",30),
  (8,"hantverket-sturegatan-stockholm","dinner",17),
@@ -214,6 +214,8 @@ def review(wave,slug,service,source=None):
         path=ROOT/"docs/nordic-wave-12-bestick-current-review-2026-12-16.json"
     if slug=="konstnarsbaren-smalandsgatan-stockholm":
         path=ROOT/"docs/nordic-wave-13-kb-review-2026-12-16.json"
+    if slug=="kopar-geirsgata-reykjavik":
+        path=ROOT/"docs/nordic-wave-8-kopar-seasonal-review-2026-12-16.json"
     if slug=="hantverket-sturegatan-stockholm":
         path=ROOT/"docs/nordic-wave-8-hantverket-review-2026-12-16.json"
     if slug=="islenski-barinn-ingolfsstraeti-reykjavik":
@@ -533,6 +535,9 @@ def compare(menu,q,count):
     if q.get("restaurantSlug")=="montergade-kobenhavn" and menu["service"]=="dinner" and count==10:
         require({r["name"]:r["priceMinor"] for r in expected if r["name"] in ("Pan-fried Pigeon","Quince trifle")}=={"Pan-fried Pigeon":39500,"Quince trifle":12500},"Missing revised dinner identities")
         require(all(x.get("activationBlocked")=="montergade-revised-dinner-not-current-availability" and x.get("priceScope")==("per-piece" if x.get("portion")=="per piece" else "individual") for x in actual),"Missing revised dinner unit or activation hold")
+    if q.get("restaurantSlug")=="kopar-geirsgata-reykjavik" and count==28:
+        require(menu["service"]=="a-la-carte-and-set-menus" and q.get("candidateBlobSha")=="df3b3eb8120cb1fc4b746f984ef48b93d984a6f2","Missing pinned seasonal proof")
+        require(all(x.get("activationBlocked")=="kopar-revised-seasonal-menu-not-current-availability" and x.get("priceScope")==("set-menu-per-person" if x["section"]=="Set menus" else "sharing-total" if x["name"]=="Dessert delight" else "individual") for x in actual),"Missing seasonal scope or price unit")
     require(len(expected)==len(actual)==count,"Unexpected source count")
     require(all(set(row)<=row_fields and row["publishEligible"] is False and type(row["priceMinor"]) is int and row["priceMinor"]>0 for row in expected),"Invalid or unsupported reviewed row")
     bykey={row_key(r):r for r in actual}
@@ -572,6 +577,8 @@ def labels(menu,row,observed):
         result.append("Revidert middagsmeny; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="montergade-partial-dinner-not-current-availability":
         result.append("Delvis middagshistorikk: åtte uendrede tilbud; to uavklarte tilbud utelatt; tilgjengelighet ikke bekreftet")
+    if observed.get("activationBlocked")=="kopar-revised-seasonal-menu-not-current-availability":
+        result.append("Revidert sesongmeny; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="kopar-seasonal-price-observation-not-current-availability":
         result.append("Sesongmeny: uendret pris og identitet; 14 historiske retter ikke vist; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="bestick-partial-price-observation-not-current-availability":
@@ -1208,7 +1215,7 @@ def kopar_unchanged_evidence(directory,menu,city,currency,now=None):
     candidate=ROOT/"docs/nordic-kopar-seasonal-revision-2026-12-10.json"
     blob=lambda b:hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
     require(blob(base.read_bytes())=="d651e395f8a201f604e7359d945800e75726f327" and blob(candidate.read_bytes())=="df3b3eb8120cb1fc4b746f984ef48b93d984a6f2","Unreviewed Kopar baseline or revision")
-    _,reviewed,_=review(8,slug,service)
+    reviewed=next(m for r in load(base)["restaurants"] if r["restaurantSlugCandidate"]==slug for m in r["menus"] if m["service"]==service)
     require(menu==reviewed,"Changed Kopar baseline")
     for p in sorted(directory.glob("wave-8-probe-*.json")):
         require(not any(r.get("restaurantSlug")==slug for r in load(p).get("restaurants",[])),"Conflicting successful Kopar report")
@@ -1286,9 +1293,6 @@ def main():
                         elif slug=="hommage-stockholm" and service=="a-la-carte" and n==20:
                             path,subset,rows,q=hommage_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="Seven historical identities held; 13 exact matches in revised menu"
-                        elif slug=="kopar-geirsgata-reykjavik" and service=="a-la-carte-and-set-menus" and n==27:
-                            path,subset,rows,q=kopar_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
-                            reason="14 historical titles absent from seasonal menu; separate revision held"
                         elif slug=="bistro-bestick-bryggargatan-stockholm" and service=="a-la-carte" and n==21 and any(row["name"]=="Bistrons kantarelltoast" for row in m["items"]):
                             path,subset,rows,q=bestick_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="Mushroom toast identity changed; separate revision held"
