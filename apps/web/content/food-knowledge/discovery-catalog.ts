@@ -384,6 +384,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "paparajotes", name: "Paparajotes", query: "paparajotes", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/top/que-comer-en-region-de-murcia/
   { id: "marinera-murciana", name: "Marinera murciana", query: "marinera murciana", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/top/que-comer-en-region-de-murcia/
+  { id: "pastel-de-carne-murciano", name: "Pastel de carne murciano", query: "pastel de carne murciano", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));

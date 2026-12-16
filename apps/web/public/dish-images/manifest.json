@@ -4939,6 +4939,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "3cbbfa02110ac851a193417974ec16146f976d06b15354aca244f9b3605b964d"
+    },
+    {
+      "id": "pastel-de-carne-murciano",
+      "label": "Pastel de carne murciano",
+      "query": "pastel de carne murciano",
+      "index": 337,
+      "atlas": "pastel-de-carne-murciano-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pastel-de-carne-murciano",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "176af69088e46633680544498dfd9e25126a8b54445a692b545b4da6ce306e27"
     }
   ]
 }
