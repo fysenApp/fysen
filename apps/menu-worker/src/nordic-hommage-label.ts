@@ -73,3 +73,38 @@ export function hommageHeldPetitTartare(lines:readonly string[]):number{
  if(hits.length!==1)throw Error("Changed or ambiguous held Petit Tartare");
  return hits[0]!;
 }
+
+// Revised official menu reviewed 2026-12-16. These are scoped diagnostics,
+// conditional on the page's explicit SEK currency declaration.
+const revisedPrefixes:Record<string,string>={
+ "tartiflette 295 kr":"tartiflette295⠀gräddstekt potatis och rotselleri",
+ "tartare 295 kr":"tartare295⠀parisienne, sallad",
+ "bavette 350 kr":"bavette350⠀steak au poivre",
+ "crème brûlée 125 kr":"crème brûlée125⠀",
+ "frangipane, körsbärskompott, vaniljglass 120 kr":"frangipane, körsbärskompott, vaniljglass120⠀",
+ "meringue suisse med kolasås 125 kr":"meringue suisse med kolasås125⠀",
+ "1 bit ost, äppelkompott 70 kr":"1 bit ost, äppelkompott70⠀",
+ "ktc - kaffe, tryffel, cognac 160 kr":"ktc - kaffe, tryffel, cognac160⠀"
+};
+const extraAmount=(s:string)=>/\d\s*(?:kr|sek|\/(?:pp|st|för)|⠀)/u.test(s);
+export function hommageRevisedOtherMatches(actual:string,expected:string):boolean{
+ const prefix=revisedPrefixes[expected];
+ if(!prefix||!actual.startsWith(prefix))return false;
+ const tail=actual.slice(prefix.length);
+ if(prefix.endsWith("⠀"))return tail==="";
+ return (!tail||/^[ ,.;]/u.test(tail))&&!extraAmount(tail);
+}
+export function hommageRevisedSectionExclusions(lines:readonly string[],section:string):number[]{
+ const matches=section==="Les Entrées"?[
+  (v:string)=>v==="petit tartare165⠀tartare parisienne",
+  (v:string)=>/^blinier\s*185\/pp\s*löjrom, smörstekta blinis(?:$|[ ,.;])/u.test(v)&&!extraAmount(v.replace(/^blinier\s*185\/pp/u,""))
+ ]:section==="Les Plats Principaux"?[
+  (v:string)=>/^entrecôte - tète á téte\s*455 - 355\/pp\s*svensk hängmörad(?:$|[ ,.;])/u.test(v)&&!extraAmount(v.replace(/^entrecôte - tète á téte\s*455 - 355\/pp/u,""))
+ ]:section==="Les Desserts"?[
+  (v:string)=>/^coupe colonel\s*115⠀$/u.test(v),
+  (v:string)=>/^kvällens urval av glass eller sorbet\s*55⠀$/u.test(v)
+ ]:[];
+ const indices=matches.map(f=>{const hits=lines.flatMap((v,i)=>f(v)?[i]:[]);if(hits.length!==1)throw Error("Missing or ambiguous revised exclusion: "+section);return hits[0]!;});
+ if(new Set(indices).size!==indices.length)throw Error("Overlapping revised exclusions");
+ return indices;
+}
