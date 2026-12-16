@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
+import {muruExceptionDates} from "./nordic-muru-exception-dates.js";
 import {krostServiceDiagnostic} from "./nordic-held-source-diagnostics.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 
@@ -15,13 +16,14 @@ function clean(html:string){const $=load(stripExplicitlyHiddenHtmlContent(html))
 function lines(html:string){return extractHtmlVisibleText(clean(html).html()).split("\n").map(norm).filter(Boolean);}
 function unique<T>(xs:T[],f:(x:T)=>boolean,label:string){const hits=xs.filter(f);assert(hits.length===1,"Missing or ambiguous "+label);return hits[0]!;}
 function section(ls:string[],a:string,b:string){const start=ls.indexOf(norm(a));assert(start>=0,"Missing section "+a);const end=ls.indexOf(norm(b),start+1);assert(end>start,"Missing boundary "+b);return ls.slice(start+1,end);}
-function muru(html:string,m:Menu){
+function muru(html:string,m:Menu,observedAt:string){
  validate(m,1);
  const t=lines(html).join(" ");
- for(const a of ["Fredrikinkatu 41","00120 Helsinki","Päivän menu 59 € neljä ruokalajia","Ti-La 17.00-23.30","Keittiö klo 22.00 asti","14.12.","21.12.","23.12.-6.1."])need(t,a);
+ for(const a of ["Fredrikinkatu 41","00120 Helsinki","Päivän menu 59 € neljä ruokalajia","Ti-La 17.00-23.30","Keittiö klo 22.00 asti"])need(t,a);
+ const exceptionalOpenDates=muruExceptionDates(t,observedAt);
  const r=m.items[0]!;
  assert(r.name==="Päivän menu"&&r.portion==="4 courses"&&r.priceMinor===5900,"Unexpected Muru review");
- return [{service:m.service,items:[{...r,priceScope:"four-course-total",dailySelection:true,localService:{timezone:"Europe/Helsinki",days:[2,3,4,5,6],opens:"17:00",kitchenCloses:"22:00"},exceptionalOpenDates:["2026-12-14","2026-12-21"],seasonalClosure:{from:"2026-12-23",through:"2027-01-06"},availability:"daily-menu-and-service-calendar-recheck-required"}]}];
+ return [{service:m.service,items:[{...r,priceScope:"four-course-total",dailySelection:true,localService:{timezone:"Europe/Helsinki",days:[2,3,4,5,6],opens:"17:00",kitchenCloses:"22:00"},exceptionalOpenDates,seasonalClosure:{from:"2026-12-23",through:"2027-01-06"},availability:"daily-menu-and-service-calendar-recheck-required"}]}];
 }
 function alsace(html:string,menus:Menu[]){
  const ordinary=unique(menus,m=>m.service==="a-la-carte","ordinary menu"),christmas=unique(menus,m=>m.service==="christmas-dinner","Christmas menu"),theatre=unique(menus,m=>m.service==="theatre-preorder","theatre menu");
@@ -97,7 +99,7 @@ async function main(){
    assert(r.menus.every(m=>m.source===s.source),"Unexpected reviewed source");
    const response=await client.fetchSource({url:s.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    assert(response.kind==="content","Source unavailable");
-   const services=s.currency==="EUR"?muru(response.body,unique(r.menus,m=>m.service==="dinner-set-menu","Muru dinner")):s.currency==="DKK"?alsace(response.body,r.menus):agaton(response.body,unique(r.menus,m=>m.service==="a-la-carte","Agaton ordinary"));
+   const services=s.currency==="EUR"?muru(response.body,unique(r.menus,m=>m.service==="dinner-set-menu","Muru dinner"),response.fetchedAt):s.currency==="DKK"?alsace(response.body,r.menus):agaton(response.body,unique(r.menus,m=>m.service==="a-la-carte","Agaton ordinary"));
    restaurants.push(...services.map(m=>({restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:s.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})));
   }catch(error:unknown){errors.push({restaurantSlug:s.slug,error:error instanceof Error?error.message:String(error)});}
  }
