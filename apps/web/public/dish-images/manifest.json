@@ -4926,6 +4926,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "bfc02bda18880efc250fb499a319452b09033c6fcdab432ce31a99419eea8f2a"
+    },
+    {
+      "id": "marinera-murciana",
+      "label": "Marinera murciana",
+      "query": "marinera murciana",
+      "index": 336,
+      "atlas": "marinera-murciana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "marinera-murciana",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "3cbbfa02110ac851a193417974ec16146f976d06b15354aca244f9b3605b964d"
     }
   ]
 }
