@@ -6,6 +6,8 @@ has a separate gate; failed or missing groups never advance the candidate.
 The result is a temporary archive candidate, not a release authorization.
 """
 import argparse
+import runpy
+from datetime import datetime,timezone
 import json
 import subprocess
 import sys
@@ -73,17 +75,28 @@ def main():
                 part_target=out/("wave3-"+name)
                 part={"parser":name,"expectedOffers":offers}
                 try:
-                    _,data=proof(3,task)
+                    partial=False
+                    if name=="old-iceland" and not (evidence / "wave-3-probe-1.json").exists():
+                        helper=runpy.run_path(str(SCRIPTS / builder))
+                        reviewed=load(DOCS / "nordic-wave-3-food-rows-2026-12-01.json")
+                        review=next(r for r in reviewed["restaurants"] if r["parser"]==name)
+                        data=helper["old_iceland_partial_report"](load(evidence / "diagnostic-wave-3-probe-1.json"),review,datetime.now(timezone.utc))
+                        partial=True
+                    else:
+                        _,data=proof(3,task)
                     write(reports/(name+".json"),data)
-                    execute(builder,current,reports,part_target,"--parser",name)
-                    verification=execute(verifier,current,part_target,reports,name)
+                    mode=["--old-iceland-partial"] if partial else []
+                    actual_offers=13 if partial else offers
+                    execute(builder,current,reports,part_target,"--parser",name,*mode)
+                    verification=execute(verifier,current,part_target,reports,name,*mode)
                     prior=load(current/"manifest.json")
                     after=load(part_target/"manifest.json")
-                    if after["dishes"]-prior["dishes"]!=offers:
+                    if after["dishes"]-prior["dishes"]!=actual_offers:
                         raise ValueError("Independent candidate count differs from reviewed scope")
-                    part.update(status="staged-reader-verified-not-published",candidate=part_target.name,verification=verification)
+                    part.update(status="partial-reader-verified-not-published" if partial else "staged-reader-verified-not-published",candidate=part_target.name,verification=verification)
+                    if partial: part.update(partialOffers=13,heldOffers=3,activationAllowed=False)
                     current=part_target
-                    verified+=offers
+                    verified+=actual_offers
                 except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:
                     part.update(status="held",reason=str(exc)[:2500])
                     if part_target.exists():

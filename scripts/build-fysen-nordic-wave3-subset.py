@@ -21,7 +21,25 @@ def stamp(s):
     return t
 def key(row):
     return (row["section"],row["name"],row["priceMinor"],row.get("service","a-la-carte"),row.get("note"),row.get("portion"),row.get("page"),row.get("anchor"))
-def stage(meta,index,identity,reviews,reports,now,parser=None):
+OLD_ICELAND_HELD={"Ceviche","Cured lamb","Rhubarb & oats"}
+OLD_ICELAND_PARTIAL_STATUS="old-iceland-unchanged-subset-not-published"
+def old_iceland_partial_report(data,review,now):
+    require(data.get("status")=="partial-review-not-published" and data.get("publication")=="none" and data.get("restaurants")==[],"Invalid partial source envelope")
+    slug="old-iceland-laugavegur-reykjavik"
+    require(review["restaurantSlug"]==slug and review["source"]=="https://www.oldiceland.is/menu" and review["currency"]=="ISK" and len(review["items"])==16,"Wrong Old Iceland scope")
+    require(data.get("errors")==[{"restaurantSlug":slug,"service":"a-la-carte","error":"Old Iceland historical source differs"}],"Unexpected partial failure")
+    require(len(data.get("held",[]))==1,"Ambiguous Old Iceland diagnostic")
+    h=data["held"][0]
+    for k,val in {"restaurantSlug":slug,"service":"a-la-carte","sourceUrl":review["source"],"diagnosticOnly":True,"status":"old-iceland-revision-diagnostic-only","baselineBlobSha":"490ebbd41905e4f71e0441cdf1d9f94ddb589006","matchingHistoricalOffers":13,"heldHistoricalOffers":3,"conflictingPriceRows":1,"publication":"none","activationAllowed":False,"readerVerifiedAdded":0}.items():
+        require(h.get(k)==val,"Invalid Old Iceland evidence: "+k)
+    require(re.fullmatch(r"[0-9a-f]{64}",h.get("rawSha256","")) and timedelta(0)<=now-stamp(h["observedAt"])<=timedelta(hours=2),"Invalid or stale Old Iceland observation")
+    expected=[r for r in review["items"] if r["name"] not in OLD_ICELAND_HELD]
+    observed=h.get("observations",[])
+    require(len(expected)==len(observed)==13 and Counter(key(r) for r in expected)==Counter(key(r) for r in observed),"Changed or missing partial rows")
+    require(all(r["publishEligible"] is False and r.get("currency")=="ISK" and r.get("priceKind")=="exact" and r.get("priceMaxMinor") is None for r in observed),"Invalid partial price fields")
+    return {"status":OLD_ICELAND_PARTIAL_STATUS,"publication":"none","activationAllowed":False,"restaurantSlug":slug,"city":review["city"],"currency":"ISK","sourceUrl":review["source"],"observedAt":h["observedAt"],"rawSha256":h["rawSha256"],"items":observed}
+
+def stage(meta,index,identity,reviews,reports,now,parser=None,old_iceland_partial=False):
     require(meta["version"]==index["version"]==2 and meta["archiveDate"]==index["archiveDate"],"Invalid v2 input")
     for arr,c in (("restaurants","restaurants"),("sources","sources"),("items","dishes")):
         require(len(index[arr])==meta[c],"Archive count mismatch")
@@ -29,14 +47,18 @@ def stage(meta,index,identity,reviews,reports,now,parser=None):
     out,m=copy.deepcopy(index),copy.deepcopy(meta)
     proof=[]
     require(parser is None or parser in EXPECTED,"Unknown independent parser")
-    selected=EXPECTED if parser is None else {parser:EXPECTED[parser]}
+    require(not old_iceland_partial or parser=="old-iceland","Partial mode restricted to Old Iceland")
+    selected={"old-iceland":13} if old_iceland_partial else EXPECTED if parser is None else {parser:EXPECTED[parser]}
     require(set(reports)==set(reviews)==set(selected),"Exact designated reports required")
     times=[]
     for parser,count in selected.items():
         review=reviews[parser]; report=reports[parser]
         slug=review["restaurantSlug"]; r=identity[slug]
         require(r["publishEligible"] is False and r["source"]==review["source"],"Identity/source review mismatch")
-        require(report["status"]=="reviewed-ordinary-menu-not-published" and report["publication"]=="none","Unapproved report")
+        require(report["status"]==(OLD_ICELAND_PARTIAL_STATUS if old_iceland_partial else "reviewed-ordinary-menu-not-published") and report["publication"]=="none","Unapproved report")
+        if old_iceland_partial:
+            require(report.get("activationAllowed") is False and len(review["items"])==16,"Invalid partial mode")
+            review=dict(review,items=[r for r in review["items"] if r["name"] not in OLD_ICELAND_HELD])
         for field in ("restaurantSlug","city","currency","validFrom","validUntil"):
             require(review.get(field)==report.get(field),"Report mismatch: "+field)
         require(report["sourceUrl"]==review["source"] and re.fullmatch(r"[0-9a-f]{64}",report["rawSha256"]),"Invalid source proof")
@@ -64,6 +86,7 @@ def stage(meta,index,identity,reviews,reports,now,parser=None):
             for row in review["items"]:
                 if row.get("service","a-la-carte")!=service: continue
                 labels=[{"lunch":"Lunsjmeny","dinner":"Middagsmeny","a-la-carte":"À la carte"}[service],"Sjekk servering i juleperioden"]
+                if old_iceland_partial: labels.append("Delvis menyhistorikk: tre erstattede retter utelatt; tilgjengelighet ikke bekreftet")
                 if row.get("note"):
                     require(row["note"] in NOTES,"Unreviewed note")
                     labels.append(NOTES[row["note"]])
@@ -83,6 +106,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path);p.add_argument("reports",type=Path);p.add_argument("output",type=Path)
     p.add_argument("--parser",choices=tuple(EXPECTED))
+    p.add_argument("--old-iceland-partial",action="store_true")
     a=p.parse_args()
     require(not a.output.exists(),"Output already exists")
     meta=load(a.archive/"manifest.json"); raw=(a.archive/"index.json.gz").read_bytes()
@@ -93,7 +117,8 @@ def main():
     reviews={r["parser"]:r for d in files[1:] for r in d["restaurants"]}
     selected=EXPECTED if a.parser is None else {a.parser:EXPECTED[a.parser]}
     reports={k:load(a.reports/(k+".json")) for k in selected}
-    m,i,proof=stage(meta,json.loads(gzip.decompress(raw)),identity,{k:reviews[k] for k in selected},reports,datetime.now(timezone.utc),a.parser)
+    m,i,proof=stage(meta,json.loads(gzip.decompress(raw)),identity,{k:reviews[k] for k in selected},reports,datetime.now(timezone.utc),a.parser,a.old_iceland_partial)
+    if a.old_iceland_partial: selected={"old-iceland":13}
     result=gzip.compress(json.dumps(i,ensure_ascii=False,separators=(",",":")).encode(),compresslevel=9,mtime=0)
     require(len(result)<=4*1024*1024,"Archive reader limit")
     m.update(bytes=len(result),sha256=sha(result))

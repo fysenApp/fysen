@@ -67,6 +67,26 @@ class ReviewMetadataTests(unittest.TestCase):
             self.assertTrue(set(menu)<=menu_fields)
             self.assertTrue(all(set(row)<=row_fields for row in menu["items"]))
 
+    def test_old_iceland_partial_rejects_changed_or_ambiguous_evidence(self):
+        import copy
+        from datetime import datetime,timezone
+        helper=runpy.run_path(str(ROOT/"scripts/build-fysen-nordic-wave3-subset.py"))
+        review=next(r for r in json.loads((ROOT/"docs/nordic-wave-3-food-rows-2026-12-01.json").read_text(encoding="utf-8"))["restaurants"] if r["parser"]=="old-iceland")
+        slug=review["restaurantSlug"]
+        rows=[dict(r,currency="ISK",priceKind="exact",priceMaxMinor=None,service="a-la-carte") for r in review["items"] if r["name"] not in helper["OLD_ICELAND_HELD"]]
+        h=dict(restaurantSlug=slug,service="a-la-carte",sourceUrl=review["source"],diagnosticOnly=True,status="old-iceland-revision-diagnostic-only",baselineBlobSha="490ebbd41905e4f71e0441cdf1d9f94ddb589006",matchingHistoricalOffers=13,heldHistoricalOffers=3,conflictingPriceRows=1,publication="none",activationAllowed=False,readerVerifiedAdded=0,rawSha256="a"*64,observedAt="2026-12-16T10:00:00Z",observations=rows)
+        data=dict(status="partial-review-not-published",publication="none",restaurants=[],errors=[dict(restaurantSlug=slug,service="a-la-carte",error="Old Iceland historical source differs")],held=[h])
+        now=datetime(2026,12,16,10,1,tzinfo=timezone.utc)
+        check=lambda d:helper["old_iceland_partial_report"](d,review,now)
+        self.assertEqual(len(check(data)["items"]),13)
+        for field,value in [("matchingHistoricalOffers",16),("activationAllowed",True),("baselineBlobSha","bad"),("observations",rows[:-1]),("observedAt","2026-12-15T10:00:00Z")]:
+            bad=copy.deepcopy(data)
+            bad["held"][0][field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
+        bad=copy.deepcopy(data)
+        bad["held"][0]["observations"][0]["priceMinor"]+=100
+        with self.assertRaises(ValueError): check(bad)
+
     def test_wave3_independent_build_preserves_other_restaurants(self):
         from datetime import datetime,timezone
         import copy

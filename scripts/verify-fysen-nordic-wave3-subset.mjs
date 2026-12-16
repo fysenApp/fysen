@@ -4,8 +4,10 @@ import {gunzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 import * as web from "../apps/web/lib/verified-menu-archive.ts";
 import * as api from "../apps/api/src/verified-public-menu-archive.ts";
-const [originalDir,candidateDir,reportsDir,parser]=process.argv.slice(2);
-const counts={"old-iceland":16,animo:18,aamanns:43,prinsen:27};
+const [originalDir,candidateDir,reportsDir,parser,mode]=process.argv.slice(2);
+const partial=mode==="--old-iceland-partial";
+assert.ok(mode===undefined||(partial&&parser==="old-iceland"));
+const counts={"old-iceland":partial?13:16,animo:18,aamanns:43,prinsen:27};
 assert.ok(parser===undefined||Object.hasOwn(counts,parser),"Unknown independent parser");
 const selected=parser?[parser]:Object.keys(counts);
 const total=selected.reduce((n,k)=>n+counts[k],0);
@@ -28,6 +30,7 @@ let checked=0;
 for(const key of selected){
  const report=read(reportsDir+"/"+key+".json");
  assert.equal(report.items.length,counts[key]);
+ if(partial){assert.equal(report.status,"old-iceland-unchanged-subset-not-published");assert.equal(report.activationAllowed,false);assert.ok(report.items.every(r=>!["Ceviche","Cured lamb","Rhubarb & oats"].includes(r.name)));}
  for(const item of report.items){
   const q=web.normalizeArchiveQuery(item.name);
   const match=r=>r.name===item.name&&r.priceMinor===item.priceMinor&&r.priceMaxMinor===null&&r.currency===item.currency;
@@ -38,6 +41,7 @@ for(const key of selected){
   const am=api.archivedPublicSearch(a,q,report.city,50,0).results.find(r=>r.restaurant.slug===report.restaurantSlug&&match(r)&&notes(r)&&r.menu.sourceUrl===report.sourceUrl);
   assert.ok(wm&&am,report.restaurantSlug+"/"+service+"/"+item.name);
   assert.equal(wm.priceNote,am.priceNote);
+  if(partial)assert.ok(wm.priceNote.includes("Delvis menyhistorikk: tre erstattede retter utelatt; tilgjengelighet ikke bekreftet"));
   assert.ok(web.searchPublicMenuArchive(w,q,"Oslo",Infinity).every(r=>r.restaurantSlug!==report.restaurantSlug));
   checked++;
  }
