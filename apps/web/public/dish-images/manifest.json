@@ -4965,6 +4965,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "d699fccfac21db55dc6e39b821425ce5d1bc3899c5be14351e16bc6924eb7f1c"
+    },
+    {
+      "id": "ensalada-murciana",
+      "label": "Ensalada murciana",
+      "query": "ensalada murciana",
+      "index": 339,
+      "atlas": "ensalada-murciana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "ensalada-murciana",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "5f5e01189a5dc6b495638ec8322112e4fb8df17316a34a9c5205333a56ec8031"
     }
   ]
 }
