@@ -5004,6 +5004,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "49dc1073de1c7a145cfa5d6f98199781536674d2bb0220c706a09c224b08a087"
+    },
+    {
+      "id": "arroz-en-caldero",
+      "label": "Arroz en caldero",
+      "query": "arroz en caldero",
+      "index": 342,
+      "atlas": "arroz-en-caldero-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "arroz-en-caldero",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f7c027ecbda730b74c0d263988c30ca9e7082efe04b9f39e4213f51a666a19e2"
     }
   ]
 }
