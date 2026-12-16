@@ -361,7 +361,8 @@ def compare(menu,q,count):
     menu_fields,row_fields=review_metadata_fields(q.get("restaurantSlug"),menu["service"])
     require(set(menu)<=menu_fields,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
-    if q.get("restaurantSlug")=="riche-birger-jarlsgatan-stockholm" and menu["service"]=="weekday-lunch-special":
+    riche_daily=q.get("restaurantSlug")=="riche-birger-jarlsgatan-stockholm" and menu["service"]=="weekday-lunch-special"
+    if riche_daily:
         require(menu.get("scope")=="Dated observation only: 2026-12-16; DAGENS then VECKANS; availability unverified" and count==2,"Invalid Riche dated review")
         observed=datetime.fromisoformat(q["observedAt"].replace("Z","+00:00"))
         require(observed.tzinfo is not None and observed.astimezone(ZoneInfo("Europe/Stockholm")).date().isoformat()=="2026-12-16","Riche dated observation expired")
@@ -489,8 +490,8 @@ def compare(menu,q,count):
         for x in actual:
             unit="per-person" if x.get("portion")=="per person" else "per-piece" if x.get("portion") in ("1 pc","per piece") else "portion-specific" if x.get("portion") else "individual"
             require(x.get("priceScope")==unit and x.get("activationBlocked")=="holiday-closure-and-service-review-required" and x.get("closureNotice")=="24 December through 2 January","Missing Hommage price scope or holiday hold")
-    elif "scope" in menu and not (sturehof or q.get("restaurantSlug")=="sea-horse-kapteeninkatu-helsinki" or (q.get("restaurantSlug")=="konstnarsbaren-smalandsgatan-stockholm" and menu["service"]=="weekly-lunch")):
-        # The three named exceptions have already passed their exact, restaurant-specific scope and activation-hold checks above.
+    elif "scope" in menu and not (riche_daily or sturehof or q.get("restaurantSlug")=="sea-horse-kapteeninkatu-helsinki" or (q.get("restaurantSlug")=="konstnarsbaren-smalandsgatan-stockholm" and menu["service"]=="weekly-lunch")):
+        # The named exceptions have already passed their exact, restaurant-specific scope and activation-hold checks above.
         require(menu["service"] in ("children","christmas-group-menu"),"Unsupported menu scope")
         if menu["service"]=="christmas-group-menu":
             require(menu["scope"]=="Groups over six guests; exact date range of group menu not stated" and all(x.get("minimumGuests")==7 and x.get("activationBlocked")=="group-season-validity-unverified" for x in actual),"Unverified group scope")
@@ -549,6 +550,8 @@ def labels(menu,row,observed):
         else: result.append("Minimum to personer; ukedagsgruppe er prisangivelse, ikke tilgjengelighetsbevis")
     if observed.get("activationBlocked")=="daily-special-observation-not-current-availability":
         result.append("Dagens rett "+observed["validFrom"]+"; kun menyhistorikk; ikke bekreftet tilgjengelighet")
+    if observed.get("activationBlocked")=="daily-menu-recheck-required" and observed.get("sourceObservationDate"):
+        result.append(("Dagens rett" if observed.get("sourceServiceLabel")=="dagens" else "Ukens rett")+"; observert "+observed["sourceObservationDate"]+"; kun menyhistorikk, ny kildekontroll kreves")
     if observed.get("activationBlocked")=="daily-menu-snapshot-not-current-availability":
         result.append("Daglig meny observert "+observed["sourceDeclaredMenuDate"]+"; kun menyhistorikk; ny kildekontroll kreves")
     if observed.get("activationBlocked")=="dated-weekly-observation-not-current-availability":

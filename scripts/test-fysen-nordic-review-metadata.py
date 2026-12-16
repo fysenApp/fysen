@@ -176,6 +176,29 @@ class ReviewMetadataTests(unittest.TestCase):
         self.assertIn([slug,"a-la-carte"],stage["HISTORICAL_ONLY"])
         self.assertEqual([m for m in venue["menus"] if m["service"]!="a-la-carte"],[m for m in prior["menus"] if m["service"]!="a-la-carte"])
 
+    def test_riche_dated_lunch_scope_reaches_reader_comparison(self):
+        import copy
+        slug="riche-birger-jarlsgatan-stockholm"
+        _,menu,_=stage["review"](16,slug,"weekday-lunch-special")
+        proof=dict(restaurantSlug=slug,observedAt="2026-12-16T12:00:00Z",
+                   items=[dict(r,sourceServiceLabel=label,sourceObservationDate="2026-12-16",activationBlocked="daily-menu-recheck-required",priceScope="individual",localService=dict(days=[1,2,3,4,5],start="11:30",end="14:00",timezone="Europe/Stockholm")) for r,label in zip(menu["items"],["dagens","veckans"])])
+        self.assertEqual(stage["compare"](menu,proof,2),menu["items"])
+        for i,label in enumerate(["Dagens rett","Ukens rett"]):
+            self.assertIn(label,stage["labels"](menu,menu["items"][i],proof["items"][i]))
+            self.assertIn("2026-12-16",stage["labels"](menu,menu["items"][i],proof["items"][i]))
+        for field,value in [("sourceServiceLabel","veckans"),("sourceObservationDate","2026-12-17"),("activationBlocked",None),("priceMinor",1)]:
+            bad=copy.deepcopy(proof)
+            bad["items"][0][field]=value
+            with self.subTest(field=field),self.assertRaises(ValueError):
+                stage["compare"](menu,bad,2)
+        for date in ["2026-12-15T12:00:00Z","2026-12-16T23:30:00Z"]:
+            with self.assertRaises(ValueError):
+                stage["compare"](menu,dict(proof,observedAt=date),2)
+        with self.assertRaises(ValueError):
+            stage["compare"](dict(menu,scope="unreviewed"),proof,2)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,restaurantSlug="other"),2)
+
     def test_luzette_weekly_label_uses_observed_week(self):
         _,menu,_=stage["review"](18,"luzette-centralplan-stockholm","weekly-lunch")
         proof=dict(sourceDeclaredWeek=51,validFrom="2026-12-14",validUntil="2026-12-20",activationBlocked="dated-weekly-observation-not-current-availability")
