@@ -2,7 +2,7 @@
 """Stage four independently checked wave-three menus against an immutable v2 archive.
 Never writes to the input archive or publishes. Finnish sources remain held.
 """
-import argparse, copy, gzip, hashlib, json, re, unicodedata
+import argparse, copy, gzip, hashlib, json, re, unicodedata, runpy
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -21,7 +21,7 @@ def stamp(s):
     return t
 def key(row):
     return (row["section"],row["name"],row["priceMinor"],row.get("service","a-la-carte"),row.get("note"),row.get("portion"),row.get("page"),row.get("anchor"))
-def stage(meta,index,identity,reviews,reports,now,parser=None):
+def stage(meta,index,identity,reviews,reports,now,parser=None,partial_baseline=None):
     require(meta["version"]==index["version"]==2 and meta["archiveDate"]==index["archiveDate"],"Invalid v2 input")
     for arr,c in (("restaurants","restaurants"),("sources","sources"),("items","dishes")):
         require(len(index[arr])==meta[c],"Archive count mismatch")
@@ -31,12 +31,22 @@ def stage(meta,index,identity,reviews,reports,now,parser=None):
     require(parser is None or parser in EXPECTED,"Unknown independent parser")
     selected=EXPECTED if parser is None else {parser:EXPECTED[parser]}
     require(set(reports)==set(reviews)==set(selected),"Exact designated reports required")
+    partial=partial_baseline is not None
+    if partial:
+        require(parser=="old-iceland","Partial scope only for Old Iceland")
+        selected={"old-iceland":13}
+        isolate=runpy.run_path(str(ROOT/"scripts/nordic-old-iceland-partial-evidence.py"))["isolate"]
+        candidate=isolate(partial_baseline,reports["old-iceland"],now)
+        review=reviews["old-iceland"]
+        require(review==next(r for r in json.loads(partial_baseline)["restaurants"] if r["parser"]=="old-iceland"),"Partial review differs from pinned baseline")
+        reviews={"old-iceland":dict(review,items=[r for r in review["items"] if r["name"] not in candidate["omittedHistoricalNames"]])}
+        reports={"old-iceland":candidate}
     times=[]
     for parser,count in selected.items():
         review=reviews[parser]; report=reports[parser]
         slug=review["restaurantSlug"]; r=identity[slug]
         require(r["publishEligible"] is False and r["source"]==review["source"],"Identity/source review mismatch")
-        require(report["status"]=="reviewed-ordinary-menu-not-published" and report["publication"]=="none","Unapproved report")
+        require(report["status"]==("isolated-historical-price-candidate-not-published" if partial else "reviewed-ordinary-menu-not-published") and report["publication"]=="none","Unapproved report")
         for field in ("restaurantSlug","city","currency","validFrom","validUntil"):
             require(review.get(field)==report.get(field),"Report mismatch: "+field)
         require(report["sourceUrl"]==review["source"] and re.fullmatch(r"[0-9a-f]{64}",report["rawSha256"]),"Invalid source proof")
@@ -64,6 +74,7 @@ def stage(meta,index,identity,reviews,reports,now,parser=None):
             for row in review["items"]:
                 if row.get("service","a-la-carte")!=service: continue
                 labels=[{"lunch":"Lunsjmeny","dinner":"Middagsmeny","a-la-carte":"À la carte"}[service],"Sjekk servering i juleperioden"]
+                if partial: labels.append("Delvis menyhistorikk; tre endrede retter utelatt; tilgjengelighet ikke bekreftet")
                 if row.get("note"):
                     require(row["note"] in NOTES,"Unreviewed note")
                     labels.append(NOTES[row["note"]])
@@ -71,7 +82,7 @@ def stage(meta,index,identity,reviews,reports,now,parser=None):
                     labels.append({"regular":"Vanlig porsjon","stor":"Stor porsjon"}[row["portion"]])
                 if review.get("validUntil"): labels.append("Meny til og med "+review["validUntil"])
                 out["items"].append([si,row["name"],norm(row["name"]),row["priceMinor"],"exact",None,"; ".join(labels),"",review["currency"]])
-        proof.append({"slug":slug,"sourceUrl":review["source"],"observedAt":report["observedAt"],"rawSha256":report["rawSha256"],"count":count})
+        proof.append({"slug":slug,"sourceUrl":review["source"],"observedAt":report["observedAt"],"rawSha256":report["rawSha256"],"count":count,**({"partialHistorical":True,"activationAllowed":False,"omittedHistoricalNames":report["omittedHistoricalNames"]} if partial else {})})
     require(max(times)-min(times)<=timedelta(minutes=10),"Incoherent source snapshot")
     source_count=sum(len({x.get("service","a-la-carte") for x in r["items"]}) for r in reviews.values())
     require(source_count==(5 if len(selected)==4 else (2 if next(iter(selected))=="aamanns" else 1)),"Unexpected service count")
@@ -83,6 +94,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("archive",type=Path);p.add_argument("reports",type=Path);p.add_argument("output",type=Path)
     p.add_argument("--parser",choices=tuple(EXPECTED))
+    p.add_argument("--old-iceland-partial",action="store_true")
     a=p.parse_args()
     require(not a.output.exists(),"Output already exists")
     meta=load(a.archive/"manifest.json"); raw=(a.archive/"index.json.gz").read_bytes()
@@ -93,7 +105,8 @@ def main():
     reviews={r["parser"]:r for d in files[1:] for r in d["restaurants"]}
     selected=EXPECTED if a.parser is None else {a.parser:EXPECTED[a.parser]}
     reports={k:load(a.reports/(k+".json")) for k in selected}
-    m,i,proof=stage(meta,json.loads(gzip.decompress(raw)),identity,{k:reviews[k] for k in selected},reports,datetime.now(timezone.utc),a.parser)
+    partial_baseline=(ROOT/"docs/nordic-wave-3-food-rows-2026-12-01.json").read_bytes() if a.old_iceland_partial else None
+    m,i,proof=stage(meta,json.loads(gzip.decompress(raw)),identity,{k:reviews[k] for k in selected},reports,datetime.now(timezone.utc),a.parser,partial_baseline)
     result=gzip.compress(json.dumps(i,ensure_ascii=False,separators=(",",":")).encode(),compresslevel=9,mtime=0)
     require(len(result)<=4*1024*1024,"Archive reader limit")
     m.update(bytes=len(result),sha256=sha(result))
@@ -101,5 +114,6 @@ def main():
     (a.output/"index.json.gz").write_bytes(result)
     for name,obj in (("manifest.json",m),("proof.json",{"status":"reviewed-subset-candidate-not-published","publication":"none","evidence":proof,"held":["kappeli","harald"]})):
         (a.output/name).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"stagedOffers":sum(selected.values()),"heldOffers":160-sum(selected.values()),"publication":"none"}))
+    added=sum(x["count"] for x in proof)
+    print(json.dumps({"stagedOffers":added,"heldOffers":160-added,"publication":"none","activationAllowed":False}))
 if __name__=="__main__": main()
