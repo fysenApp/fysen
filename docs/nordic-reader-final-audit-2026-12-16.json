@@ -1,0 +1,106 @@
+{
+  "status": "completed-reader-audit-not-published",
+  "date": "2026-12-16",
+  "head": "eccef39f1b02edb6d7fac269cd5cdc815fad6f81",
+  "run": 49787579793,
+  "job": 153386522140,
+  "readerCoverage": {
+    "expected": 2767,
+    "verified": 2580,
+    "unresolved": 187,
+    "legacy": {
+      "expected": 208,
+      "verified": 178,
+      "unresolved": 30
+    },
+    "later": {
+      "expected": 2559,
+      "aggregateVerified": 2295,
+      "isolatedVerified": 107,
+      "unresolved": 157
+    }
+  },
+  "verifiedRevisions": [
+    {
+      "slug": "old-iceland-laugavegur-reykjavik",
+      "verified": 13,
+      "expected": 16
+    },
+    {
+      "slug": "hommage-stockholm",
+      "verified": 13,
+      "expected": 20
+    },
+    {
+      "slug": "riche-birger-jarlsgatan-stockholm",
+      "verified": 103,
+      "expected": 103
+    }
+  ],
+  "remaining": [
+    {
+      "slug": "sturehof-stureplan-stockholm",
+      "unresolved": 51
+    },
+    {
+      "slug": "laut-nordic-house-reykjavik",
+      "unresolved": 29
+    },
+    {
+      "slug": "tennstopet-dalagatan-stockholm",
+      "unresolved": 27
+    },
+    {
+      "slug": "messinn-laekjargata-reykjavik",
+      "unresolved": 22
+    },
+    {
+      "slug": "borgmastarn-stora-nygatan-stockholm",
+      "unresolved": 20
+    },
+    {
+      "slug": "kopar-geirsgata-reykjavik",
+      "unresolved": 14
+    },
+    {
+      "slug": "montergade-kobenhavn",
+      "unresolved": 10
+    },
+    {
+      "slug": "hommage-stockholm",
+      "unresolved": 7
+    },
+    {
+      "slug": "old-iceland-laugavegur-reykjavik",
+      "unresolved": 3
+    },
+    {
+      "slug": "nyhavns-faergekro-kobenhavn",
+      "unresolved": 2
+    },
+    {
+      "slug": "konstnarsbaren-smalandsgatan-stockholm",
+      "unresolved": 1
+    },
+    {
+      "slug": "muru-fredrikinkatu-helsinki",
+      "unresolved": 1
+    }
+  ],
+  "integration": {
+    "pr": 1554,
+    "mergeable": false,
+    "baseComparison": {
+      "comparedHead": "a54729ec5c975ac6501d43e142a5b020342cb808",
+      "headRef": "main",
+      "status": "diverged",
+      "ahead_by": 113,
+      "behind_by": 833,
+      "commonAncestor": "ee3150466b35caf7ca4eed95bf5dd3431629d7e0",
+      "note": "GitHub compare(base=candidate, head=main); no complete file inventory available."
+    },
+    "action": "Keep separate branch; do not overwrite main or restart full CI for documentation alone. Resolve main divergence with a full Git working tree before final integration; compare limited file listing is not a full conflict inventory."
+  },
+  "publication": "none",
+  "activationAllowed": false
+}
