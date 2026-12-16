@@ -75,3 +75,26 @@ describe("Old Iceland bounded omission of conflicting duplicate",()=>{
   ])expect(()=>auditOldIcelandRevision(changed,rows)).toThrow();
  });
 });
+
+describe("Old Iceland goose duplicate omission at exact reviewed boundary",()=>{
+ const withoutGoose=source.replace("Cured Icelandic wild goose (GF) kr. 3.790\nDescription\n3,790 kr.","Cured Icelandic wild goose (GF) kr. 3.790\nDescription");
+ it("retains all thirteen independent historical rows but not the replacement",()=>{
+  expect(withoutGoose).not.toBe(source);
+  const a=auditOldIcelandRevision(withoutGoose,rows);
+  expect(a).toMatchObject({matchingHistoricalOffers:13,heldHistoricalOffers:3,gooseDuplicateStatus:"duplicate-absent-before-reviewed-next-heading",readerVerifiedAdded:0,publication:"none",activationAllowed:false});
+  expect(a.observations.some(x=>x.name==="Extra bucket of bread"&&x.priceMinor===65000)).toBe(true);
+  expect(a.observations.some(x=>x.name==="Cured lamb"||x.name==="Cured Icelandic wild goose")).toBe(false);
+ });
+ it("handles both omissions without reassigning either next price",()=>{
+  const both=withoutGoose.replace("Cod cheeks kr. 3.790\nDescription\n3,390 kr.\nMussels’ salad kr. 3.290","Cod cheeks kr. 3.790\nDescription\nMussels’ salad (GF) kr. 3.290");
+  expect(auditOldIcelandRevision(both,rows)).toMatchObject({matchingHistoricalOffers:13,heldHistoricalOffers:3,codCheeksDuplicateStatus:"duplicate-absent-before-reviewed-next-heading",gooseDuplicateStatus:"duplicate-absent-before-reviewed-next-heading"});
+ });
+ it("rejects a changed bread price, unknown boundary and unexpected intervening amount",()=>{
+  for(const changed of [
+   withoutGoose.replace("Extra bucket of bread kr. 650","Extra bucket of bread kr. 750"),
+   withoutGoose.replace("Extra bucket of bread kr. 650","Unknown side kr. 650"),
+   withoutGoose.replace("Cured Icelandic wild goose (GF) kr. 3.790\nDescription","Cured Icelandic wild goose (GF) kr. 3.790\nDescription\n3,690 kr."),
+   withoutGoose.replace("Extra bucket of bread kr. 650","Extra bucket of bread kr. 650\n3,790 kr.")
+  ])expect(()=>auditOldIcelandRevision(changed,rows)).toThrow();
+ });
+});

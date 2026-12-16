@@ -21,6 +21,7 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
  const end=lines.findIndex((v,i)=>i>starts[2]!&&(v.startsWith("dietary & allergen key")||v==="drinks / drykkir"));
  need(starts[0]!<starts[1]!&&starts[1]!<starts[2]!&&end>starts[2]!,"Changed food boundaries");
  const remove=new Set<number>();
+ let gooseDuplicateStatus:"matching-duplicate-observed"|"duplicate-absent-before-reviewed-next-heading"="matching-duplicate-observed";
  let codCheeksDuplicateStatus:"conflicting-duplicate-observed"|"duplicate-absent-before-reviewed-next-heading"="conflicting-duplicate-observed";
  for(const spec of specs){
   const si=headings.indexOf(spec.section),from=starts[si]!,to=starts[si+1]??end;
@@ -44,6 +45,13 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
     remove.add(i);
     continue;
    }
+   // The next exact bread supplement is independently verified below.
+   // Missing duplicate does not establish a current price for the new goose.
+   if(spec.old==="Cured lamb"&&j>i&&next==="extra bucket of bread kr. 650"&&expectedHits===0&&!remove.has(i)&&!remove.has(j)){
+    gooseDuplicateStatus="duplicate-absent-before-reviewed-next-heading";
+    remove.add(i);
+    continue;
+   }
    throw Error("Changed replacement price evidence: "+spec.old+" "+JSON.stringify({
     expected:spec.duplicate,nextAmountToken:amount,
     nextKind:j<=i?"missing":/^[\d,]+\s+kr\.?$/u.test(next)?"standalone-price":specs.some(s=>s.heading===next)?"replacement-heading":"other-priced-line",
@@ -56,5 +64,5 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
  need(unchanged.length===13&&specs.every(s=>baseline.some(r=>r.name===s.old&&norm(r.section)===s.section)),"Unexpected historical delta");
  const items=verifyWave3Food(lines.filter((_,i)=>!remove.has(i)).join("\n"),"old-iceland",unchanged);
  need(items.length===13,"Incomplete unchanged observations");
- return {status:"old-iceland-revision-diagnostic-only",matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,codCheeksDuplicateStatus,observations:items,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
+ return {status:"old-iceland-revision-diagnostic-only",matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,codCheeksDuplicateStatus,gooseDuplicateStatus,observations:items,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
 }
