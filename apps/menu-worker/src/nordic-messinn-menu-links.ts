@@ -30,3 +30,12 @@ export function messinnHeldLinkEvidence(links:ReadonlySet<string>,reviewed:strin
 export function messinnKnownConflictSources(links:ReadonlySet<string>,reviewed:string,addressMatches:boolean){
  return messinnMenuLinkStatus(links,reviewed,addressMatches)==="competing-localized-menu-held"?[english,icelandic]:[];
 }
+
+const icelandicPrimary="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrkbbci2UF6ME0_messinnMENUis.pdf";
+// Only collect a third document if both locale pages independently identify
+// the venue and expose exactly their reviewed primary/alternate link sets.
+// Never treat navigation placement as proof of effective prices.
+export function messinnThirdDiagnosticSource(englishLinks:ReadonlySet<string>,icelandicLinks:ReadonlySet<string>,reviewed:string,englishAddress:boolean,icelandicAddress:boolean):string|null{
+ if(messinnMenuLinkStatus(englishLinks,reviewed,englishAddress)!=="competing-localized-menu-held"||!icelandicAddress)return null;
+ return icelandicLinks.size===2&&icelandicLinks.has(icelandicPrimary)&&icelandicLinks.has(icelandic)?icelandicPrimary:null;
+}

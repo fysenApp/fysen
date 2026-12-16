@@ -4,7 +4,7 @@ import { auditMessinnLocalized, type LocalizedObservation } from "./nordic-messi
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractPdfMenu } from "./pdf-extractor.js";
-import { messinnReviewedMenuLink, messinnHeldLinkEvidence, messinnKnownConflictSources } from "./nordic-messinn-menu-links.js";
+import { messinnReviewedMenuLink, messinnHeldLinkEvidence, messinnKnownConflictSources, messinnThirdDiagnosticSource } from "./nordic-messinn-menu-links.js";
 
 type Row = { section: string; name: string; priceMinor: number; page: number; publishEligible: false };
 type Review = { status: string; restaurants: { restaurantSlugCandidate: string; city: string; currency: string; address: string; menus: { service: string; source: string; sourcePage: string; items: Row[] }[] }[] };
@@ -133,6 +133,31 @@ async function main() {
         localizedObservations.push({sourceUrl:url,error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
       }
     }
+    // A separately verified locale link can corroborate the document conflict,
+    // but neither a matching price count nor a PDF hash establishes precedence.
+    let thirdDocument:object={status:"third-document-unavailable",publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+    if(messinnKnownConflictSources(menuLinks,menu.source,addressMatches).length===2){
+      try{
+        const locale="https://www.messinn.com/";
+        const local=await fetchSource(locale,5*1024*1024);
+        if(local.kind!=="content")throw Error("Icelandic landing unavailable");
+        const html=load(local.body);
+        const links=new Set<string>();
+        html("a[href]").each((_,el)=>{
+          if(norm(html(el).text())!=="matseðill")return;
+          const href=html(el).attr("href");if(href)links.add(new URL(href,locale).href);
+        });
+        const third=messinnThirdDiagnosticSource(menuLinks,links,menu.source,addressMatches,norm(html("body").text()).includes(norm("Lækjargata 6b")));
+        if(!third)throw Error("Icelandic locale link set or identity changed");
+        const pdf=await fetchSource(third,10*1024*1024);
+        if(pdf.kind!=="content")throw Error("Icelandic primary PDF unavailable");
+        const extracted=await extractPdfMenu(pdf.bodyBytes);
+        const amounts=extracted.visibleText.split(/\r?\n/u).map(v=>v.trim()).filter(v=>pricePattern.test(v)).map(v=>Number(pricePattern.exec(v)![1]!.replace(/\./gu,""))*100).sort((a,b)=>a-b);
+        const expected=menu.items.map(v=>v.name==="Seafood Pasta"?550000:v.priceMinor).sort((a,b)=>a-b);
+        const matching=extracted.pageCount===1&&amounts.length===22&&JSON.stringify(amounts)===JSON.stringify(expected);
+        thirdDocument={status:matching?"third-document-amount-multiset-only":"third-document-amount-evidence-held",sourceUrl:third,landingUrl:locale,landingRawSha256:local.rawSha256,landingObservedAt:local.fetchedAt,observedAt:pdf.fetchedAt,rawSha256:pdf.rawSha256,pageCount:extracted.pageCount,amountCount:amounts.length,amountMultisetMatches:matching,publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+      }catch(error:unknown){thirdDocument={status:"third-document-held",error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0};}
+    }
     let localizedAudit:object;
     try{
       const raw=readFileSync(new URL("../../../docs/nordic-messinn-localized-pdf-recheck-2026-12-13.json",import.meta.url));
@@ -145,7 +170,7 @@ async function main() {
     }
     console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",restaurants:[],
       errors:[{restaurantSlug:slug,service:menu.service,error:evidence.error}],
-      held:[{restaurantSlug:slug,service:menu.service,sourceUrl:landing,observedAt:page.fetchedAt,rawSha256:page.rawSha256,...evidence,localizedObservations,localizedAudit}]}));
+      held:[{restaurantSlug:slug,service:menu.service,sourceUrl:landing,observedAt:page.fetchedAt,rawSha256:page.rawSha256,...evidence,localizedObservations,localizedAudit,thirdDocument}]}));
     process.exitCode=1;
     return;
   }

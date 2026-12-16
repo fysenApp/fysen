@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {messinnReviewedMenuLink,messinnMenuLinkStatus,messinnHeldLinkEvidence,messinnKnownConflictSources} from "./nordic-messinn-menu-links.js";
+import {messinnReviewedMenuLink,messinnMenuLinkStatus,messinnHeldLinkEvidence,messinnKnownConflictSources,messinnThirdDiagnosticSource} from "./nordic-messinn-menu-links.js";
 const en="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf";
 const is="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf";
 describe("Messinn exact reviewed English PDF",()=>{
@@ -46,5 +46,16 @@ describe("Messinn exact diagnostic PDF collection scope",()=>{
   for(const [links,source,address] of [[[en],en,true],[[is],en,true],[[en,is],en,false],[[en,is],is,true],[[en,is,"https://example.org/menu.pdf"],en,true],[[en,is+"?v=2"],en,true]] as const){
    expect(messinnKnownConflictSources(new Set(links),source,address)).toEqual([]);
   }
+ });
+});
+
+describe("Messinn three linked menu documents",()=>{
+ const primary="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrkbbci2UF6ME0_messinnMENUis.pdf";
+ it("collects only the reviewed Icelandic primary if both locale link sets and identities match",()=>{
+  expect(messinnThirdDiagnosticSource(new Set([en,is]),new Set([primary,is]),en,true,true)).toBe(primary);
+ });
+ it("refuses changed link sets, unknown URL or wrong address",()=>{
+  for(const [english,icelandic,ea,ia] of [[[en],[primary,is],true,true],[[en,is],[primary],true,true],[[en,is],[primary,is,"https://example.org/menu.pdf"],true,true],[[en,is],[primary,is],true,false],[[en,is],[primary,is],false,true],[[en,is],[primary+"?x=1",is],true,true]] as const)
+   expect(messinnThirdDiagnosticSource(new Set(english),new Set(icelandic),en,ea,ia)).toBeNull();
  });
 });
