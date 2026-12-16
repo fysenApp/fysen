@@ -422,7 +422,8 @@ def compare(menu,q,count):
         require(all(x.get("activationBlocked")=="christmas-lunch-ordinary-service-unverified" and x.get("seasonalLunchException")=="7–23 December, weekdays 12:00–16:00; year not explicit" and x.get("priceScope")==unit for x in actual),"Missing Sea Horse seasonal or price-unit hold")
     if sturehof:
         date=menu.get("sourceDeclaredMenuDate")
-        require(date==menu.get("validFrom")==menu.get("validUntil")=="2026-12-07" and menu.get("scope")=="daily menu snapshot only","Invalid dated Sturehof review")
+        partial=q.get("sturehofHistoricalSubset") is True
+        require(count==(42 if partial else 51) and date==menu.get("validFrom")==menu.get("validUntil")==("2026-12-16" if partial else "2026-12-07") and menu.get("scope")=="daily menu snapshot only","Invalid dated Sturehof review")
         observed=datetime.fromisoformat(q["observedAt"].replace("Z","+00:00"))
         require(observed.tzinfo is not None and observed.astimezone(ZoneInfo("Europe/Stockholm")).date().isoformat()==date and q.get("sourceDeclaredMenuDate")==date,"Missing same-day menu proof")
         require(all(x.get("sourceDeclaredMenuDate")==x.get("validFrom")==x.get("validUntil")==date and x.get("activationBlocked")=="daily-menu-snapshot-not-current-availability" for x in actual),"Missing historical observation hold")
@@ -589,6 +590,7 @@ def labels(menu,row,observed):
         result.append(("Dagens rett" if observed.get("sourceServiceLabel")=="dagens" else "Ukens rett")+"; observert "+observed["sourceObservationDate"]+"; kun menyhistorikk, ny kildekontroll kreves")
     if observed.get("activationBlocked")=="daily-menu-snapshot-not-current-availability":
         result.append("Daglig meny observert "+observed["sourceDeclaredMenuDate"]+"; kun menyhistorikk; ny kildekontroll kreves")
+        if observed.get("sourceDeclaredMenuDate")=="2026-12-16": result.append("Delvis menyhistorikk: ni tidligere og tolv nye identiteter utelatt")
     if observed.get("activationBlocked")=="dated-weekly-observation-not-current-availability":
         result.append("Uke "+str(observed["sourceDeclaredWeek"])+"; planlagt serveringsdato/periode "+observed["validFrom"]+"–"+observed["validUntil"]+"; kun menyhistorikk, ikke bekreftet tilgjengelighet")
     if observed.get("activationBlocked")=="weekly-lunch-service-days-unverified":
@@ -1046,6 +1048,44 @@ def borgmastarn_migrated_evidence(directory,menu,city,currency,now=None):
     compare(migrated,q,20)
     return p,migrated,rows,q
 
+def sturehof_unchanged_evidence(directory,menu,city,currency,now=None):
+    """Require complete, same-day reconciliation of the pinned revision, then isolate 42 old matches."""
+    slug="sturehof-stureplan-stockholm"
+    source="https://sturehof.com/meny/"
+    date="2026-12-16"
+    require(menu["service"]=="a-la-carte" and menu["source"]==source and city=="Stockholm" and currency=="SEK" and len(menu["items"])==51,"Unexpected Sturehof scope")
+    baseline=ROOT/"docs/nordic-wave-6-sturehof-review-2026-12-07.json"
+    revision=ROOT/"docs/nordic-sturehof-daily-revision-2026-12-16.json"
+    def blob(path):
+        raw=path.read_bytes()
+        return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+    require(blob(baseline)=="c02c9f2430fc5ef0ecbc7ec995b30d83c09706cd" and blob(revision)=="e12c78267fbc74700c0eca9268cb1184328ff080","Unreviewed Sturehof files")
+    _,reviewed,_=review(6,slug,"a-la-carte")
+    require(menu==reviewed,"Changed Sturehof baseline")
+    for p in sorted(directory.glob("wave-6-probe-*.json")):
+        require(not any(r.get("restaurantSlug")==slug for r in load(p).get("restaurants",[])),"Conflicting Sturehof source proof")
+    hits=[(p,d,h) for p in sorted(directory.glob("diagnostic-wave-6-probe-*.json")) for d in [load(p)] for h in d.get("held",[]) if h.get("restaurantSlug")==slug and h.get("service")=="a-la-carte"]
+    require(len(hits)==1,"Missing or ambiguous Sturehof revision")
+    p,d,h=hits[0]
+    require(d.get("status")=="partial-review-not-published" and d.get("publication")=="none" and d.get("activationAllowed") is False and d.get("restaurants")==[] and d.get("errors")==[{"restaurantSlug":slug,"service":"a-la-carte","error":"Source menu date no longer matches review"}],"Invalid Sturehof envelope")
+    require(all(h.get(k)==v for k,v in {"sourceUrl":source,"reviewDate":"2026-12-07","sourceHeading":"meny sturehof 16/12","observedMenuDate":date,"diagnosticOnly":True,"truncated":False,"publication":"none","activationAllowed":False,"readerVerifiedAdded":0}.items()),"Incomplete dated observation")
+    e=h.get("revisionEvidence",{})
+    expected={"status":"dated-candidate-matches-source-not-published","sourceMatchesCandidate":True,"sourceDeclaredMenuDate":date,"validFrom":date,"validUntil":date,"ordinaryCandidates":54,"matchingHistoricalOffers":42,"newOffers":12,"absentOffers":9,"publication":"none","activationAllowed":False,"readerVerifiedAdded":0,"baselineBlobSha":blob(baseline),"revisionBlobSha":blob(revision)}
+    require(e==expected,"Incomplete exact Sturehof revision reconciliation")
+    now=now or datetime.now(timezone.utc)
+    observed=datetime.fromisoformat(h["observedAt"].replace("Z","+00:00"))
+    require(re.fullmatch(r"[a-f0-9]{64}",h.get("rawSha256","")) and observed.tzinfo is not None and timedelta(0)<=now-observed<=timedelta(hours=2) and observed.astimezone(ZoneInfo("Europe/Stockholm")).date().isoformat()==now.astimezone(ZoneInfo("Europe/Stockholm")).date().isoformat()==date,"Stale or invalid Sturehof evidence")
+    current=load(revision)["items"]
+    key=lambda r:(r["section"],r["name"],r.get("portion"))
+    old={key(r):r for r in menu["items"]}
+    new={key(r):r for r in current}
+    rows=[r for k,r in old.items() if new.get(k)==r]
+    require(len(old)==51 and len(new)==len(current)==54 and len(rows)==42 and len(set(old)-set(new))==9 and len(set(new)-set(old))==12,"Unexpected Sturehof revision delta")
+    subset=dict(menu,items=rows,sourceDeclaredMenuDate=date,validFrom=date,validUntil=date)
+    q={"restaurantSlug":slug,"city":city,"currency":currency,"service":"a-la-carte","sourceUrl":source,"observedAt":h["observedAt"],"rawSha256":h["rawSha256"],"sourceDeclaredMenuDate":date,"validFrom":date,"validUntil":date,"sturehofHistoricalSubset":True,"items":[dict(r,activationBlocked="daily-menu-snapshot-not-current-availability",sourceDeclaredMenuDate=date,validFrom=date,validUntil=date) for r in rows]}
+    compare(subset,q,42)
+    return p,subset,rows,q
+
 def montergade_unchanged_dinner_evidence(directory,menu,city,currency,now=None):
     """Independently reconstruct eight exact historical matches from three complete dinner tables."""
     slug="montergade-kobenhavn"
@@ -1222,6 +1262,9 @@ def main():
                         elif slug=="islenski-barinn-ingolfsstraeti-reykjavik" and service=="a-la-carte" and n==48 and any(x["name"]=="Flatkaka með hangikjöti" for x in m["items"]):
                             path,subset,rows,q=islenski_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="15 changed prices and 2 changed identities; separate revision held"
+                        elif slug=="sturehof-stureplan-stockholm" and service=="a-la-carte" and n==51:
+                            path,subset,rows,q=sturehof_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
+                            reason="Nine historical identities absent; 42 exact matches in same-day revision; new identities separate"
                         elif slug=="montergade-kobenhavn" and service=="dinner" and n==10:
                             path,subset,rows,q=montergade_unchanged_dinner_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="Two changed or unresolved dinner offers held; eight exact historical matches"

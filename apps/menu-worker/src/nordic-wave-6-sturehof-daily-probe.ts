@@ -43,10 +43,13 @@ async function main(){
   let revisionEvidence:unknown;
   try{
    const december16=norm($(headings[0]!).text())==="meny sturehof 16/12";
-   const revision=JSON.parse(readFileSync(new URL(december16?"../../../docs/nordic-sturehof-daily-revision-2026-12-16.json":"../../../docs/nordic-sturehof-daily-revision-2026-12-10.json",import.meta.url),"utf8")) as SturehofRevision;
+   const revisionRaw=readFileSync(new URL(december16?"../../../docs/nordic-sturehof-daily-revision-2026-12-16.json":"../../../docs/nordic-sturehof-daily-revision-2026-12-10.json",import.meta.url));
+   const revisionBlobSha=createHash("sha1").update("blob "+revisionRaw.length+"\0").update(revisionRaw).digest("hex");
+   if(december16)need(revisionBlobSha==="e12c78267fbc74700c0eca9268cb1184328ff080","Unreviewed December 16 candidate");
+   const revision=JSON.parse(revisionRaw.toString("utf8")) as SturehofRevision;
    const raw=readFileSync(new URL("../../../docs/nordic-wave-6-sturehof-review-2026-12-07.json",import.meta.url));
    const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
-   revisionEvidence=(december16?verifySturehofDecember16:verifySturehofRevision)(revision,m.items,sha,$(headings[0]!).text(),response.fetchedAt,food);
+   revisionEvidence={...(december16?verifySturehofDecember16:verifySturehofRevision)(revision,m.items,sha,$(headings[0]!).text(),response.fetchedAt,food),revisionBlobSha,baselineBlobSha:sha};
   }catch(e:unknown){revisionEvidence={status:"dated-revision-held",error:(e instanceof Error?e.message:String(e)).slice(0,400),lineCount:food.length,publication:"none",activationAllowed:false,readerVerifiedAdded:0};}
   console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",activationAllowed:false,restaurants:[],
    errors:[{restaurantSlug:slug,service:m.service,error:error instanceof Error?error.message:String(error)}],

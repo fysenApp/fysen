@@ -473,6 +473,29 @@ class ReviewMetadataTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 stage["compare"](menu,dict(proof,items=[dict(r,activationBlocked="") for r in proof["items"]]),count)
 
+    def test_sturehof_revision_isolated_scope(self):
+        import copy
+        from tempfile import TemporaryDirectory
+        from datetime import datetime,timezone
+        slug="sturehof-stureplan-stockholm"
+        venue,menu,_=stage["review"](6,slug,"a-la-carte")
+        date="2026-12-16"
+        e=dict(status="dated-candidate-matches-source-not-published",sourceMatchesCandidate=True,sourceDeclaredMenuDate=date,validFrom=date,validUntil=date,ordinaryCandidates=54,matchingHistoricalOffers=42,newOffers=12,absentOffers=9,publication="none",activationAllowed=False,readerVerifiedAdded=0,baselineBlobSha="c02c9f2430fc5ef0ecbc7ec995b30d83c09706cd",revisionBlobSha="e12c78267fbc74700c0eca9268cb1184328ff080")
+        h=dict(restaurantSlug=slug,service="a-la-carte",sourceUrl=menu["source"],reviewDate="2026-12-07",sourceHeading="meny sturehof 16/12",observedMenuDate=date,diagnosticOnly=True,truncated=False,publication="none",activationAllowed=False,readerVerifiedAdded=0,observedAt=date+"T10:00:00Z",rawSha256="a"*64,revisionEvidence=e)
+        d=dict(status="partial-review-not-published",publication="none",activationAllowed=False,restaurants=[],errors=[dict(restaurantSlug=slug,service="a-la-carte",error="Source menu date no longer matches review")],held=[h])
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            def check(data):
+                (root/"diagnostic-wave-6-probe-3.json").write_text(json.dumps(data),encoding="utf-8")
+                return stage["sturehof_unchanged_evidence"](root,menu,venue["city"],venue["currency"],datetime(2026,12,16,10,1,tzinfo=timezone.utc))
+            _,subset,rows,q=check(d)
+            self.assertEqual(len(rows),42)
+            self.assertEqual(stage["compare"](subset,q,42),rows)
+            for field,value in [("revisionEvidence",{}),("observedMenuDate","2026-12-15"),("truncated",True),("observedAt","2026-12-15T10:00:00Z")]:
+                bad=copy.deepcopy(d)
+                bad["held"][0][field]=value
+                with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
+
     def test_sturehof_scope_remains_same_day_only(self):
         slug="sturehof-stureplan-stockholm"
         _,menu,_=stage["review"](6,slug,"a-la-carte")
