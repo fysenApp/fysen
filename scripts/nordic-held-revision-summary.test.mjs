@@ -87,3 +87,15 @@ test("reports bilingual migration results without historical source equivalence"
  assert.equal(summarize([rec([{...parent,bilingualEvidence:{...evidence,ordinaryMatches:22}}])]).diagnostics[0].secondaryDocumentAudit,undefined);
  assert.equal(summarize([rec([{...parent,bilingualEvidence:{...evidence,activationAllowed:true}}])]).diagnostics[0].secondaryDocumentAudit,undefined);
 });
+
+test("retains only enumerated Messinn hold reasons",()=>{
+ const {revisionEvidence,...base}=h;
+ const parent={...base,restaurantSlug:"messinn-laekjargata-reykjavik",service:"a-la-carte",diagnosticOnly:true,status:"competing-localized-menu-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const doc={language:"en",sourceUrl:"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf",expectedRows:22,status:"source-observation-held",amountMultisetMatches:false,exactHistoricalRows:0,holdReasons:["fetch-or-extraction-error","missing-document-hash"]};
+ const other={...doc,language:"is",sourceUrl:"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf",expectedRows:19,holdReasons:["private raw error"]};
+ const localizedAudit={status:"localized-document-audit-not-effective-menu-proof",precedence:"unresolved",publication:"none",activationAllowed:false,readerVerifiedAdded:0,documents:[doc,other]};
+ const result=summarize([rec([{...parent,localizedAudit}])]);
+ assert.deepEqual(result.diagnostics[0].secondaryDocumentAudit.documents[0].holdReasons,doc.holdReasons);
+ assert.equal(result.diagnostics[0].secondaryDocumentAudit.documents[1].holdReasons,undefined);
+ assert.equal(result.readerVerifiedAdded,0);
+});
