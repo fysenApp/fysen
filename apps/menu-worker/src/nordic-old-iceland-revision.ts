@@ -73,5 +73,13 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
  need(unchanged.length===13&&specs.every(s=>baseline.some(r=>r.name===s.old&&norm(r.section)===s.section)),"Unexpected historical delta");
  const items=verifyWave3Food(lines.filter((_,i)=>!remove.has(i)).join("\n"),"old-iceland",unchanged);
  need(items.length===13,"Incomplete unchanged observations");
- return {status:"old-iceland-revision-diagnostic-only",matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,codCheeksDuplicateStatus,gooseDuplicateStatus,dessertPriceStatus,observations:items,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
+ // Capture replacement evidence separately. The conflicting price seen in
+ // the full menu stays on hold even when a particular response omits it.
+ // No replacement is returned as a historical observation.
+ const replacementEvidence=[
+  {name:"Cod cheeks",section:"Starters / Forréttir",headingPriceMinor:379000,duplicatePriceMinor:codCheeksDuplicateStatus==="conflicting-duplicate-observed"?339000:null,eligibleForRevision:false,reason:"known-conflicting-source-amount"},
+  {name:"Cured Icelandic wild goose",section:"Starters / Forréttir",headingPriceMinor:379000,duplicatePriceMinor:gooseDuplicateStatus==="matching-duplicate-observed"?379000:null,eligibleForRevision:true,reason:"exact-priced-heading"},
+  {name:"Chocolate and marengie",section:"Desserts / Eftirréttir",headingPriceMinor:null,duplicatePriceMinor:dessertPriceStatus==="standalone-price-observed"?299000:null,eligibleForRevision:dessertPriceStatus==="standalone-price-observed",reason:dessertPriceStatus==="standalone-price-observed"?"bound-standalone-price":"missing-standalone-price"}
+ ];
+ return {status:"old-iceland-revision-diagnostic-only",matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,codCheeksDuplicateStatus,gooseDuplicateStatus,dessertPriceStatus,observations:items,replacementEvidence,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
 }

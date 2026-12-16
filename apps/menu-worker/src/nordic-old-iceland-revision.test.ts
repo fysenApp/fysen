@@ -115,3 +115,20 @@ describe("Old Iceland absent replacement dessert price",()=>{
   for(const bad of [withoutDessert.replace("1947 kr. 2.990","1947 kr. 3.090"),withoutDessert.replace("1947 kr. 2.990","Unknown dessert kr. 2.990"),withoutDessert.replace("Chocolate and marengie\nDescription","Chocolate and marengie\nDescription\n2,890 kr.")])expect(()=>auditOldIcelandRevision(bad,rows)).toThrow();
  });
 });
+
+describe("Old Iceland separate replacement price evidence",()=>{
+ it("keeps the conflicting cod price out and records the two independently bound candidates",()=>{
+  const a=auditOldIcelandRevision(source,rows);
+  expect(a.replacementEvidence).toEqual([
+   {name:"Cod cheeks",section:"Starters / Forréttir",headingPriceMinor:379000,duplicatePriceMinor:339000,eligibleForRevision:false,reason:"known-conflicting-source-amount"},
+   {name:"Cured Icelandic wild goose",section:"Starters / Forréttir",headingPriceMinor:379000,duplicatePriceMinor:379000,eligibleForRevision:true,reason:"exact-priced-heading"},
+   {name:"Chocolate and marengie",section:"Desserts / Eftirréttir",headingPriceMinor:null,duplicatePriceMinor:299000,eligibleForRevision:true,reason:"bound-standalone-price"}
+  ]);
+  expect(a.observations).toHaveLength(13);
+  expect(a.readerVerifiedAdded).toBe(0);
+ });
+ it("does not infer the missing replacement dessert amount from subsequent dishes",()=>{
+  const changed=source.replace("Chocolate and marengie\nDescription\n2,990 kr.\n1947 kr. 2.990","Chocolate and marengie\nDescription\n1947 kr. 2.990").replace("1947 kr. 2.990\n2,990 kr.","1947 kr. 2.990").replace("Skyr & blueberries kr. 2.990\n2,990 kr.","Skyr & blueberries kr. 2.990");
+  expect(auditOldIcelandRevision(changed,rows).replacementEvidence[2]).toMatchObject({eligibleForRevision:false,duplicatePriceMinor:null,reason:"missing-standalone-price"});
+ });
+});
