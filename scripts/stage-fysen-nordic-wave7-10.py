@@ -215,7 +215,7 @@ def review(wave,slug,service,source=None):
     if slug=="konstnarsbaren-smalandsgatan-stockholm":
         path=ROOT/"docs/nordic-wave-13-kb-review-2026-12-08.json"
     if slug=="hantverket-sturegatan-stockholm":
-        path=ROOT/"docs/nordic-wave-8-hantverket-review-2026-12-07.json"
+        path=ROOT/"docs/nordic-wave-8-hantverket-review-2026-12-16.json"
     if slug=="grodan-grev-ture-stockholm":
         path=ROOT/"docs/nordic-wave-10-grodan-review-2026-12-16.json"
     if slug=="luzette-centralplan-stockholm":
@@ -434,7 +434,7 @@ def compare(menu,q,count):
             if x.get("note")=="Whole table": require(x.get("wholePartyRequired") is True,"Missing whole-table restriction")
     if q.get("restaurantSlug") in ("hantverket-sturegatan-stockholm","grodan-grev-ture-stockholm") and menu["service"]=="lunch":
         grodan=q["restaurantSlug"]=="grodan-grev-ture-stockholm"
-        week,first,last=(51,"2026-12-14","2026-12-18") if grodan else (50,"2026-12-07","2026-12-13")
+        week,first,last=(51,"2026-12-14","2026-12-18") if grodan else (51,"2026-12-14","2026-12-20")
         require(menu.get("sourceDeclaredWeek")==week and menu.get("validFrom")==first and menu.get("validUntil")==last,"Unexpected reviewed weekly scope")
         require(all(x.get("sourceDeclaredWeek")==week and x.get("validFrom")==menu["validFrom"] and x.get("validUntil")==menu["validUntil"] and x.get("activationBlocked")=="weekly-lunch-service-days-unverified" for x in actual),"Missing reviewed weekly proof")
         if grodan:
