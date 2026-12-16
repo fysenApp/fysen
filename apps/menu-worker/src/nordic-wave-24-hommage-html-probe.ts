@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {hommageRevisionRows} from "./nordic-hommage-revision.js";
 import {load} from "cheerio";
-import {hommageOfferMatches,hommageHeldHorsDoeuvres,hommageExtraHeldStarters,hommageRevisedEntreeMatches,hommageHeldPetitTartare} from "./nordic-hommage-label.js";
+import {hommageOfferMatches,hommageHeldHorsDoeuvres,hommageExtraHeldStarters,hommageRevisedEntreeMatches,hommageRevisedOtherMatches,hommageRevisedSectionExclusions} from "./nordic-hommage-label.js";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 type Row={section:string;name:string;priceMinor:number;portion?:string;publishEligible:false};
@@ -30,6 +30,7 @@ function reconcile(html:string,rows:Row[],closureNotice="24 December through 2 J
   }else if(section&&!$(e).find("li").length){blocks.get(section)!.push(t);}
  });
  need(blocks.size===4&&ended,"Incomplete food panel");
+ if(diagnosticHold)need(norm(extractHtmlVisibleText(html)).includes("priser i kronor inkl. moms."),"Missing revised currency declaration");
  const expected=rows.map(r=>{
   const p=r.priceMinor/100;
   if(r.name==="Tre sorters charcuterier"||r.name==="Tête-à-tête"){need(r.portion==="per person","Invalid person scope");return norm(r.name+" "+p+"/pp");}
@@ -46,14 +47,14 @@ function reconcile(html:string,rows:Row[],closureNotice="24 December through 2 J
  });
  // A heading may be followed by a description inside the same list item.
  // Match the complete label+price prefix, never a price alone.
- const holdRow=(r:Row)=>diagnosticHold&&((r.section==="Hors d'oeuvres"&&["Manzanillaoliver","Tre sorters charcuterier"].includes(r.name))||(r.section==="Les Entrées"&&r.name==="Tartare"&&r.portion==="starter"));
+ const holdRow=(r:Row)=>diagnosticHold&&((r.section==="Hors d'oeuvres"&&["Manzanillaoliver","Tre sorters charcuterier"].includes(r.name))||(r.section==="Les Entrées"&&((r.name==="Tartare"&&r.portion==="starter")||r.name==="Brandade"))||(r.section==="Les Plats Principaux"&&["Entrecôte","Tête-à-tête"].includes(r.name)));
  for(const sec of sections){
   const lines=blocks.get(norm(sec))!;
-  const match=(actual:string,label:string)=>hommageOfferMatches(actual,label)||(diagnosticHold&&sec==="Les Entrées"&&hommageRevisedEntreeMatches(actual,label));
+  const match=(actual:string,label:string)=>hommageOfferMatches(actual,label)||(diagnosticHold&&(sec==="Les Entrées"?hommageRevisedEntreeMatches(actual,label):hommageRevisedOtherMatches(actual,label)));
   const wanted=[...new Set(rows.flatMap((r,i)=>r.section===sec&&!holdRow(r)?[expected[i]!]:[]))];
   const consumed=new Set<number>(diagnosticHold&&sec==="Hors d'oeuvres"?[...hommageHeldHorsDoeuvres(lines),...hommageExtraHeldStarters(lines)]:[]);
   if(diagnosticHold&&sec==="Hors d'oeuvres")need(consumed.size===4,"Overlapping withheld starters");
-  if(diagnosticHold&&sec==="Les Entrées")consumed.add(hommageHeldPetitTartare(lines));
+  if(diagnosticHold)for(const i of hommageRevisedSectionExclusions(lines,sec))consumed.add(i);
   for(const label of wanted){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Missing or ambiguous offer: "+JSON.stringify({section:sec,expected:label,matchingCount:hits.length,observedSection:lines.slice(0,20).map(v=>v.slice(0,220))}));consumed.add(hits[0]!);}
   const exclusions=sec==="Les Plats Principaux"?["canard se tavla","poisson se tavla"]:sec==="Les Desserts"?["ktc - kaffe, tryffel, cognac 160 kr"]:[];
   for(const label of exclusions){const hits=lines.flatMap((v,i)=>match(v,label)?[i]:[]);need(hits.length===1&&!consumed.has(hits[0]!),"Changed excluded offer");consumed.add(hits[0]!);}
@@ -94,7 +95,7 @@ async function main(){
    const completedSections:string[]=[];
    try{partial=reconcile(page.body,revised,"24 December through 4 January",true,completedSections);}
    catch(e:unknown){diagnosticError=(e instanceof Error?e.message:String(e)).slice(0,400);}
-   console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:"Hommage revised menu still held"}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityRawSha256:id.rawSha256,identityObservedAt:id.fetchedAt,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,status:"hommage-extra-revision-held",error:diagnosticError??(error instanceof Error?error.message:String(error)).slice(0,400),strictError:(error instanceof Error?error.message:String(error)).slice(0,400),completedSections,closureNotice:"24 December through 4 January",candidateRows:partial.length,matchingHistoricalOffers:partial.filter(row=>m.items.some(old=>old.section===row.section&&old.name===row.name&&old.priceMinor===row.priceMinor&&old.portion===row.portion)).length,observations:partial,heldNames:["Manzanillaoliver","Tre sorters charcuterier","Tartare (starter)"],extraStarterCandidates:[{name:"Rökt laxrillette",priceMinor:4500,portion:"per piece"},{name:"Anklevermousse, vinteräpplen",priceMinor:5500,portion:"per piece"}],extraStartersReconciled:completedSections.includes("Hors d'oeuvres")}]},null,2));
+   console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:"Hommage revised menu still held"}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityRawSha256:id.rawSha256,identityObservedAt:id.fetchedAt,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0,status:"hommage-extra-revision-held",error:diagnosticError??(error instanceof Error?error.message:String(error)).slice(0,400),strictError:(error instanceof Error?error.message:String(error)).slice(0,400),completedSections,closureNotice:"24 December through 4 January",candidateRows:partial.length,matchingHistoricalOffers:partial.filter(row=>m.items.some(old=>old.section===row.section&&old.name===row.name&&old.priceMinor===row.priceMinor&&old.portion===row.portion)).length,observations:partial,heldNames:["Manzanillaoliver","Tre sorters charcuterier","Tartare (starter)","Brandade","Entrecôte","Tête-à-tête"],extraStarterCandidates:[{name:"Rökt laxrillette",priceMinor:4500,portion:"per piece"},{name:"Anklevermousse, vinteräpplen",priceMinor:5500,portion:"per piece"}],extraStartersReconciled:completedSections.includes("Hors d'oeuvres")}]},null,2));
    process.exitCode=1;
    return;
   }
