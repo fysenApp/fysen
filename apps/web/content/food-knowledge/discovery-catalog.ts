@@ -382,6 +382,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "olla-de-pava-con-pelotas", name: "Olla de pava con pelotas", query: "olla de pava con pelotas", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/paparajotes/
   { id: "paparajotes", name: "Paparajotes", query: "paparajotes", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/top/que-comer-en-region-de-murcia/
+  { id: "marinera-murciana", name: "Marinera murciana", query: "marinera murciana", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
