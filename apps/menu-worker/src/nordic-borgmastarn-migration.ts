@@ -63,8 +63,12 @@ export function reconcileBorgmastarnEnglish(blocks:readonly SourceSection[],rows
  for(const [i,b] of food.entries()){
   const expected=current.filter(r=>r.section===sections[i]).map(r=>map.get(key(r))!);
   const text=norm(b.text);
-  const prices=[...text.matchAll(/(?<![\p{L}\d])sek\s*(\d{2,4})(?!\d)/gu)];
-  need(prices.length===expected.length,"English price count changed: "+b.section);
+  // The reviewed English page renders SEK before each amount. A joined
+  // title/currency DOM node is permitted only when the full expected label
+  // terminates the prefix below; no global currency or amount substitution.
+  const prices=[...text.matchAll(/sek\s*(\d{2,4})(?![\p{L}\d])/gu)];
+  const separated=[...text.matchAll(/(?<![\p{L}\d])sek\s*(\d{2,4})(?![\p{L}\d])/gu)].length;
+  need(prices.length===expected.length,"English price count changed: "+b.section+" "+JSON.stringify({expected:expected.length,observed:prices.length,separated,joined:prices.length-separated}));
   let offset=0;
   for(const [j,r] of expected.entries()){
    const p=prices[j]!,prefix=text.slice(offset,p.index).trim(),label=norm(r.englishTitle);
