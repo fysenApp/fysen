@@ -38,3 +38,30 @@ describe("response fingerprint diagnostics",()=>{
   }
  });
 });
+
+
+describe("raw response shape evidence",()=>{
+ const response=(body:string,contentType="text/html")=>({status:200,contentType,bodyBytes:new TextEncoder().encode(body),durationMs:10});
+ it("identifies a short literal payload even when labelled HTML",()=>{
+  const r=captureAnchorDiagnostic(["source temporarily unavailable"],specs,"held",response(" Source temporarily unavailable "));
+  expect(r.responseShape).toMatchObject({rawBodyShape:"no-html-markers",rawTextMatchesVisible:true,observation:"short-response-with-no-anchors"});
+  expect(r.responseShape?.rawBodySha256).toMatch(/^[a-f0-9]{64}$/u);
+  expect(JSON.stringify(r)).not.toContain("temporarily unavailable");
+ });
+ it("separates matching visible text from identical received bytes",()=>{
+  const lines=["source temporarily unavailable"];
+  const a=captureAnchorDiagnostic(lines,specs,"held",response("<html><body>source temporarily unavailable</body></html>"));
+  const b=captureAnchorDiagnostic(lines,specs,"held",response("<p>source temporarily unavailable</p>"));
+  expect(a.responseShape?.rawBodyShape).toBe("html-document-markers");
+  expect(b.responseShape?.rawBodyShape).toBe("markup-fragment");
+  expect(a.responseShape?.rawTextMatchesVisible).toBe(false);
+  expect(a.responseShape?.visibleTextSha256).toBe(b.responseShape?.visibleTextSha256);
+  expect(a.responseShape?.rawBodySha256).not.toBe(b.responseShape?.rawBodySha256);
+  expect(a).toMatchObject({publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+ });
+ it("distinguishes an empty payload without granting evidence",()=>{
+  const r=captureAnchorDiagnostic([],specs,"held",response("  "));
+  expect(r.responseShape).toMatchObject({rawBodyShape:"empty",rawTextMatchesVisible:true});
+  expect(r.readerVerifiedAdded).toBe(0);
+ });
+});
