@@ -23,7 +23,7 @@ OVERLAYS = {
     7: ("nordic-wave-7-seahorse-review-2026-12-07.json","nordic-wave-7-sorgenfri-review-2026-12-08.json","nordic-wave-7-lisa-review-2026-12-08.json"),
     8: "nordic-wave-8-hantverket-review-2026-12-07.json",
     9: ("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json","nordic-wave-9-knut-review-2026-12-07.json"),
-    10: ("nordic-wave-10-montergade-review-2026-12-04.json","nordic-wave-10-grodan-review-2026-12-07.json"),
+    10: ("nordic-wave-10-montergade-review-2026-12-04.json","nordic-wave-10-grodan-review-2026-12-16.json"),
     12: "nordic-wave-12-bestick-review-2026-12-07.json",
     13: "nordic-wave-13-kb-review-2026-12-08.json",
     16: "nordic-wave-16-riche-review-2026-12-07.json",

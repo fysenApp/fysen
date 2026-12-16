@@ -91,7 +91,7 @@ function island(html:string,menu:Menu){
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
- const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-grodan-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+ const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-grodan-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
  if(refreshed.status!=="manual-source-review-only-not-production"||refreshed.restaurants.length!==1||refreshed.restaurants[0]?.restaurantSlugCandidate!=="grodan-grev-ture-stockholm")fail("Invalid Grodan revision");
  const client=new HttpMenuClient();
  const reports=[];

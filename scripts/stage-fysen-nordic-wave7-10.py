@@ -217,7 +217,7 @@ def review(wave,slug,service,source=None):
     if slug=="hantverket-sturegatan-stockholm":
         path=ROOT/"docs/nordic-wave-8-hantverket-review-2026-12-07.json"
     if slug=="grodan-grev-ture-stockholm":
-        path=ROOT/"docs/nordic-wave-10-grodan-review-2026-12-07.json"
+        path=ROOT/"docs/nordic-wave-10-grodan-review-2026-12-16.json"
     if slug=="luzette-centralplan-stockholm":
         path=ROOT/"docs/nordic-wave-18-luzette-review-2026-12-07.json"
     if slug=="bar-blasieholmsgatan-stockholm":
@@ -434,8 +434,9 @@ def compare(menu,q,count):
             if x.get("note")=="Whole table": require(x.get("wholePartyRequired") is True,"Missing whole-table restriction")
     if q.get("restaurantSlug") in ("hantverket-sturegatan-stockholm","grodan-grev-ture-stockholm") and menu["service"]=="lunch":
         grodan=q["restaurantSlug"]=="grodan-grev-ture-stockholm"
-        require(menu.get("sourceDeclaredWeek")==50 and menu.get("validFrom")=="2026-12-07" and menu.get("validUntil")==("2026-12-11" if grodan else "2026-12-13"),"Unexpected reviewed week 50 scope")
-        require(all(x.get("sourceDeclaredWeek")==50 and x.get("validFrom")==menu["validFrom"] and x.get("validUntil")==menu["validUntil"] and x.get("activationBlocked")=="weekly-lunch-service-days-unverified" for x in actual),"Missing week 50 proof")
+        week,first,last=(51,"2026-12-14","2026-12-18") if grodan else (50,"2026-12-07","2026-12-13")
+        require(menu.get("sourceDeclaredWeek")==week and menu.get("validFrom")==first and menu.get("validUntil")==last,"Unexpected reviewed weekly scope")
+        require(all(x.get("sourceDeclaredWeek")==week and x.get("validFrom")==menu["validFrom"] and x.get("validUntil")==menu["validUntil"] and x.get("activationBlocked")=="weekly-lunch-service-days-unverified" for x in actual),"Missing reviewed weekly proof")
         if grodan:
             require(menu.get("localService")=="weekdays 11:00–14:00" and all(x.get("weekday")==({"Monday":1,"Tuesday":2,"Wednesday":3,"Thursday":4,"Friday":5}.get(x.get("portion"))) and x.get("localStart")=="11:00" and x.get("localEnd")=="14:00" for x in actual),"Missing weekday-specific Grodan service proof")
     if q.get("restaurantSlug")=="knut-regeringsgatan-stockholm" and menu["service"]=="lunch":
@@ -547,7 +548,7 @@ def labels(menu,row,observed):
     if observed.get("activationBlocked")=="dated-weekly-observation-not-current-availability":
         result.append("Uke 50; planlagt serveringsdato/periode "+observed["validFrom"]+"–"+observed["validUntil"]+"; kun menyhistorikk, ikke bekreftet tilgjengelighet")
     if observed.get("activationBlocked")=="weekly-lunch-service-days-unverified":
-        result.append("Uke 50; observert periode "+str(observed["validFrom"])+"–"+str(observed["validUntil"])+"; faktisk tilgjengelighet ikke bekreftet; kun menyhistorikk")
+        result.append("Uke "+str(observed["sourceDeclaredWeek"])+"; observert periode "+str(observed["validFrom"])+"–"+str(observed["validUntil"])+"; faktisk tilgjengelighet ikke bekreftet; kun menyhistorikk")
         if observed.get("weekday") is not None:
             result.append("Dagens rett: "+["man","tir","ons","tor","fre"][observed["weekday"]-1])
         if observed.get("localStart")=="11:00" and observed.get("localEnd")=="14:00":

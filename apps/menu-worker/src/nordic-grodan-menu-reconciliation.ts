@@ -71,12 +71,16 @@ function stockholmDate(iso:string){
 }
 export function grodanLunch(bs:Block[],menu:Menu,iso:string){
  validate(menu,8);
- if(menu.sourceDeclaredWeek!==50||menu.validFrom!=="2026-12-07"||menu.validUntil!=="2026-12-11")fail("Invalid lunch validity");
+ const week=menu.sourceDeclaredWeek;
+ const valid=(week===50&&menu.validFrom==="2026-12-07"&&menu.validUntil==="2026-12-11")||(week===51&&menu.validFrom==="2026-12-14"&&menu.validUntil==="2026-12-18");
+ if(!valid||menu.items.some(r=>r.section!==`Lunch v. ${week}`))fail("Invalid lunch validity");
  if(!Number.isFinite(Date.parse(iso)))fail("Invalid observation time");
  const day=stockholmDate(iso);
  if(day<menu.validFrom||day>menu.validUntil)fail("Reviewed week expired; collect new menu");
- const start=bs.findIndex(b=>b.level===3&&b.title==="lunch v. 50");
- const end=bs.findIndex((b,i)=>i>start&&b.level===3);
+ const matches=bs.filter(b=>b.level===3&&b.title===`lunch v. ${week}`);
+ if(matches.length!==1)fail("Ambiguous or missing lunch week");
+ const start=bs.indexOf(matches[0]!);
+ const end=bs.findIndex((b,i)=>i>start&&b.level<=3);
  if(start<0||end<=start)fail("Lunch week missing");
  const scope=bs.slice(start+1,end);
  const find=(title:string)=>{
@@ -95,7 +99,7 @@ export function grodanLunch(bs:Block[],menu:Menu,iso:string){
   if(value*100!==r.priceMinor)fail("Changed lunch price");
   const title=(joined?.title??b.lines[priced?1:0]??"").replace(/^:\s*/u,"");
   if(!title.startsWith(norm(r.name)+" "))fail("Changed lunch item");
-  return {...r,sourceTitle:title,weekday:i<5?i+1:null,localStart:"11:00",localEnd:"14:00",sourceDeclaredWeek:50,validFrom:menu.validFrom,validUntil:menu.validUntil,activationBlocked:"weekly-lunch-service-days-unverified"};
+  return {...r,sourceTitle:title,weekday:i<5?i+1:null,localStart:"11:00",localEnd:"14:00",sourceDeclaredWeek:week,validFrom:menu.validFrom,validUntil:menu.validUntil,activationBlocked:"weekly-lunch-service-days-unverified"};
  });
  return items;
 }
