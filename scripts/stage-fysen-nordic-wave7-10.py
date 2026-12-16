@@ -219,7 +219,7 @@ def review(wave,slug,service,source=None):
     if slug=="grodan-grev-ture-stockholm":
         path=ROOT/"docs/nordic-wave-10-grodan-review-2026-12-16.json"
     if slug=="luzette-centralplan-stockholm":
-        path=ROOT/"docs/nordic-wave-18-luzette-review-2026-12-07.json"
+        path=ROOT/"docs/nordic-wave-18-luzette-review-2026-12-16.json"
     if slug=="bar-blasieholmsgatan-stockholm":
         path=ROOT/"docs/nordic-wave-18-bar-review-2026-12-07.json"
     if slug=="riche-birger-jarlsgatan-stockholm":
@@ -396,18 +396,18 @@ def compare(menu,q,count):
         require(all(x.get("sourceDeclaredMenuDate")==x.get("validFrom")==x.get("validUntil")==date and x.get("activationBlocked")=="daily-menu-snapshot-not-current-availability" for x in actual),"Missing historical observation hold")
     luzette_week=q.get("restaurantSlug")=="luzette-centralplan-stockholm" and menu["service"]=="weekly-lunch"
     if luzette_week:
-        require(menu.get("sourceDeclaredWeek")==50 and menu.get("validFrom")=="2026-12-07" and menu.get("validUntil")=="2026-12-13","Unexpected Luzette weekly validity")
+        require(menu.get("sourceDeclaredWeek")==51 and menu.get("validFrom")=="2026-12-14" and menu.get("validUntil")=="2026-12-20","Unexpected Luzette weekly validity")
         require(q.get("validFrom")==menu["validFrom"] and q.get("validUntil")==menu["validUntil"],"Missing week-level observation proof")
         days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
         require(len(expected)==8 and expected[0]["section"]=="Veckans rätt" and not expected[0].get("portion") and [x.get("portion") for x in expected[1:]]==days,"Unexpected weekly and weekday identities")
         for i,row in enumerate(expected):
-            date=f"2026-12-{i+6:02d}"
-            if i: require(row["section"]=="Plat du jour v. 50" and row.get("validFrom")==date and row.get("validUntil")==date,"Invalid dated review row")
+            date=f"2026-12-{i+13:02d}"
+            if i: require(row["section"]=="Plat du jour v. 51" and row.get("validFrom")==date and row.get("validUntil")==date,"Invalid dated review row")
         for row in actual:
             day=row.get("portion")
             require(day is None or day in days,"Unknown daily portion")
-            date=f"2026-12-{days.index(day)+7:02d}" if day else None
-            require(row.get("sourceDeclaredWeek")==50 and row.get("activationBlocked")=="dated-weekly-observation-not-current-availability" and row.get("validFrom")== (date or menu["validFrom"]) and row.get("validUntil")== (date or menu["validUntil"]),"Missing dated source observation")
+            date=f"2026-12-{days.index(day)+14:02d}" if day else None
+            require(row.get("sourceDeclaredWeek")==51 and row.get("activationBlocked")=="dated-weekly-observation-not-current-availability" and row.get("validFrom")== (date or menu["validFrom"]) and row.get("validUntil")== (date or menu["validUntil"]),"Missing dated source observation")
     if q.get("restaurantSlug")=="bar-blasieholmsgatan-stockholm" and menu["service"]=="weekly-lunch":
         require(menu.get("localService")=="Wednesday–Friday from 11:30" and "validFrom" not in menu and "validUntil" not in menu,"Unexpected weekly lunch scope")
         require(all(x.get("lunchService")=={"days":[3,4,5],"start":"11:30","end":"unverified","timezone":"Europe/Stockholm"} and x.get("seasonalClosure")=={"from":"2026-12-21","through":"2027-01-05"} and x.get("activationBlocked")=="weekly-validity-not-stated" and x.get("priceScope")=="individual" for x in actual),"Missing weekly lunch service or validity hold")

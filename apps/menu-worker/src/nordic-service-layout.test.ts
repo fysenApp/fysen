@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours,twoMealRequirements,captureLuzetteWeeklyEvidence} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,luzetteWeeklyDates,verifyLuzetteBreakfastHours,twoMealRequirements,captureLuzetteWeeklyEvidence} from "./nordic-service-layout.js";
 describe("independent service evidence",()=>{
  it("isolates weekly rows without dropping unknown ordinary sections",()=>{
   const rows=[{section:"veckans rätt",name:"soup"},{section:"plat du jour v. 50",name:"new lunch"},{section:"varmrätter",name:"fish"},{section:"unknown",name:"new dish"}];
@@ -80,5 +80,20 @@ describe("Luzette held weekly menu evidence",()=>{
  });
  it("never adds reader credit for empty evidence",()=>{
   expect(captureLuzetteWeeklyEvidence([])).toMatchObject({observations:[],lineCount:0,readerVerifiedAdded:0,publication:"none",activationAllowed:false});
+ });
+});
+
+describe("Luzette week 51 dates",()=>{
+ it("binds each of the seven daily offers to its own date",()=>{
+  expect(luzetteWeeklyDates({section:"Veckans rätt"},51)).toEqual({validFrom:"2026-12-14",validUntil:"2026-12-20"});
+  for(const [i,portion] of ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].entries()){
+   const date=new Date(Date.UTC(2026,11,14+i)).toISOString().slice(0,10);
+   expect(luzetteWeeklyDates({section:"Plat du jour v. 51",portion,validFrom:date,validUntil:date},51)).toEqual({validFrom:date,validUntil:date});
+  }
+ });
+ it("rejects cross-week labels, daily date drift and unsupported review weeks",()=>{
+  expect(()=>luzetteWeeklyDates({section:"Veckans rätt"},52)).toThrow();
+  expect(()=>luzetteWeeklyDates({section:"Plat du jour v. 50",portion:"Monday",validFrom:"2026-12-14",validUntil:"2026-12-14"},51)).toThrow();
+  expect(()=>luzetteWeeklyDates({section:"Plat du jour v. 51",portion:"Monday",validFrom:"2026-12-15",validUntil:"2026-12-15"},51)).toThrow();
  });
 });

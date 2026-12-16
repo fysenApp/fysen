@@ -37,15 +37,21 @@ export function luzetteRequirements(service:string):readonly string[]{
  }
 }
 
-export function luzetteWeek50Dates(row:{section:string;portion?:string;validFrom?:string;validUntil?:string}){
+export function luzetteWeeklyDates(row:{section:string;portion?:string;validFrom?:string;validUntil?:string},week:number){
  const days=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+ const start=week===50?7:week===51?14:0;
+ if(!start)throw new Error("Unexpected review week");
+ const dateAt=(i:number)=>new Date(Date.UTC(2026,11,start+i)).toISOString().slice(0,10);
  if(row.section==="Veckans rätt"&&row.portion===undefined&&row.validFrom===undefined&&row.validUntil===undefined)
-  return {validFrom:"2026-12-07",validUntil:"2026-12-13"};
+  return {validFrom:dateAt(0),validUntil:dateAt(6)};
  const i=days.indexOf(row.portion??"");
- if(row.section!=="Plat du jour v. 50"||i<0)throw new Error("Unexpected weekly row identity");
- const date=new Date(Date.UTC(2026,11,7+i)).toISOString().slice(0,10);
+ if(row.section!==`Plat du jour v. ${week}`||i<0)throw new Error("Unexpected weekly row identity");
+ const date=dateAt(i);
  if(row.validFrom!==date||row.validUntil!==date)throw new Error("Changed daily date");
  return {validFrom:date,validUntil:date};
+}
+export function luzetteWeek50Dates(row:Parameters<typeof luzetteWeeklyDates>[0]){
+ return luzetteWeeklyDates(row,50);
 }
 
 // A missing breakfast timetable must not invalidate the other meal panels.

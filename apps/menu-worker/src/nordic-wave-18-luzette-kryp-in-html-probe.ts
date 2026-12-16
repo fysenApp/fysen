@@ -2,7 +2,7 @@ import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,verifyLuzetteBreakfastHours,captureLuzetteWeeklyEvidence} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeeklyDates,verifyLuzetteBreakfastHours,captureLuzetteWeeklyEvidence} from "./nordic-service-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;validFrom?:string;validUntil?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
@@ -114,7 +114,7 @@ function luzette(html:string,menus:Menu[],observedAt:string){
     const section=norm(r.section);
     if(x.section!==section&&!(evening&&x.section==="snacks"&&section==="förrätter"&&eveningStarterNames.has(r.name)))return false;
     if(r.name==="Tryffel")return t.startsWith("omelett ")&&t.includes("med tryffel +95");
-    if(r.section==="Plat du jour v. 50"){
+    if(r.section===`Plat du jour v. ${weekly.sourceDeclaredWeek}`){
      const day=({Monday:"Måndag",Tuesday:"Tisdag",Wednesday:"Onsdag",Thursday:"Torsdag",Friday:"Fredag",Saturday:"Lördag",Sunday:"Söndag"} as Record<string,string>)[r.portion??""];
      if(!day)return false;
      const prefix=norm(day)+" "+name;
@@ -144,7 +144,10 @@ function luzette(html:string,menus:Menu[],observedAt:string){
   return out;
  }
  const lunchPanel=()=>splitLuzetteLunch(panel("lunchmeny"));
- assert(weekly.sourceDeclaredWeek===50&&weekly.validFrom==="2026-12-07"&&weekly.validUntil==="2026-12-13","Invalid weekly scope");
+ const week=weekly.sourceDeclaredWeek;
+ assert((week===50&&weekly.validFrom==="2026-12-07"&&weekly.validUntil==="2026-12-13")||(week===51&&weekly.validFrom==="2026-12-14"&&weekly.validUntil==="2026-12-20"),"Invalid weekly scope");
+ weekly.items.forEach(r=>luzetteWeeklyDates(r,week));
+ assert(Number.isFinite(Date.parse(observedAt)),"Invalid observation date");
  const now=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
  const currentWeek=now>=weekly.validFrom&&now<=weekly.validUntil;
  const checks=[
@@ -169,15 +172,15 @@ function luzette(html:string,menus:Menu[],observedAt:string){
  });
 
  const services=verified.map(m=>({service:m.service,...(m===weekly?{validFrom:weekly.validFrom,validUntil:weekly.validUntil}:{}),items:m.items.flatMap(r=>{
-  const validity=m===weekly?luzetteWeek50Dates(r):undefined;
-  return [{...r,...validity,...(m===weekly?{sourceDeclaredWeek:50,activationBlocked:"dated-weekly-observation-not-current-availability"}:{}),priceScope:r.name==="Tryffel"?"supplement":r.portion==="per piece"?"per-piece":r.portion==="1 piece"||r.portion==="3 pieces"?"portion-specific":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),...(m===breakfast?{localService:{days:[1,2,3,4,5],start:"07:30",end:"10:00",timezone:"Europe/Stockholm"}}:{})}];
+  const validity=m===weekly?luzetteWeeklyDates(r,week):undefined;
+  return [{...r,...validity,...(m===weekly?{sourceDeclaredWeek:week,activationBlocked:"dated-weekly-observation-not-current-availability"}:{}),priceScope:r.name==="Tryffel"?"supplement":r.portion==="per piece"?"per-piece":r.portion==="1 piece"||r.portion==="3 pieces"?"portion-specific":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),...(m===breakfast?{localService:{days:[1,2,3,4,5],start:"07:30",end:"10:00",timezone:"Europe/Stockholm"}}:{})}];
  })}));
  return {services,held,errors};
 }
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-18-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
  assert(review.status==="manual-source-review-only-not-production","Invalid review status");
- const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-18-luzette-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+ const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-18-luzette-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
  assert(refreshed.status==="manual-source-review-only-not-production"&&refreshed.restaurants.length===1&&refreshed.restaurants[0]?.restaurantSlugCandidate==="luzette-centralplan-stockholm","Invalid Luzette revision");
  const client=new HttpMenuClient(),restaurants:object[]=[],held:object[]=[],errors:object[]=[];
  for(const s of [{slug:"luzette-centralplan-stockholm",url:"https://luzette.se/meny/"},{slug:"kryp-in-prastgatan-stockholm",url:"https://gamlastan.restaurangkrypin.se/meny"}]){
