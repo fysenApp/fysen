@@ -65,3 +65,17 @@ describe("raw response shape evidence",()=>{
   expect(r.readerVerifiedAdded).toBe(0);
  });
 });
+
+describe("observed verification interstitial",()=>{
+ it("recognizes the same short verification response on unrelated menu origins",()=>{
+  const line="please wait while your request is being verified...";
+  const response={status:200,contentType:"text/html",bodyBytes:new TextEncoder().encode("<html><body>"+line+"</body></html>"),durationMs:10};
+  const r=captureAnchorDiagnostic([line],specs,"menu identity absent",response);
+  expect(r.accessPageHints).toContain("please wait while your request is being verified");
+  expect(r.responseShape?.observation).toBe("short-response-with-no-anchors");
+  expect(r).toMatchObject({publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+ });
+ it("does not treat unrelated menu text as verification evidence",()=>{
+  expect(captureAnchorDiagnostic(["alkuruoat","please wait for your food"],specs,"held").accessPageHints).toEqual([]);
+ });
+});

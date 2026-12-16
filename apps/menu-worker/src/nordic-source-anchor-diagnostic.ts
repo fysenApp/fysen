@@ -6,7 +6,7 @@ type ResponseMetadata={status:number;contentType:string|null;bodyBytes:Uint8Arra
 export function captureAnchorDiagnostic(lines:readonly string[],specs:readonly AnchorSpec[],reason:unknown,response?:ResponseMetadata){
  const flags=Object.fromEntries(specs.map(s=>[s.key,lines.some(l=>s.kind==="line"?l===s.needle:l.includes(s.needle))]));
  const joined=lines.join(" ");
- const accessPageHints=["verify you are human","checking your browser","access denied","just a moment","enable javascript and cookies","request blocked"].filter(v=>joined.includes(v));
+ const accessPageHints=["verify you are human","checking your browser","access denied","just a moment","enable javascript and cookies","request blocked","please wait while your request is being verified"].filter(v=>joined.includes(v));
  // Only fixed classifications are retained. Inspect the received bytes, not a
  // second request or an inferred menu; this does not establish an upstream cause.
  const raw=response?new TextDecoder().decode(response.bodyBytes):undefined;
