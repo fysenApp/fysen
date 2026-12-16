@@ -1,0 +1,776 @@
+{
+  "version": 1,
+  "sourceCommit": "c55c8edc06348d8d81a0716eb8e4bd4b7b5820c5",
+  "visualReviewRequired": true,
+  "excludedPreviousBatchSources": 84,
+  "images": [
+    {
+      "id": "bun-moc",
+      "label": "Bún mọc",
+      "source": "bun-moc-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "xoi-xeo",
+      "label": "Xôi xéo",
+      "source": "xoi-xeo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-it",
+      "label": "Bánh ít",
+      "source": "banh-it-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-hoi-thit-nuong",
+      "label": "Bánh hỏi thịt nướng",
+      "source": "banh-hoi-thit-nuong-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bun-oc",
+      "label": "Bún ốc",
+      "source": "bun-oc-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-flan",
+      "label": "Bánh flan",
+      "source": "banh-flan-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-duc",
+      "label": "Bánh đúc nóng",
+      "source": "banh-duc-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-gio",
+      "label": "Bánh giò",
+      "source": "banh-gio-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-bao",
+      "label": "Bánh bao",
+      "source": "banh-bao-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-pia",
+      "label": "Bánh pía",
+      "source": "banh-pia-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bot-chien",
+      "label": "Bột chiên",
+      "source": "bot-chien-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-tieu",
+      "label": "Bánh tiêu",
+      "source": "banh-tieu-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-beo",
+      "label": "Bánh bèo",
+      "source": "banh-beo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-da-lon",
+      "label": "Bánh da lợn",
+      "source": "banh-da-lon-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "causa",
+      "label": "Causa",
+      "source": "causa-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-khot",
+      "label": "Bánh khọt",
+      "source": "banh-khot-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "mi-quang",
+      "label": "Mì Quảng",
+      "source": "mi-quang-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "ceviche",
+      "label": "Ceviche",
+      "source": "ceviche-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "lomo-saltado",
+      "label": "Lomo saltado",
+      "source": "lomo-saltado-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "aji-de-gallina",
+      "label": "Ají de gallina",
+      "source": "aji-de-gallina-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "papa-a-la-huancaina",
+      "label": "Papa a la huancaína",
+      "source": "papa-a-la-huancaina-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "cao-lau",
+      "label": "Cao lầu",
+      "source": "cao-lau-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "com-tam",
+      "label": "Cơm tấm",
+      "source": "com-tam-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bun-rieu",
+      "label": "Bún riêu",
+      "source": "bun-rieu-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "samgyeopsal",
+      "label": "Samgyeopsal",
+      "source": "samgyeopsal-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "pozole-rojo",
+      "label": "Pozole rojo",
+      "source": "pozole-rojo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-xeo",
+      "label": "Bánh xèo",
+      "source": "banh-xeo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "tteokbokki",
+      "label": "Tteokbokki",
+      "source": "tteokbokki-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "caponata",
+      "label": "Caponata",
+      "source": "caponata-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "fattoush",
+      "label": "Fattoush",
+      "source": "fattoush-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "ful-medames",
+      "label": "Ful medames",
+      "source": "ful-medames-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "lahmacun",
+      "label": "Lahmacun",
+      "source": "lahmacun-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "manti",
+      "label": "Mantı",
+      "source": "manti-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "taameya",
+      "label": "Taameya",
+      "source": "taameya-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "sfogliatella",
+      "label": "Sfogliatella",
+      "source": "sfogliatella-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "frittatina",
+      "label": "Frittatina",
+      "source": "frittatina-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "haleem",
+      "label": "Haleem",
+      "source": "haleem-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "tlacoyo",
+      "label": "Tlacoyo",
+      "source": "tlacoyo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "sopa-de-lima",
+      "label": "Sopa de lima",
+      "source": "sopa-de-lima-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "papadzules",
+      "label": "Papadzules",
+      "source": "papadzules-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "panuchos",
+      "label": "Panuchos",
+      "source": "panuchos-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "torta-ahogada",
+      "label": "Torta ahogada",
+      "source": "torta-ahogada-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "carne-en-su-jugo",
+      "label": "Carne en su jugo",
+      "source": "carne-en-su-jugo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "mirchi-ka-salan",
+      "label": "Mirchi ka salan",
+      "source": "mirchi-ka-salan-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "fattah",
+      "label": "Fattah",
+      "source": "fattah-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "shrimp-taco",
+      "label": "Shrimp taco",
+      "source": "shrimp-taco-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "hot-chicken",
+      "label": "Hot chicken",
+      "source": "hot-chicken-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "chili-dog",
+      "label": "Chili dog",
+      "source": "chili-dog-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "che-dau-do",
+      "label": "Chè đậu đỏ",
+      "source": "che-dau-do-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "saltimbocca",
+      "label": "Saltimbocca",
+      "source": "saltimbocca-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "chicken-tenders",
+      "label": "Chicken tenders",
+      "source": "chicken-tenders-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "corn-dog",
+      "label": "Corn dog",
+      "source": "corn-dog-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "chicken-burger",
+      "label": "Kyllingburger",
+      "source": "chicken-burger-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "veggie-burger",
+      "label": "Vegetarburger",
+      "source": "veggie-burger-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "chicken-wings",
+      "label": "Chicken wings",
+      "source": "chicken-wings-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "fried-chicken",
+      "label": "Fried chicken",
+      "source": "fried-chicken-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "hot-dog",
+      "label": "Hot dog",
+      "source": "hot-dog-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "doner",
+      "label": "Döner",
+      "source": "doner-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "pad-see-ew",
+      "label": "Pad see ew",
+      "source": "pad-see-ew-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "massaman-curry",
+      "label": "Massaman curry",
+      "source": "massaman-curry-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "khao-pad",
+      "label": "Khao pad",
+      "source": "khao-pad-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "panang-curry",
+      "label": "Panang curry",
+      "source": "panang-curry-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "som-tam",
+      "label": "Som tam",
+      "source": "som-tam-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "tom-kha-gai",
+      "label": "Tom kha gai",
+      "source": "tom-kha-gai-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "nasi-goreng",
+      "label": "Nasi goreng",
+      "source": "nasi-goreng-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "rendang",
+      "label": "Rendang",
+      "source": "rendang-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "satay",
+      "label": "Satay",
+      "source": "satay-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "laksa",
+      "label": "Laksa",
+      "source": "laksa-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "nasi-lemak",
+      "label": "Nasi lemak",
+      "source": "nasi-lemak-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "sisig",
+      "label": "Sisig",
+      "source": "sisig-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "pork-adobo",
+      "label": "Pork adobo",
+      "source": "pork-adobo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "kare-kare",
+      "label": "Kare-kare",
+      "source": "kare-kare-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "chicken-inasal",
+      "label": "Chicken inasal",
+      "source": "chicken-inasal-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "sinuglaw",
+      "label": "Sinuglaw",
+      "source": "sinuglaw-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "pinakbet",
+      "label": "Pinakbet",
+      "source": "pinakbet-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "doro-wat",
+      "label": "Doro wat",
+      "source": "doro-wat-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "tibs",
+      "label": "Tibs",
+      "source": "tibs-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "shiro",
+      "label": "Shiro",
+      "source": "shiro-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bolinhos-de-bacalhau",
+      "label": "Bolinhos de bacalhau",
+      "source": "bolinhos-de-bacalhau-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "pao-de-queijo",
+      "label": "Pão de queijo",
+      "source": "pao-de-queijo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "coxinha",
+      "label": "Coxinha",
+      "source": "coxinha-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "mandioca-frita",
+      "label": "Mandioca frita",
+      "source": "mandioca-frita-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "frango-a-passarinho",
+      "label": "Frango a passarinho",
+      "source": "frango-a-passarinho-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "camarao-alho-oleo",
+      "label": "Camarão ao alho e óleo",
+      "source": "camarao-alho-oleo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "pierogi",
+      "label": "Pierogi",
+      "source": "pierogi-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bigos",
+      "label": "Bigos",
+      "source": "bigos-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "zurek",
+      "label": "Żur",
+      "source": "zurek-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "ghormeh-sabzi",
+      "label": "Ghormeh sabzi",
+      "source": "ghormeh-sabzi-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "koobideh",
+      "label": "Koobideh",
+      "source": "koobideh-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "zereshk-polo",
+      "label": "Zereshk polo",
+      "source": "zereshk-polo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "kashke-bademjan",
+      "label": "Kashke bademjan",
+      "source": "kashke-bademjan-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "mirza-ghasemi",
+      "label": "Mirza ghasemi",
+      "source": "mirza-ghasemi-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "joojeh",
+      "label": "Joojeh",
+      "source": "joojeh-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "baghali-polo",
+      "label": "Baghali polo",
+      "source": "baghali-polo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "momo",
+      "label": "Momo",
+      "source": "momo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "jhol-momo",
+      "label": "Jhol momo",
+      "source": "jhol-momo-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    }
+  ]
+}
