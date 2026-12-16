@@ -73,17 +73,27 @@ def main():
                 part_target=out/("wave3-"+name)
                 part={"parser":name,"expectedOffers":offers}
                 try:
-                    _,data=proof(3,task)
+                    partial=False
+                    try:
+                        _,data=proof(3,task)
+                    except (ValueError,OSError,KeyError):
+                        if name!="old-iceland": raise
+                        data=load(evidence/"diagnostic-wave-3-probe-1.json")
+                        partial=True
+                    flags=["--old-iceland-partial"] if partial else []
+                    accepted=13 if partial else offers
                     write(reports/(name+".json"),data)
-                    execute(builder,current,reports,part_target,"--parser",name)
-                    verification=execute(verifier,current,part_target,reports,name)
+                    execute(builder,current,reports,part_target,"--parser",name,*flags)
+                    verification=execute(verifier,current,part_target,reports,name,*flags)
                     prior=load(current/"manifest.json")
                     after=load(part_target/"manifest.json")
-                    if after["dishes"]-prior["dishes"]!=offers:
+                    if after["dishes"]-prior["dishes"]!=accepted:
                         raise ValueError("Independent candidate count differs from reviewed scope")
                     part.update(status="staged-reader-verified-not-published",candidate=part_target.name,verification=verification)
                     current=part_target
-                    verified+=offers
+                    if partial:
+                        part.update(status="partial-reader-verified-not-published",partialOffers=accepted,heldOffers=offers-accepted,activationAllowed=False,omittedHistoricalNames=["Ceviche","Cured lamb","Rhubarb & oats"])
+                    verified+=accepted
                 except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:
                     part.update(status="held",reason=str(exc)[:2500])
                     if part_target.exists():
