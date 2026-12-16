@@ -1,5 +1,6 @@
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
+import {captureAnchorDiagnostic} from "./nordic-source-anchor-diagnostic.js";
 import {hommageRevisionRows} from "./nordic-hommage-revision.js";
 import {load} from "cheerio";
 import {hommageOfferMatches,hommageHeldHorsDoeuvres,hommageExtraHeldStarters,hommageRevisedEntreeMatches,hommageRevisedOtherMatches,hommageRevisedSectionExclusions} from "./nordic-hommage-label.js";
@@ -103,8 +104,26 @@ async function main(){
   process.exitCode=1;
   return;
  }
- need(addressMatches&&identityClosures.length===1&&identityClosures[0]===expectedClosure&&menuClosures.length===1&&menuClosures[0]===expectedClosure,
-  "Address or closure changed: "+JSON.stringify({addressMatches,expectedClosure,identityClosures,menuClosures,identityRawSha256:id.rawSha256,menuRawSha256:page.rawSha256}));
+ if(!agrees(expectedClosure)){
+  const reason="Address or closure not independently confirmed";
+  const menuDiagnostic=captureAnchorDiagnostic(menuText?[menuText]:[],[
+   {key:"foodHeading",needle:"à la carte",kind:"contains"},
+   {key:"starters",needle:"hors d'oeuvres",kind:"contains"},
+   {key:"mains",needle:"les plats principaux",kind:"contains"},
+   {key:"currency",needle:"priser i kronor inkl. moms.",kind:"contains"},
+   {key:"historicalClosure",needle:expectedClosure,kind:"contains"},
+   {key:"revisedClosure",needle:revisedClosure,kind:"contains"}
+  ],reason,page);
+  const identityDiagnostic=captureAnchorDiagnostic(t?[t]:[],[
+   {key:"street",needle:"krukmakargatan 22",kind:"contains"},
+   {key:"postcode",needle:"118 51 stockholm",kind:"contains"},
+   {key:"historicalClosure",needle:expectedClosure,kind:"contains"},
+   {key:"revisedClosure",needle:revisedClosure,kind:"contains"}
+  ],reason,id);
+  console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",restaurants:[],errors:[{restaurantSlug:slug,service:m.service,error:reason}],held:[{restaurantSlug:slug,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,...menuDiagnostic,status:"identity-or-closure-proof-held",addressMatches,identityClosures,menuClosures,identityDiagnostic:{...identityDiagnostic,sourceUrl:identity,observedAt:id.fetchedAt,rawSha256:id.rawSha256}}]},null,2));
+  process.exitCode=1;
+  return;
+ }
  const items=reconcile(page.body,m.items);
  console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:page.fetchedAt,rawSha256:page.rawSha256,identityProof:{url:identity,observedAt:id.fetchedAt,rawSha256:id.rawSha256},items}],errors:[]},null,2));
 }
