@@ -1,0 +1,166 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "supersedes": "docs/nordic-wave-24-food-review-2026-12-03.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "hommage-stockholm",
+      "name": "Hommage",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://hommage.se/meny/",
+          "sourceFreshness": "Explicit SEK currency; revised menu and address/closure must be independently reconciled in the same run",
+          "scope": "HOLD entire menu until directly retrieved and reconciled",
+          "items": [
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Ostron Fine de Claire",
+              "priceMinor": 4000,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Ostron Fine de Claire",
+              "priceMinor": 10500,
+              "portion": "3 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Gratinerade ostron",
+              "priceMinor": 5000,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Manzanillaoliver",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Charcuterier",
+              "priceMinor": 7500,
+              "portion": "per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Rökt laxrillette",
+              "priceMinor": 4500,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Hors d'oeuvres",
+              "name": "Anklevermousse, vinteräpplen",
+              "priceMinor": 5500,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Bisque",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Oeuf",
+              "priceMinor": 18000,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Rillettes",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Fromage de la maison",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Petit tartare",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Entrées",
+              "name": "Blinier",
+              "priceMinor": 18500,
+              "portion": "per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Les Plats Principaux",
+              "name": "Tartiflette",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Plats Principaux",
+              "name": "Tartare",
+              "priceMinor": 29500,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Les Plats Principaux",
+              "name": "Bavette",
+              "priceMinor": 35000,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Desserts",
+              "name": "Crème brûlée",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Desserts",
+              "name": "Frangipane",
+              "priceMinor": 12000,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Desserts",
+              "name": "Meringue suisse",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Les Desserts",
+              "name": "Ost",
+              "priceMinor": 7000,
+              "portion": "1 piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Les Desserts",
+              "name": "Kvällens urval av glass eller sorbet",
+              "priceMinor": 5500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Indexed food prices only; not a direct current menu verification. Unpriced changing duck and fish specials and alcohol-inclusive KTC excluded. Confirm street address and canonical registry match.",
+        "2026-12-06: official contact page confirms address and seasonal closure; web menu agrees with 20 reviewed prices. Preserve original review scope; fresh hash and archive deduplication required.",
+        "2026-12-07: official menu https://hommage.se/meny/ now lists Tartiflette 295 SEK instead of Légumes 295 SEK; 19 other reviewed price/variant identities agree (Tête à tête spelling variant). Menu footer states closed 24 December through 4 January, while https://hommage.se/hitta-hit/ states through 2 January. Keep original observations intact and entire candidate on hold; do not infer equivalent dishes or choose one closure end without reconciliation.",
+        "2026-12-16: candidate has 21 food price offers. Four-section diagnostic completed in run 49826227114 (14 reconciled rows and exact additional row exclusions). Seven explicitly matched price rows are now candidates under their actual labels. Combined Entrecôte / Tète á téte prices remain excluded, as do board specials, Coupe Colonel and KTC. No activation; closure through January 4 and exact source proof required."
+      ],
+      "address": "Krukmakargatan 22, 118 51 Stockholm, Sweden",
+      "addressSource": "https://hommage.se/hitta-hit/"
+    }
+  ]
+}

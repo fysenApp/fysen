@@ -1,0 +1,212 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-08",
+  "supersedes": "docs/nordic-wave-7-food-review-2026-12-01.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "cafe-sorgenfri-brolaeggerstraede-kobenhavn",
+      "name": "Café Sorgenfri",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Brolæggerstræde 8, 1211 København K, Denmark",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://cafesorgenfri.dk/danish-smorrebrod-lunch-copenhagen/",
+          "items": [
+            {
+              "section": "Seaside",
+              "name": "Marinated herring",
+              "priceMinor": 10400,
+              "publishEligible": false
+            },
+            {
+              "section": "Seaside",
+              "name": "Christmas herring",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Seaside",
+              "name": "Curried or mustard herring",
+              "priceMinor": 11400,
+              "note": "Alternative at same price",
+              "publishEligible": false
+            },
+            {
+              "section": "Seaside",
+              "name": "Fried pickled herring",
+              "priceMinor": 12400,
+              "publishEligible": false
+            },
+            {
+              "section": "Seaside",
+              "name": "Three kinds of herring",
+              "priceMinor": 19900,
+              "publishEligible": false
+            },
+            {
+              "section": "Seaside",
+              "name": "Egg with shrimp",
+              "priceMinor": 13900,
+              "publishEligible": false
+            },
+            {
+              "section": "Seaside",
+              "name": "Plaice with remoulade",
+              "priceMinor": 14900,
+              "publishEligible": false
+            },
+            {
+              "section": "Seaside",
+              "name": "Plaice with shrimp",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "Seaside",
+              "name": "Smoked salmon with scrambled eggs",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "Seaside",
+              "name": "Hand peeled shrimps",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "Countryside",
+              "name": "Roastbeef",
+              "priceMinor": 13900,
+              "publishEligible": false
+            },
+            {
+              "section": "Countryside",
+              "name": "Chicken salad",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Countryside",
+              "name": "Liver pâté",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Countryside",
+              "name": "Glazed ham",
+              "priceMinor": 12900,
+              "publishEligible": false
+            },
+            {
+              "section": "Warm dishes",
+              "name": "Roasted pork",
+              "priceMinor": 12900,
+              "publishEligible": false
+            },
+            {
+              "section": "Warm dishes",
+              "name": "Danish meatballs",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "Warm dishes",
+              "name": "Pork tenderloin",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & dessert",
+              "name": "Sct. Clemens",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & dessert",
+              "name": "Matured cheese with aspic",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & dessert",
+              "name": "Fried camembert",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & dessert",
+              "name": "Three kinds of cheese",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & dessert",
+              "name": "Ris à la mande",
+              "priceMinor": 9900,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & dessert",
+              "name": "Extra bread",
+              "priceMinor": 1200,
+              "portion": "per slice",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas",
+          "source": "https://cafesorgenfri.dk/danish-smorrebrod-lunch-copenhagen/",
+          "items": [
+            {
+              "section": "Christmas platters",
+              "name": "The elf's Christmas",
+              "priceMinor": 42900,
+              "portion": "Mon–Thu",
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas platters",
+              "name": "The elf's Christmas",
+              "priceMinor": 45900,
+              "portion": "Fri–Sun",
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas platters",
+              "name": "Santa's platter",
+              "priceMinor": 52900,
+              "portion": "Mon–Thu",
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas platters",
+              "name": "Santa's platter",
+              "priceMinor": 55900,
+              "portion": "Fri–Sun",
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas platters",
+              "name": "Cheese or ris à la mande supplement",
+              "priceMinor": 7900,
+              "note": "Optional platter supplement per person",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Christmas date explicitly shown above elf menu; Santa and other seasonal scope must be rechecked before assigning same validity. Contact page states closures Dec 23–27 and Dec 31–Jan 1. Group pre-order restrictions apply; exact scope of Fri–Sun clause unclear. Smoked eel has no numeric price.",
+        "2026-12-08: both official menu pages reproduce the four per-person menu prices and the 79 DKK supplement. The date 13.11.26–30.12.26 is printed immediately above the elf menu on both pages. It cannot be assigned to the Santa platter or supplement as a common validity range. Removed only the menu-level validity range; the elf date is retained in source proof as elfDeclaredPeriod, and all five rows remain historical observations with conflicting service restrictions. Original review preserved."
+      ]
+    }
+  ]
+}

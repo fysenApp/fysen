@@ -1,0 +1,247 @@
+{
+  "status": "three-linked-menu-documents-manual-review-only",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "messinn-laekjargata-reykjavik",
+  "currency": "ISK",
+  "sourcePages": [
+    {
+      "url": "https://www.messinn.com/en",
+      "main": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf",
+      "siteMap": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf"
+    },
+    {
+      "url": "https://www.messinn.com/",
+      "main": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrkbbci2UF6ME0_messinnMENUis.pdf",
+      "siteMap": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf"
+    }
+  ],
+  "documents": [
+    {
+      "source": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf",
+      "pageCount": 1,
+      "offers": 22
+    },
+    {
+      "source": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrkbbci2UF6ME0_messinnMENUis.pdf",
+      "pageCount": 1,
+      "offers": 22
+    },
+    {
+      "source": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf",
+      "pageCount": 1,
+      "offers": 19
+    }
+  ],
+  "pairedRows": [
+    {
+      "englishSection": "Appetizers",
+      "englishTitle": "Creamy Cognac Lobster Soup",
+      "englishPriceMinor": 399000,
+      "icelandicSection": "Forréttir",
+      "icelandicTitle": "Rjómalöguð og koníaksbætt humarsúpa",
+      "icelandicPriceMinor": 399000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Appetizers",
+      "englishTitle": "Salat à la Messinn",
+      "englishPriceMinor": 329000,
+      "icelandicSection": "Forréttir",
+      "icelandicTitle": "Salat Messans",
+      "icelandicPriceMinor": 329000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Appetizers",
+      "englishTitle": "Giant shrimps and scallops",
+      "englishPriceMinor": 376000,
+      "icelandicSection": "Forréttir",
+      "icelandicTitle": "Risarækjur og hörpuskel",
+      "icelandicPriceMinor": 376000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Appetizers",
+      "englishTitle": "Smoked Arctic Char",
+      "englishPriceMinor": 410000,
+      "icelandicSection": "Forréttir",
+      "icelandicTitle": "Reykt bleikja",
+      "icelandicPriceMinor": 410000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Appetizers",
+      "englishTitle": "Grilled Shrimp",
+      "englishPriceMinor": 395000,
+      "icelandicSection": "Forréttir",
+      "icelandicTitle": "Risarækjur",
+      "icelandicPriceMinor": 395000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Appetizers",
+      "englishTitle": "Oven Baked Lobster",
+      "englishPriceMinor": 525000,
+      "icelandicSection": "Forréttir",
+      "icelandicTitle": "Ofnbakaður humar",
+      "icelandicPriceMinor": 525000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Appetizers",
+      "englishTitle": "Bread Basket",
+      "englishPriceMinor": 155000,
+      "icelandicSection": "Forréttir",
+      "icelandicTitle": "Brauðkarfa",
+      "icelandicPriceMinor": 155000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Main Course",
+      "englishTitle": "Chickpea and Carrot Fritters",
+      "englishPriceMinor": 485000,
+      "icelandicSection": "Aðalréttir",
+      "icelandicTitle": "Kjúklingabauna- og gulrótabuff (vegan)",
+      "icelandicPriceMinor": 485000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Main Course",
+      "englishTitle": "Fish Burger",
+      "englishPriceMinor": 490000,
+      "icelandicSection": "Aðalréttir",
+      "icelandicTitle": "Fiskiborgari",
+      "icelandicPriceMinor": 490000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Main Course",
+      "englishTitle": "Seafood Pasta",
+      "englishPriceMinor": 555000,
+      "icelandicSection": "Aðalréttir",
+      "icelandicTitle": "Sjávarrétta pasta",
+      "icelandicPriceMinor": 550000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Fish pans",
+      "englishTitle": "Icelandic Plokkfiskur",
+      "englishPriceMinor": 545000,
+      "icelandicSection": "Fiskipönnur",
+      "icelandicTitle": "Íslenskur Plokkfiskur",
+      "icelandicPriceMinor": 545000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Fish pans",
+      "englishTitle": "Cod Tongue",
+      "englishPriceMinor": 550000,
+      "icelandicSection": "Fiskipönnur",
+      "icelandicTitle": "Gellur",
+      "icelandicPriceMinor": 550000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Fish pans",
+      "englishTitle": "Plaice",
+      "englishPriceMinor": 575000,
+      "icelandicSection": "Fiskipönnur",
+      "icelandicTitle": "Koli",
+      "icelandicPriceMinor": 575000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Fish pans",
+      "englishTitle": "Ling",
+      "englishPriceMinor": 580000,
+      "icelandicSection": "Fiskipönnur",
+      "icelandicTitle": "Langa",
+      "icelandicPriceMinor": 580000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Fish pans",
+      "englishTitle": "Atlantic Wolffish",
+      "englishPriceMinor": 580000,
+      "icelandicSection": "Fiskipönnur",
+      "icelandicTitle": "Steinbítur",
+      "icelandicPriceMinor": 580000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Fish pans",
+      "englishTitle": "Fillet of Cod",
+      "englishPriceMinor": 590000,
+      "icelandicSection": "Fiskipönnur",
+      "icelandicTitle": "Þorskhnakki",
+      "icelandicPriceMinor": 590000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Fish pans",
+      "englishTitle": "Arctic Char",
+      "englishPriceMinor": 590000,
+      "icelandicSection": "Fiskipönnur",
+      "icelandicTitle": "Bleikja",
+      "icelandicPriceMinor": 590000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Fish pans",
+      "englishTitle": "Salmon",
+      "englishPriceMinor": 590000,
+      "icelandicSection": "Fiskipönnur",
+      "icelandicTitle": "Lax",
+      "icelandicPriceMinor": 590000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Fish pans",
+      "englishTitle": "Luxury pan",
+      "englishPriceMinor": 795000,
+      "icelandicSection": "Fiskipönnur",
+      "icelandicTitle": "Lúxus pannan",
+      "icelandicPriceMinor": 795000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Desserts",
+      "englishTitle": "Warm Chocolate Cake",
+      "englishPriceMinor": 290000,
+      "icelandicSection": "Eftirréttir",
+      "icelandicTitle": "Súkkulaðikaka",
+      "icelandicPriceMinor": 290000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Desserts",
+      "englishTitle": "Apple Crumble",
+      "englishPriceMinor": 290000,
+      "icelandicSection": "Eftirréttir",
+      "icelandicTitle": "Eplakurl",
+      "icelandicPriceMinor": 290000,
+      "publishEligible": false
+    },
+    {
+      "englishSection": "Desserts",
+      "englishTitle": "Skyr Vanilla Custard",
+      "englishPriceMinor": 290000,
+      "icelandicSection": "Eftirréttir",
+      "icelandicTitle": "Skyr-vanillubúðingur",
+      "icelandicPriceMinor": 290000,
+      "publishEligible": false
+    }
+  ],
+  "equalPrices": 21,
+  "unequalPrices": 1,
+  "decision": "hold-all-current-precedence-unresolved",
+  "notes": [
+    "Compared source PDF text and rendered page images; row pairings are manual translated-title and section comparisons, not worker evidence or proof of recipe identity.",
+    "Primary navigation and sitemap retain different PDFs on each locale. No stated effective date or evidence of service-specific or language-specific pricing policy.",
+    "Seafood pasta price is 5550 ISK in English primary, 5500 in Icelandic primary, 4490 in alternate sitemap PDF.",
+    "No assumption that alternate PDF is older; no inference of effective price, no blending or replacement of existing rows."
+  ],
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

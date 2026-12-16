@@ -1,0 +1,21 @@
+{
+  "status": "diagnostic-only-not-menu-completeness-proof",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "hanami-tjuvholmen-oslo",
+  "source": "https://hanami.no/meny/",
+  "run": 49770613583,
+  "job": 153328133402,
+  "observation": {
+    "observedAt": "2026-12-16T10:05:46.991Z",
+    "rawSha256": "3c4854a08576761973e6c74320dcf743a4f757caf0b33c4711d91b28742b5839",
+    "visibleLineCount": 0,
+    "priceLineCount": 0,
+    "runtimeCount": 0,
+    "canonicalCount": 0
+  },
+  "manualReview": "Official public menu opened 16 December and displayed priced food rows and expected section headings. Not same-byte evidence of worker response.",
+  "decision": "Classify same-response visible text before and after explicit hidden filtering, status, media type, body shape, byte count and fixed anchor hints. No fallback prices, retries, seed changes or publication.",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

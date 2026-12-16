@@ -1,0 +1,36 @@
+{
+  "status": "manual-source-and-worker-boundary-review-not-publication",
+  "reviewDate": "2026-12-16",
+  "source": "https://www.oldiceland.is/menu",
+  "restaurantSlug": "old-iceland-laugavegur-reykjavik",
+  "workerEvidence": {
+    "run": 49759370988,
+    "job": 153290144397,
+    "rawSha256": "dc1b385779c86ce8f1670a7a554bcf819dc55ab467853b9f3c5656253b1ec5f2",
+    "nextAmountToken": "650",
+    "nextKind": "other-priced-line",
+    "expectedHitsInRemainingSection": 0
+  },
+  "manualReview": {
+    "codCheeks": {
+      "titlePriceMinor": 379000,
+      "duplicatePriceMinor": 339000
+    },
+    "goose": {
+      "titlePriceMinor": 379000,
+      "duplicatePriceMinor": 379000,
+      "nextHeading": "Extra bucket of bread kr. 650"
+    },
+    "dessert": {
+      "title": "Chocolate and marengie",
+      "standalonePriceMinor": 299000
+    }
+  },
+  "historicalScope": 16,
+  "unchangedCandidates": 13,
+  "replacedHeld": 3,
+  "decision": "Allow diagnostic isolation only at exact reviewed adjacent bread heading with no expected duplicate in remaining section. Strict independent verification of all thirteen original prices remains mandatory. No current replacement price credit or activation. Worker log reports amount token, not full next heading; exact heading from manual source still needs fresh worker proof.",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

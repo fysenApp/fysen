@@ -1,0 +1,45 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-16",
+  "source": "https://www.oldiceland.is/menu",
+  "restaurantSlug": "old-iceland-laugavegur-reykjavik",
+  "baseline": "docs/nordic-wave-3-food-rows-2026-12-01.json",
+  "historicalRows": 16,
+  "unchangedReaderVerified": 13,
+  "latestWorkerDiagnostic": {
+    "run": 49895857969,
+    "job": 153768818254,
+    "observedAt": "2026-12-16T20:23:26.974Z",
+    "rawSha256": "4eed546c66ac93dffcfb753c26a1bb428bf5f39dd3bb5dfb573df34eb5be6788",
+    "matchingHistoricalOffers": 13
+  },
+  "manualReplacementObservations": [
+    {
+      "previous": "Ceviche",
+      "name": "Cod cheeks",
+      "headingPriceMinor": 379000,
+      "standalonePriceMinor": 339000,
+      "currency": "ISK",
+      "disposition": "hold-conflicting-amounts"
+    },
+    {
+      "previous": "Cured lamb",
+      "name": "Cured Icelandic wild goose",
+      "headingPriceMinor": 379000,
+      "standalonePriceMinor": 379000,
+      "currency": "ISK",
+      "disposition": "candidate-await-fresh-reader-proof"
+    },
+    {
+      "previous": "Rhubarb & oats",
+      "name": "Chocolate and marengie",
+      "headingPriceMinor": null,
+      "standalonePriceMinor": 299000,
+      "currency": "ISK",
+      "disposition": "candidate-only-when-bound-price-present"
+    }
+  ],
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

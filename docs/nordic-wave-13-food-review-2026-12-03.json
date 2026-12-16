@@ -1,0 +1,1027 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "krua-thai-skolavordustigur-reykjavik",
+      "name": "Krua Thai Reykjavík",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Skólavörðustígur 21a, Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://kruathai.is/en/menu",
+          "items": [
+            {
+              "section": "Numbered food menu",
+              "name": "1 Kaw Pad",
+              "priceMinor": 350000,
+              "variant": "chicken, shrimp or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "1 Kaw Pad",
+              "priceMinor": 390000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "2 Pad Thai",
+              "priceMinor": 360000,
+              "variant": "chicken",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "2 Pad Thai",
+              "priceMinor": 390000,
+              "variant": "shrimp",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "3 Kuayda Pad",
+              "priceMinor": 350000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "3 Kuayda Pad",
+              "priceMinor": 390000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "4 Keang pad deang",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "4 Keang pad deang",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "5 Keang keao wan",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "5 Keang keao wan",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "6 Panang",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "6 Panang",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "7 Yellow curry",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "7 Yellow curry",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "8 Massamann",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "8 Massamann",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "17 Meat in oyster sauce and ginger",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "17 Meat in oyster sauce and ginger",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "20 Meat in oyster sauce",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "20 Meat in oyster sauce",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "21 Pad Grapow",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "21 Pad Grapow",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "23 Meat in cashew nut",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "23 Meat in cashew nut",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "30 Panang Thai style",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "30 Panang Thai style",
+              "priceMinor": 405000,
+              "variant": "beef or lamb",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "9 Tom ka gai",
+              "priceMinor": 360000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "10 Tom yam gung",
+              "priceMinor": 370000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "11 Tom yam gai",
+              "priceMinor": 360000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "12 Tom yam talay",
+              "priceMinor": 375000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "13 Spring rolls",
+              "priceMinor": 285000,
+              "variant": "chicken or vegetables",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "13a Gyoza",
+              "priceMinor": 285000,
+              "variant": "shrimp, chicken or vegetable",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "15 Deep fried shrimps",
+              "priceMinor": 315000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "16 Sweet & sour sauce",
+              "priceMinor": 365000,
+              "variant": "chicken or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "24 Deep fried fish",
+              "priceMinor": 345000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "24B Deep fried chicken or pork",
+              "priceMinor": 345000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "25 Health dish",
+              "priceMinor": 345000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "26 Satay special",
+              "priceMinor": 359000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "27 Fried egg noodles",
+              "priceMinor": 360000,
+              "variant": "chicken and vegetables",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "28 Fried egg noodles",
+              "priceMinor": 360000,
+              "variant": "vegetables and tofu",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "31 Chu chii",
+              "priceMinor": 375000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "32 Pla lad prik kaeng",
+              "priceMinor": 375000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "36 Nam tok",
+              "priceMinor": 405000,
+              "variant": "beef or pork",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "37 Yam nua",
+              "priceMinor": 405000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "39 Noodle soup",
+              "priceMinor": 340000,
+              "variant": "beef, pork or chicken",
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "41 Som tam thai",
+              "priceMinor": 299000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "43 Chicken Thai Style",
+              "priceMinor": 380000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "44 Kraprao + egg",
+              "priceMinor": 380000,
+              "publishEligible": false
+            },
+            {
+              "section": "Numbered food menu",
+              "name": "45 Healthy Rice",
+              "priceMinor": 380000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "children",
+          "source": "https://kruathai.is/en/menu",
+          "items": [
+            {
+              "section": "Childrens Menu",
+              "name": "3 Rice noodle",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Childrens Menu",
+              "name": "27 Yellow noodle",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Childrens Menu",
+              "name": "15 Deep fried shrimp",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Childrens Menu",
+              "name": "24 Deep fried meat/fish",
+              "priceMinor": 189000,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "42 Noodles with shrimps",
+          "reason": "Price contains an internal space; corroborating Icelandic source shows 3800 ISK but reconcile before promotion."
+        }
+      ],
+      "notes": [
+        "Shared menu page names Reykjavík and Kópavogur branches. Verify location-specific applicability before activation. Retain original dish numbers; variants are grouped by listed price, not duplicated by each protein. Takeaway packages excluded. Children age threshold not specified."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "vltava-elielinaukio-helsinki",
+      "name": "Vltava",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Elielinaukio 2, Helsinki, Finland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.raflaamo.fi/fi/ravintola/helsinki/vltava/menu/8118/ruokalista",
+          "sourceFreshness": "Tool crawl approximately two weeks before review; fresh worker fetch required.",
+          "items": [
+            {
+              "section": "Menu Vltava",
+              "name": "Menu Vltava pariloidulla häränrinnalla",
+              "priceMinor": 5220,
+              "publishEligible": false
+            },
+            {
+              "section": "Menu Vltava",
+              "name": "Menu Vltava pintasavustetulla lohella",
+              "priceMinor": 5220,
+              "publishEligible": false
+            },
+            {
+              "section": "Menu Vltava",
+              "name": "Menu Vltava metsäsienikääryleillä",
+              "priceMinor": 4560,
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit & Alkuun",
+              "name": "Savulohisalaatti",
+              "priceMinor": 2790,
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit & Alkuun",
+              "name": "Kanasalaatti",
+              "priceMinor": 2450,
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit & Alkuun",
+              "name": "Vuohenjuustosalaatti",
+              "priceMinor": 2690,
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit & Alkuun",
+              "name": "Vltavan alkupalalautanen",
+              "priceMinor": 1290,
+              "note": "Meat or fish choice; same listed price",
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit & Alkuun",
+              "name": "Punajuuricarpaccio",
+              "priceMinor": 1150,
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit & Alkuun",
+              "name": "Vltavan kermainen savukalakeitto",
+              "priceMinor": 1290,
+              "variant": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Salaatit & Alkuun",
+              "name": "Tšekkiläinen kirkas valkosipulikeitto",
+              "priceMinor": 1090,
+              "variant": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Vltavan kermainen savukalakeitto",
+              "priceMinor": 2590,
+              "variant": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Tšekkiläinen kirkas valkosipulikeitto",
+              "priceMinor": 2090,
+              "variant": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Metsäsienikääryleet",
+              "priceMinor": 2590,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Gnoccheja tomaattisessa Anamma-kastikkeessa",
+              "priceMinor": 2590,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Vltavan makkaravati",
+              "priceMinor": 2790,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Mixed grill tšekkiläiseen tapaan",
+              "priceMinor": 3590,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Porsaan schnitzel",
+              "priceMinor": 2990,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Pariloitua häränrintaa",
+              "priceMinor": 3290,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Ylikypsää porsaan potkaa",
+              "priceMinor": 2920,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Grillipihvi",
+              "priceMinor": 3900,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Broileria Vltavan tapaan",
+              "priceMinor": 2790,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Fish & Chips",
+              "priceMinor": 2690,
+              "publishEligible": false
+            },
+            {
+              "section": "Isompaan nälkään",
+              "name": "Pintasavustettua lohta",
+              "priceMinor": 3250,
+              "publishEligible": false
+            },
+            {
+              "section": "Makean nälkään",
+              "name": "Marlenka",
+              "priceMinor": 1290,
+              "publishEligible": false
+            },
+            {
+              "section": "Makean nälkään",
+              "name": "Omenastruudeli",
+              "priceMinor": 1240,
+              "publishEligible": false
+            },
+            {
+              "section": "Makean nälkään",
+              "name": "Suklaafondant",
+              "priceMinor": 1290,
+              "publishEligible": false
+            },
+            {
+              "section": "Makean nälkään",
+              "name": "Uunijäätelö",
+              "priceMinor": 980,
+              "publishEligible": false
+            },
+            {
+              "section": "Makean nälkään",
+              "name": "Vegaaninen jäätelöannos",
+              "priceMinor": 960,
+              "publishEligible": false
+            },
+            {
+              "section": "Makean nälkään",
+              "name": "Yksi jäätelöpallo ja kastike",
+              "priceMinor": 550,
+              "publishEligible": false
+            },
+            {
+              "section": "Pienempään nälkään",
+              "name": "Lankkuperunat",
+              "priceMinor": 690,
+              "publishEligible": false
+            },
+            {
+              "section": "Pienempään nälkään",
+              "name": "Vltavan leipä / liha",
+              "priceMinor": 1650,
+              "publishEligible": false
+            },
+            {
+              "section": "Pienempään nälkään",
+              "name": "Vltavan leipä / kasvis",
+              "priceMinor": 1650,
+              "publishEligible": false
+            },
+            {
+              "section": "Pienempään nälkään",
+              "name": "Vltavan villisika-olutmakkaraa",
+              "priceMinor": 1290,
+              "publishEligible": false
+            },
+            {
+              "section": "Pienempään nälkään",
+              "name": "Valkosipulileipä",
+              "priceMinor": 700,
+              "publishEligible": false
+            },
+            {
+              "section": "Pienempään nälkään",
+              "name": "Smažený sýr ja lankkuperunat",
+              "priceMinor": 1290,
+              "publishEligible": false
+            },
+            {
+              "section": "Pienempään nälkään",
+              "name": "Nakládaný hermelín",
+              "priceMinor": 640,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Regular Hinta prices only; member discounts excluded. Repeat recommendations not counted. Soup portion categories kept separate. Christmas and daily lunch not included; supplements excluded."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "told-og-snaps-toldbodgade-kobenhavn",
+      "name": "Told & Snaps",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Toldbodgade 2, 1253 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://www.toldogsnaps.dk/smoerrebroed/",
+          "corroboratingSource": "https://www.toldogsnaps.dk/open-sandwiches/?lang=en",
+          "items": [
+            {
+              "section": "SILD",
+              "name": "Gammeldags modnet marineret sild",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "SILD",
+              "name": "Karrysild",
+              "priceMinor": 12900,
+              "publishEligible": false
+            },
+            {
+              "section": "SILD",
+              "name": "Portvinssild",
+              "priceMinor": 12900,
+              "publishEligible": false
+            },
+            {
+              "section": "SILD",
+              "name": "Lun stegt sild",
+              "priceMinor": 12900,
+              "publishEligible": false
+            },
+            {
+              "section": "SILD",
+              "name": "Ruths kryddersild",
+              "priceMinor": 12900,
+              "publishEligible": false
+            },
+            {
+              "section": "SILD",
+              "name": "Havstryger",
+              "priceMinor": 13900,
+              "publishEligible": false
+            },
+            {
+              "section": "SILD",
+              "name": "Jacobs snapsemad",
+              "priceMinor": 13900,
+              "publishEligible": false
+            },
+            {
+              "section": "SILD",
+              "name": "Sildetallerken",
+              "priceMinor": 12900,
+              "publishEligible": false
+            },
+            {
+              "section": "KØD",
+              "name": "Hønsesalat",
+              "priceMinor": 13900,
+              "note": "English source confirms spaced Danish price",
+              "publishEligible": false
+            },
+            {
+              "section": "KØD",
+              "name": "Lun leverpostej",
+              "priceMinor": 12900,
+              "publishEligible": false
+            },
+            {
+              "section": "KØD",
+              "name": "Ribbensteg",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "KØD",
+              "name": "Roastbeef",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "KØD",
+              "name": "Tatar",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "KØD",
+              "name": "Pariserbøf",
+              "priceMinor": 20900,
+              "publishEligible": false
+            },
+            {
+              "section": "FISK & SKALDYR",
+              "name": "Sardiner",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "FISK & SKALDYR",
+              "name": "Æg & rejer",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "FISK & SKALDYR",
+              "name": "Håndpillede rejer",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "FISK & SKALDYR",
+              "name": "Smørstegt rødspættefilet",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "FISK & SKALDYR",
+              "name": "Smørstegt rødspættefilet & rejer",
+              "priceMinor": 17900,
+              "variant": "remoulade",
+              "publishEligible": false
+            },
+            {
+              "section": "FISK & SKALDYR",
+              "name": "Smørstegt rødspættefilet & rejer",
+              "priceMinor": 17900,
+              "variant": "mayonnaise",
+              "publishEligible": false
+            },
+            {
+              "section": "OSTE & SØDT",
+              "name": "Gammelost",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "OSTE & SØDT",
+              "name": "Gammelknas fra Arla Unika",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "OSTE & SØDT",
+              "name": "Camembert",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "OSTE & SØDT",
+              "name": "St. Clemens blåskimmel",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "OSTE & SØDT",
+              "name": "Marineret dansk gedeost",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "OSTE & SØDT",
+              "name": "Potkäse",
+              "priceMinor": 11900,
+              "publishEligible": false
+            },
+            {
+              "section": "OSTE & SØDT",
+              "name": "Ostetallerken",
+              "priceMinor": 13900,
+              "publishEligible": false
+            },
+            {
+              "section": "OSTE & SØDT",
+              "name": "Told & Snaps æblekage",
+              "priceMinor": 10900,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas-preorder",
+          "source": "https://www.toldogsnaps.dk/julemenu/",
+          "items": [
+            {
+              "section": "Julemenu 2026",
+              "name": "Julemenu 2026",
+              "priceMinor": 69900,
+              "note": "Per person; advance email order; evening service only for groups over 30",
+              "publishEligible": false
+            },
+            {
+              "section": "Julemenu 2026",
+              "name": "Tilvalg af oste",
+              "priceMinor": 7900,
+              "note": "Optional supplement per person",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "No inferred seasonal validity dates. Package components not separately priced. Christmas menu not vegetarian, vegan or pescetarian."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "konstnarsbaren-smalandsgatan-stockholm",
+      "name": "Konstnärsbaren",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Smålandsgatan 7, 111 46 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://konstnarsbaren.se/lunch/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Gammaldags matjessill",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Råbiff",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Svamp",
+              "priceMinor": 20500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Röding",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Isterband",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Wallenbergare",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Fläskschnitzel",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Råbiff",
+              "priceMinor": 32500,
+              "variant": "1/1 with fries",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtarte",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Bakat äpple",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Citrus & champagne",
+              "priceMinor": 11000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 11500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "En kula glass eller sorbet",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 5500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "weekly-lunch",
+          "source": "https://konstnarsbaren.se/lunch/",
+          "scope": "Weekly block; exact validity not stated, recheck before use",
+          "items": [
+            {
+              "section": "Veckans",
+              "name": "Oklassisk Wallenbergare",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Veckans",
+              "name": "Burratasallad",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Veckans",
+              "name": "Lax",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Veckans",
+              "name": "KB’s blodpudding",
+              "priceMinor": 32500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dated-lunch",
+          "source": "https://konstnarsbaren.se/lunch/",
+          "validFrom": "2026-12-03",
+          "validUntil": "2026-12-03",
+          "items": [
+            {
+              "section": "Dagens rätt",
+              "name": "Fisk & skaldjursgryta",
+              "priceMinor": 22500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "sunday-set-menu",
+          "source": "https://konstnarsbaren.se/sondagsklassiker/",
+          "items": [
+            {
+              "section": "Söndagsklassiker",
+              "name": "Toast Skagen och Wallenbergare",
+              "priceMinor": 39500,
+              "note": "Combined two-course menu price",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Toast Skagen",
+          "priceMinorOptions": [
+            24500,
+            33500
+          ],
+          "reason": "Portion labels absent."
+        }
+      ],
+      "notes": [
+        "Daily entries for earlier dates excluded; current dated special is historical after today. Weekly block exact dates not established. Classic dishes duplicated on page counted once per variant. Dinner menu not readable; Sunday package separate."
+      ]
+    }
+  ],
+  "heldSources": [
+    {
+      "name": "Sjávargrillið",
+      "reason": "Direct menu fetch failed; indexed snapshots disagree with older PDF. No prices used."
+    },
+    {
+      "name": "Sumac",
+      "reason": "Direct menu fetch failed; indexed snapshot not treated as current."
+    },
+    {
+      "name": "Elite",
+      "reason": "Verification challenge prevented direct menu reading."
+    }
+  ]
+}

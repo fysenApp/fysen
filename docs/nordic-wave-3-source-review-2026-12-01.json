@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-01",
+  "restaurants": [
+    {
+      "restaurantSlug": "kappeli-etelaesplanadi-helsinki",
+      "name": "Kappeli",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Eteläesplanadi 1, Helsinki",
+      "source": "https://www.raflaamo.fi/fi/ravintola/helsinki/kappeli/menu/14648/kappelin-a-la-carte-1692026-1342027",
+      "englishSource": "https://www.raflaamo.fi/en/restaurant/helsinki/kappeli/menu/14648/kappeli-a-la-carte",
+      "validFrom": "2026-09-16",
+      "validUntil": "2027-04-13",
+      "observedPricedOffers": 21,
+      "observedIndividualOffers": 18,
+      "observedSetMenus": 3,
+      "sectionCounts": {
+        "starters": 4,
+        "soups": 3,
+        "vegetarian": 1,
+        "fish": 2,
+        "meat": 4,
+        "desserts": 4,
+        "menus": 3
+      },
+      "priceAssertions": [
+        {
+          "name": "Kappelin kalalajitelma",
+          "priceMinor": 2190
+        },
+        {
+          "name": "Kappelin kermainen lohikeitto",
+          "priceMinor": 2100
+        },
+        {
+          "name": "Iso Kappelin kermainen lohikeitto",
+          "priceMinor": 2800
+        },
+        {
+          "name": "Metsäsienipithivier",
+          "priceMinor": 3400
+        },
+        {
+          "name": "Petit fours",
+          "priceMinor": 1400
+        },
+        {
+          "name": "Menu Eino Leino",
+          "priceMinor": 7800
+        }
+      ],
+      "constraints": [
+        "Use Finnish primary titles; English source has identical labels for two soup sizes.",
+        "Keep ordinary public prices, never substitute co-op member discounts.",
+        "Do not duplicate the separate fixed-menu page or count courses within set menus as individually priced items.",
+        "Exclude Christmas, children, cafe and lunch menus from this à la carte scope."
+      ],
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "aamanns-1921-kobenhavn",
+      "name": "Aamanns 1921",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Niels Hemmingsens Gade 19-21, 1153 København K",
+      "source": "https://aamanns.dk/restaurant/aamanns-1921/",
+      "validityText": "17 November–28 December; page also labels New Year's Eve 2026",
+      "serviceScopes": [
+        {
+          "service": "lunch",
+          "observedPricedOffers": 20,
+          "sectionCounts": {
+            "sandwiches": 13,
+            "cheeseAndDesserts": 4,
+            "wholeTableMenus": 2,
+            "children": 1
+          },
+          "priceAssertions": [
+            {
+              "name": "Julesmørrebrødsmenu",
+              "priceMinor": 45500
+            },
+            {
+              "name": "Julefrokostmenu",
+              "priceMinor": 65500
+            },
+            {
+              "name": "Petit fours",
+              "priceMinor": 10500
+            },
+            {
+              "name": "Risalamande",
+              "priceMinor": 12000
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "observedPricedOffers": 23,
+          "sectionCounts": {
+            "appetizers": 7,
+            "startersAndSandwiches": 6,
+            "mains": 3,
+            "sharedSide": 1,
+            "cheeseAndDesserts": 4,
+            "wholeTableMenus": 1,
+            "children": 1
+          },
+          "priceAssertions": [
+            {
+              "name": "Aftenmenu",
+              "priceMinor": 74500
+            },
+            {
+              "name": "Risalamande",
+              "priceMinor": 13000
+            },
+            {
+              "name": "Petit fours",
+              "priceMinor": 10500
+            }
+          ]
+        }
+      ],
+      "constraints": [
+        "Preserve lunch and dinner as separate concurrent scopes; prices of some identical dishes differ by service.",
+        "Exclude drinks, wine-inclusive packages, New Year's event and group duplicates from ordinary food extraction.",
+        "Whole-table set menus are conditional; children's item restricted to under 12; per-piece/shared-side qualifiers must be retained.",
+        "Seasonal menu must not persist as current after December 28 without fresh source evidence."
+      ],
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "animo-kungstensgatan-stockholm",
+      "name": "Animo",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Kungstensgatan 9, 114 25 Stockholm",
+      "source": "https://www.animorestaurant.se/",
+      "observedPricedOffers": 18,
+      "sectionCounts": {
+        "snacks": 4,
+        "starters": 5,
+        "mains": 5,
+        "desserts": 4
+      },
+      "priceAssertions": [
+        {
+          "name": "Brytbröd",
+          "priceMinor": 9500
+        },
+        {
+          "name": "Matjessill",
+          "priceMinor": 19500
+        },
+        {
+          "name": "Sotad hummer",
+          "priceMinor": 31500
+        },
+        {
+          "name": "VM-Anka",
+          "priceMinor": 32500
+        },
+        {
+          "name": "Kroppkaka",
+          "priceMinor": 29500
+        },
+        {
+          "name": "Örtsorbet",
+          "priceMinor": 14500
+        }
+      ],
+      "constraints": [
+        "Use Swedish primary source; internal spaces in digit strings (such as 9 5:-) require verified normalization, not two separate prices.",
+        "One tartare price applies to the listed beef or beet alternative; do not count both as separately priced offers without explicit variant support.",
+        "Exclude separately linked New Year's Eve menu, wine list, catering, and gift cards. Price assertions use title anchors, not complete source titles."
+      ],
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "prinsen-mastersamuelsgatan-stockholm",
+      "name": "Restaurang Prinsen",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Mäster Samuelsgatan 4, 111 44 Stockholm",
+      "source": "https://mnhxic52jt17h3av.public.blob.vercel-storage.com/85bdb989-afc8-46f4-ac1d-257a2b3a9546/2026-11-26ALa%20Carte_webb.pdf",
+      "sourcePage": "https://www.restaurangprinsen.se/",
+      "sourceFilenameDate": "2026-11-26",
+      "observedPricedOffers": 27,
+      "observedIndividualDishes": 25,
+      "sectionCounts": {
+        "starterOffers": 10,
+        "mains": 11,
+        "desserts": 6
+      },
+      "priceAssertions": [
+        {
+          "name": "Toast Skagen",
+          "priceMinor": 23500,
+          "portion": "regular"
+        },
+        {
+          "name": "Toast Skagen",
+          "priceMinor": 34500,
+          "portion": "large"
+        },
+        {
+          "name": "Biff Rydberg",
+          "priceMinor": 53500
+        },
+        {
+          "name": "Wallenbergare",
+          "priceMinor": 34500
+        },
+        {
+          "name": "Köttbullar",
+          "priceMinor": 32500
+        },
+        {
+          "name": "Crème brûlée",
+          "priceMinor": 12500
+        }
+      ],
+      "constraints": [
+        "Current official website directly links a three-page PDF, visually reviewed page by page. The PDF filename date is not a stated validity date.",
+        "Eight starter titles, two with separate regular and large prices; preserve portion qualifiers. Eleven mains and six desserts.",
+        "Exclude seasonal whole-party set menu, alcohol bundles and drinks. Do not count the separate dessert PDF again: six matching food titles and prices.",
+        "Use Swedish titles to avoid translation inconsistencies (cod is mistranslated in the seasonal box). Price assertions use title anchors."
+      ],
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "old-iceland-laugavegur-reykjavik",
+      "name": "Old Iceland",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Laugavegur 72, 101 Reykjavík, Iceland",
+      "source": "https://www.oldiceland.is/menu",
+      "observedPricedOffers": 16,
+      "sectionCounts": {
+        "starters": 6,
+        "breadSupplement": 1,
+        "mains": 6,
+        "desserts": 3
+      },
+      "priceAssertions": [
+        {
+          "name": "Wild mushroom soup",
+          "priceMinor": 339000
+        },
+        {
+          "name": "Fillet of cod",
+          "priceMinor": 629000
+        },
+        {
+          "name": "Skyr & blueberries",
+          "priceMinor": 299000
+        }
+      ],
+      "constraints": [
+        "Restaurant-owned bilingual page retrieved 2026-12-01 (index crawled yesterday); source has no explicit menu validity interval.",
+        "The same price occurs twice for most titles in dot and comma thousands formats; count once, require agreement.",
+        "Whole ISK amounts stored at existing archive scale 100. Preserve catch-of-the-day restriction. Treat extra bread as a supplement, not a main dish. Stop before drinks and wine sections. No alcohol listings."
+      ],
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "harald-aleksanterinkatu-helsinki",
+      "name": "Viikinkiravintola Harald",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Aleksanterinkatu 21, 00100 Helsinki (Citykäytävä 2. krs)",
+      "source": "https://www.ravintolaharald.fi/menut/",
+      "locationSource": "https://www.ravintolaharald.fi/helsinki/",
+      "observedPricedOffers": 35,
+      "observedNumberedDishTitles": 30,
+      "sectionCounts": {
+        "starterOffers": 7,
+        "mainOffers": 18,
+        "dessertOffers": 10
+      },
+      "priceAssertions": [
+        {
+          "name": "Metsänväen sienikeitto",
+          "priceMinor": 990,
+          "portion": "starter"
+        },
+        {
+          "name": "Metsänväen sienikeitto",
+          "priceMinor": 1390,
+          "portion": "main"
+        },
+        {
+          "name": "Berserkkien possua",
+          "priceMinor": 1990,
+          "portion": "150 g"
+        },
+        {
+          "name": "Berserkkien possua",
+          "priceMinor": 2660,
+          "portion": "300 g"
+        }
+      ],
+      "constraints": [
+        "Official Helsinki location links the shared chain menu; verify location applicability in normal worker before promotion.",
+        "Numbered Finnish à la carte entries 1–30 only; entries 5, 12, 16, 21, 30 each have two explicitly priced portion sizes.",
+        "Preserve exact serving conditions for shared platters, per-person vs total prices and scoop counts; do not multiply alternative flavors into independent offers.",
+        "Three unnumbered side supplements and optional dietary/extra-person surcharges are outside counted scope; keep separate if later supported. Exclude family packages, Christmas lunch, group menus, beverages and gift vouchers.",
+        "Location announces Christmas lunch weekdays 7–22 Dec; do not infer ordinary menu availability during that service."
+      ],
+      "publishEligible": false
+    }
+  ],
+  "held": [
+    {
+      "name": "Vigårda Vasagatan 44",
+      "city": "Stockholm",
+      "source": "https://vigarda.se/vasagatan-44/",
+      "reason": "Former location page visible in search snapshot, but linked menu redirected to unrelated gambling content on domain root at review. Do not trust or import domain; independent current operator/source verification required.",
+      "publishEligible": false
+    },
+    {
+      "name": "Restaurang Tradition",
+      "city": "Stockholm",
+      "address": "Österlånggatan 1, 111 31 Stockholm",
+      "source": "https://www.restaurangtradition.se/menu/",
+      "contactSource": "https://www.restaurangtradition.se/contact-us/",
+      "status": "identity reviewed, menu navigation visible but current linked à la carte document not established; do not use old indexed PDFs",
+      "publishEligible": false,
+      "reason": "Official contact and menu landing page verified; current linked ordinary menu document could not be resolved. Indexed 2024 PDFs are not evidence of current prices."
+    }
+  ]
+}

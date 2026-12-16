@@ -1,0 +1,986 @@
+{
+  "status": "manual-order-channel-subset-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "currency": "NOK",
+  "service": "online-order",
+  "scope": "Pizza, Dessert, Drikke, Dressing; beverage offers separate from food",
+  "packageReportBlobSha": "ada814d908216dce8428fbd5e2c7aca9c3db78db",
+  "groups": [
+    {
+      "restaurantSlug": "digg-majorstuen-oslo",
+      "source": "https://order.ninito.com/no/group/digg/digg-majorstuen",
+      "address": "Bogstadveien 62, 0366 Oslo",
+      "sections": [
+        {
+          "name": "Pizza",
+          "rows": [
+            {
+              "name": "Spenstig Kylling",
+              "priceMinor": 16300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheeesy",
+              "priceMinor": 16400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita",
+              "priceMinor": 11400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepperoni",
+              "priceMinor": 14900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Grisedigg",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trippel Pepperoni",
+              "priceMinor": 17700,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffel",
+              "priceMinor": 15900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffelsalami",
+              "priceMinor": 17700,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Diavola.",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke",
+              "priceMinor": 13600,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Kortreist Parma",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Pesto & Potet",
+              "priceMinor": 14600,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Vegetar",
+              "priceMinor": 14300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheesy Hvitløksbrød med dipp",
+              "priceMinor": 7900,
+              "priceScope": "bread-with-dip",
+              "publishEligible": false
+            },
+            {
+              "name": "Bygg selv",
+              "priceMinor": 14900,
+              "priceScope": "configurable-base-price",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Dessert",
+          "rows": [
+            {
+              "name": "Kanel-sticks",
+              "priceMinor": 7900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Nutella Calzone",
+              "priceMinor": 7400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cookie",
+              "priceMinor": 3300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cookie x 2",
+              "priceMinor": 4900,
+              "priceScope": "two-piece-total",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Drikke",
+          "rows": [
+            {
+              "name": "Pepsi Original",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepsi Max",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solo Super",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "7up free",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solo",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Imsdal",
+              "priceMinor": 2900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "1,5l - Pepsi Max",
+              "priceMinor": 5400,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "1,5l - Solo",
+              "priceMinor": 5400,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Farris bris Sitron",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Frus Manadrin & Mango",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solrik Jordbær & Appelsin",
+              "priceMinor": 2500,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solrik Appelsin",
+              "priceMinor": 2500,
+              "priceScope": "beverage",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Dressing",
+          "rows": [
+            {
+              "name": "Hvitløksdressing",
+              "priceMinor": 2900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Srirachadressing",
+              "priceMinor": 3400,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffeldressing",
+              "priceMinor": 3400,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Creamy Burrata",
+              "priceMinor": 3900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Diggkrydder",
+              "priceMinor": 3900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "digg-torggata-oslo",
+      "source": "https://order.ninito.com/no/group/digg/digg-torggata",
+      "address": "Torggata 18, 0181 Oslo",
+      "sections": [
+        {
+          "name": "Pizza",
+          "rows": [
+            {
+              "name": "Spenstig Kylling",
+              "priceMinor": 16300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheeesy",
+              "priceMinor": 16400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita",
+              "priceMinor": 11400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepperoni",
+              "priceMinor": 14900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Grisedigg",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trippel Pepperoni",
+              "priceMinor": 17700,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffel",
+              "priceMinor": 15900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffelsalami",
+              "priceMinor": 17700,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Diavola.",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke",
+              "priceMinor": 13600,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Kortreist Parma",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Pesto & Potet",
+              "priceMinor": 14600,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Vegetar",
+              "priceMinor": 14300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheesy Hvitløksbrød med dipp",
+              "priceMinor": 7900,
+              "priceScope": "bread-with-dip",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Dessert",
+          "rows": [
+            {
+              "name": "Kanel-sticks",
+              "priceMinor": 7900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Nutella Calzone",
+              "priceMinor": 7400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cookie",
+              "priceMinor": 3300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cookie x 2",
+              "priceMinor": 4900,
+              "priceScope": "two-piece-total",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Drikke",
+          "rows": [
+            {
+              "name": "Pepsi Original",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepsi Max",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solo Super",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "7up free",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solo",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Imsdal",
+              "priceMinor": 2900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "1,5l - Pepsi Max",
+              "priceMinor": 5400,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "1,5l - Solo",
+              "priceMinor": 5400,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Farris bris Sitron",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Frus Manadrin & Mango",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solrik Jordbær & Appelsin",
+              "priceMinor": 2500,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solrik Appelsin",
+              "priceMinor": 2500,
+              "priceScope": "beverage",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Dressing",
+          "rows": [
+            {
+              "name": "Hvitløksdressing",
+              "priceMinor": 2900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Srirachadressing",
+              "priceMinor": 3400,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffeldressing",
+              "priceMinor": 3400,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Creamy Burrata",
+              "priceMinor": 3900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Diggkrydder",
+              "priceMinor": 3900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "digg-storo-oslo",
+      "source": "https://order.ninito.com/no/group/digg/storo",
+      "address": "Vitaminveien 7-9, 0485 Oslo",
+      "sections": [
+        {
+          "name": "Pizza",
+          "rows": [
+            {
+              "name": "Spenstig Kylling",
+              "priceMinor": 16300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheeesy",
+              "priceMinor": 16400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita",
+              "priceMinor": 11400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepperoni",
+              "priceMinor": 14900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Grisedigg",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trippel Pepperoni",
+              "priceMinor": 17700,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffel",
+              "priceMinor": 15900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffelsalami",
+              "priceMinor": 17700,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Diavola.",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke",
+              "priceMinor": 13600,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Kortreist Parma",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Pesto & Potet",
+              "priceMinor": 14600,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Vegetar",
+              "priceMinor": 14300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheesy Hvitløksbrød med dipp",
+              "priceMinor": 7900,
+              "priceScope": "bread-with-dip",
+              "publishEligible": false
+            },
+            {
+              "name": "Bygg selv",
+              "priceMinor": 14900,
+              "priceScope": "configurable-base-price",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Dessert",
+          "rows": [
+            {
+              "name": "Kanel-sticks",
+              "priceMinor": 7900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Nutella Calzone",
+              "priceMinor": 7400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cookie",
+              "priceMinor": 3300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cookie x 2",
+              "priceMinor": 4900,
+              "priceScope": "two-piece-total",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Drikke",
+          "rows": [
+            {
+              "name": "Pepsi Original",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepsi Max",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solo Super",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "7up free",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solo",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Imsdal",
+              "priceMinor": 2900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "1,5l - Pepsi Max",
+              "priceMinor": 5400,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "1,5l - Solo",
+              "priceMinor": 5400,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Farris bris Sitron",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Frus Manadrin & Mango",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solrik Jordbær & Appelsin",
+              "priceMinor": 2500,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solrik Appelsin",
+              "priceMinor": 2500,
+              "priceScope": "beverage",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Dressing",
+          "rows": [
+            {
+              "name": "Hvitløksdressing",
+              "priceMinor": 2900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Srirachadressing",
+              "priceMinor": 3400,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffeldressing",
+              "priceMinor": 3400,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Creamy Burrata",
+              "priceMinor": 3900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Diggkrydder",
+              "priceMinor": 3900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "digg-bislett-oslo",
+      "source": "https://order.ninito.com/no/group/digg/bislett",
+      "address": "Pilestredet 65, 0350 Oslo",
+      "sections": [
+        {
+          "name": "Pizza",
+          "rows": [
+            {
+              "name": "Spenstig Kylling",
+              "priceMinor": 16300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheeesy",
+              "priceMinor": 16400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Margherita",
+              "priceMinor": 11400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepperoni",
+              "priceMinor": 14900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Grisedigg",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trippel Pepperoni",
+              "priceMinor": 17700,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffel",
+              "priceMinor": 15900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffelsalami",
+              "priceMinor": 17700,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Diavola.",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Skinke",
+              "priceMinor": 13600,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Kortreist Parma",
+              "priceMinor": 16900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Pesto & Potet",
+              "priceMinor": 14600,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Vegetar",
+              "priceMinor": 14300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cheesy Hvitløksbrød med dipp",
+              "priceMinor": 7900,
+              "priceScope": "bread-with-dip",
+              "publishEligible": false
+            },
+            {
+              "name": "Bygg selv",
+              "priceMinor": 14900,
+              "priceScope": "configurable-base-price",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Dessert",
+          "rows": [
+            {
+              "name": "Kanel-sticks",
+              "priceMinor": 7900,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Nutella Calzone",
+              "priceMinor": 7400,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cookie",
+              "priceMinor": 3300,
+              "priceScope": "individual",
+              "publishEligible": false
+            },
+            {
+              "name": "Cookie x 2",
+              "priceMinor": 4900,
+              "priceScope": "two-piece-total",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Drikke",
+          "rows": [
+            {
+              "name": "Pepsi Original",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Pepsi Max",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solo Super",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "7up free",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solo",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Imsdal",
+              "priceMinor": 2900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "1,5l - Pepsi Max",
+              "priceMinor": 5400,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "1,5l - Solo",
+              "priceMinor": 5400,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Farris bris Sitron",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Frus Manadrin & Mango",
+              "priceMinor": 3900,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solrik Jordbær & Appelsin",
+              "priceMinor": 2500,
+              "priceScope": "beverage",
+              "publishEligible": false
+            },
+            {
+              "name": "Solrik Appelsin",
+              "priceMinor": 2500,
+              "priceScope": "beverage",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "name": "Dressing",
+          "rows": [
+            {
+              "name": "Hvitløksdressing",
+              "priceMinor": 2900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Srirachadressing",
+              "priceMinor": 3400,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Trøffeldressing",
+              "priceMinor": 3400,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Creamy Burrata",
+              "priceMinor": 3900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            },
+            {
+              "name": "Diggkrydder",
+              "priceMinor": 3900,
+              "priceScope": "separate-add-on",
+              "publishEligible": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "uniqueOffers": 143,
+  "foodAndAddOnOffers": 95,
+  "beverageOffers": 48,
+  "notes": [
+    "All four branch web views individually inspected 2026-12-09; no raw-byte verification.",
+    "Torggata lacks Bygg selv; other three offer it. Configurable base price does not include unreviewed modifiers.",
+    "No dine-in parity or activation; Grünerløkka excluded."
+  ]
+}

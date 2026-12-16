@@ -1,0 +1,426 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-01",
+  "restaurants": [
+    {
+      "restaurantSlug": "kappeli-etelaesplanadi-helsinki",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "source": "https://www.raflaamo.fi/fi/ravintola/helsinki/kappeli/menu/14648/kappelin-a-la-carte-1692026-1342027",
+      "parser": "kappeli",
+      "validFrom": "2026-09-16",
+      "validUntil": "2027-04-13",
+      "items": [
+        {
+          "section": "Alkuruoat",
+          "name": "Kappelin kalalajitelma",
+          "priceMinor": 2190,
+          "publishEligible": false
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Ankkaconfit ja pistaasiterriiniä",
+          "priceMinor": 1990,
+          "publishEligible": false
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Kurpitsaa ja salviaa",
+          "priceMinor": 1750,
+          "publishEligible": false
+        },
+        {
+          "section": "Alkuruoat",
+          "name": "Kauden salaattia ja vinegretteä",
+          "priceMinor": 1550,
+          "publishEligible": false
+        },
+        {
+          "section": "Keitot",
+          "name": "Kappelin kermainen lohikeitto",
+          "priceMinor": 2100,
+          "publishEligible": false
+        },
+        {
+          "section": "Keitot",
+          "name": "Iso Kappelin kermainen lohikeitto",
+          "priceMinor": 2800,
+          "publishEligible": false
+        },
+        {
+          "section": "Keitot",
+          "name": "Maa-artisokkakeittoa ja artisokkaa",
+          "priceMinor": 1950,
+          "publishEligible": false
+        },
+        {
+          "section": "Kasvis",
+          "name": "Metsäsienipithivier",
+          "priceMinor": 3400,
+          "publishEligible": false
+        },
+        {
+          "section": "Kala",
+          "name": "Klassikko: Kappelin savustettua lohta ja hummerikastiketta",
+          "priceMinor": 3900,
+          "publishEligible": false
+        },
+        {
+          "section": "Kala",
+          "name": "Jäämeren turskaa ja tilliä",
+          "priceMinor": 4100,
+          "publishEligible": false
+        },
+        {
+          "section": "Liha",
+          "name": "Kotimaista naudan sisäfileetä ja kermaista pippurikastiketta",
+          "priceMinor": 5600,
+          "publishEligible": false
+        },
+        {
+          "section": "Liha",
+          "name": "Klassikko: Paistettua naudanmaksaa ja punaviinikastiketta",
+          "priceMinor": 3600,
+          "publishEligible": false
+        },
+        {
+          "section": "Liha",
+          "name": "Härän petite tender ja bearnaisekastiketta",
+          "priceMinor": 4700,
+          "publishEligible": false
+        },
+        {
+          "section": "Liha",
+          "name": "Pohjoisen poroa ja puikulaa",
+          "priceMinor": 4900,
+          "publishEligible": false
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Klassikko: Crème brûlée ja marinoitua omenaa",
+          "priceMinor": 1780,
+          "publishEligible": false
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Petit fours",
+          "priceMinor": 1400,
+          "publishEligible": false
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Ahvenanmaan pannukakkua ja luumua",
+          "priceMinor": 1650,
+          "publishEligible": false
+        },
+        {
+          "section": "Jälkiruoat",
+          "name": "Tummaa suklaata ja kirsikkaa",
+          "priceMinor": 1650,
+          "publishEligible": false
+        },
+        {
+          "section": "Menut",
+          "name": "Menu Eino Leino",
+          "priceMinor": 7800,
+          "note": "Fast treretters meny",
+          "publishEligible": false
+        },
+        {
+          "section": "Menut",
+          "name": "Menu Jean Sibelius",
+          "priceMinor": 7500,
+          "note": "Fast treretters meny",
+          "publishEligible": false
+        },
+        {
+          "section": "Menut",
+          "name": "Menu L. Onerva",
+          "priceMinor": 6500,
+          "note": "Fast treretters meny",
+          "publishEligible": false
+        }
+      ]
+    },
+    {
+      "restaurantSlug": "harald-aleksanterinkatu-helsinki",
+      "city": "Helsinki",
+      "currency": "EUR",
+      "source": "https://www.ravintolaharald.fi/menut/",
+      "locationSource": "https://www.ravintolaharald.fi/helsinki/",
+      "parser": "harald",
+      "items": [
+        {
+          "number": 1,
+          "section": "Alkuhyvät",
+          "name": "Veräjän vartijan salaatti",
+          "priceMinor": 790,
+          "publishEligible": false
+        },
+        {
+          "number": 2,
+          "section": "Alkuhyvät",
+          "name": "Valhallan soturien karjalanpiirakka",
+          "priceMinor": 1360,
+          "publishEligible": false
+        },
+        {
+          "number": 3,
+          "section": "Alkuhyvät",
+          "name": "Ahdin kalasaalis",
+          "priceMinor": 1390,
+          "publishEligible": false
+        },
+        {
+          "number": 4,
+          "section": "Alkuhyvät",
+          "name": "Friidan juurileipä",
+          "priceMinor": 820,
+          "publishEligible": false
+        },
+        {
+          "number": 5,
+          "section": "Alkuhyvät",
+          "name": "Metsänväen sienikeitto",
+          "priceMinor": 990,
+          "portion": "Alkuruokana",
+          "note": "Forrett",
+          "publishEligible": false
+        },
+        {
+          "number": 5,
+          "section": "Alkuhyvät",
+          "name": "Metsänväen sienikeitto",
+          "priceMinor": 1390,
+          "portion": "Pääruokana",
+          "note": "Hovedrett",
+          "publishEligible": false
+        },
+        {
+          "number": 6,
+          "section": "Alkuhyvät",
+          "name": "Kaunotukan alkajaiskilpi kahdelle",
+          "priceMinor": 3980,
+          "note": "Totalpris for to; minst to personer",
+          "condition": "Valmistetaan vähintään kahdelle",
+          "publishEligible": false
+        },
+        {
+          "number": 7,
+          "section": "Päähyvät",
+          "name": "Mielikin falafelpihvi",
+          "priceMinor": 2490,
+          "publishEligible": false
+        },
+        {
+          "number": 8,
+          "section": "Päähyvät",
+          "name": "Aasajumalattaren kasvisburgeri",
+          "priceMinor": 2380,
+          "publishEligible": false
+        },
+        {
+          "number": 9,
+          "section": "Päähyvät",
+          "name": "Kuhaa pohjolan järvistä",
+          "priceMinor": 2820,
+          "publishEligible": false
+        },
+        {
+          "number": 10,
+          "section": "Päähyvät",
+          "name": "Viinitarhurin broileria",
+          "priceMinor": 2590,
+          "publishEligible": false
+        },
+        {
+          "number": 11,
+          "section": "Päähyvät",
+          "name": "Korpilammen sorsanrintaa",
+          "priceMinor": 2960,
+          "publishEligible": false
+        },
+        {
+          "number": 12,
+          "section": "Päähyvät",
+          "name": "Berserkkien possua",
+          "priceMinor": 1990,
+          "portion": "150 g",
+          "publishEligible": false
+        },
+        {
+          "number": 12,
+          "section": "Päähyvät",
+          "name": "Berserkkien possua",
+          "priceMinor": 2660,
+          "portion": "300 g",
+          "publishEligible": false
+        },
+        {
+          "number": 13,
+          "section": "Päähyvät",
+          "name": "Talkoopannu",
+          "priceMinor": 2670,
+          "publishEligible": false
+        },
+        {
+          "number": 14,
+          "section": "Päähyvät",
+          "name": "Naudanmaksaa Midgårdista",
+          "priceMinor": 2580,
+          "publishEligible": false
+        },
+        {
+          "number": 15,
+          "section": "Päähyvät",
+          "name": "Hirvenhuutajan burgeri",
+          "priceMinor": 2590,
+          "publishEligible": false
+        },
+        {
+          "number": 16,
+          "section": "Päähyvät",
+          "name": "Haakon Hyvän petit tender",
+          "priceMinor": 3370,
+          "portion": "150 g",
+          "publishEligible": false
+        },
+        {
+          "number": 16,
+          "section": "Päähyvät",
+          "name": "Haakon Hyvän petit tender",
+          "priceMinor": 4430,
+          "portion": "300 g",
+          "publishEligible": false
+        },
+        {
+          "number": 17,
+          "section": "Päähyvät",
+          "name": "Aifurin lammassärä",
+          "priceMinor": 2790,
+          "publishEligible": false
+        },
+        {
+          "number": 18,
+          "section": "Päähyvät",
+          "name": "Rautakyljen lankku",
+          "priceMinor": 3290,
+          "publishEligible": false
+        },
+        {
+          "number": 19,
+          "section": "Päähyvät",
+          "name": "Tunturinkiertäjän poroa",
+          "priceMinor": 4660,
+          "publishEligible": false
+        },
+        {
+          "number": 20,
+          "section": "Päähyvät",
+          "name": "Halvdan Mustan kilpi kahdelle",
+          "priceMinor": 6920,
+          "note": "Totalpris for to; minst to personer",
+          "condition": "Valmistetaan vähintään kahdelle",
+          "publishEligible": false
+        },
+        {
+          "number": 21,
+          "section": "Päähyvät",
+          "name": "Viikinkisoturin miekka",
+          "priceMinor": 4790,
+          "portion": "yhdelle",
+          "note": "Totalpris for én",
+          "publishEligible": false
+        },
+        {
+          "number": 21,
+          "section": "Päähyvät",
+          "name": "Viikinkisoturin miekka",
+          "priceMinor": 9580,
+          "portion": "kahdelle",
+          "note": "Totalpris for to",
+          "publishEligible": false
+        },
+        {
+          "number": 22,
+          "section": "Jälkihyvät",
+          "name": "Sinihampaan jälkikilpi kahdelle",
+          "priceMinor": 3840,
+          "note": "Totalpris for to; minst to personer",
+          "condition": "Valmistetaan vähintään kahdelle",
+          "publishEligible": false
+        },
+        {
+          "number": 23,
+          "section": "Jälkihyvät",
+          "name": "Marjakuningattaren räiskäleet",
+          "priceMinor": 1330,
+          "publishEligible": false
+        },
+        {
+          "number": 24,
+          "section": "Jälkihyvät",
+          "name": "Helgan suklaakakku",
+          "priceMinor": 1390,
+          "publishEligible": false
+        },
+        {
+          "number": 25,
+          "section": "Jälkihyvät",
+          "name": "Vahvajousen lakritsapannacotta",
+          "priceMinor": 1160,
+          "publishEligible": false
+        },
+        {
+          "number": 26,
+          "section": "Jälkihyvät",
+          "name": "Thorin hätävara",
+          "priceMinor": 780,
+          "publishEligible": false
+        },
+        {
+          "number": 27,
+          "section": "Jälkihyvät",
+          "name": "Haraldin tervainen",
+          "priceMinor": 1060,
+          "publishEligible": false
+        },
+        {
+          "number": 28,
+          "section": "Jälkihyvät",
+          "name": "Lettukestit",
+          "priceMinor": 2490,
+          "note": "Totalpris; deles av 2–3 personer",
+          "condition": "2–3 hlö",
+          "publishEligible": false
+        },
+        {
+          "number": 29,
+          "section": "Jälkihyvät",
+          "name": "Pikkumakea: Ukko-Truben omenahyveleivos",
+          "priceMinor": 320,
+          "publishEligible": false
+        },
+        {
+          "number": 30,
+          "section": "Jälkihyvät",
+          "name": "Pohjolan jäätelöt",
+          "priceMinor": 530,
+          "portion": "1 pallo",
+          "note": "Én kule; valgfri smak",
+          "publishEligible": false
+        },
+        {
+          "number": 30,
+          "section": "Jälkihyvät",
+          "name": "Pohjolan jäätelöt",
+          "priceMinor": 1060,
+          "portion": "2 palloa",
+          "note": "To kuler; valgfri smak",
+          "publishEligible": false
+        }
+      ]
+    }
+  ]
+}
