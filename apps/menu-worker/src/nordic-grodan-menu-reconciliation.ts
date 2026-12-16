@@ -73,7 +73,7 @@ export function grodanLunch(bs:Block[],menu:Menu,iso:string){
  validate(menu,8);
  const week=menu.sourceDeclaredWeek;
  const valid=(week===50&&menu.validFrom==="2026-12-07"&&menu.validUntil==="2026-12-11")||(week===51&&menu.validFrom==="2026-12-14"&&menu.validUntil==="2026-12-18");
- if(!valid||menu.items.some(r=>r.section!==`Lunch v. ${week}`))fail("Invalid lunch validity");
+ if(!menu.validFrom||!menu.validUntil||!valid||menu.items.some(r=>r.section!==`Lunch v. ${week}`))fail("Invalid lunch validity");
  if(!Number.isFinite(Date.parse(iso)))fail("Invalid observation time");
  const day=stockholmDate(iso);
  if(day<menu.validFrom||day>menu.validUntil)fail("Reviewed week expired; collect new menu");
