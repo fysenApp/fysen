@@ -1,7 +1,7 @@
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {describe,it,expect} from "vitest";
-import {sturehofObservationDay,verifySturehofRows,verifySturehofRevision,sturehofHeldObservation,type SturehofRevision,type SturehofRow} from "./nordic-sturehof-daily.js";
+import {sturehofObservationDay,verifySturehofRows,verifySturehofRevision,verifySturehofDecember16,sturehofHeldObservation,type SturehofRevision,type SturehofRow} from "./nordic-sturehof-daily.js";
 const row=(name:string,priceMinor:number,portion?:string,note?:string):SturehofRow=>({section:"fixture",name,priceMinor,...(portion?{portion}:{}),...(note?{note}:{}),publishEligible:false});
 const rows=[row("Sturehofs assietter",21500,"3"),row("Sturehofs assietter",27500,"5"),row("Kalix löjrom",39500,"30 g"),row("Kalix löjrom",105000,"100 g"),row("Skaldjursplateau",129500),row("Hummer Kanada",45000,"1/2"),row("Hummer Kanada",75000,"1/1"),row("Ostron Le Gris Nr 3",5500,"per piece"),row("Ostron Fine de Claire Nr 4",22000,"6 pcs"),row("Ostron Fine de Claire Nr 4",39500,"12 pcs"),row("Ostron Fine de Claire Nr 4",75000,"24 pcs"),row("Sjötunga Walewska",120000,undefined,"Total for two"),row("Råbiff",33500)];
 const lines=["Sturehofs 3 eller 5 assietter 215:-/275:-","Kalix löjrom 30g 395:- 100g 1050:-","Skaldjursplateau 1295:- addera 30g baerii caviar + 715:-","Hummer Kanada 1/2 450 :- 1/1 750:-","Ostron Le Gris Nr:3 55:-/st","Ostron Fine de Claire Nr:4 6 st 220:-/ 12st 395:-/24st 750:-","Sjötunga Walewska för två 1200:-","Råbiff 335:- med pommes frites +45:-"];
@@ -67,5 +67,25 @@ describe("Sturehof held source observation",()=>{
   expect(r).toMatchObject({lineCount:101,truncated:true,publication:"none",activationAllowed:false});
   expect(r.foodLines).toHaveLength(100);
   expect(r.foodLines[0]).toHaveLength(300);
+ });
+});
+
+describe("Sturehof December 16 duplicate amount and serving",()=>{
+ it("does not count the repeated terrine amount twice",()=>{
+  const r=[row("Terrin på confiterat anklår",27500)];
+  expect(verifySturehofRows(["Terrin på confiterat anklår 275:- 275:-"],r,true)).toEqual(r);
+  for(const value of ["275:- 280:-","275:- 275:- 275:-"])expect(()=>verifySturehofRows(["Terrin på confiterat anklår "+value],r,true)).toThrow();
+ });
+ it("requires the reviewed current crayfish serving",()=>{
+  const r=[row("5 x havskräftor",32500,"5 pcs")];
+  expect(verifySturehofRows(["5 x havskräftor 325:-"],r,true)).toEqual(r);
+  expect(()=>verifySturehofRows(["6 x havskräftor 325:-"],r,true)).toThrow();
+ });
+ it("rejects a stale revision before matching rows",()=>{
+  const raw=readFileSync(new URL("../../../docs/nordic-wave-6-sturehof-review-2026-12-07.json",import.meta.url));
+  const base=(JSON.parse(raw.toString("utf8")) as {restaurants:{menus:{items:SturehofRow[]}[]}[]}).restaurants[0]!.menus[0]!.items;
+  const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-sturehof-daily-revision-2026-12-16.json",import.meta.url),"utf8")) as SturehofRevision;
+  const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+  expect(()=>verifySturehofDecember16(report,base,sha,"Meny Sturehof 16/12","2026-12-17T12:00:00Z",[])).toThrow();
  });
 });

@@ -31,7 +31,7 @@ export function sturehofObservationDay(headingText:string,observedAt:string,revi
  if(!year||!month||!date||day!==reviewDate||norm(headingText)!=="meny sturehof "+date+"/"+month)throw new Error("Source menu date no longer matches review");
  return day;
 }
-export function verifySturehofRows(lines:readonly string[],rows:readonly SturehofRow[]){
+export function verifySturehofRows(lines:readonly string[],rows:readonly SturehofRow[],dec16=false){
  if(!rows.length||rows.some(r=>r.publishEligible!==false||!Number.isSafeInteger(r.priceMinor)||r.priceMinor<=0))throw new Error("Invalid daily review");
  const groups:{name:string;section:string;rows:SturehofRow[]}[]=[];
  for(const r of rows){
@@ -43,9 +43,11 @@ export function verifySturehofRows(lines:readonly string[],rows:readonly Stureho
  const normalized=lines.map(l=>norm(l).replace(heading,"")).filter(Boolean);
  if(normalized.length!==groups.length)throw new Error("Unexpected priced menu row count: "+normalized.length);
  for(const [i,g] of groups.entries()){
-  const text=normalized[i]!,label=norm(aliases[g.name]??g.name);
+  const text=normalized[i]!,label=norm(dec16&&g.name==="Färska räkor"?"en näve färska räkor":aliases[g.name]??g.name);
   if(!(text===label||text.startsWith(label+" ")||text.startsWith(label+",")))throw new Error("Changed source identity: "+g.name);
   const matches=[...text.matchAll(amount)],values=matches.map(m=>Number(m[1])*100);
+  if(dec16&&g.name==="Terrin på confiterat anklår"&&values.length===2&&values[0]===27500&&values[1]===27500&&/275\s*:\s*-\s+275\s*:\s*-$/u.test(text))values.pop();
+  if(dec16&&g.name==="5 x havskräftor"&&(g.rows.length!==1||g.rows[0]?.portion!=="5 pcs"||!/^5 x havskräftor\s/u.test(text)))throw Error("Changed crayfish serving");
   const excluded=g.name==="Skaldjursplateau"?71500:g.name==="Råbiff"?4500:null;
   if(excluded!==null){
    const condition=g.name==="Skaldjursplateau"?"addera30gbaeriicaviar+715:-":"medpommesfrites+45:-";
@@ -100,4 +102,16 @@ export function sturehofHeldObservation(headingText:string,observedAt:string,foo
   observedMenuDate=sturehofObservationDay(sourceHeading,observedAt,date);
  }catch{ /* Stale or invalid observations remain undated. */ }
  return {sourceHeading:sourceHeading.slice(0,120),observedMenuDate,lineCount:food.length,foodLineCount:food.length,truncated:food.length>100||food.some(s=>s.length>300),foodLines:food.slice(0,100).map(s=>s.slice(0,300)),diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const};
+}
+
+export function verifySturehofDecember16(report:SturehofRevision,baseline:readonly SturehofRow[],baselineSha:string,headingText:string,observedAt:string,food:readonly string[]){
+ if(report.status!=="dated-menu-revision-candidate-not-reader-proof"||report.publication!=="none"||report.activationAllowed!==false||report.readerVerifiedAdded!==0||report.restaurantSlug!=="sturehof-stureplan-stockholm"||report.currency!=="SEK"||report.source!=="https://sturehof.com/meny/"||report.service!=="a-la-carte"||report.baselinePath!=="docs/nordic-wave-6-sturehof-review-2026-12-07.json"||report.baselineBlobSha!==baselineSha||baselineSha!=="c02c9f2430fc5ef0ecbc7ec995b30d83c09706cd"||report.previousDate!=="2026-12-07"||report.sourceDeclaredMenuDate!=="2026-12-16")throw Error("Invalid December 16 revision identity");
+ const day=sturehofObservationDay(headingText,observedAt,report.sourceDeclaredMenuDate);
+ if(report.validFrom!==day||report.validUntil!==day)throw Error("Invalid December 16 scope");
+ const key=(r:SturehofRow)=>JSON.stringify([r.section,r.name,r.portion??null]);
+ const old=new Map(baseline.map(r=>[key(r),r])),current=new Map(report.items.map(r=>[key(r),r]));
+ const matching=report.items.filter(r=>old.get(key(r))?.priceMinor===r.priceMinor&&(old.get(key(r))?.note??null)===(r.note??null)).length;
+ if(baseline.length!==51||old.size!==51||report.items.length!==54||current.size!==54||matching!==42||baseline.filter(r=>!current.has(key(r))).length!==9||report.items.filter(r=>!old.has(key(r))).length!==12||report.historicalOffers!==51||report.currentOffers!==54||report.matchingOffers!==42||report.absentOffers!==9||report.newOffers!==12)throw Error("Unexpected December 16 delta");
+ verifySturehofRows(food,report.items,true);
+ return {status:"dated-candidate-matches-source-not-published",sourceMatchesCandidate:true,sourceDeclaredMenuDate:day,validFrom:day,validUntil:day,ordinaryCandidates:54,matchingHistoricalOffers:42,newOffers:12,absentOffers:9,publication:"none",activationAllowed:false,readerVerifiedAdded:0} as const;
 }
