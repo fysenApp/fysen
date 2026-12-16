@@ -9,7 +9,9 @@ import {HttpMenuClient} from "./http-client.js";
 import {unresolvedPricePairs} from "./nordic-held-source-diagnostics.js";
 import {karla,borgmastarn,type Review} from "./nordic-reviewed-menu-continuation.js";
 async function borgmastarnMigrationDiagnostic(client:HttpMenuClient){
- const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-borgmastarn-source-migration-2026-12-10.json",import.meta.url),"utf8")) as {status:string;publication:string;activationAllowed:boolean;restaurantSlug:string;service:string;currency:string;historicalSource:string;candidateSource:string;baselineBlobSha:string;rows:MigrationRow[]};
+ const migrationRaw=readFileSync(new URL("../../../docs/nordic-borgmastarn-source-migration-2026-12-10.json",import.meta.url));
+ if(createHash("sha1").update("blob "+migrationRaw.length+"\0").update(migrationRaw).digest("hex")!=="ea4418658366cd8ff322afb79a433d7e6caf42a3")throw Error("Unreviewed migration report");
+ const report=JSON.parse(migrationRaw.toString("utf8")) as {status:string;publication:string;activationAllowed:boolean;restaurantSlug:string;service:string;currency:string;historicalSource:string;candidateSource:string;baselineBlobSha:string;rows:MigrationRow[]};
  const raw=readFileSync(new URL("../../../docs/nordic-wave-5-food-review-2026-12-01.json",import.meta.url));
  const digest=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
  if(report.status!=="manual-source-migration-candidate-not-reader-proof"||report.publication!=="none"||report.activationAllowed!==false||report.restaurantSlug!=="borgmastarn-stora-nygatan-stockholm"||report.currency!=="SEK"||report.service!=="a-la-carte"||report.historicalSource!=="https://www.borgmastarn.se/"||report.candidateSource!=="https://borgmastarn.se/sv/meny"||report.baselineBlobSha!==digest)throw Error("Invalid migration report");
@@ -54,7 +56,7 @@ async function borgmastarnMigrationDiagnostic(client:HttpMenuClient){
   }catch(e:unknown){
    bilingualEvidence={status:"bilingual-source-migration-held",error:(e instanceof Error?e.message:String(e)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0};
   }
-  return {...metadata,diagnosticOnly:true,summary,bilingualEvidence};
+  return {...metadata,diagnosticOnly:true,summary,bilingualEvidence,migrationBlobSha:"ea4418658366cd8ff322afb79a433d7e6caf42a3",baselineBlobSha:digest,addressMatches};
  }catch(e:unknown){
   return {...metadata,...borgmastarnHeldMigration(blocks,addressMatches,e)};
  }

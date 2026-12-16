@@ -561,6 +561,9 @@ def legacy_labels(slug,menu,row):
 
 def labels(menu,row,observed):
     result=[LABEL[menu["service"]],row["section"]]
+    if observed.get("activationBlocked")=="bilingual-source-migration-not-current-availability":
+        result.append("Menyhistorikk: svensk og engelsk kilde samsvarer; nytt kildepunkt; tilgjengelighet ikke bekreftet")
+        if observed.get("sourceTitle")!=row["name"]: result.append("Kildens rettsnavn: "+observed["sourceTitle"])
     if observed.get("activationBlocked")=="kopar-seasonal-price-observation-not-current-availability":
         result.append("Sesongmeny: uendret pris og identitet; 14 historiske retter ikke vist; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="bestick-partial-price-observation-not-current-availability":
@@ -999,6 +1002,48 @@ def bestick_unchanged_evidence(directory,menu,city,currency,now=None):
     compare(subset,q,20)
     return p,subset,rows,q
 
+def borgmastarn_migrated_evidence(directory,menu,city,currency,now=None):
+    """Only two independently reconciled languages authorize a historical candidate."""
+    slug="borgmastarn-stora-nygatan-stockholm"
+    historical="https://www.borgmastarn.se/"
+    sv="https://borgmastarn.se/sv/meny"
+    en="https://borgmastarn.se/en/meny"
+    require(menu["service"]=="a-la-carte" and menu["source"]==historical and city=="Stockholm" and currency=="SEK" and len(menu["items"])==20,"Unexpected Borgmastarn scope")
+    base=ROOT/"docs/nordic-wave-5-food-review-2026-12-01.json"
+    migration=ROOT/"docs/nordic-borgmastarn-source-migration-2026-12-10.json"
+    bilingual=ROOT/"docs/nordic-borgmastarn-bilingual-recheck-2026-12-13.json"
+    def blob(path):
+        raw=path.read_bytes()
+        return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+    require([blob(x) for x in (base,migration,bilingual)]==["553849124de831dacdc19abfc00a8ff612c6be6f","ea4418658366cd8ff322afb79a433d7e6caf42a3","d757e97e0a733212a7f4e5dafa3ae4cec3bf4d24"],"Unreviewed Borgmastarn inputs")
+    _,reviewed,_=review(5,slug,"a-la-carte")
+    require(menu==reviewed,"Changed Borgmastarn baseline")
+    for p in sorted(directory.glob("wave-5-probe-*.json")):
+        require(not any(r.get("restaurantSlug")==slug for r in load(p).get("restaurants",[])),"Conflicting successful historical source")
+    hits=[(p,d,h) for p in sorted(directory.glob("diagnostic-wave-5-probe-*.json")) for d in [load(p)] for h in d.get("held",[]) if h.get("restaurantSlug")==slug and h.get("sourceUrl")==sv]
+    require(len(hits)==1,"Missing or ambiguous Borgmastarn migration evidence")
+    p,d,h=hits[0]
+    require(d.get("status")=="partial-review-not-published" and d.get("publication")=="none" and not any(r.get("restaurantSlug")==slug for r in d.get("restaurants",[])),"Invalid migration envelope")
+    require(len([e for e in d.get("errors",[]) if e.get("restaurantSlug")==slug])==1,"Unexpected historical source failure")
+    require(h.get("diagnosticOnly") is True and h.get("addressMatches") is True and h.get("historicalSource")==historical and h.get("service")=="a-la-carte" and h.get("migrationBlobSha")==blob(migration) and h.get("baselineBlobSha")==blob(base),"Unpinned migration identity")
+    expected={"observedCurrentRows":22,"ordinaryMatches":20,"unresolvedUnitRows":2,"absentSecondAmounts":2,"publication":"none","activationAllowed":False,"readerVerifiedAdded":0}
+    require(h.get("summary")==expected,"Incomplete Swedish migration proof")
+    b=h.get("bilingualEvidence",{})
+    require(all(b.get(k)==v for k,v in dict(expected,status="bilingual-source-migration-reconciled",bilingualPriceMatches=22,sourceUrl=en,reviewBlobSha=blob(bilingual)).items()),"Incomplete English migration proof")
+    require(all(re.fullmatch(r"[a-f0-9]{64}",r.get("rawSha256","")) for r in (h,b)),"Missing bilingual source digests")
+    now=now or datetime.now(timezone.utc)
+    times=[datetime.fromisoformat(r["observedAt"].replace("Z","+00:00")) for r in (h,b)]
+    require(all(x.tzinfo is not None and timedelta(0)<=now-x<=timedelta(hours=2) for x in times) and abs(times[0]-times[1])<=timedelta(minutes=10),"Stale or incoherent bilingual source proof")
+    rows=menu["items"]
+    key=lambda r:(r["section"],r["name"],r.get("portion"))
+    current={key(r):r for r in load(migration)["rows"] if r["status"]=="ordinary-amount-matches"}
+    require(len(current)==20 and set(current)=={key(r) for r in rows},"Changed migrated row inventory")
+    require(all(current[key(r)]["historicalPriceMinor"]==r["priceMinor"]==current[key(r)]["observedPriceMinor"] and current[key(r)]["publishEligible"] is False for r in rows),"Changed migrated amounts")
+    migrated=dict(menu,source=sv)
+    q={"restaurantSlug":slug,"city":city,"currency":currency,"service":"a-la-carte","sourceUrl":sv,"rawSha256":h["rawSha256"],"observedAt":h["observedAt"],"corroboration":{"sourceUrl":en,"observedAt":b["observedAt"],"rawSha256":b["rawSha256"],"historicalSource":historical,"reviewBlobSha":blob(bilingual)},"items":[dict(r,activationBlocked="bilingual-source-migration-not-current-availability",sourceTitle=current[key(r)]["observedName"]) for r in rows]}
+    compare(migrated,q,20)
+    return p,migrated,rows,q
+
 def hommage_unchanged_evidence(directory,menu,city,currency,now=None):
     """Admit only the 13 exact historical matches from a complete revised diagnostic."""
     slug="hommage-stockholm"
@@ -1109,6 +1154,10 @@ def main():
                     except ValueError as exc:
                         if str(exc)!="Missing or ambiguous successful source proof":
                             raise
+                        if slug=="borgmastarn-stora-nygatan-stockholm" and service=="a-la-carte" and n==20:
+                            path,subset,rows,q=borgmastarn_migrated_evidence(evidence_dir,m,r["city"],r["currency"])
+                            menus.append((subset,rows,q,path,review_name))
+                            continue
                         if slug=="fiskmarkadurinn-adalstraeti-reykjavik" and service=="dinner" and n==52 and any(row["name"]=="Redfish crudo" and row["priceMinor"]==469000 for row in m["items"]):
                             path,subset,rows,q=fishmarket_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="Redfish crudo price drift: historical 4690 ISK; observed 5290 ISK; separate revision held"

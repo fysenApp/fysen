@@ -269,6 +269,31 @@ class ReviewMetadataTests(unittest.TestCase):
         self.assertIn("Uke 51",result)
         self.assertNotIn("Uke 50",result)
 
+    def test_borgmastarn_bilingual_migration_requires_both_sources(self):
+        import copy
+        from tempfile import TemporaryDirectory
+        from datetime import datetime,timezone
+        slug="borgmastarn-stora-nygatan-stockholm"
+        venue,menu,_=stage["review"](5,slug,"a-la-carte")
+        expected=dict(observedCurrentRows=22,ordinaryMatches=20,unresolvedUnitRows=2,absentSecondAmounts=2,publication="none",activationAllowed=False,readerVerifiedAdded=0)
+        h=dict(restaurantSlug=slug,sourceUrl="https://borgmastarn.se/sv/meny",historicalSource=menu["source"],service="a-la-carte",diagnosticOnly=True,addressMatches=True,migrationBlobSha="ea4418658366cd8ff322afb79a433d7e6caf42a3",baselineBlobSha="553849124de831dacdc19abfc00a8ff612c6be6f",summary=expected,rawSha256="a"*64,observedAt="2026-12-16T10:00:00Z",bilingualEvidence=dict(expected,status="bilingual-source-migration-reconciled",bilingualPriceMatches=22,sourceUrl="https://borgmastarn.se/en/meny",reviewBlobSha="d757e97e0a733212a7f4e5dafa3ae4cec3bf4d24",rawSha256="b"*64,observedAt="2026-12-16T10:00:10Z"))
+        data=dict(status="partial-review-not-published",publication="none",restaurants=[],errors=[dict(restaurantSlug=slug,error="Historical menu layout changed")],held=[h])
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            file=root/"diagnostic-wave-5-probe-2.json"
+            def check(d):
+                file.write_text(json.dumps(d),encoding="utf-8")
+                return stage["borgmastarn_migrated_evidence"](root,menu,venue["city"],venue["currency"],datetime(2026,12,16,10,1,tzinfo=timezone.utc))
+            _,m,rows,q=check(data)
+            self.assertEqual(len(rows),20)
+            self.assertEqual(m["source"],h["sourceUrl"])
+            self.assertTrue(all(r["activationBlocked"]=="bilingual-source-migration-not-current-availability" for r in q["items"]))
+            self.assertFalse(any(r["name"] in ("Toast Skagen","Chevre Chaud") for r in rows))
+            for field,value in [("bilingualEvidence",{}),("addressMatches",False),("migrationBlobSha","bad")]:
+                bad=copy.deepcopy(data)
+                bad["held"][0][field]=value
+                with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
+
     def test_hommage_unchanged_isolated_scope(self):
         import copy
         from tempfile import TemporaryDirectory
