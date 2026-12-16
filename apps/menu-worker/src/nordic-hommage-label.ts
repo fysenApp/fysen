@@ -51,3 +51,25 @@ export function hommageExtraHeldStarters(lines:readonly string[]){
  if(new Set(indices).size!==2)throw Error("Overlapping extra held starters");
  return indices;
 }
+
+// Revised Les Entrées layout observed in CI run 49771896431.
+// U+2800 is a literal separator in this source, not generic whitespace.
+// Keep the exact label, amount and description anchor; never apply globally.
+const revisedEntreePrefixes:Record<string,string>={
+ "bisque 195 kr":"bisque195⠀hummersoppa, krabba, räkor, krutonger",
+ "oeuf 180 kr":"oeuf180⠀ostronskivling, bakat ägg, jordärtskocka",
+ "rillettes 145 kr":"rillettes145⠀mörbakade ankvingar och svensk gårdsgris, persiljesallad, dijon",
+ "fromage de la maison 135 kr":"fromage de la maison135⠀kronärtskockshjärta, husets färskost"
+};
+export function hommageRevisedEntreeMatches(actual:string,expected:string):boolean{
+ const prefix=revisedEntreePrefixes[expected];
+ if(!prefix||!actual.startsWith(prefix))return false;
+ const tail=actual.slice(prefix.length);
+ return (!tail||/^[ ,.;]/u.test(tail))&&!/\d\s*(?:kr|sek|\/(?:pp|st|för)|⠀)/u.test(tail);
+}
+// The renamed starter is excluded from historical equivalence.
+export function hommageHeldPetitTartare(lines:readonly string[]):number{
+ const hits=lines.flatMap((v,i)=>v==="petit tartare165⠀tartare parisienne"?[i]:[]);
+ if(hits.length!==1)throw Error("Changed or ambiguous held Petit Tartare");
+ return hits[0]!;
+}
