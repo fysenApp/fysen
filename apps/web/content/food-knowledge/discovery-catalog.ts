@@ -386,6 +386,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "marinera-murciana", name: "Marinera murciana", query: "marinera murciana", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/top/que-comer-en-region-de-murcia/
   { id: "pastel-de-carne-murciano", name: "Pastel de carne murciano", query: "pastel de carne murciano", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/descubrir-espana/platos-gastronomia-tradicional-espana/
+  { id: "olla-gitana", name: "Olla gitana", query: "olla gitana", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
