@@ -147,6 +147,8 @@ jobs:
           NODE
 
       - name: Verify the native cuisine disclosure on mobile and iPad
+        env:
+          FYSEN_EXPECT_BLACK_DESIGN: ${{ github.event_name != 'pull_request' }}
         run: pnpm --filter @fysen/web exec node tests/matlyst-live-browser-proof.mjs
 
       - name: Verify usable public search and archive fallback on mobile

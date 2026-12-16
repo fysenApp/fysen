@@ -128,6 +128,37 @@ try {
         choices.map((choice) => window.getComputedStyle(choice).backgroundColor));
       assert.deepEqual(choiceColors, Array(12).fill("rgb(0, 0, 0)"));
       if (output) await kitchenMenu.screenshot({ path: path.join(output, viewport.name + "-black-cuisine.png"), animations: "disabled" });
+      // Decode actual image pixels: an alpha flag alone does not prove transparent corners.
+      const alphaImages = await page.locator(".cuisineBrowseChoiceImage, .dishPhotosCover").evaluateAll(async (images) => {
+        return Promise.all(images.map(async (image) => {
+          await image.decode();
+          const canvas = document.createElement("canvas");
+          canvas.width = image.naturalWidth;
+          canvas.height = image.naturalHeight;
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("Canvas unavailable");
+          context.drawImage(image, 0, 0);
+          const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+          let transparent = 0;
+          let visible = 0;
+          for (let i = 3; i < data.length; i += 4) {
+            if (data[i] === 0) transparent++;
+            if (data[i] >= 240) visible++;
+          }
+          const w = canvas.width, h = canvas.height;
+          return { src: image.getAttribute("src"), w, h, transparent, visible,
+            corners: [data[3], data[(w - 1) * 4 + 3], data[(h - 1) * w * 4 + 3], data[data.length - 1]] };
+        }));
+      });
+      assert.equal(alphaImages.length, 13, "Twelve cuisine images and one rotating cover must decode");
+      for (const image of alphaImages) {
+        assert.ok(image.src.includes("/dish-images/cuisine-cutouts/"), image.src);
+        assert.equal(image.w, 512, image.src);
+        assert.equal(image.h, 512, image.src);
+        assert.deepEqual(image.corners, [0, 0, 0, 0], image.src);
+        assert.ok(image.transparent > 512 * 512 * 0.03, image.src);
+        assert.ok(image.visible > 512 * 512 * 0.06, image.src);
+      }
       const kitchenHorizontalOverflow = await page.evaluate(() =>
         document.documentElement.scrollWidth > document.documentElement.clientWidth + 2
       );

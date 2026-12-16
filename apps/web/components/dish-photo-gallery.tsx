@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePreviewLocale } from "./language-preview";
 import { selectMatlystCover } from "../lib/matlyst-cover";
+import { transparentDishCovers, transparentDishFile } from "../lib/transparent-dish-images";
 import { galleryName, visualText } from "../lib/visual-messages";
 import { dishSearchHref, withPublicBasePath } from "../lib/public-path";
 import manifest from "../public/dish-images/manifest.json";
@@ -68,7 +69,8 @@ function findAdditionalThumbnail(dishId: string) {
 // Pizza margherita (0), Cheeseburger (1), Sushi (5), Ramen (6), Carbonara (10), Butter chicken (11), Pad thai med reker (12), Tiramisu (14), Gyoza (17), Tom yum (33), Pad kra pao (34), Bánh mì (35), Bún chả (36), Gỏi cuốn (37), Tandoorikylling (38), Naan (39), Dal makhani (40), Idli (41), Sambar (42), and Medu vada (43) use separate sharp AVIF files.
 // Editorial photos are clearly labelled; all other images are representative AI illustrations, never restaurant photographs.
 // Keep individual restaurant listings separate from these editorial images.
-const coverImages = manifest.images;
+// Rotate only among reviewed transparent derivatives, not unreviewed rectangular photos.
+const coverImages = transparentDishCovers(manifest.images);
 const coverStorageKey = "fysen:matlyst:last-cover";
 type CoverImage = (typeof coverImages)[number];
 
@@ -128,7 +130,7 @@ export function DishPhotoGallery({city="Oslo"}:{city?:string} = {}) {
           <img
             key={cover.id}
             className="dishPhotosCover"
-            src={withPublicBasePath(`/dish-images/${cover.atlas}`)}
+            src={withPublicBasePath(`/dish-images/${cover.cutout}`)}
             alt={galleryName(cover.id, cover.label, locale)}
             width={132}
             height={132}
@@ -246,6 +248,13 @@ export function hasDishPhotoThumbnail(dishId: string): boolean {
 }
 
 export function DishPhotoThumbnail({ dishId, label }: { dishId: string; label: string }) {
+  const registered = manifest.images.find(image => image.id === dishId && image.catalogId === dishId);
+  const cutout = registered && transparentDishFile(registered);
+  if (registered && cutout) return (
+    <span role="img" aria-label={`${registered.kind} av ${registered.label}, ikke restaurantfoto`}
+      className="dishPhotoSmall dishPhotoRegistered dishPhotoCutout"
+      style={{ backgroundImage: `url("${withPublicBasePath(`/dish-images/${cutout}`)}")` }} />
+  );
   const additional = findAdditionalThumbnail(dishId);
   if (additional) return (
     <span role="img" aria-label={`${additional.kind} av ${additional.label}, ikke restaurantfoto`}

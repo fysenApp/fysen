@@ -745,8 +745,8 @@ test("Integrating native photos must preserve approved Tom yum, kebab and the ga
   assert.equal(tomYum.largeSourceSha256, "724dd7286e4fb7b09f1f0e1a33fdc8ede679becd046fcdd0f6b582dbb07c30ae");
   assert.equal(tomYum.largeSourceOriginalSha256, "a5a6e255d32995dd9da84b9c7bd899d9107cfd50ddfe2a3809c009e531e686d4");
   // The cover rotates; its accessible name must describe the selected dish, not Tom yum.
-  assert.match(gallery, /const coverImages = manifest\.images;/u);
-  assert.match(gallery, /src=\{withPublicBasePath\(\x60\/dish-images\/\$\{cover\.atlas\}\x60\)\}/u);
+  assert.match(gallery, /const coverImages = transparentDishCovers\(manifest\.images\);/u);
+  assert.match(gallery, /src=\{withPublicBasePath\(\x60\/dish-images\/\$\{cover\.cutout\}\x60\)\}/u);
   assert.match(gallery, /alt=\{galleryName\(cover\.id, cover\.label, locale\)\}/u);
   assert.match(gallery, /onError=\{\(\) => replaceFailedCover\(cover\.id\)\}/u);
 

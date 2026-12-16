@@ -55,6 +55,25 @@ try {
       const names = await buttons.locator(".cuisineBrowseChoiceName").allTextContents();
       assert.deepEqual(names.map((value) => value.trim()), expectedCuisines);
       await assertNoHorizontalOverflow(page, device.label + " open cuisine menu");
+      // PR workflows may intentionally inspect the previous public release.
+      // Only the post-deploy proof requires the newly deployed black theme.
+      if (process.env.FYSEN_EXPECT_BLACK_DESIGN === "true") {
+        const surfaces = await page.evaluate(() => [
+          "html", "body", ".globalHeader", ".cuisineBrowseDisclosure",
+          ".cuisineBrowseInside", ".dishPhotos",
+        ].map((selector) => {
+          const element = globalThis.document.querySelector(selector);
+          const style = element && globalThis.getComputedStyle(element);
+          return { selector, color: style?.backgroundColor, image: style?.backgroundImage };
+        }));
+        for (const surface of surfaces) {
+          assert.equal(surface.color, "rgb(0, 0, 0)", device.label + " " + surface.selector);
+          assert.equal(surface.image, "none", device.label + " " + surface.selector);
+        }
+        const colors = await buttons.evaluateAll((items) =>
+          items.map((item) => globalThis.getComputedStyle(item).backgroundColor));
+        assert.deepEqual(colors, Array(12).fill("rgb(0, 0, 0)"));
+      }
 
       const trigger = buttons.filter({ hasText: "Asiatisk" });
       await trigger.click();
