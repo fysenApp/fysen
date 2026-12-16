@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
-import {oscarTitleWithoutBadge} from "./nordic-oscar-title.js";
+import {oscarTitleWithoutBadge,oscarPriceFields,oscarDinnerLayout} from "./nordic-oscar-title.js";
 import { HttpMenuClient } from "./http-client.js";
 import {independentServiceResults,twoMealRequirements} from "./nordic-service-layout.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
@@ -129,23 +129,29 @@ function oscar(lunchHtml:string|null,dinnerHtml:string|null,menus:Menu[]){
  function read(html:string,service:"lunch"|"dinner",extra:Menu){
   const text=norm(extractHtmlVisibleText(html));
   requireText(text,"Bredgade 58");requireText(text,"1260 København K");
-  requireText(text,service==="lunch"?"serveret dagligt fra kl. 12.00":"Alle dage: 16.00-22:00");
+  const bs=blocks(html),modern=service==="dinner"?oscarDinnerLayout(bs):null;
+  if(modern){
+   requireText(text,"Aftensmad i København K");
+   requireText(text,"Alle dage fra kl. 16.00");
+   requireText(text,"Køkkenet lukker kl. 21.00");
+   requireText(text,"Åbent alle dage kl. 09.30-22.00");
+  }else requireText(text,service==="lunch"?"serveret dagligt fra kl. 12.00":"Alle dage: 16.00-22:00");
   requireText(text,"Tilbuddet kan ikke deles");
-  const bs=blocks(html),start=bs.findIndex(b=>b.level===1&&b.title===(service==="lunch"?"frokost":"aften menu"));
-  const end=bs.findIndex((b,i)=>i>start&&b.level===2&&b.title.startsWith("book bord til "));
+  const start=modern?modern.start:bs.findIndex(b=>b.level===1&&b.title===(service==="lunch"?"frokost":"aften menu"));
+  const end=modern?modern.end:bs.findIndex((b,i)=>i>start&&b.level===2&&b.title.startsWith("book bord til "));
   if(start<0||end<0)throw new Error("Menu boundaries changed");
   const scope=bs.slice(start+1,end);
-  const h3=scope.filter(b=>b.level===3);
+  const h3=scope.filter(b=>b.level===(modern?4:3));
   const sandwich=shared.items.filter(r=>r.section==="Smørrebrød"&&r.portion==="1 pc");
   const pkg=unique(shared.items,r=>r.section==="Smørrebrød"&&r.portion==="2 pcs","two-piece offer");
   const platter=unique(shared.items,r=>r.name==="Smørrebrødsfad","six-piece offer");
-  const sec=unique(scope,b=>b.level===2&&b.title==="smørrebrød","sandwich section");
+  const sec=unique(scope,b=>b.level===(modern?3:2)&&b.title==="smørrebrød","sandwich section");
   if(service==="lunch"){
    requireText(sec.lines.join(" "),"1 stk.: 115 kr.");requireText(sec.lines.join(" "),"2 stk.: 219 kr.");requireText(sec.lines.join(" "),"6 valgfrie stykker: 585 kr.");
   }else{
    for(const [name,r] of [["1 stk.",sandwich[0]!],["2 stk.",pkg]] as const){
     const b=unique(h3,b=>b.title===name,name);
-    if(b.lines.filter(v=>/^\d+,-$/u.test(v)).join("")!==r.priceMinor/100+",-")throw new Error("Changed sandwich unit price");
+    if(oscarPriceFields(b.lines,Boolean(modern)).join("")!==r.priceMinor/100+",-")throw new Error("Changed sandwich unit price");
    }
   }
   const out=new Set<Row>([pkg]);
@@ -154,7 +160,7 @@ function oscar(lunchHtml:string|null,dinnerHtml:string|null,menus:Menu[]){
   for(const r of [...shared.items.filter(r=>r!==pkg),...extra.items]){
    const p=norm(aliases[r.name]??r.name);
    const b=unique(h3,b=>strip(b.title)===p||((p.endsWith(" m/")||r.name==="Hjemmelavet falafel")&&strip(b.title).startsWith(p+" ")),r.name);
-   const prices=b.lines.filter(v=>/^\d+,-(?:\s*\/\s*\d+,-)?$/u.test(v));
+   const prices=oscarPriceFields(b.lines,Boolean(modern));
    if(sandwich.includes(r)){
     if(r.priceMinor!==11500||service==="lunch"&&(prices.length!==1||prices[0]!=="115,- / 219,-")||service==="dinner"&&prices.length!==0)throw new Error("Changed shared sandwich price");
    }else if(prices.length!==1||prices[0]!==r.priceMinor/100+",-")throw new Error("Changed Oscar price: "+r.name);
@@ -164,12 +170,13 @@ function oscar(lunchHtml:string|null,dinnerHtml:string|null,menus:Menu[]){
   }
   const allowed=new Set([...shared.items.filter(r=>r!==pkg),...extra.items].map(r=>norm(aliases[r.name]??r.name)));
   for(const b of h3){
-   if(!b.lines.some(v=>/^\d+,-(?:\s*\/\s*\d+,-)?$/u.test(v)))continue;
+   if(!oscarPriceFields(b.lines,Boolean(modern)).length)continue;
    if(service==="dinner"&&["1 stk.","2 stk."].includes(b.title))continue;
+   if(modern&&["glutenfrit rugbrød, 1 stk.","tilføj 4 cl. snaps"].includes(b.title))throw new Error("Unexpected standalone supplement format");
    if(![...allowed].some(p=>strip(b.title)===p||strip(b.title).startsWith(p+" ")))throw new Error("Unreviewed priced Oscar offer: "+b.title);
   }
   if(out.size!==shared.items.length+extra.items.length)throw new Error("Incomplete Oscar service");
-  return out;
+  return {rows:out,modern:Boolean(modern)};
  }
  const {passed,failed}=independentServiceResults([
   {id:"lunch",run:()=>{if(lunchHtml===null)throw new Error("Lunch source unavailable");return read(lunchHtml,"lunch",l);}},
@@ -183,12 +190,12 @@ function oscar(lunchHtml:string|null,dinnerHtml:string|null,menus:Menu[]){
    errors.push({service:m.service,error:missing.map(k=>k+": "+(failed.get(k)??"missing proof")).join("; ")});
    return false;
   }
-  if(!required.every(k=>m.items.every(r=>passed.get(k)!.has(r)))){
+  if(!required.every(k=>m.items.every(r=>passed.get(k)!.rows.has(r)))){
    errors.push({service:m.service,error:"Incomplete independently reviewed meal rows"});
    return false;
   }
   return true;
- }).map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.portion==="2 pcs"?"combined-nonsharing-offer":r.portion==="6 pcs"?"combined-sharing-platter":r.portion==="1 pc"?"per-piece":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),localService:m===l?{start:"12:00",end:"unverified"}:m===d?{start:"16:00",end:"22:00"}:{lunchStart:"12:00",dinnerStart:"16:00",dinnerEnd:"22:00"}}))}));
+ }).map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.portion==="2 pcs"?"combined-nonsharing-offer":r.portion==="6 pcs"?"combined-sharing-platter":r.portion==="1 pc"?"per-piece":"individual",...(m===shared?{services:["lunch","dinner"]}:{}),localService:m===l?{start:"12:00",end:"unverified"}:m===d?{start:"16:00",end:passed.get("dinner")?.modern?"21:00":"22:00"}:{lunchStart:"12:00",dinnerStart:"16:00",dinnerEnd:passed.get("dinner")?.modern?"21:00":"22:00"},...(m!==l&&passed.get("dinner")?.modern?{activationBlocked:"redesigned-dinner-service-calendar-review-required",venueClosing:"22:00",kitchenClosing:"21:00"}:{})}))}));
  return {services,errors};
 }
 async function main(){

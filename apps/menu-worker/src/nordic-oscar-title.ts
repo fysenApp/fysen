@@ -8,3 +8,15 @@ export function oscarTitleWithoutBadge(title:string):string {
  }
  return s.replace(/\s+vegetarisk$/u,"");
 }
+
+// Exact alternative price syntax from the Danish dinner-page redesign.
+export function oscarPriceFields(lines:readonly string[],modern:boolean){
+ return lines.filter(v=>modern?/^\d+\s*kr\.?$/u.test(v):/^\d+,-(?:\s*\/\s*\d+,-)?$/u.test(v)).map(v=>modern?v.replace(/\s*kr\.?$/u,",-"):v);
+}
+export function oscarDinnerLayout(headings:readonly {level:number;title:string}[]){
+ const starts=headings.flatMap((b,i)=>b.level===2&&b.title==="aftenmenu"?[i]:[]);
+ if(starts.length===0)return null;
+ const ends=headings.flatMap((b,i)=>i>starts[0]!&&b.level===2&&b.title==="klassiske danske retter om aftenen"?[i]:[]);
+ if(starts.length!==1||ends.length!==1)throw Error("Ambiguous redesigned Oscar dinner boundaries");
+ return {start:starts[0]!,end:ends[0]!};
+}
