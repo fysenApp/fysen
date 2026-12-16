@@ -211,7 +211,7 @@ def review(wave,slug,service,source=None):
     if slug=="sturehof-stureplan-stockholm":
         path=ROOT/"docs/nordic-wave-6-sturehof-review-2026-12-07.json"
     if slug=="bistro-bestick-bryggargatan-stockholm":
-        path=ROOT/"docs/nordic-wave-12-bestick-review-2026-12-07.json"
+        path=ROOT/"docs/nordic-wave-12-bestick-review-2026-12-16.json"
     if slug=="konstnarsbaren-smalandsgatan-stockholm":
         path=ROOT/"docs/nordic-wave-13-kb-review-2026-12-08.json"
     if slug=="hantverket-sturegatan-stockholm":
@@ -454,8 +454,8 @@ def compare(menu,q,count):
     if q.get("restaurantSlug")=="oiva-kallio-helsinki" and menu["service"]=="autumn-theatre-menu":
         require(all(x.get("priceScope")=="three-course-total" and x.get("activationBlocked")=="seasonal-expiry-review-required" for x in actual),"Missing autumn theatre menu expiry hold")
     if q.get("restaurantSlug")=="bistro-bestick-bryggargatan-stockholm" and menu["service"]=="weekday-lunch":
-        require(menu.get("sourceDeclaredWeek")==50 and menu.get("validFrom")=="2026-12-07" and menu.get("validUntil")=="2026-12-11","Unexpected Bestick week 50 review")
-        require(all(x.get("sourceDeclaredWeek")==50 and x.get("validFrom")==menu["validFrom"] and x.get("validUntil")==menu["validUntil"] and x.get("activationBlocked")=="weekly-lunch-service-days-unverified" and x.get("localService")=={"weekdays":[1,2,3,4,5],"start":"11:00","end":"14:00","timezone":"Europe/Stockholm"} for x in actual),"Missing Bestick service proof")
+        require(menu.get("sourceDeclaredWeek")==51 and menu.get("validFrom")=="2026-12-14" and menu.get("validUntil")=="2026-12-18","Unexpected Bestick week 51 review")
+        require(all(x.get("sourceDeclaredWeek")==51 and x.get("validFrom")==menu["validFrom"] and x.get("validUntil")==menu["validUntil"] and x.get("activationBlocked")=="weekly-lunch-service-days-unverified" and x.get("localService")=={"weekdays":[1,2,3,4,5],"start":"11:00","end":"14:00","timezone":"Europe/Stockholm"} for x in actual),"Missing Bestick service proof")
     if q.get("restaurantSlug")=="konstnarsbaren-smalandsgatan-stockholm" and menu["service"]=="dated-lunch":
         day=menu.get("validFrom")
         observed=datetime.fromisoformat(q["observedAt"].replace("Z","+00:00"))
