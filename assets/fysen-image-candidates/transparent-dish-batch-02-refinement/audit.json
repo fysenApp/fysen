@@ -1,0 +1,55 @@
+{
+  "review_required": true,
+  "visual_review_completed": false,
+  "approved_for_production": false,
+  "images": [
+    {
+      "id": "dal-makhani",
+      "label": "Dal makhani med smør og fløte",
+      "source": "dal-makhani-thumb-512.avif",
+      "credit": "dhiraj jain / Pexels · Pexels-lisensen",
+      "sourceUrl": "https://www.pexels.com/photo/dal-makhani-on-a-white-bowl-12737916/",
+      "license": "https://www.pexels.com/license/",
+      "source_sha256": "e2afcd7b6b3ce3d6dccbebf99fd5606dbf4679e37deb6c7ef4156cca946cd416",
+      "visual_review_completed": false,
+      "approved_for_production": false,
+      "clear_fraction": 0.4635,
+      "solid_fraction": 0.5321,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "dal-makhani.webp",
+      "sha256": "cc29421521c25eba84ba4a850d30431732d31ce51b95954e15fa050206f5b117",
+      "method": "handle-hole contour",
+      "status": "candidate",
+      "previous_sha256": "1fb27e27ec4e22d0de0b48907439b38d3fd1b4c220041adb756de35fa2373205"
+    },
+    {
+      "id": "kimchi-jjigae",
+      "label": "Kimchi jjigae",
+      "source": "kimchi-jjigae-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null,
+      "source_sha256": "83fd2c23629b22cb701326ffd09153e7859219fdaa43758de3c7e8b2ae46671d",
+      "visual_review_completed": false,
+      "approved_for_production": false,
+      "clear_fraction": 0.2039,
+      "solid_fraction": 0.762,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "kimchi-jjigae.webp",
+      "sha256": "9fa3d4cafb95df293575ee532d1a688815cb5dc8ef7b8e4f3c68574b172cbe34",
+      "method": "localized translucent steam matte",
+      "status": "candidate",
+      "previous_sha256": "35e06f7e40a1178ea3ff03ee42ee83f47fcff8724615f3ac5d9cd8bdac8bd0d2"
+    }
+  ]
+}
