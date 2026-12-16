@@ -124,8 +124,18 @@ function bestick(html:string,m:Menu,observedAt:string){
 async function main(){
   const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-12-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
   if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
-  const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-12-bestick-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
+  const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-12-bestick-current-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
   if(refreshed.status!=="manual-source-review-only-not-production"||refreshed.restaurants.length!==1||refreshed.restaurants[0]?.restaurantSlugCandidate!=="bistro-bestick-bryggargatan-stockholm")fail("Invalid Bestick revision");
+  const originalRaw=readFileSync(new URL("../../../docs/nordic-wave-12-bestick-review-2026-12-07.json",import.meta.url));
+  const originalSha=createHash("sha1").update("blob "+originalRaw.length+"\0").update(originalRaw).digest("hex");
+  const original=JSON.parse(originalRaw.toString("utf8")) as Review;
+  const originalOrdinary=original.restaurants[0]?.menus.find(m=>m.service==="a-la-carte");
+  const currentOrdinary=refreshed.restaurants[0]?.menus.find(m=>m.service==="a-la-carte");
+  const approved=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json",import.meta.url),"utf8")) as SwedishRevision;
+  if(!originalOrdinary||!currentOrdinary||currentOrdinary.source!==originalOrdinary.source)fail("Missing ordinary review");
+  const verifiedRevision=revisedSwedishRows(approved,"bestick",originalOrdinary.items,originalSha,"2026-12-16T00:00:00Z");
+  if(JSON.stringify(currentOrdinary.items)!==JSON.stringify(verifiedRevision.items))fail("Current Bestick review differs from reviewed replacement");
+
   const specs=[
     {slug:"cella-helsinki",currency:"EUR",source:"https://www.ravintolacella.fi/menu/",services:["a-la-carte","children"]},
     {slug:"bistro-bestick-bryggargatan-stockholm",currency:"SEK",source:"https://bistrobestick.se/a-la-carte",services:["a-la-carte"]},

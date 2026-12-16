@@ -128,7 +128,8 @@ class ReviewMetadataTests(unittest.TestCase):
         from datetime import datetime,timezone
         import copy
         slug="bistro-bestick-bryggargatan-stockholm"
-        venue,menu,_=stage["review"](12,slug,"a-la-carte")
+        venue=next(r for r in json.loads((ROOT/"docs/nordic-wave-12-bestick-review-2026-12-07.json").read_text(encoding="utf-8"))["restaurants"] if r["restaurantSlugCandidate"]==slug)
+        menu=next(m for m in venue["menus"] if m["service"]=="a-la-carte")
         candidates=json.loads((ROOT/"docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json").read_text(encoding="utf-8"))["groups"][0]["rows"]
         key=lambda r:(r["section"],r["name"],r.get("portion"))
         base={key(r):r for r in menu["items"]}
@@ -164,6 +165,23 @@ class ReviewMetadataTests(unittest.TestCase):
                 with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
             for bad in [dict(data,held=[h,h]),dict(data,errors=[]),dict(data,restaurants=[dict(restaurantSlug=slug,service="a-la-carte")])]:
                 with self.assertRaises(ValueError): check(bad)
+
+    def test_bestick_current_review_keeps_historical_replacement_separate(self):
+        slug="bistro-bestick-bryggargatan-stockholm"
+        venue,menu,_=stage["review"](12,slug,"a-la-carte")
+        prior=next(r for r in json.loads((ROOT/"docs/nordic-wave-12-bestick-review-2026-12-16.json").read_text(encoding="utf-8"))["restaurants"] if r["restaurantSlugCandidate"]==slug)
+        original=next(m for m in prior["menus"] if m["service"]=="a-la-carte")
+        expected=[dict(r,name="Bistrons svamptoast") if r["name"]=="Bistrons kantarelltoast" else r for r in original["items"]]
+        self.assertEqual(menu["items"],expected)
+        self.assertIn([slug,"a-la-carte"],stage["HISTORICAL_ONLY"])
+        self.assertEqual([m for m in venue["menus"] if m["service"]!="a-la-carte"],[m for m in prior["menus"] if m["service"]!="a-la-carte"])
+
+    def test_luzette_weekly_label_uses_observed_week(self):
+        _,menu,_=stage["review"](18,"luzette-centralplan-stockholm","weekly-lunch")
+        proof=dict(sourceDeclaredWeek=51,validFrom="2026-12-14",validUntil="2026-12-20",activationBlocked="dated-weekly-observation-not-current-availability")
+        result=stage["labels"](menu,menu["items"][0],proof)
+        self.assertIn("Uke 51",result)
+        self.assertNotIn("Uke 50",result)
 
     def test_kopar_unchanged_isolated_scope(self):
         from tempfile import TemporaryDirectory
