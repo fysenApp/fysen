@@ -11,6 +11,13 @@ function safeResponseShape(shape){
 }
 // Keep secondary document results visible in the compact CI summary, but
 // do not upgrade the parent source status or copy raw menu text.
+function safeMessinnFailure(f){
+ const stages=["document-fetch","document-extraction","locale-fetch","locale-link-validation"];
+ const codes=["INVALID_BODY_LIMIT","ROBOTS_DISALLOWED","HTTP_STATUS","ROBOTS_UNAVAILABLE","NETWORK_ERROR","INVALID_REDIRECT","CROSS_ORIGIN_REDIRECT","TOO_MANY_REDIRECTS","BODY_TOO_LARGE","OTHER","PDF_SIGNATURE_MISSING","PDF_EXTRACTION_FAILED","NOT_MODIFIED_WITHOUT_BODY","LOCALE_IDENTITY_OR_LINKS_CHANGED"];
+ if(!f||!stages.includes(f.stage)||!codes.includes(f.code))return undefined;
+ if(f.httpStatus!==undefined&&(!Number.isInteger(f.httpStatus)||f.httpStatus<100||f.httpStatus>599))return undefined;
+ return {stage:f.stage,code:f.code,...(f.httpStatus!==undefined?{httpStatus:f.httpStatus}:{})};
+}
 function secondaryDocumentAudit(h){
  const authorized=x=>x&&typeof x==="object"&&!Array.isArray(x)&&x.publication==="none"&&x.activationAllowed===false&&x.readerVerifiedAdded===0;
  const digest=x=>typeof x==="string"&&/^[a-f0-9]{64}$/u.test(x);
@@ -29,7 +36,8 @@ function secondaryDocumentAudit(h){
     if(d.exactHistoricalRows!==0||d.amountMultisetMatches)return undefined;
     const allowed=["fetch-or-extraction-error","page-count-unconfirmed","complete-text-unconfirmed","line-count-unconfirmed","invalid-diagnostic-authority","missing-document-hash","observation-time-unconfirmed"];
     const holdReasons=Array.isArray(d.holdReasons)&&d.holdReasons.length>0&&d.holdReasons.length<=allowed.length&&new Set(d.holdReasons).size===d.holdReasons.length&&d.holdReasons.every(reason=>allowed.includes(reason))?d.holdReasons:undefined;
-    documents.push({language,expectedRows:count,status:d.status,amountMultisetMatches:false,exactHistoricalRows:0,...(holdReasons?{holdReasons}:{})});
+    const failure=safeMessinnFailure(d.failure);
+    documents.push({language,expectedRows:count,status:d.status,amountMultisetMatches:false,exactHistoricalRows:0,...(holdReasons?{holdReasons}:{}),...(failure?{failure}:{})});
     continue;
    }
    if(!digest(d.rawSha256)||!dated(d.observedAt)||!Number.isSafeInteger(d.observedAmounts)||d.observedAmounts<0||d.observedAmounts>180)return undefined;
@@ -50,7 +58,7 @@ function secondaryDocumentAudit(h){
 function thirdMessinnDocument(h){
  const d=h.thirdDocument;
  if(h.restaurantSlug!=="messinn-laekjargata-reykjavik"||h.service!=="a-la-carte"||h.sourceUrl!=="https://www.messinn.com/en"||!d||d.publication!=="none"||d.activationAllowed!==false||d.readerVerifiedAdded!==0)return undefined;
- if(["third-document-held","third-document-unavailable"].includes(d.status))return {status:d.status,precedence:"unresolved"};
+ if(["third-document-held","third-document-unavailable"].includes(d.status))return {status:d.status,precedence:"unresolved",...(safeMessinnFailure(d.failure)?{failure:safeMessinnFailure(d.failure)}:{})};
  if(!["third-document-amount-multiset-only","third-document-amount-evidence-held"].includes(d.status)||d.sourceUrl!=="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrkbbci2UF6ME0_messinnMENUis.pdf"||d.landingUrl!=="https://www.messinn.com/")return undefined;
  if(![d.rawSha256,d.landingRawSha256].every(x=>typeof x==="string"&&/^[a-f0-9]{64}$/u.test(x)))return undefined;
  const times=[h.observedAt,d.landingObservedAt,d.observedAt].map(x=>typeof x==="string"?Date.parse(x):NaN);

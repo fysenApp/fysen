@@ -1,6 +1,6 @@
 import {describe,it,expect} from "vitest";
 import {readFileSync} from "node:fs";
-import {auditMessinnLocalized,type LocalizedObservation} from "./nordic-messinn-localized-audit.js";
+import {auditMessinnLocalized,messinnFailure,type LocalizedObservation} from "./nordic-messinn-localized-audit.js";
 const reference=JSON.parse(readFileSync(new URL("../../../docs/nordic-messinn-localized-pdf-recheck-2026-12-13.json",import.meta.url),"utf8"));
 const time="2026-12-15T14:21:05Z";
 const fixtures:LocalizedObservation[]=reference.versions.map((v:{source:string;language:string;items:{priceMinor:number}[]},i:number)=>{
@@ -35,4 +35,19 @@ it("identifies why a localized document is held without copying error text",()=>
  expect(result.documents[1]).toMatchObject({amountMultisetMatches:true});
  const stale=auditMessinnLocalized([{...fixtures[0]!,observedAt:"2026-12-15T14:00:00Z"},fixtures[1]!],reference.versions,time);
  expect(stale.documents[0]).toMatchObject({holdReasons:["observation-time-unconfirmed"]});
+});
+
+import {MenuFetchError} from "./http-client.js";
+it("separates access policy, HTTP and PDF extraction failures without raw error messages",()=>{
+ expect(messinnFailure("document-fetch",new MenuFetchError("ROBOTS_DISALLOWED","secret"))).toEqual({stage:"document-fetch",code:"ROBOTS_DISALLOWED"});
+ expect(messinnFailure("document-fetch",new MenuFetchError("HTTP_STATUS","secret",403))).toEqual({stage:"document-fetch",code:"HTTP_STATUS",httpStatus:403});
+ expect(messinnFailure("document-extraction",Error("PDF source did not start with a PDF signature"))).toEqual({stage:"document-extraction",code:"PDF_SIGNATURE_MISSING"});
+ expect(messinnFailure("locale-link-validation",Error("secret"))).toEqual({stage:"locale-link-validation",code:"LOCALE_IDENTITY_OR_LINKS_CHANGED"});
+ expect(messinnFailure("document-fetch",new MenuFetchError("secret","secret"))).toEqual({stage:"document-fetch",code:"OTHER"});
+});
+it("preserves failure classification with a fetched document hash but grants no reader credit",()=>{
+ const f={...fixtures[0]!,error:"secret",failure:messinnFailure("document-extraction",Error("secret"))};
+ const r=auditMessinnLocalized([f,fixtures[1]!],reference.versions,time);
+ expect(r.documents[0]).toMatchObject({status:"source-observation-held",failure:{stage:"document-extraction",code:"PDF_EXTRACTION_FAILED"},exactHistoricalRows:0});
+ expect(JSON.stringify(r)).not.toContain("secret");
 });

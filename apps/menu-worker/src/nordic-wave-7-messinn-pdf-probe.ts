@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { auditMessinnLocalized, type LocalizedObservation } from "./nordic-messinn-localized-audit.js";
+import { auditMessinnLocalized, messinnFailure, type MessinnFailure, type LocalizedObservation } from "./nordic-messinn-localized-audit.js";
 import { load } from "cheerio";
 import { HttpMenuClient } from "./http-client.js";
 import { extractPdfMenu } from "./pdf-extractor.js";
@@ -118,9 +118,13 @@ async function main() {
     // HTTP client, byte limits and robots policy. Keep each hash separate.
     const localizedObservations:LocalizedObservation[]=[];
     for(const url of messinnKnownConflictSources(menuLinks,menu.source,addressMatches)){
+      let stage:MessinnFailure["stage"]="document-fetch";
+      let bodyEvidence:Partial<LocalizedObservation>={};
       try{
         const pdf=await fetchSource(url,10*1024*1024);
         if(pdf.kind!=="content")throw Error("PDF unavailable");
+        bodyEvidence={observedAt:pdf.fetchedAt,rawSha256:pdf.rawSha256};
+        stage="document-extraction";
         const extracted=await extractPdfMenu(pdf.bodyBytes);
         const lines=extracted.visibleText.split(/\r?\n/u).map(v=>v.trim()).filter(Boolean);
         const standaloneAmounts=lines.filter(v=>pricePattern.test(v));
@@ -130,17 +134,19 @@ async function main() {
         }
         localizedObservations.push({sourceUrl:url,observedAt:pdf.fetchedAt,rawSha256:pdf.rawSha256,pageCount:extracted.pageCount,lineCount:lines.length,standaloneAmountCount:standaloneAmounts.length,matchesHistoricalEnglish,truncated:lines.length>180||lines.some(v=>v.length>300),lines:lines.slice(0,180).map(v=>v.slice(0,300)),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
       }catch(error:unknown){
-        localizedObservations.push({sourceUrl:url,error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+        localizedObservations.push({sourceUrl:url,...bodyEvidence,failure:messinnFailure(stage,error),error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
       }
     }
     // A separately verified locale link can corroborate the document conflict,
     // but neither a matching price count nor a PDF hash establishes precedence.
     let thirdDocument:object={status:"third-document-unavailable",publication:"none",activationAllowed:false,readerVerifiedAdded:0};
     if(messinnKnownConflictSources(menuLinks,menu.source,addressMatches).length===2){
+      let stage:MessinnFailure["stage"]="locale-fetch";
       try{
         const locale="https://www.messinn.com/";
         const local=await fetchSource(locale,5*1024*1024);
         if(local.kind!=="content")throw Error("Icelandic landing unavailable");
+        stage="locale-link-validation";
         const html=load(local.body);
         const links=new Set<string>();
         html("a[href]").each((_,el)=>{
@@ -149,14 +155,16 @@ async function main() {
         });
         const third=messinnThirdDiagnosticSource(menuLinks,links,menu.source,addressMatches,norm(html("body").text()).includes(norm("Lækjargata 6b")));
         if(!third)throw Error("Icelandic locale link set or identity changed");
+        stage="document-fetch";
         const pdf=await fetchSource(third,10*1024*1024);
         if(pdf.kind!=="content")throw Error("Icelandic primary PDF unavailable");
+        stage="document-extraction";
         const extracted=await extractPdfMenu(pdf.bodyBytes);
         const amounts=extracted.visibleText.split(/\r?\n/u).map(v=>v.trim()).filter(v=>pricePattern.test(v)).map(v=>Number(pricePattern.exec(v)![1]!.replace(/\./gu,""))*100).sort((a,b)=>a-b);
         const expected=menu.items.map(v=>v.name==="Seafood Pasta"?550000:v.priceMinor).sort((a,b)=>a-b);
         const matching=extracted.pageCount===1&&amounts.length===22&&JSON.stringify(amounts)===JSON.stringify(expected);
         thirdDocument={status:matching?"third-document-amount-multiset-only":"third-document-amount-evidence-held",sourceUrl:third,landingUrl:locale,landingRawSha256:local.rawSha256,landingObservedAt:local.fetchedAt,observedAt:pdf.fetchedAt,rawSha256:pdf.rawSha256,pageCount:extracted.pageCount,amountCount:amounts.length,amountMultisetMatches:matching,publication:"none",activationAllowed:false,readerVerifiedAdded:0};
-      }catch(error:unknown){thirdDocument={status:"third-document-held",error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0};}
+      }catch(error:unknown){thirdDocument={status:"third-document-held",failure:messinnFailure(stage,error),error:(error instanceof Error?error.message:String(error)).slice(0,400),publication:"none",activationAllowed:false,readerVerifiedAdded:0};}
     }
     let localizedAudit:object;
     try{

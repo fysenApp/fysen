@@ -131,3 +131,15 @@ test("Hommage diagnostic progress is an ordered prefix, not reader verification"
   assert.equal(summarize([rec([{...parent,...patch}])]).diagnostics[0].completedSections,undefined);
  }
 });
+
+test("reports only allowlisted Messinn third-document failure metadata",()=>{
+ const {revisionEvidence,...base}=h;
+ const parent={...base,restaurantSlug:"messinn-laekjargata-reykjavik",service:"a-la-carte",sourceUrl:"https://www.messinn.com/en",diagnosticOnly:true,status:"competing-localized-menu-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const thirdDocument={status:"third-document-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,failure:{stage:"document-fetch",code:"HTTP_STATUS",httpStatus:403,raw:"secret"}};
+ const r=summarize([rec([{...parent,thirdDocument}])]);
+ assert.deepEqual(r.diagnostics[0].thirdDocumentAudit.failure,{stage:"document-fetch",code:"HTTP_STATUS",httpStatus:403});
+ assert.ok(!JSON.stringify(r).includes("secret"));
+ const invalid=summarize([rec([{...parent,thirdDocument:{...thirdDocument,failure:{stage:"document-fetch",code:"secret"}}}])]);
+ assert.equal(invalid.diagnostics[0].thirdDocumentAudit.failure,undefined);
+ assert.equal(r.readerVerifiedAdded,0);
+});
