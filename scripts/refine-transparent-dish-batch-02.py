@@ -54,6 +54,9 @@ def steam(rgb,old):
     colors=np.divide(premult,a[:,:,None],out=np.zeros_like(src),where=a[:,:,None]>0)
     rgba=np.concatenate([np.rint(np.clip(colors,0,255)),np.rint(a[:,:,None]*255)],axis=2).astype(np.uint8)
     outside=weight==0
+    # Do not reconstruct even hidden RGB bytes outside the steam matte.
+    # Preserve the entire original RGBA tuple, including alpha-zero pixels.
+    rgba[outside]=np.asarray(old)[outside]
     assert np.array_equal(rgba[outside],np.asarray(old)[outside])
     visible=np.asarray(region)>200
     # Quantized compositing on the intended black backdrop is preserved
