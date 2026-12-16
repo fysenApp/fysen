@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import {createHash} from "node:crypto";
+import {reconcileOscarMigratedMeal} from "./nordic-oscar-migrated-layout.js";
 import { load } from "cheerio";
 import {oscarTitleWithoutBadge} from "./nordic-oscar-title.js";
 import { HttpMenuClient } from "./http-client.js";
@@ -196,7 +198,7 @@ async function main(){
  if(review.status!=="manual-source-review-only-not-production")throw new Error("Invalid review status");
  const client=new HttpMenuClient();
  const fetch=async(url:string)=>{const r=await client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});if(r.kind!=="content")throw new Error("Source unavailable: "+url);return r;};
- const restaurants=[],errors:{restaurantSlug:string;service?:string;error:string}[]=[];
+ const restaurants=[],errors:{restaurantSlug:string;service?:string;error:string}[]=[],held:object[]=[];
  const specs=[{slug:"kaffi-loki-reykjavik",currency:"ISK",url:"https://loki.is/menu"},{slug:"elite-etelainen-hesperiankatu-helsinki",currency:"EUR",url:"https://elite.fi/a-la-carte/"},{slug:"cafe-oscar-bredgade-kobenhavn",currency:"DKK",url:"https://www.cafeoscar.dk/frokost"}];
  for(const s of specs){
   try{
@@ -208,6 +210,26 @@ async function main(){
     const lunch=await tryFetch(s.url),dinner=await tryFetch(url);
     const result=oscar(lunch?.body??null,dinner?.body??null,r.menus);
     for(const e of result.errors)errors.push({restaurantSlug:s.slug,...e});
+    // A revised service window and URL are distinct from the historical
+    // source. Only diagnose explicitly reviewed migrations; never substitute
+    // their rows into the successful historical service report.
+    if(result.errors.some(e=>e.service==="lunch-and-dinner"&&e.error.includes("Missing evidence: serveret dagligt fra kl. 12.00")&&e.error.includes("Missing evidence: Alle dage: 16.00-22:00"))){
+     const raw=readFileSync(new URL("../../../docs/nordic-wave-17-food-review-2026-12-03.json",import.meta.url));
+     const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+     if(sha!=="63bd0ddadb525e0ab5f9eff252116d148442886a")throw Error("Unreviewed Oscar historical baseline");
+     const shared=unique(r.menus,m=>m.service==="lunch-and-dinner","Oscar shared baseline");
+     for(const [meal,migrated] of [["lunch","https://www.cafeoscar.dk/frokost-koebenhavn/"],["dinner","https://www.cafeoscar.dk/aftensmad-koebenhavn/"]] as const){
+      const extra=unique(r.menus,m=>m.service===meal,"Oscar meal baseline");
+      try{
+       const page=await fetch(migrated);
+       const metadata={restaurantSlug:s.slug,service:meal,sourceUrl:migrated,observedAt:page.fetchedAt,rawSha256:page.rawSha256,diagnosticOnly:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+       try{
+        const observed=reconcileOscarMigratedMeal(blocks(page.body),extractHtmlVisibleText(page.body),[...shared.items,...extra.items],meal);
+        held.push({...metadata,status:"migrated-meal-candidate-not-historical-reader-proof",candidateRows:observed.matchingHistoricalOffers,sourceMatchesCandidate:true,sharedRows:36,exclusiveRows:extra.items.length,kitchenClose:observed.kitchenClose,start:observed.start});
+       }catch(e:unknown){held.push({...metadata,status:"migrated-meal-held",error:(e instanceof Error?e.message:String(e)).slice(0,400)});}
+      }catch(e:unknown){errors.push({restaurantSlug:s.slug,service:meal,error:"Revised source diagnostic unavailable: "+(e instanceof Error?e.message:String(e)).slice(0,200)});}
+     }
+    }
     for(const service of result.services){
      const source=service.service==="dinner"?dinner:lunch;
      if(!source)throw new Error("Missing verified meal source");
@@ -233,7 +255,7 @@ async function main(){
    for(const service of services)restaurants.push({restaurantSlug:s.slug,city:r.city,currency:r.currency,sourceUrl:s.url,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...(identityProof?{identityProof}:{}),...service});
   }catch(error:unknown){errors.push({restaurantSlug:s.slug,error:error instanceof Error?error.message:String(error)});}
  }
- console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors},null,2));
+ console.log(JSON.stringify({status:errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",restaurants,errors,held},null,2));
  if(errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});
