@@ -4991,6 +4991,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "fecb88cf0d4163bb5279c06d246d21d12cfac055504dd315301e5b25320dfb43"
+    },
+    {
+      "id": "asado-de-pierna",
+      "label": "Asado de pierna",
+      "query": "asado de pierna",
+      "index": 341,
+      "atlas": "asado-de-pierna-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "asado-de-pierna",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "49dc1073de1c7a145cfa5d6f98199781536674d2bb0220c706a09c224b08a087"
     }
   ]
 }
