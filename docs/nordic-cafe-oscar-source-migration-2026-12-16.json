@@ -1,0 +1,54 @@
+{
+  "status": "manual-source-migration-review-not-reader-proof",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "cafe-oscar-bredgade-kobenhavn",
+  "currency": "DKK",
+  "baseline": {
+    "path": "docs/nordic-wave-17-food-review-2026-12-03.json",
+    "blobSha": "63bd0ddadb525e0ab5f9eff252116d148442886a",
+    "offers": 45
+  },
+  "sourceMigration": [
+    {
+      "service": "lunch",
+      "historical": "https://www.cafeoscar.dk/frokost",
+      "observedDestination": "https://www.cafeoscar.dk/frokost-koebenhavn/",
+      "observedStart": "12:00",
+      "kitchenClose": "21:00",
+      "venueClose": "22:00",
+      "reviewedOfferCount": 40
+    },
+    {
+      "service": "dinner",
+      "historical": "https://www.cafeoscar.dk/aften-menu",
+      "observedDestination": "https://www.cafeoscar.dk/aftensmad-koebenhavn/",
+      "observedStart": "16:00",
+      "kitchenClose": "21:00",
+      "venueClose": "22:00",
+      "reviewedOfferCount": 41
+    }
+  ],
+  "manualComparison": {
+    "sharedOffers": 36,
+    "lunchOnly": 4,
+    "dinnerOnly": 5,
+    "priceCandidatesMatching": 45,
+    "priceCandidatesChanged": 0,
+    "qualification": "Manual visible title, amount and offer-scope comparison only; no worker hashes or exact runtime proof. New heading hierarchy and price typography require a separate parser. Do not interpret venue closing time as kitchen closing time.",
+    "combinedOffers": {
+      "onePieceMinor": 11500,
+      "twoPieceMinor": 21900,
+      "sixPieceMinor": 58500,
+      "twoPieceNonSharing": true
+    },
+    "nextChecks": [
+      "Pin exact new landing URLs and venue identity.",
+      "Verify four heading levels and menu boundaries; distinguish modifiers and unpriced descriptions.",
+      "Reconcile both meals independently, retain combined non-sharing and platter scope.",
+      "Treat kitchen time as a revised service constraint; do not silently reuse historical dinner availability."
+    ]
+  },
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}
