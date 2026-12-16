@@ -26,3 +26,13 @@ describe("Messinn localized diagnostic audit",()=>{
   expect(()=>auditMessinnLocalized([fixtures[0]!,fixtures[0]!],reference.versions,time)).toThrow();
  });
 });
+
+it("identifies why a localized document is held without copying error text",()=>{
+ const failed={sourceUrl:fixtures[0]!.sourceUrl,error:"private raw error",publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const result=auditMessinnLocalized([failed,fixtures[1]!],reference.versions,time);
+ expect(result.documents[0]).toMatchObject({status:"source-observation-held",holdReasons:["fetch-or-extraction-error","page-count-unconfirmed","complete-text-unconfirmed","line-count-unconfirmed","missing-document-hash","observation-time-unconfirmed"],exactHistoricalRows:0});
+ expect(JSON.stringify(result)).not.toContain("private raw error");
+ expect(result.documents[1]).toMatchObject({amountMultisetMatches:true});
+ const stale=auditMessinnLocalized([{...fixtures[0]!,observedAt:"2026-12-15T14:00:00Z"},fixtures[1]!],reference.versions,time);
+ expect(stale.documents[0]).toMatchObject({holdReasons:["observation-time-unconfirmed"]});
+});
