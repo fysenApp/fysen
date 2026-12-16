@@ -50,5 +50,39 @@
   },
   "publication": "none",
   "activationAllowed": false,
-  "readerVerifiedAdded": 0
+  "readerVerifiedAdded": 0,
+  "manualNavigationRecheck": {
+    "date": "2026-12-16",
+    "homepage": "https://www.cafeoscar.dk/",
+    "linksVerified": [
+      "https://www.cafeoscar.dk/frokost-koebenhavn/",
+      "https://www.cafeoscar.dk/aftensmad-koebenhavn/"
+    ],
+    "method": "Followed the official homepage navigation links; inspected rendered text of both linked pages. Direct initial fetch through the research interface was unsuccessful. This does not establish HTTP redirect status or worker byte identity.",
+    "address": "Bredgade 58, 1260 København K",
+    "openingHours": "09:30–22:00",
+    "kitchenClose": "21:00",
+    "lunchStart": "12:00",
+    "dinnerStart": "16:00",
+    "lunchSectionHeadings": [
+      "Smørrebrød",
+      "Salater",
+      "Burgere",
+      "Focaccia Sandwich",
+      "Favoritterne",
+      "Snacks & Deleretter",
+      "Børn",
+      "Desserter og kager"
+    ],
+    "dinnerSectionHeadings": [
+      "Hovedretter",
+      "Burgere",
+      "Smørrebrød",
+      "Salater",
+      "Snacks & Deleretter",
+      "Børn",
+      "Desserter og kager"
+    ],
+    "qualification": "Human source review only; rendered lines are not a captured worker response. No source success, reader credit or activation."
+  }
 }
