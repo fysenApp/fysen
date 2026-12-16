@@ -294,12 +294,27 @@ class ReviewMetadataTests(unittest.TestCase):
                 bad["held"][0][field]=value
                 with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
 
+    def test_montergade_current_review_preserves_lunch_and_exact_prices(self):
+        slug="montergade-kobenhavn"
+        previous=json.loads((ROOT/"docs/nordic-wave-10-montergade-review-2026-12-04.json").read_text(encoding="utf-8"))["restaurants"][0]
+        venue,menu,_=stage["review"](10,slug,"dinner")
+        old_menu=next(m for m in previous["menus"] if m["service"]=="dinner")
+        self.assertEqual([m for m in venue["menus"] if m["service"]=="lunch"],[m for m in previous["menus"] if m["service"]=="lunch"])
+        self.assertEqual(len(menu["items"]),10)
+        self.assertEqual([r for r in menu["items"] if r["name"] not in ("Pan-fried Pigeon","Quince trifle")],[r for r in old_menu["items"] if r["name"] not in ("Venison fillet","French Toast")])
+        self.assertEqual({r["name"]:r["priceMinor"] for r in menu["items"] if r["name"] in ("Pan-fried Pigeon","Quince trifle")},{"Pan-fried Pigeon":39500,"Quince trifle":12500})
+        proof={"restaurantSlug":slug,"items":[dict(r,activationBlocked="montergade-revised-dinner-not-current-availability",priceScope="per-piece" if r.get("portion")=="per piece" else "individual") for r in menu["items"]]}
+        self.assertEqual(stage["compare"](menu,proof,10),menu["items"])
+        proof["items"][0]["activationBlocked"]=None
+        with self.assertRaises(ValueError): stage["compare"](menu,proof,10)
+
     def test_montergade_unchanged_dinner_isolated_scope(self):
         import copy
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone
         slug="montergade-kobenhavn"
-        venue,menu,_=stage["review"](10,slug,"dinner")
+        venue=json.loads((ROOT/"docs/nordic-wave-10-montergade-review-2026-12-04.json").read_text(encoding="utf-8"))["restaurants"][0]
+        menu=next(m for m in venue["menus"] if m["service"]=="dinner")
         aliases={"Lemon sole Walewska":"Lemon sole á la Madame Walewska","Venison fillet":"Danish venison fillet","Risalamande":"Ris á la mande"}
         sections=["Starters","Main Courses","Desserts"]
         omitted={"Venison fillet","French Toast"}

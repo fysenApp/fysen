@@ -229,7 +229,7 @@ def review(wave,slug,service,source=None):
     if slug=="laut-nordic-house-reykjavik":
         path=ROOT/"docs/nordic-wave-20-laut-review-2026-12-07.json"
     if slug=="montergade-kobenhavn":
-        path=ROOT/"docs/nordic-wave-10-montergade-review-2026-12-04.json"
+        path=ROOT/"docs/nordic-wave-10-montergade-review-2026-12-16.json"
     if slug=="knut-regeringsgatan-stockholm":
         path=ROOT/"docs/nordic-wave-9-knut-review-2026-12-16.json"
     if slug=="fiskmarkadurinn-adalstraeti-reykjavik":
@@ -530,6 +530,9 @@ def compare(menu,q,count):
             require(menu["scope"] in ("under 12 years","Under 12","under 12; all day") and all(str(x.get("scope","")).lower() in ("under 12","under 12 years") for x in actual),"Unsupported or unverified age restriction")
     if "sourceDeclaredPeriod" in menu:
         require(menu["sourceDeclaredPeriod"]=="1 November–30 December; year not explicit in date heading" and all(x.get("seasonalPeriod")=={"startMonthDay":"11-01","endMonthDay":"12-30","year":"not-explicit"} and x.get("activationBlocked")=="confirm-season-year-and-service" for x in actual),"Unverified seasonal period")
+    if q.get("restaurantSlug")=="montergade-kobenhavn" and menu["service"]=="dinner" and count==10:
+        require({r["name"]:r["priceMinor"] for r in expected if r["name"] in ("Pan-fried Pigeon","Quince trifle")}=={"Pan-fried Pigeon":39500,"Quince trifle":12500},"Missing revised dinner identities")
+        require(all(x.get("activationBlocked")=="montergade-revised-dinner-not-current-availability" and x.get("priceScope")==("per-piece" if x.get("portion")=="per piece" else "individual") for x in actual),"Missing revised dinner unit or activation hold")
     require(len(expected)==len(actual)==count,"Unexpected source count")
     require(all(set(row)<=row_fields and row["publishEligible"] is False and type(row["priceMinor"]) is int and row["priceMinor"]>0 for row in expected),"Invalid or unsupported reviewed row")
     bykey={row_key(r):r for r in actual}
@@ -565,6 +568,8 @@ def labels(menu,row,observed):
     if observed.get("activationBlocked")=="bilingual-source-migration-not-current-availability":
         result.append("Menyhistorikk: svensk og engelsk kilde samsvarer; nytt kildepunkt; tilgjengelighet ikke bekreftet")
         if observed.get("sourceTitle")!=row["name"]: result.append("Kildens rettsnavn: "+observed["sourceTitle"])
+    if observed.get("activationBlocked")=="montergade-revised-dinner-not-current-availability":
+        result.append("Revidert middagsmeny; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="montergade-partial-dinner-not-current-availability":
         result.append("Delvis middagshistorikk: åtte uendrede tilbud; to uavklarte tilbud utelatt; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="kopar-seasonal-price-observation-not-current-availability":
@@ -1094,7 +1099,7 @@ def montergade_unchanged_dinner_evidence(directory,menu,city,currency,now=None):
     base=ROOT/"docs/nordic-wave-10-montergade-review-2026-12-04.json"
     raw=base.read_bytes()
     require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="c8db7dcf7af52d52da40e9d8b88aca931429df49","Unreviewed Møntergade baseline")
-    _,reviewed,_=review(10,slug,"dinner")
+    reviewed=next(m for r in load(base)["restaurants"] if r["restaurantSlugCandidate"]==slug for m in r["menus"] if m["service"]=="dinner")
     require(menu==reviewed,"Changed Møntergade baseline")
     for p in sorted(directory.glob("wave-10-probe-*.json")):
         require(not any(r.get("restaurantSlug")==slug and r.get("service")=="dinner" for r in load(p).get("restaurants",[])),"Conflicting successful dinner proof")
@@ -1278,9 +1283,6 @@ def main():
                         elif slug=="sturehof-stureplan-stockholm" and service=="a-la-carte" and n==51:
                             path,subset,rows,q=sturehof_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="Nine historical identities absent; 42 exact matches in same-day revision; new identities separate"
-                        elif slug=="montergade-kobenhavn" and service=="dinner" and n==10:
-                            path,subset,rows,q=montergade_unchanged_dinner_evidence(evidence_dir,m,r["city"],r["currency"])
-                            reason="Two changed or unresolved dinner offers held; eight exact historical matches"
                         elif slug=="hommage-stockholm" and service=="a-la-carte" and n==20:
                             path,subset,rows,q=hommage_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="Seven historical identities held; 13 exact matches in revised menu"

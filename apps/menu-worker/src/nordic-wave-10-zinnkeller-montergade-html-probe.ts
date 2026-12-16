@@ -110,7 +110,7 @@ function montergade(html:string,menu:Menu){
    const anchor=norm(!lunch&&r.name==="Risalamande"?"Ris á la mande":mAliases[r.name]??r.name);
    if(title!==anchor&&!title.startsWith(anchor+" ")&&!title.startsWith(anchor+","))fail("Changed item identity: "+title);
    if(r.portion==="per piece"&&!title.includes("price per piece"))fail("Price unit changed");
-   results.push({...r,sourceTitle:title,priceScope:r.portion==="per piece"?"per-piece":"individual"});
+   results.push({...r,sourceTitle:title,priceScope:r.portion==="per piece"?"per-piece":"individual",...(!lunch?{activationBlocked:"montergade-revised-dinner-not-current-availability"}:{})});
    cursor++;
   }
   if(cursor!==expected.length)fail("Incomplete table: "+section);
@@ -121,7 +121,7 @@ function montergade(html:string,menu:Menu){
 async function main(){
  const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-food-review-2026-12-01.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
- const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-montergade-review-2026-12-04.json",import.meta.url),"utf8")) as Review;
+ const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-montergade-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
  if(revision.status!==review.status||revision.restaurants.length!==1||revision.restaurants[0]?.restaurantSlugCandidate!=="montergade-kobenhavn")throw new Error("Invalid revision");
  const specs=[
  {slug:"zinnkeller-meritullinkatu-helsinki",currency:"EUR",service:"a-la-carte",source:"https://www.zinnkeller.fi/our-menu/",parse:zinnkeller},
