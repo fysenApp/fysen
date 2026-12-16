@@ -117,3 +117,17 @@ test("third Messinn PDF never establishes effective price or historical identity
  assert.deepEqual(held.diagnostics[0].thirdDocumentAudit,{status:"third-document-held",precedence:"unresolved"});
  assert.ok(!JSON.stringify(held).includes("private raw error"));
 });
+
+test("Hommage diagnostic progress is an ordered prefix, not reader verification",()=>{
+ const {revisionEvidence,...base}=h;
+ const parent={...base,restaurantSlug:"hommage-stockholm",service:"a-la-carte",sourceUrl:"https://hommage.se/meny/",diagnosticOnly:true,status:"hommage-extra-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,candidateRows:0,matchingHistoricalOffers:0,completedSections:["Hors d'oeuvres"],extraStartersReconciled:false,error:"Missing or ambiguous offer: Les Entrées"};
+ const result=summarize([rec([parent])]);
+ assert.deepEqual(result.diagnostics[0].completedSections,["Hors d'oeuvres"]);
+ assert.equal(result.diagnostics[0].extraStartersReconciled,true);
+ assert.equal(result.diagnostics[0].counts.matchingHistoricalOffers,0);
+ assert.equal(result.diagnostics[0].sourceMatchesCandidate,false);
+ assert.equal(result.readerVerifiedAdded,0);
+ for(const patch of [{completedSections:["Les Entrées"]},{completedSections:["Hors d'oeuvres","Hors d'oeuvres"]},{completedSections:["Hors d'oeuvres","unknown"]},{activationAllowed:true},{sourceUrl:"https://example.org/menu"}]){
+  assert.equal(summarize([rec([{...parent,...patch}])]).diagnostics[0].completedSections,undefined);
+ }
+});
