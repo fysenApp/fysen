@@ -90,14 +90,16 @@ export function reconcile(text:string,menus:Menu[],observedAt:string){
   if(items.length!==20)throw new Error("Incomplete ordinary menu");
   reports.push({service:"a-la-carte",items});
  }catch(e:unknown){failed("a-la-carte",e);}
- const day=dateAt(observedAt);
- if(lunch.sourceDeclaredWeek!==50||lunch.validFrom!=="2026-12-07"||lunch.validUntil!=="2026-12-13")throw new Error("Unexpected review validity");
- if(day>=lunch.validFrom&&day<=lunch.validUntil&&heading(lines[lunchIndex]!)==="lunch v. 50"){
+ const day=Number.isFinite(Date.parse(observedAt))?dateAt(observedAt):"";
+ const week=lunch.sourceDeclaredWeek,from=lunch.validFrom,until=lunch.validUntil;
+ if(!from||!until||!((week===50&&from==="2026-12-07"&&until==="2026-12-13")||(week===51&&from==="2026-12-14"&&until==="2026-12-20"))||lunch.items.some(r=>r.section!==`Lunch v. ${week}`))throw new Error("Unexpected review validity");
+ const weekHeadings=lines.filter(l=>/^lunch v\.\s*\d{1,2}\.?$/u.test(l));
+ if(Number.isFinite(Date.parse(observedAt))&&day>=from&&day<=until&&weekHeadings.length===1&&heading(lines[lunchIndex]!)===`lunch v. ${week}`){
   try{
-   reports.push({service:"lunch",items:reconcileBlock(scope(lines.slice(lunchIndex),"Lunch v. 50.","Brunch."),lunch.items).map(r=>({...r,sourceDeclaredWeek:50,validFrom:lunch.validFrom,validUntil:lunch.validUntil,activationBlocked:"weekly-lunch-service-days-unverified"})),validFrom:lunch.validFrom,validUntil:lunch.validUntil});
+   reports.push({service:"lunch",items:reconcileBlock(scope(lines.slice(lunchIndex),`Lunch v. ${week}.`,"Brunch."),lunch.items).map(r=>({...r,sourceDeclaredWeek:week,validFrom:from,validUntil:until,activationBlocked:"weekly-lunch-service-days-unverified"})),validFrom:from,validUntil:until});
   }catch(e:unknown){failed("lunch",e);}
  }else {
-  const reason="Week 50 expired or replaced";
+  const reason=`Week ${week} expired or replaced`;
   held.push({service:"lunch",reason});
   failed("lunch",new Error(reason));
  }
@@ -111,7 +113,7 @@ export function reconcile(text:string,menus:Menu[],observedAt:string){
  return {reports,held,errors};
 }
 async function main(){
- const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-knut-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-knut-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
  const restaurant=review.restaurants.find(r=>r.restaurantSlugCandidate===slug);
  if(!restaurant||restaurant.currency!=="SEK"||review.status!=="manual-source-review-only-not-production")throw new Error("Invalid review identity");
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:5*1024*1024});

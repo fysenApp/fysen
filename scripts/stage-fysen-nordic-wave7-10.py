@@ -229,7 +229,7 @@ def review(wave,slug,service,source=None):
     if slug=="montergade-kobenhavn":
         path=ROOT/"docs/nordic-wave-10-montergade-review-2026-12-04.json"
     if slug=="knut-regeringsgatan-stockholm":
-        path=ROOT/"docs/nordic-wave-9-knut-review-2026-12-07.json"
+        path=ROOT/"docs/nordic-wave-9-knut-review-2026-12-16.json"
     if slug=="fiskmarkadurinn-adalstraeti-reykjavik":
         path=ROOT/"docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json"
     data=load(path)
@@ -440,8 +440,8 @@ def compare(menu,q,count):
         if grodan:
             require(menu.get("localService")=="weekdays 11:00–14:00" and all(x.get("weekday")==({"Monday":1,"Tuesday":2,"Wednesday":3,"Thursday":4,"Friday":5}.get(x.get("portion"))) and x.get("localStart")=="11:00" and x.get("localEnd")=="14:00" for x in actual),"Missing weekday-specific Grodan service proof")
     if q.get("restaurantSlug")=="knut-regeringsgatan-stockholm" and menu["service"]=="lunch":
-        require(menu.get("sourceDeclaredWeek")==50 and menu.get("validFrom")=="2026-12-07" and menu.get("validUntil")=="2026-12-13","Unexpected Knut week 50 review")
-        require(all(x.get("sourceDeclaredWeek")==50 and x.get("validFrom")==menu["validFrom"] and x.get("validUntil")==menu["validUntil"] and x.get("activationBlocked")=="weekly-lunch-service-days-unverified" for x in actual),"Missing week 50 service proof")
+        require(menu.get("sourceDeclaredWeek")==51 and menu.get("validFrom")=="2026-12-14" and menu.get("validUntil")=="2026-12-20","Unexpected Knut week 51 review")
+        require(all(x.get("sourceDeclaredWeek")==51 and x.get("validFrom")==menu["validFrom"] and x.get("validUntil")==menu["validUntil"] and x.get("activationBlocked")=="weekly-lunch-service-days-unverified" for x in actual),"Missing week 51 service proof")
     if q.get("restaurantSlug")=="knut-regeringsgatan-stockholm" and menu["service"]=="brunch":
         require(all(x.get("priceScope")=="per-person-buffet" and x.get("activationBlocked")=="brunch-and-holiday-service-review-required" for x in actual),"Missing Knut brunch scope")
     if q.get("restaurantSlug")=="barr-strandgade-kobenhavn":

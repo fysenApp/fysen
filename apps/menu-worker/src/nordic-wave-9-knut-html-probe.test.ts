@@ -50,3 +50,38 @@ describe("Knut expired weekly service retains independent proof",()=>{
   expect(result.reports.map(r=>[r.service,r.items.length])).toEqual([["a-la-carte",20],["brunch",1]]);
  });
 });
+
+describe("Knut week 51 reviewed rollover",()=>{
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-9-knut-review-2026-12-16.json",import.meta.url),"utf8")) as {restaurants:{menus:Parameters<typeof reconcile>[1]}[]};
+ const menus=review.restaurants[0]!.menus;
+ const lines:string[]=[];let section="";
+ for(const row of menus.find(m=>m.service==="a-la-carte")!.items){
+  if(section!==row.section){section=row.section;lines.push(section+".");}
+  lines.push(row.name==="Karl Johan-svampsoppa"?"Skummad Karl Johan-svampsoppa":row.name);
+  if(row.name==="Tunnbrödstacos – Vedträet")lines.push("tre sorters taco");
+  lines.push(String(row.priceMinor/100));
+ }
+ lines.push("Lunch v. 51.");
+ for(const row of menus.find(m=>m.service==="lunch")!.items){
+  lines.push(row.name==="Norrlandstallrik"?row.name+" - Perfekt att dela på som en förrätt":row.name,"Description",String(row.priceMinor/100));
+ }
+ lines.push("Brunch.","365:-/person ink bryggkaffe/te","Regeringsgatan 77");
+ const source=lines.join("\n"),stamp="2026-12-16T12:00:00Z";
+ it("reconciles all 27 rows without removing activation holds",()=>{
+  const r=reconcile(source,menus,stamp);
+  expect(r.errors).toEqual([]);
+  expect(r.reports.map(x=>[x.service,x.items.length])).toEqual([["a-la-carte",20],["lunch",6],["brunch",1]]);
+  expect(r.reports.find(x=>x.service==="lunch")?.items).toEqual(expect.arrayContaining([expect.objectContaining({sourceDeclaredWeek:51,validUntil:"2026-12-20",activationBlocked:"weekly-lunch-service-days-unverified",publishEligible:false})]));
+ });
+ it("rejects expired, premature, invalid and duplicate weekly headings",()=>{
+  for(const date of ["2026-12-13T12:00:00Z","2026-12-21T12:00:00Z","invalid"])expect(reconcile(source,menus,date).errors.some(e=>e.service==="lunch")).toBe(true);
+  expect(reconcile(source.replace("Lunch v. 51.","Lunch v. 51.\nLunch v. 52."),menus,stamp).errors.some(e=>e.service==="lunch")).toBe(true);
+ });
+ it("rejects changed lunch price or dish without discarding ordinary and brunch proof",()=>{
+  for(const altered of [source.replace("Fläskytterfile\nDescription\n169","Fläskytterfile\nDescription\n179"),source.replace("Fläskytterfile","Unknown dish")]){
+   const r=reconcile(altered,menus,stamp);
+   expect(r.errors.some(e=>e.service==="lunch")).toBe(true);
+   expect(r.reports.map(x=>x.service)).toEqual(["a-la-carte","brunch"]);
+  }
+ });
+});
