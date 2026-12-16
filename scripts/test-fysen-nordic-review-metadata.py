@@ -81,12 +81,21 @@ class ReviewMetadataTests(unittest.TestCase):
         self.assertEqual(current_meta["dishes"],88)
         self.assertEqual(index["items"],[])
 
+    def test_islenski_revision_exact_review_and_hold(self):
+        slug="islenski-barinn-ingolfsstraeti-reykjavik"
+        _,menu,_=stage["review"](10,slug,"a-la-carte")
+        report=json.loads((ROOT/"docs/nordic-source-revision-candidates-2026-12-10-islenski.json").read_text(encoding="utf-8"))["groups"][0]
+        self.assertEqual([(r["section"],r["name"],r["priceMinor"],r.get("portion")) for r in menu["items"]],[(r["section"],r["observedName"],r["observedPriceMinor"],r.get("portion")) for r in report["rows"]])
+        self.assertTrue(all(r["publishEligible"] is False for r in menu["items"]))
+        self.assertIn([slug,"a-la-carte"],stage["HISTORICAL_ONLY"])
+
     def test_islenski_unchanged_isolated_scope(self):
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone
         import copy
         slug="islenski-barinn-ingolfsstraeti-reykjavik"
-        venue,menu,_=stage["review"](10,slug,"a-la-carte")
+        venue=next(r for r in json.loads((ROOT/"docs/nordic-wave-10-food-review-2026-12-01.json").read_text(encoding="utf-8"))["restaurants"] if r["restaurantSlugCandidate"]==slug)
+        menu=venue["menus"][0]
         candidates=json.loads((ROOT/"docs/nordic-source-revision-candidates-2026-12-10-islenski.json").read_text(encoding="utf-8"))["groups"][0]["rows"]
         key=lambda r:(r["section"],r["name"],r.get("portion"))
         base={key(r):r for r in menu["items"]}

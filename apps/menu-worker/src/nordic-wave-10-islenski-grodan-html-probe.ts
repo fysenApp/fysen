@@ -93,6 +93,16 @@ async function main(){
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
  const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-grodan-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
  if(refreshed.status!=="manual-source-review-only-not-production"||refreshed.restaurants.length!==1||refreshed.restaurants[0]?.restaurantSlugCandidate!=="grodan-grev-ture-stockholm")fail("Invalid Grodan revision");
+ const islandReview=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-10-islenski-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
+ const rawBaseline=readFileSync(new URL("../../../docs/nordic-wave-10-food-review-2026-12-01.json",import.meta.url));
+ const baselineSha=createHash("sha1").update("blob "+rawBaseline.length+"\0").update(rawBaseline).digest("hex");
+ const revisionRaw=readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-10-islenski.json",import.meta.url));
+ if(baselineSha!=="c31a4b801799e9828b48610dde0beaf75980d2ea"||createHash("sha1").update("blob "+revisionRaw.length+"\0").update(revisionRaw).digest("hex")!=="040aaf6b175f3f957296b0b914c8a2d66cf443b7")fail("Unreviewed Islenski revision inputs");
+ const baseline=review.restaurants.find(r=>r.restaurantSlugCandidate==="islenski-barinn-ingolfsstraeti-reykjavik");
+ const islandVenue=islandReview.restaurants[0];
+ if(!baseline||!islandVenue||islandReview.status!=="manual-source-review-only-not-production"||islandReview.restaurants.length!==1||islandVenue.restaurantSlugCandidate!==baseline.restaurantSlugCandidate||islandVenue.currency!==baseline.currency||islandVenue.city!==baseline.city||islandVenue.menus.length!==1||islandVenue.menus[0]?.source!==baseline.menus[0]?.source||islandVenue.menus[0]?.service!==baseline.menus[0]?.service)throw Error("Invalid Islenski revision identity");
+ const pinned=islenskiRevisionRows(JSON.parse(revisionRaw.toString("utf8")) as IslenskiRevision,baseline.menus[0]!.items,baselineSha);
+ if(JSON.stringify(islandVenue.menus[0]!.items)!==JSON.stringify(pinned.items))fail("Changed reviewed Islenski revision rows");
  const client=new HttpMenuClient();
  const reports=[];
  const held:object[]=[];
@@ -102,7 +112,7 @@ async function main(){
   {slug:"grodan-grev-ture-stockholm",source:"https://www.grodan.se/grevture/menyer",currency:"SEK",services:["a-la-carte","lunch"]},
  ]){
   try{
-   const r=(spec.currency==="SEK"?refreshed:review).restaurants.find(r=>r.restaurantSlugCandidate===spec.slug);
+   const r=(spec.currency==="SEK"?refreshed:islandReview).restaurants.find(r=>r.restaurantSlugCandidate===spec.slug);
    if(!r||r.currency!==spec.currency||r.menus.length!==spec.services.length)throw new Error("Invalid review identity");
    const response=await client.fetchSource({url:spec.source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
    if(response.kind!=="content")throw new Error("Source unavailable");
@@ -110,7 +120,7 @@ async function main(){
     try{
      const m=r.menus.find(m=>m.service===service);
      if(!m||m.source!==spec.source)throw new Error("Unexpected reviewed source");
-     const items=spec.currency==="ISK"?island(response.body,m):service==="lunch"?grodanLunch(blocks(response.body),m,response.fetchedAt):grodanOrdinary(blocks(response.body),m);
+     const items=spec.currency==="ISK"?island(response.body,m).map(row=>({...row,activationBlocked:"revised-menu-observation-not-current-availability"})):service==="lunch"?grodanLunch(blocks(response.body),m,response.fetchedAt):grodanOrdinary(blocks(response.body),m);
      reports.push({restaurantSlug:spec.slug,city:r.city,currency:spec.currency,service,sourceUrl:spec.source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",items});
     }catch(error:unknown){
      const message=error instanceof Error?error.message:String(error);
@@ -122,7 +132,7 @@ async function main(){
        const raw=readFileSync(new URL("../../../docs/nordic-wave-10-food-review-2026-12-01.json",import.meta.url));
        const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
        const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-10-islenski.json",import.meta.url),"utf8")) as IslenskiRevision;
-       const menu=r.menus.find(m=>m.service===service);
+       const menu=baseline.menus.find(m=>m.service===service);
        if(!menu||menu.source!==spec.source)throw Error("Missing historical service");
        const candidate=islenskiRevisionRows(revision,menu.items,sha);
        const observed=island(response.body,{...menu,items:candidate.items});
