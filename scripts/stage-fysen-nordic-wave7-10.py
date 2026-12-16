@@ -368,6 +368,29 @@ def compare(menu,q,count):
         require(observed.tzinfo is not None and observed.astimezone(ZoneInfo("Europe/Stockholm")).date().isoformat()=="2026-12-16","Riche dated observation expired")
         require([x.get("note") for x in expected]==["Daily special","Weekly special"] and [x.get("sourceServiceLabel") for x in actual]==["dagens","veckans"] and all(x.get("sourceObservationDate")=="2026-12-16" and x.get("activationBlocked")=="daily-menu-recheck-required" for x in actual),"Missing explicit Riche service labels or date hold")
 
+    if q.get("restaurantSlug")=="cafe-oscar-bredgade-kobenhavn":
+        service=menu["service"]
+        require(service in ("lunch-and-dinner","lunch","dinner") and count=={"lunch-and-dinner":36,"lunch":4,"dinner":5}[service],"Unexpected Oscar meal scope")
+        hold="redesigned-dinner-service-calendar-review-required"
+        for x in actual:
+            unit={"1 pc":"per-piece","2 pcs":"combined-nonsharing-offer","6 pcs":"combined-sharing-platter"}.get(x.get("portion"),"individual")
+            require(x.get("priceScope")==unit,"Missing Oscar portion or combined price scope")
+            schedule=x.get("localService",{})
+            require(isinstance(schedule,dict),"Missing Oscar service schedule")
+            if service=="lunch":
+                require(schedule=={"start":"12:00","end":"unverified"},"Changed Oscar lunch service")
+                continue
+            end=schedule.get("end" if service=="dinner" else "dinnerEnd")
+            require(end in ("21:00","22:00"),"Missing Oscar dinner closing time")
+            expected_schedule={"start":"16:00","end":end} if service=="dinner" else {"lunchStart":"12:00","dinnerStart":"16:00","dinnerEnd":end}
+            require(schedule==expected_schedule,"Changed Oscar service schedule")
+            if service=="lunch-and-dinner":
+                require(x.get("services")==["lunch","dinner"],"Missing independent meal scope")
+            if end=="21:00" or any(k in x for k in ("venueClosing","kitchenClosing")) or x.get("activationBlocked")==hold:
+                require(end=="21:00" and x.get("kitchenClosing")=="21:00" and x.get("venueClosing")=="22:00" and x.get("activationBlocked")==hold,"Missing redesigned Oscar service hold")
+        if service!="lunch":
+            require(len({x["localService"]["end" if service=="dinner" else "dinnerEnd"] for x in actual})==1,"Mixed Oscar dinner schedule")
+
     if q.get("restaurantSlug")=="bastard-brew-food-reykjavik" and q.get("sourceMethod")=="six-public-food-tabs":
         require(menu["service"]=="a-la-carte" and count==29 and q.get("availability")=="service-calendar-unverified","Unexpected rendered Bastard scope")
         tabs=q.get("tabProof",[])
@@ -541,6 +564,8 @@ def labels(menu,row,observed):
         result.append("Delvis menyhistorikk: uendret pris og identitet; 17 endrede oppføringer utelatt; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="fishmarket-partial-price-observation-not-current-availability":
         result.append("Delvis menyhistorikk: uendret pris; én endret rett utelatt; tilgjengelighet ikke bekreftet")
+    if observed.get("activationBlocked")=="redesigned-dinner-service-calendar-review-required":
+        result.append("Middag fra kl. 16.00; kjøkkenet stenger kl. 21.00, restauranten kl. 22.00; tilgjengelighet ikke bekreftet")
     if row.get("portion"): result.append("Porsjon/variant: "+row["portion"])
     if row.get("variant"): result.append("Variant: "+row["variant"])
     if row.get("note"): result.append("Menyvilkår: "+row["note"])
