@@ -4952,6 +4952,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "176af69088e46633680544498dfd9e25126a8b54445a692b545b4da6ce306e27"
+    },
+    {
+      "id": "olla-gitana",
+      "label": "Olla gitana",
+      "query": "olla gitana",
+      "index": 338,
+      "atlas": "olla-gitana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "olla-gitana",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "d699fccfac21db55dc6e39b821425ce5d1bc3899c5be14351e16bc6924eb7f1c"
     }
   ]
 }
