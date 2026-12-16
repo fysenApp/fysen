@@ -223,7 +223,7 @@ def review(wave,slug,service,source=None):
     if slug=="bar-blasieholmsgatan-stockholm":
         path=ROOT/"docs/nordic-wave-18-bar-review-2026-12-07.json"
     if slug=="riche-birger-jarlsgatan-stockholm":
-        path=ROOT/"docs/nordic-wave-16-riche-review-2026-12-07.json"
+        path=ROOT/"docs/nordic-wave-16-riche-review-2026-12-16.json"
     if slug=="laut-nordic-house-reykjavik":
         path=ROOT/"docs/nordic-wave-20-laut-review-2026-12-07.json"
     if slug=="montergade-kobenhavn":
@@ -361,6 +361,12 @@ def compare(menu,q,count):
     menu_fields,row_fields=review_metadata_fields(q.get("restaurantSlug"),menu["service"])
     require(set(menu)<=menu_fields,"Unreviewed menu metadata")
     expected=menu["items"]; actual=q["items"]
+    if q.get("restaurantSlug")=="riche-birger-jarlsgatan-stockholm" and menu["service"]=="weekday-lunch-special":
+        require(menu.get("scope")=="Dated observation only: 2026-12-16; DAGENS then VECKANS; availability unverified" and count==2,"Invalid Riche dated review")
+        observed=datetime.fromisoformat(q["observedAt"].replace("Z","+00:00"))
+        require(observed.tzinfo is not None and observed.astimezone(ZoneInfo("Europe/Stockholm")).date().isoformat()=="2026-12-16","Riche dated observation expired")
+        require([x.get("note") for x in expected]==["Daily special","Weekly special"] and [x.get("sourceServiceLabel") for x in actual]==["dagens","veckans"] and all(x.get("sourceObservationDate")=="2026-12-16" and x.get("activationBlocked")=="daily-menu-recheck-required" for x in actual),"Missing explicit Riche service labels or date hold")
+
     if q.get("restaurantSlug")=="bastard-brew-food-reykjavik" and q.get("sourceMethod")=="six-public-food-tabs":
         require(menu["service"]=="a-la-carte" and count==29 and q.get("availability")=="service-calendar-unverified","Unexpected rendered Bastard scope")
         tabs=q.get("tabProof",[])

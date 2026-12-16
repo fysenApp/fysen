@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {splitRicheFoodBlocks,splitRicheDailyLunch,captureRicheDailyEvidence} from "./nordic-riche-layout.js";
+import {splitRicheFoodBlocks,splitRicheDailyLunch,captureRicheDailyEvidence,richeDatedLunchRows} from "./nordic-riche-layout.js";
 const base=["header","fransk löksoppa 225","spanska gröna gordaloliver 80","fläskschnitzel 270","grillat tonfiskspett 315","räksallad 315","dammsugare 65","ostburgare 265","dammsugare 65","beverage 110"];
 describe("Riche source service boundaries",()=>{
  it("retains all food rows without mixing services",()=>{
@@ -56,5 +56,16 @@ describe("Riche held daily menu evidence",()=>{
   expect(r).toMatchObject({lineCount:31,truncated:true});
   expect(r.lines).toHaveLength(30);
   expect(r.lines[0]).toHaveLength(500);
+ });
+});
+
+describe("Riche dated daily and weekly lunch",()=>{
+ const rows=["dagens pannbiff 250","veckans pytt riche på oxfilé 315"],stamp="2026-12-16T12:00:00Z";
+ it("separates the explicit source labels while preserving titles and prices",()=>expect(richeDatedLunchRows(rows,stamp,"2026-12-16")).toEqual(["pannbiff 250","pytt riche på oxfilé 315"]));
+ it("rejects missing, repeated, swapped and extra labels",()=>{
+  for(const r of [rows.slice(1),["pannbiff 250",rows[1]!],[rows[1]!,rows[0]!],[rows[0]!,rows[0]!],[...rows,"extra"]])expect(()=>richeDatedLunchRows(r,stamp,"2026-12-16")).toThrow();
+ });
+ it("requires the exact local observation date and rejects invalid timestamps",()=>{
+  for(const date of ["2026-12-15T12:00:00Z","2026-12-16T23:30:00Z","invalid","2026-12-16T12:00:00"])expect(()=>richeDatedLunchRows(rows,date,"2026-12-16")).toThrow();
  });
 });

@@ -1,13 +1,11 @@
-import {createHash} from "node:crypto";
-import {revisedSwedishRows,type SwedishRevision} from "./nordic-bestick-riche-revision.js";
 import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
-import {splitRicheFoodBlocks,splitRicheDailyLunch,captureRicheDailyEvidence} from "./nordic-riche-layout.js";
+import {splitRicheFoodBlocks,splitRicheDailyLunch,captureRicheDailyEvidence,richeDatedLunchRows} from "./nordic-riche-layout.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;publishEligible:false};
-type Menu={service:string;source:string;items:Row[]};
+type Menu={service:string;source:string;scope?:string;items:Row[]};
 type Review={status:string;restaurants:{restaurantSlugCandidate:string;city:string;currency:string;menus:Menu[]}[]};
 type Group={service:string;rows:Row[];prefix:string;layout:"single"|"half-full"|"oysters"|"grams"|"lobster-pair"};
 const source="https://riche.se/meny/";
@@ -86,7 +84,7 @@ function amounts(g:Group,t:string){
  if(r.portion?.endsWith(" g"))need(t,r.portion.replace(" ",""));
  if(r.note==="Total for two")need(t,"för två personer");
 }
-function parse(html:string,menus:Menu[]){
+function parse(html:string,menus:Menu[],observedAt:string){
  const $=load(stripExplicitlyHiddenHtmlContent(html));
  // Preserve only explicitly linked alternate menu panels; an inactive tab
  // can legitimately be hidden until its corresponding menu button is used.
@@ -104,7 +102,7 @@ function parse(html:string,menus:Menu[]){
  need(full,"Birger Jarlsgatan 4");need(full,"114 34 Stockholm");
  need(full,"plat du jour mån-fre 11.30-14.00");need(full,"Lör-sön serverar vi brunch till 16.00");
  const entries=$("li").toArray().filter(e=>$(e).find("li").length===0).map(e=>{
-  const c=$(e).clone();c.find("h1,h2,h3,h4,h5,h6").remove();
+  const c=$(e).clone();c.find("h1,h2,h3,h4,h5,h6").each((_,heading)=>{const label=norm($(heading).text());if(label==="dagens"||label==="veckans")$(heading).replaceWith(label+" ");else $(heading).remove();});
   c.find("br").replaceWith(" ");return norm(c.text());
  }).filter(Boolean);
  const {ordinary,brunch}=splitRicheFoodBlocks(entries);
@@ -117,6 +115,11 @@ function parse(html:string,menus:Menu[]){
  // then validated separately; do not use its expected count to find its end.
  const verify=(service:string,items:string[])=>{
   try{
+   if(service==="weekday-lunch-special"){
+    const m=menus.find(m=>m.service===service);
+    if(m?.scope!=="Dated observation only: 2026-12-16; DAGENS then VECKANS; availability unverified"||m.items[0]?.note!=="Daily special"||m.items[1]?.note!=="Weekly special")fail("Invalid dated lunch scope");
+    items=richeDatedLunchRows(items,observedAt,"2026-12-16");
+   }
    const groups=expected.filter(g=>g.service===service);
    if(items.length!==groups.length)fail("Menu group count changed: "+items.length+" vs "+groups.length);
    for(const [i,g] of groups.entries())amounts(g,items[i]!);
@@ -132,10 +135,10 @@ function parse(html:string,menus:Menu[]){
   for(const service of ["a-la-carte","weekday-lunch-special"])errors.push({restaurantSlug:slug,service,error:"Missing or ambiguous daily lunch boundaries"});
  }
  verify("weekend-brunch",brunch);
- return {errors,dailyEvidence:captureRicheDailyEvidence(split),menus:successful.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.note==="Total for two"?"total-for-two":r.section==="Sides"?"supplement":r.portion?"portion-specific":"individual",...(m.service==="weekday-lunch-special"?{localService:{days:[1,2,3,4,5],start:"11:30",end:"14:00",timezone:"Europe/Stockholm"},activationBlocked:"daily-menu-recheck-required"}:m.service==="weekend-brunch"?{localService:{days:[6,7],end:"16:00",start:"unverified",timezone:"Europe/Stockholm"},activationBlocked:"weekend-service-calendar-review-required"}:{})}))}))};
+ return {errors,dailyEvidence:captureRicheDailyEvidence(split),menus:successful.map(m=>({service:m.service,items:m.items.map(r=>({...r,priceScope:r.note==="Total for two"?"total-for-two":r.section==="Sides"?"supplement":r.portion?"portion-specific":"individual",...(m.service==="weekday-lunch-special"?{localService:{days:[1,2,3,4,5],start:"11:30",end:"14:00",timezone:"Europe/Stockholm"},activationBlocked:"daily-menu-recheck-required",sourceObservationDate:"2026-12-16",sourceServiceLabel:r.note==="Daily special"?"dagens":"veckans"}:m.service==="weekend-brunch"?{localService:{days:[6,7],end:"16:00",start:"unverified",timezone:"Europe/Stockholm"},activationBlocked:"weekend-service-calendar-review-required"}:{})}))}))};
 }
 async function main(){
- const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-16-riche-review-2026-12-07.json",import.meta.url),"utf8")) as Review;
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-16-riche-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
  if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
  const r=review.restaurants.find(r=>r.restaurantSlugCandidate===slug);
  if(!r||r.currency!=="SEK"||r.menus.some(m=>m.source!==source))throw new Error("Unexpected Riche identity");
@@ -144,24 +147,12 @@ async function main(){
  menus.forEach((m,i)=>validate(m,[63,2,38][i]!));
  const response=await new HttpMenuClient().fetchSource({url:source,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:10*1024*1024});
  if(response.kind!=="content")throw new Error("Source unavailable");
- const parsed=parse(response.body,menus);
+ const parsed=parse(response.body,menus,response.fetchedAt);
  const held:object[]=[];
  if(parsed.errors.some(e=>e.service==="weekday-lunch-special")){
-  let revisionEvidence:unknown;
-  try{
-   const raw=readFileSync(new URL("../../../docs/nordic-wave-16-riche-review-2026-12-07.json",import.meta.url));
-   const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
-   const revision=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json",import.meta.url),"utf8")) as SwedishRevision;
-   const menu=menus.find(m=>m.service==="weekday-lunch-special");
-   if(!menu)throw Error("Missing historical lunch");
-   const candidate=revisedSwedishRows(revision,"riche",menu.items,sha,response.fetchedAt);
-   const observed=parse(response.body,menus.map(m=>m===menu?{...m,items:candidate.items}:m));
-   if(observed.errors.some(e=>e.service===menu.service)||!observed.menus.some(m=>m.service===menu.service&&m.items.length===2))throw Error("Revised lunch did not match source: "+JSON.stringify(observed.errors.filter(e=>e.service===menu.service)));
-   revisionEvidence={...candidate.summary,sourceMatchesCandidate:true,observedLocalDay:revision.reviewDate,localService:{days:[1,2,3,4,5],start:"11:30",end:"14:00",timezone:"Europe/Stockholm"}};
-  }catch(e:unknown){revisionEvidence={...parsed.dailyEvidence,error:(e instanceof Error?e.message:String(e)).slice(0,400)};}
-  held.push({restaurantSlug:slug,service:"weekday-lunch-special",sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...parsed.dailyEvidence,revisionEvidence});
+  held.push({restaurantSlug:slug,service:"weekday-lunch-special",sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,...parsed.dailyEvidence,error:parsed.errors.find(e=>e.service==="weekday-lunch-special")?.error});
  }
- console.log(JSON.stringify({status:parsed.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-07",supersedesReviewDate:"2026-12-04",restaurants:parsed.menus.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Fläskschnitzel"},{service:"weekday-lunch-special",name:"Grillat tonfiskspett"}],errors:parsed.errors,held},null,2));
+ console.log(JSON.stringify({status:parsed.errors.length?"partial-review-not-published":"reviewed-subset-not-published",publication:"none",reviewRevision:"2026-12-16",supersedesReviewDate:"2026-12-07",restaurants:parsed.menus.map(m=>({restaurantSlug:slug,city:r.city,currency:r.currency,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,availability:"service-calendar-unverified",...m})),removed:[{service:"weekday-lunch-special",name:"Roslagslåda"}],errors:parsed.errors,held},null,2));
  if(parsed.errors.length)process.exitCode=1;
 }
 void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});

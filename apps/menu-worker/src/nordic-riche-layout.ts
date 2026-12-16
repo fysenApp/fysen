@@ -24,3 +24,12 @@ export function captureRicheDailyEvidence(split:ReturnType<typeof splitRicheDail
  const rows=split?.dailyLunch??[];
  return {status:"daily-lunch-revision-held",diagnosticOnly:true as const,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,sectionBounded:split!==null,lineCount:rows.length,truncated:rows.length>30||rows.some(r=>r.length>500),lines:rows.slice(0,30).map(r=>r.slice(0,500))};
 }
+
+// Explicit daily/weekly labels are required before matching the prices.
+export function richeDatedLunchRows(rows:readonly string[],observedAt:string,reviewDate:string){
+ if(reviewDate!=="2026-12-16"||!Number.isFinite(Date.parse(observedAt))||!/(?:Z|[+-]\d{2}:\d{2})$/u.test(observedAt))throw Error("Invalid dated Riche observation");
+ const day=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Stockholm",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(observedAt));
+ if(day!==reviewDate)throw Error("Dated Riche lunch review expired");
+ if(rows.length!==2||!/^dagens\s+\S/u.test(rows[0]!)||!/^veckans\s+\S/u.test(rows[1]!))throw Error("Missing or ambiguous daily and weekly lunch labels");
+ return [rows[0]!.replace(/^dagens\s+/u,""),rows[1]!.replace(/^veckans\s+/u,"")];
+}
