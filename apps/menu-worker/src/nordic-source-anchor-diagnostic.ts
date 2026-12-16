@@ -7,10 +7,20 @@ export function captureAnchorDiagnostic(lines:readonly string[],specs:readonly A
  const flags=Object.fromEntries(specs.map(s=>[s.key,lines.some(l=>s.kind==="line"?l===s.needle:l.includes(s.needle))]));
  const joined=lines.join(" ");
  const accessPageHints=["verify you are human","checking your browser","access denied","just a moment","enable javascript and cookies","request blocked"].filter(v=>joined.includes(v));
+ // Only fixed classifications are retained. Inspect the received bytes, not a
+ // second request or an inferred menu; this does not establish an upstream cause.
+ const raw=response?new TextDecoder().decode(response.bodyBytes):undefined;
+ const rawBodyShape=raw===undefined?undefined:raw.trim().length===0?"empty":
+  /<(?:!doctype\s+html\b|html\b|head\b|body\b)/iu.test(raw)?"html-document-markers":
+  /<\/?[a-z][a-z0-9:-]*(?:\s|\/?>)/iu.test(raw)?"markup-fragment":"no-html-markers";
+ const normalizedRaw=raw?.normalize("NFKC").replace(/\s+/gu," ").trim().toLowerCase();
  const responseShape=response?{
   status:response.status,
   mediaType:(response.contentType??"").split(";")[0]!.trim().toLowerCase()==="text/html"?"html":(response.contentType??"").split(";")[0]!.trim().toLowerCase()==="text/plain"?"plain-text":(response.contentType??"").split(";")[0]!.trim().toLowerCase()==="application/xhtml+xml"?"xhtml":"other-or-missing",
   byteCount:response.bodyBytes.byteLength,
+  rawBodyShape,
+  rawBodySha256:createHash("sha256").update(response.bodyBytes).digest("hex"),
+  rawTextMatchesVisible:normalizedRaw===joined.normalize("NFKC").replace(/\s+/gu," ").trim().toLowerCase(),
   durationMs:response.durationMs,
   visibleTextSha256:createHash("sha256").update(joined).digest("hex"),
   observation:lines.length<=1&&joined.length<=128&&Object.values(flags).every(v=>!v)?"short-response-with-no-anchors":"other-anchor-failure"
