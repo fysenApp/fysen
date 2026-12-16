@@ -516,7 +516,8 @@ class ReviewMetadataTests(unittest.TestCase):
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone
         slug="sturehof-stureplan-stockholm"
-        venue,menu,_=stage["review"](6,slug,"a-la-carte")
+        venue=json.loads((ROOT/"docs/nordic-wave-6-sturehof-review-2026-12-07.json").read_text(encoding="utf-8"))["restaurants"][0]
+        menu=venue["menus"][0]
         date="2026-12-16"
         e=dict(status="dated-candidate-matches-source-not-published",sourceMatchesCandidate=True,sourceDeclaredMenuDate=date,validFrom=date,validUntil=date,ordinaryCandidates=54,matchingHistoricalOffers=42,newOffers=12,absentOffers=9,publication="none",activationAllowed=False,readerVerifiedAdded=0,baselineBlobSha="c02c9f2430fc5ef0ecbc7ec995b30d83c09706cd",revisionBlobSha="e12c78267fbc74700c0eca9268cb1184328ff080")
         h=dict(restaurantSlug=slug,service="a-la-carte",sourceUrl=menu["source"],reviewDate="2026-12-07",sourceHeading="meny sturehof 16/12",observedMenuDate=date,diagnosticOnly=True,truncated=False,publication="none",activationAllowed=False,readerVerifiedAdded=0,observedAt=date+"T10:00:00Z",rawSha256="a"*64,revisionEvidence=e)
@@ -538,12 +539,15 @@ class ReviewMetadataTests(unittest.TestCase):
         slug="sturehof-stureplan-stockholm"
         _,menu,_=stage["review"](6,slug,"a-la-carte")
         day=menu["sourceDeclaredMenuDate"]
-        proof={"restaurantSlug":slug,"observedAt":day+"T12:00:00Z","sourceDeclaredMenuDate":day,"items":[dict(r,sourceDeclaredMenuDate=day,validFrom=day,validUntil=day,activationBlocked="daily-menu-snapshot-not-current-availability") for r in menu["items"]]}
+        proof={"restaurantSlug":slug,"observedAt":day+"T12:00:00Z","sourceDeclaredMenuDate":day,"revisionBlobSha":"e12c78267fbc74700c0eca9268cb1184328ff080","baselineBlobSha":"c02c9f2430fc5ef0ecbc7ec995b30d83c09706cd","items":[dict(r,sourceDeclaredMenuDate=day,validFrom=day,validUntil=day,activationBlocked="daily-menu-snapshot-not-current-availability") for r in menu["items"]]}
+        self.assertEqual(len(menu["items"]),54)
+        with self.assertRaises(ValueError):
+            stage["compare"](menu,dict(proof,revisionBlobSha="wrong"),54)
         self.assertEqual(stage["compare"](menu,proof,len(menu["items"])),menu["items"])
         with self.assertRaises(ValueError):
             stage["compare"](dict(menu,scope="unknown"),proof,len(menu["items"]))
         with self.assertRaises(ValueError):
-            stage["compare"](menu,dict(proof,observedAt="2026-12-08T12:00:00Z"),len(menu["items"]))
+            stage["compare"](menu,dict(proof,observedAt="2026-12-17T12:00:00Z"),len(menu["items"]))
 
     def test_kb_weekly_revision_preserves_other_services(self):
         slug="konstnarsbaren-smalandsgatan-stockholm"

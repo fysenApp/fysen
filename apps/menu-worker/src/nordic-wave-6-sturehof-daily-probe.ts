@@ -50,6 +50,15 @@ async function main(){
    const raw=readFileSync(new URL("../../../docs/nordic-wave-6-sturehof-review-2026-12-07.json",import.meta.url));
    const sha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
    revisionEvidence={...(december16?verifySturehofDecember16:verifySturehofRevision)(revision,m.items,sha,$(headings[0]!).text(),response.fetchedAt,food),revisionBlobSha,baselineBlobSha:sha};
+   if(december16){
+    const current=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-6-sturehof-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
+    const rr=current.restaurants[0],mm=rr?.menus[0];
+    need(current.status===review.status&&current.restaurants.length===1&&rr?.restaurantSlugCandidate===slug&&rr.city===r.city&&rr.currency==="SEK"&&rr.menus.length===1&&mm?.source===source&&mm.service===m.service&&mm.scope===m.scope&&mm.sourceDeclaredMenuDate==="2026-12-16"&&mm.validFrom===mm.sourceDeclaredMenuDate&&mm.validUntil===mm.sourceDeclaredMenuDate&&JSON.stringify(mm.items)===JSON.stringify(revision.items),"Invalid current Sturehof review");
+    const day=mm.sourceDeclaredMenuDate;
+    const items=mm.items.map(row=>({...row,activationBlocked:sturehofHold,sourceDeclaredMenuDate:day,validFrom:day,validUntil:day}));
+    console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:response.fetchedAt,rawSha256:response.rawSha256,validFrom:day,validUntil:day,sourceDeclaredMenuDate:day,revisionBlobSha,baselineBlobSha:sha,items}],errors:[]},null,2));
+    return;
+   }
   }catch(e:unknown){revisionEvidence={status:"dated-revision-held",error:(e instanceof Error?e.message:String(e)).slice(0,400),lineCount:food.length,publication:"none",activationAllowed:false,readerVerifiedAdded:0};}
   console.log(JSON.stringify({status:"partial-review-not-published",publication:"none",activationAllowed:false,restaurants:[],
    errors:[{restaurantSlug:slug,service:m.service,error:error instanceof Error?error.message:String(error)}],
