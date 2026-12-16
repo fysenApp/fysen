@@ -162,7 +162,7 @@ SCOPE = [
  (7,"sea-horse-kapteeninkatu-helsinki","side-dishes",2),
  (7,"sea-horse-kapteeninkatu-helsinki","desserts",7),
  (7,"sea-horse-kapteeninkatu-helsinki","set-menu",2),
- (24,"hommage-stockholm","a-la-carte",20),
+ (24,"hommage-stockholm","a-la-carte",21),
 ]
 # These additional verified source scopes require explicit calendar/branch review before activation.
 HISTORICAL_ONLY = [["islenski-barinn-ingolfsstraeti-reykjavik","a-la-carte"],["fiskmarkadurinn-adalstraeti-reykjavik","dinner"],["bistro-bestick-bryggargatan-stockholm","a-la-carte"],["lisa-elmqvist-nybrogatan-stockholm","a-la-carte"],["konstnarsbaren-smalandsgatan-stockholm","dated-lunch"],["cafe-sorgenfri-brolaeggerstraede-kobenhavn","christmas"],["sea-horse-kapteeninkatu-helsinki","starters"],["sea-horse-kapteeninkatu-helsinki","ordinary-main-courses"],["sea-horse-kapteeninkatu-helsinki","side-dishes"],["sea-horse-kapteeninkatu-helsinki","desserts"],["sea-horse-kapteeninkatu-helsinki","set-menu"],["sturehof-stureplan-stockholm","a-la-carte"],["luzette-centralplan-stockholm","weekly-lunch"],["bistro-bestick-bryggargatan-stockholm","weekday-lunch"],["konstnarsbaren-smalandsgatan-stockholm","weekly-lunch"],["hantverket-sturegatan-stockholm","lunch"],["grodan-grev-ture-stockholm","lunch"],["knut-regeringsgatan-stockholm","lunch"],["bar-blasieholmsgatan-stockholm","weekly-lunch"],["hommage-stockholm","a-la-carte"],["cafe-sorgenfri-brolaeggerstraede-kobenhavn","a-la-carte"],["koefoed-landgreven-kobenhavn","lunch"],["knut-regeringsgatan-stockholm","brunch"],["barr-strandgade-kobenhavn","christmas-lunch"],["barr-strandgade-kobenhavn","christmas-dinner"],["barr-strandgade-kobenhavn","holiday-a-la-carte"],["oiva-kallio-helsinki","autumn-theatre-menu"],["konstnarsbaren-smalandsgatan-stockholm","sunday-set-menu"],["emo-kasarmikatu-helsinki","lunch"],["koefoed-landgreven-kobenhavn","dinner"],["krua-thai-skolavordustigur-reykjavik","children"],["told-og-snaps-toldbodgade-kobenhavn","christmas-preorder"],["zeleste-store-strandstraede-kobenhavn","theatre"],["nokka-kanavaranta-helsinki","christmas-lunch"],["frk-barners-kaelder-helgolandsgade-kobenhavn","christmas-preorder"],["alsace-ny-ostergade-kobenhavn","christmas-dinner"],["alsace-ny-ostergade-kobenhavn","theatre-preorder"],["the-modern-sankt-annae-plads-kobenhavn","christmas-preorder"],["public-house-laugavegur-reykjavik","thursday-food-package"],["oiva-kallio-helsinki","seasonal-set-menu"],["carelia-mannerheimintie-helsinki","christmas-group-menu"],["lasipalatsi-mannerheimintie-helsinki","christmas-lunch"]]
@@ -208,6 +208,8 @@ def review(wave,slug,service,source=None):
         path=ROOT/"docs/nordic-wave-7-sorgenfri-review-2026-12-08.json"
     if slug=="sea-horse-kapteeninkatu-helsinki":
         path=ROOT/"docs/nordic-wave-7-seahorse-review-2026-12-07.json"
+    if slug=="hommage-stockholm":
+        path=ROOT/"docs/nordic-wave-24-hommage-review-2026-12-16.json"
     if slug=="sturehof-stureplan-stockholm":
         path=ROOT/"docs/nordic-wave-6-sturehof-review-2026-12-16.json"
     if slug=="bistro-bestick-bryggargatan-stockholm":
@@ -518,8 +520,10 @@ def compare(menu,q,count):
     elif q.get("restaurantSlug")=="hommage-stockholm":
         require(menu["service"]=="a-la-carte" and menu.get("scope")=="HOLD entire menu until directly retrieved and reconciled","Unexpected Hommage review scope")
         partial=q.get("hommageHistoricalSubset") is True
-        require(count==(13 if partial else 20),"Unexpected Hommage evidence count")
-        closure="24 December through 4 January" if partial else "24 December through 2 January"
+        require(count==(13 if partial else 21),"Unexpected Hommage evidence count")
+        if not partial:
+            require(q.get("hommageRevisedMenu") is True and q.get("completedSections")==["Hors d\'oeuvres","Les Entrées","Les Plats Principaux","Les Desserts"],"Incomplete revised Hommage proof")
+        closure="24 December through 4 January"
         for x in actual:
             unit="per-person" if x.get("portion")=="per person" else "per-piece" if x.get("portion") in ("1 pc","per piece") else "portion-specific" if x.get("portion") else "individual"
             require(x.get("priceScope")==unit and x.get("activationBlocked")=="holiday-closure-and-service-review-required" and x.get("closureNotice")==closure,"Missing Hommage price scope or holiday hold")
@@ -1178,7 +1182,7 @@ def hommage_unchanged_evidence(directory,menu,city,currency,now=None):
     base=ROOT/"docs/nordic-wave-24-food-review-2026-12-03.json"
     raw=base.read_bytes()
     require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="8ed5c826a6f83a5ec3335c276d1c5c673c5c8252","Unreviewed Hommage baseline")
-    _,reviewed,_=review(24,slug,service)
+    reviewed=next(m for r in load(base)["restaurants"] if r["restaurantSlugCandidate"]==slug for m in r["menus"] if m["service"]==service)
     require(menu==reviewed,"Changed Hommage baseline")
     for p in sorted(directory.glob("wave-24-probe-*.json")):
         require(not any(r.get("restaurantSlug")==slug for r in load(p).get("restaurants",[])),"Conflicting successful Hommage report")
@@ -1289,9 +1293,6 @@ def main():
                         elif slug=="islenski-barinn-ingolfsstraeti-reykjavik" and service=="a-la-carte" and n==48 and any(x["name"]=="Flatkaka með hangikjöti" for x in m["items"]):
                             path,subset,rows,q=islenski_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="15 changed prices and 2 changed identities; separate revision held"
-                        elif slug=="hommage-stockholm" and service=="a-la-carte" and n==20:
-                            path,subset,rows,q=hommage_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
-                            reason="Seven historical identities held; 13 exact matches in revised menu"
                         elif slug=="bistro-bestick-bryggargatan-stockholm" and service=="a-la-carte" and n==21 and any(row["name"]=="Bistrons kantarelltoast" for row in m["items"]):
                             path,subset,rows,q=bestick_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="Mushroom toast identity changed; separate revision held"

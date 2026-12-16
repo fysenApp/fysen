@@ -354,12 +354,24 @@ class ReviewMetadataTests(unittest.TestCase):
             bad["held"][0]["observedTables"][0][0][1]="999 kr."
             with self.assertRaises(ValueError): check(bad)
 
+    def test_hommage_current_revision_requires_all_sections_and_units(self):
+        slug="hommage-stockholm"
+        _,menu,_=stage["review"](24,slug,"a-la-carte")
+        self.assertEqual(len(menu["items"]),21)
+        self.assertFalse({"Entrecôte","Tête-à-tête","Coupe Colonel","KTC"} & {r["name"] for r in menu["items"]})
+        proof=dict(restaurantSlug=slug,hommageRevisedMenu=True,completedSections=["Hors d'oeuvres","Les Entrées","Les Plats Principaux","Les Desserts"],items=[dict(r,priceScope="per-person" if r.get("portion")=="per person" else "per-piece" if r.get("portion") in ("1 pc","per piece") else "portion-specific" if r.get("portion") else "individual",activationBlocked="holiday-closure-and-service-review-required",closureNotice="24 December through 4 January") for r in menu["items"]])
+        self.assertEqual(stage["compare"](menu,proof,21),menu["items"])
+        with self.assertRaises(ValueError): stage["compare"](menu,dict(proof,completedSections=proof["completedSections"][:-1]),21)
+        proof["items"][0]["closureNotice"]="24 December through 2 January"
+        with self.assertRaises(ValueError): stage["compare"](menu,proof,21)
+
     def test_hommage_unchanged_isolated_scope(self):
         import copy
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone
         slug="hommage-stockholm"
-        venue,menu,_=stage["review"](24,slug,"a-la-carte")
+        venue=next(r for r in json.loads((ROOT/"docs/nordic-wave-24-food-review-2026-12-03.json").read_text(encoding="utf-8"))["restaurants"] if r["restaurantSlugCandidate"]==slug)
+        menu=venue["menus"][0]
         held={"Manzanillaoliver","Tre sorters charcuterier","Brandade","Entrecôte","Tête-à-tête"}
         current=[dict(r,name="Tartiflette" if r["name"]=="Légumes" else r["name"]) for r in menu["items"] if r["name"] not in held and not (r["name"]=="Tartare" and r.get("portion")=="starter")]
         for r in current:

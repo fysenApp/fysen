@@ -29,6 +29,7 @@ OVERLAYS = {
     16: "nordic-wave-16-riche-current-review-2026-12-16.json",
     18: ("nordic-wave-18-bar-review-2026-12-07.json","nordic-wave-18-luzette-review-2026-12-16.json"),
     20: "nordic-wave-20-laut-review-2026-12-07.json",
+    24: "nordic-wave-24-hommage-review-2026-12-16.json",
 }
 REVISIONS = {"sturehof-stureplan-stockholm", "riche-birger-jarlsgatan-stockholm",
              "lisa-elmqvist-nybrogatan-stockholm"}
