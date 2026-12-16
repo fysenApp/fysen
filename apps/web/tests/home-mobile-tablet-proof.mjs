@@ -152,7 +152,7 @@ try {
       });
       assert.equal(alphaImages.length, 13, "Twelve cuisine images and one rotating cover must decode");
       for (const image of alphaImages) {
-        assert.ok(image.src.includes("/dish-images/cuisine-cutouts/"), image.src);
+        assert.match(image.src, /\/dish-images\/(?:cuisine-cutouts|dish-cutouts)\/[a-z0-9-]+\.webp$/u);
         assert.equal(image.w, 512, image.src);
         assert.equal(image.h, 512, image.src);
         assert.deepEqual(image.corners, [0, 0, 0, 0], image.src);

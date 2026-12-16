@@ -13,6 +13,16 @@ assert.equal(cutoutAudit.visual_review_completed, true);
 assert.equal(cutoutAudit.images.length, 12);
 const cutoutPaths = cutoutAudit.images.map((image) => "/dish-images/cuisine-cutouts/" + image.file);
 assert.equal(new Set(cutoutPaths).size, 12);
+const batch = JSON.parse(readFileSync(path.join(repoRoot, "cuisine-cutout-review/dishes-batch-01.json"), "utf8"));
+const approvedBatch = batch.images.filter((image) => image.visual_status === "approved");
+assert.equal(batch.visual_review_completed, true);
+assert.equal(approvedBatch.length, 22);
+const allReviewed = [
+  ...cutoutAudit.images.map((image) => ({ ...image, public_file: "cuisine-cutouts/" + image.file })),
+  ...approvedBatch,
+];
+const allReviewedPaths = allReviewed.map((image) => "/dish-images/" + image.public_file);
+assert.equal(new Set(allReviewedPaths).size, 34);
 const base = (process.env.FYSEN_PUBLIC_WEB_URL || "https://fysen.vercel.app").replace(/\/$/, "");
 
 async function fetchWithRetry(uri, validate, tries = 15) {
@@ -45,8 +55,8 @@ for (const atlas of atlases) {
 }
 
 // Verify exact approved derivatives, not only the older opaque AVIF gallery.
-for (const image of cutoutAudit.images) {
-  const file = "cuisine-cutouts/" + image.file;
+for (const image of allReviewed) {
+  const file = image.public_file;
   const expected = readFileSync(path.join(webRoot, "public/dish-images", file));
   assert.equal(hash(expected), image.sha256, file + " differs from visual review");
   await fetchWithRetry(base + "/dish-images/" + file, async (response) => {
@@ -77,7 +87,7 @@ await fetchWithRetry(`${base}/`, async (response) => {
     .find((tag) => /\bclass="dishPhotosCover"/u.test(tag));
   assert.ok(cover, "Missing rotating cover image");
   const coverSource = cover.match(/\bsrc="([^"]+)"/u)?.[1];
-  assert.ok(cutoutPaths.includes(coverSource), "Rotating cover must use a reviewed transparent file");
+  assert.ok(allReviewedPaths.includes(coverSource), "Rotating cover must use a reviewed transparent file");
   // The full catalog is available in the DOM, but intentionally not shown
   // until the user opens the native details control. A home-page image wall
   // is a design regression even if all original files are still served.
@@ -95,4 +105,4 @@ await fetchWithRetry(`${base}/`, async (response) => {
     assert.ok(html.includes(entry.label), `Missing dish image card: ${entry.id}`);
   }
 });
-console.log(`Verified ${manifest.images.length} Matlyst images, ${atlases.length} public atlases, twelve exact reviewed cutouts and pure-black theme metadata at ${base}`);
+console.log(`Verified ${manifest.images.length} Matlyst images, ${atlases.length} public atlases, ${allReviewed.length} exact reviewed cutouts and pure-black theme metadata at ${base}`);
