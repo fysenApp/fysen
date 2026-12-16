@@ -1,0 +1,30 @@
+{
+  "status": "manual-source-layout-review-not-reader-proof",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "cafe-oscar-bredgade-kobenhavn",
+  "workerRun": 49765262031,
+  "workerErrors": [
+    "Missing evidence: serveret dagligt fra kl. 12.00",
+    "Missing evidence: Alle dage: 16.00-22:00"
+  ],
+  "lunch": {
+    "url": "https://www.cafeoscar.dk/frokost",
+    "manualObservation": "Original lunch card with explicit noon anchor and heading structure; worker failure not explained by manual web fetch."
+  },
+  "dinner": {
+    "requestedUrl": "https://www.cafeoscar.dk/aften-menu",
+    "observedRedirect": "https://www.cafeoscar.dk/aftensmad-koebenhavn/",
+    "menuHeading": "Aftenmenu",
+    "sectionHeadingLevel": 3,
+    "dishHeadingLevel": 4,
+    "priceSyntax": "349 kr.",
+    "serviceStart": "16:00",
+    "kitchenClosing": "21:00",
+    "venueClosing": "22:00"
+  },
+  "reviewedScope": 45,
+  "decision": "Add bounded alternative dinner layout. Retain exact identity, price, serving and shared-source gates. Lunch mismatch remains unresolved; current worker evidence required. Existing reviewed prices and source URL unchanged.",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

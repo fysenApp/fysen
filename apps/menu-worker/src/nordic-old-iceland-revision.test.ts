@@ -98,3 +98,16 @@ describe("Old Iceland goose duplicate omission at exact reviewed boundary",()=>{
   ])expect(()=>auditOldIcelandRevision(changed,rows)).toThrow();
  });
 });
+
+describe("Old Iceland absent replacement dessert price",()=>{
+ const withoutDessert=source.replace("Chocolate and marengie\nDescription\n2,990 kr.\n1947 kr. 2.990","Chocolate and marengie\nDescription\n1947 kr. 2.990").replaceAll("\n2,990 kr.","");
+ it("isolates the unpriced replacement and verifies both original desserts",()=>{
+  expect(withoutDessert).not.toBe(source);
+  const a=auditOldIcelandRevision(withoutDessert,rows);
+  expect(a).toMatchObject({matchingHistoricalOffers:13,heldHistoricalOffers:3,dessertPriceStatus:"standalone-price-absent-before-reviewed-next-heading",readerVerifiedAdded:0,publication:"none",activationAllowed:false});
+  expect(a.observations.filter(r=>r.section==="Desserts / Eftirréttir").map(r=>[r.name,r.priceMinor])).toEqual([["1947",299000],["Skyr & blueberries",299000]]);
+ });
+ it("rejects a changed next price, unknown heading and unexpected intervening price",()=>{
+  for(const bad of [withoutDessert.replace("1947 kr. 2.990","1947 kr. 3.090"),withoutDessert.replace("1947 kr. 2.990","Unknown dessert kr. 2.990"),withoutDessert.replace("Chocolate and marengie\nDescription","Chocolate and marengie\nDescription\n2,890 kr.")])expect(()=>auditOldIcelandRevision(bad,rows)).toThrow();
+ });
+});

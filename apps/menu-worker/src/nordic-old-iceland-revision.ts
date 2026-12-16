@@ -21,6 +21,7 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
  const end=lines.findIndex((v,i)=>i>starts[2]!&&(v.startsWith("dietary & allergen key")||v==="drinks / drykkir"));
  need(starts[0]!<starts[1]!&&starts[1]!<starts[2]!&&end>starts[2]!,"Changed food boundaries");
  const remove=new Set<number>();
+ let dessertPriceStatus:"standalone-price-observed"|"standalone-price-absent-before-reviewed-next-heading"="standalone-price-observed";
  let gooseDuplicateStatus:"matching-duplicate-observed"|"duplicate-absent-before-reviewed-next-heading"="matching-duplicate-observed";
  let codCheeksDuplicateStatus:"conflicting-duplicate-observed"|"duplicate-absent-before-reviewed-next-heading"="conflicting-duplicate-observed";
  for(const spec of specs){
@@ -52,6 +53,14 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
     remove.add(i);
     continue;
    }
+   // The replacement dessert has no priced title. If its standalone
+   // amount is missing, retain no replacement price at all. Only isolate
+   // the exact label before the independently reconciled 1947 heading.
+   if(spec.old==="Rhubarb & oats"&&j>i&&next==="1947 kr. 2.990"&&expectedHits===0&&!remove.has(i)&&!remove.has(j)){
+    dessertPriceStatus="standalone-price-absent-before-reviewed-next-heading";
+    remove.add(i);
+    continue;
+   }
    throw Error("Changed replacement price evidence: "+spec.old+" "+JSON.stringify({
     expected:spec.duplicate,nextAmountToken:amount,
     nextKind:j<=i?"missing":/^[\d,]+\s+kr\.?$/u.test(next)?"standalone-price":specs.some(s=>s.heading===next)?"replacement-heading":"other-priced-line",
@@ -64,5 +73,5 @@ export function auditOldIcelandRevision(text:string,baseline:readonly Wave3Row[]
  need(unchanged.length===13&&specs.every(s=>baseline.some(r=>r.name===s.old&&norm(r.section)===s.section)),"Unexpected historical delta");
  const items=verifyWave3Food(lines.filter((_,i)=>!remove.has(i)).join("\n"),"old-iceland",unchanged);
  need(items.length===13,"Incomplete unchanged observations");
- return {status:"old-iceland-revision-diagnostic-only",matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,codCheeksDuplicateStatus,gooseDuplicateStatus,observations:items,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
+ return {status:"old-iceland-revision-diagnostic-only",matchingHistoricalOffers:13,heldHistoricalOffers:3,conflictingPriceRows:1,codCheeksDuplicateStatus,gooseDuplicateStatus,dessertPriceStatus,observations:items,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0};
 }
