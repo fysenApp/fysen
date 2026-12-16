@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "sourceCommit": "e7a5054cde543123b5dc1ebf60eb640cc2adfaff",
+  "visualReviewRequired": true,
+  "images": [
+    {
+      "id": "grillet-laks",
+      "label": "Grillet laks",
+      "source": "grillet-laks-thumb-512.avif",
+      "credit": "Nano Erdozain / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/gourmet-salmon-dish-with-fresh-vegetables-29149758/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "sushi",
+      "label": "Sushi assortert",
+      "source": "sushi-thumb-512.avif",
+      "credit": "Mony Cruz / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/delicious-assorted-sushi-platter-on-black-background-36292343/",
+      "license": "https://www.pexels.com/legal-pages/license/"
+    },
+    {
+      "id": "pasta-bolognese",
+      "label": "Tagliatelle bolognese",
+      "source": "pasta-bolognese-thumb-512.avif",
+      "credit": "Alex Sirac / Wikimedia Commons, CC BY 4.0 (bearbeidet)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_Trattoria_Tony.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "pizza-prosciutto",
+      "label": "Pizza med prosciutto",
+      "source": "pizza-prosciutto-thumb-512.avif",
+      "credit": "Amin / Wikimedia Commons, CC BY-SA 4.0 (bearbeidet)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parma_ham_pizza_Prosciutto_crudo_laliva_restaurant_bangkok.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "kebab-pita",
+      "label": "Kebab i pita",
+      "source": "kebab-pita-thumb-512.avif",
+      "credit": "Lauren Travis / Wikimedia Commons · CC BY 2.0 · AI-assistert frilegging",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doener_Kebab_(9682662957).jpg",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    },
+    {
+      "id": "pasta-carbonara",
+      "label": "Pasta carbonara",
+      "source": "carbonara-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "pad-thai-reker",
+      "label": "Pad thai med reker",
+      "source": "pad-thai-reker-thumb-512.avif",
+      "credit": "UNDO KIM / Pexels (bearbeidet)",
+      "sourceUrl": "https://www.pexels.com/photo/delicious-pad-thai-noodles-on-rustic-background-34723306/",
+      "license": "https://www.pexels.com/legal-pages/license/"
+    },
+    {
+      "id": "stekt-hvit-fisk",
+      "label": "Stekt hvit fisk",
+      "source": "stekt-hvit-fisk-thumb-512.avif",
+      "credit": "Valeria Boltneva / Pexels (bearbeidet)",
+      "sourceUrl": "https://www.pexels.com/photo/delicious-pan-seared-fish-with-vegetables-29653135/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "tiramisu",
+      "label": "Tiramisu",
+      "source": "tiramisu-thumb-512.avif",
+      "credit": "Arian Fernandez / Pexels (bearbeidet)",
+      "sourceUrl": "https://www.pexels.com/photo/piece-of-cake-on-a-plate-26838689/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "pizza-marinara",
+      "label": "Pizza marinara",
+      "source": "pizza-marinara-thumb-512.avif",
+      "credit": "Peter Van den Bossche / Wikimedia Commons, CC BY-SA 2.0 (bearbeidet)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pizza_marinara.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "id": "cacio-e-pepe",
+      "label": "Cacio e pepe",
+      "source": "cacio-e-pepe-thumb-512.avif",
+      "credit": "DC (DocteurCosmos) / Wikimedia Commons, CC BY-SA 3.0 (bearbeidet)",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spaghetti_cacio_e_pepe.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0/"
+    },
+    {
+      "id": "gyoza",
+      "label": "Gyoza",
+      "source": "gyoza-thumb-512.avif",
+      "credit": "Lara Bellens / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/delicious-fried-dumplings-with-soy-sauce-dip-35583239/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "pho",
+      "label": "Phở bò",
+      "source": "pho-bo-thumb-512.avif",
+      "credit": "UNDO KIM / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/delicious-bowl-of-traditional-vietnamese-pho-34683316/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "bibimbap",
+      "label": "Bibimbap",
+      "source": "bibimbap-thumb-512.avif",
+      "credit": "Andy Li / Wikimedia Commons, CC0 1.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beef_Bibimbap_-_SAERO_2025-11-06.jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "falafel",
+      "label": "Falafel med hummus",
+      "source": "falafel-thumb-512.avif",
+      "credit": "Saya P / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/delicious-falafel-bowl-with-hummus-and-salad-39976633/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "chana-masala",
+      "label": "Chana masala",
+      "source": "chana-masala-thumb-512.avif",
+      "credit": "Muhammad Khawar Nazir / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/overhead-shot-of-chana-masala-9287039/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "dosa",
+      "label": "Masala dosa",
+      "source": "masala-dosa-thumb-512.avif",
+      "credit": "Jack Baghel / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/food-on-plate-with-bowls-of-sauces-20422129/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "katsu",
+      "label": "Chicken katsu",
+      "source": "chicken-katsu-thumb-512.avif",
+      "credit": "Cohesion Singapore / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/slices-of-katsu-teriyaki-and-white-rice-in-a-bowl-15985538/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "yakitori",
+      "label": "Yakitori – kyllingspyd",
+      "source": "yakitori-thumb-512.avif",
+      "credit": "Airam Dato-on / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/authentic-japanese-yakitori-skewers-on-plate-30682903/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "udon",
+      "label": "Udon med tempura",
+      "source": "udon-tempura-thumb-512.avif",
+      "credit": "Immanuelle / Wikimedia Commons · CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bukkake_Udon_with_%E3%81%88%E3%81%B3%E5%A4%A9.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "bao",
+      "label": "Bao med braisert kjøtt",
+      "source": "bao-braised-pork-thumb-512.avif",
+      "credit": "Andy Li / Wikimedia Commons · CC0 1.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red_Braised_Pork_Belly_Bao_-_Tiger_Bites_Pig_2025-11-20.jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "dumplings",
+      "label": "Dumplings",
+      "source": "dumplings-thumb-512.avif",
+      "credit": "Charles Deluvio / Wikimedia Commons · CC0 1.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dumplings_(Unsplash).jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "mapo-tofu",
+      "label": "Mapo tofu med kjøtt",
+      "source": "mapo-tofu-thumb-512.avif",
+      "credit": "ZhengZhou / Wikimedia Commons · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chen_Mapo_Tofu.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "peking-duck",
+      "label": "Pekingand",
+      "source": "peking-duck-thumb-512.avif",
+      "credit": "Peachyeung316 / Wikimedia Commons · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peking_Duck_and_Chinese_pancake_from_Duck_Victoria.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    }
+  ]
+}
