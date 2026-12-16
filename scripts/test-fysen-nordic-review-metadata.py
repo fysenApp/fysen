@@ -18,6 +18,32 @@ class ReviewMetadataTests(unittest.TestCase):
                 self.assertIn(service,stage["LABEL"])
         self.assertEqual(stage["LABEL"]["weekday-lunch"],"Lunsj på hverdager")
 
+    def test_oscar_revised_service_hours_and_portion_guards(self):
+        import copy
+        slug="cafe-oscar-bredgade-kobenhavn"
+        hold="redesigned-dinner-service-calendar-review-required"
+        for service,count in [("lunch-and-dinner",36),("lunch",4),("dinner",5)]:
+            _,menu,_=stage["review"](17,slug,service)
+            rows=[]
+            for r in menu["items"]:
+                unit={"1 pc":"per-piece","2 pcs":"combined-nonsharing-offer","6 pcs":"combined-sharing-platter"}.get(r.get("portion"),"individual")
+                schedule={"start":"12:00","end":"unverified"} if service=="lunch" else {"start":"16:00","end":"21:00"} if service=="dinner" else {"lunchStart":"12:00","dinnerStart":"16:00","dinnerEnd":"21:00"}
+                x=dict(r,priceScope=unit,localService=schedule)
+                if service=="lunch-and-dinner": x["services"]=["lunch","dinner"]
+                if service!="lunch": x.update(activationBlocked=hold,venueClosing="22:00",kitchenClosing="21:00")
+                rows.append(x)
+            proof=dict(restaurantSlug=slug,items=rows)
+            self.assertEqual(stage["compare"](menu,proof,count),menu["items"])
+            bad=copy.deepcopy(proof)
+            bad["items"][0]["priceScope"]="wrong"
+            with self.assertRaises(ValueError): stage["compare"](menu,bad,count)
+            if service!="lunch":
+                self.assertIn("kjøkkenet stenger kl. 21.00"," ".join(stage["labels"](menu,rows[0],rows[0])))
+                for field,value in [("activationBlocked",None),("kitchenClosing","22:00"),("venueClosing","21:00")]:
+                    bad=copy.deepcopy(proof)
+                    bad["items"][0][field]=value
+                    with self.subTest(service=service,field=field),self.assertRaises(ValueError): stage["compare"](menu,bad,count)
+
     def test_daily_menu_metadata_is_scoped(self):
         menu,row=fields("sturehof-stureplan-stockholm","a-la-carte")
         self.assertIn("sourceDeclaredMenuDate",menu)
