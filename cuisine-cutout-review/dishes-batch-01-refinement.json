@@ -1,0 +1,62 @@
+{
+  "candidate_commit": "550c3e5352e2c3465d077c0a771626970e744ded",
+  "attempted": 2,
+  "visual_approved": 2,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "Compared refined fish contours on black and light to originals; preserved originally cropped salmon plate and restored white fish plate.",
+  "images": [
+    {
+      "id": "grillet-laks",
+      "label": "Grillet laks",
+      "source": "grillet-laks-thumb-512.avif",
+      "credit": "Nano Erdozain / Pexels",
+      "sourceUrl": "https://www.pexels.com/photo/gourmet-salmon-dish-with-fresh-vegetables-29149758/",
+      "license": "https://www.pexels.com/license/",
+      "source_sha256": "7d145d1e6596fffb8d77c2b837074c4071d881b9b7753d945945d275c29fb063",
+      "visual_review_completed": true,
+      "approved_for_production": false,
+      "clear_fraction": 0.6075,
+      "solid_fraction": 0.3887,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "grillet-laks.webp",
+      "sha256": "2410b29b61b14ff5f7857412f8cd7e9dd53e71b1ea3b01b7780c13cc7d2a0120",
+      "method": "source-specific contour refinement",
+      "status": "candidate",
+      "previous_sha256": "38873c77f3e5f21f08ebbfd3dc87c9fb8f85d49fe6c17e3a502a0b273d23d6c5",
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/grillet-laks.webp"
+    },
+    {
+      "id": "stekt-hvit-fisk",
+      "label": "Stekt hvit fisk",
+      "source": "stekt-hvit-fisk-thumb-512.avif",
+      "credit": "Valeria Boltneva / Pexels (bearbeidet)",
+      "sourceUrl": "https://www.pexels.com/photo/delicious-pan-seared-fish-with-vegetables-29653135/",
+      "license": "https://www.pexels.com/license/",
+      "source_sha256": "469dc64ff9228464d45ee210b5f5a6201fee9eee26ff87525a4a9f0618e3cfca",
+      "visual_review_completed": true,
+      "approved_for_production": false,
+      "clear_fraction": 0.3962,
+      "solid_fraction": 0.598,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "stekt-hvit-fisk.webp",
+      "sha256": "1ae31445d22fcc28cfa2f3c182a27409fcd22dbc4563daae803d97ab5b355184",
+      "method": "source-specific contour refinement",
+      "status": "candidate",
+      "previous_sha256": "b75d93b3ad10c9325a8f3774d3c478383c998f0ae8beaa972d1cdf7eb853dc08",
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/stekt-hvit-fisk.webp"
+    }
+  ]
+}
