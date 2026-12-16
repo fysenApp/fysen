@@ -4978,6 +4978,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "5f5e01189a5dc6b495638ec8322112e4fb8df17316a34a9c5205333a56ec8031"
+    },
+    {
+      "id": "arroz-con-costillejas",
+      "label": "Arroz con costillejas",
+      "query": "arroz con costillejas",
+      "index": 340,
+      "atlas": "arroz-con-costillejas-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "arroz-con-costillejas",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "fecb88cf0d4163bb5279c06d246d21d12cfac055504dd315301e5b25320dfb43"
     }
   ]
 }
