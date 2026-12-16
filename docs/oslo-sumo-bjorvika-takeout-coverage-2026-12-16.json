@@ -1,0 +1,64 @@
+{
+  "status": "diagnostic-only-not-menu-completeness-proof",
+  "reviewDate": "2026-12-16",
+  "sourceRun": 49782492628,
+  "sourceJob": 153369034958,
+  "head": "865a7d3843c2f01839dcfa8fa53fb3cba3546e53",
+  "source": "https://sumorestaurant.no/en/our-concept",
+  "currency": "NOK",
+  "generatedCounts": {
+    "sumo-karl-johan-oslo": 97,
+    "sumo-storo-oslo": 97,
+    "sumo-hegdehaugsveien-oslo": 97,
+    "sumo-solli-plass-oslo": 97,
+    "sumo-bjorvika-oslo": 97
+  },
+  "validation": {
+    "full": {
+      "slugs": [
+        "sumo-karl-johan-oslo",
+        "sumo-storo-oslo",
+        "sumo-hegdehaugsveien-oslo",
+        "sumo-solli-plass-oslo"
+      ],
+      "accepted": true,
+      "count": 97,
+      "fingerprint": "1b9ec1d699e273c49fe0eba0f336f1ba8bd7b7c8fb449f2d56f137c460bc0644"
+    },
+    "partial": {
+      "slug": "sumo-bjorvika-oslo",
+      "accepted": false,
+      "count": 92,
+      "minimumExpectedItems": 97,
+      "fingerprint": "63d92cab22f3907b9328cffa3b34126cd776403589d775ae9ce7e74a1269d155",
+      "missingRequiredDishes": [],
+      "missingNamePricePairs": [
+        {
+          "name": "Takeout Combo for 2",
+          "priceMinor": 69900
+        },
+        {
+          "name": "Takeout Combo for 2 Plus",
+          "priceMinor": 89900
+        },
+        {
+          "name": "Takeout Combo for 3/4",
+          "priceMinor": 94900
+        },
+        {
+          "name": "Takeout Combo for 4/5",
+          "priceMinor": 119900
+        },
+        {
+          "name": "Takeout Combo Deluxe",
+          "priceMinor": 159900
+        }
+      ],
+      "extraNamePricePairs": []
+    }
+  },
+  "decision": "The same shared source yielded two different inventories. All five omitted pairs are takeout packages. This does not prove a branch-specific menu or establish why the source varied. Keep the 97-row admission gate and exclude the failed candidate. No new fetch or automatic retry for this audit.",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}
