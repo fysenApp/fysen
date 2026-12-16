@@ -243,12 +243,19 @@ const illustratedVariants: Readonly<Record<string, string>> = {
   vada: "sprø medu vada av linser servert med sambar, kokoschutney og rød chutney",
 };
 
+function findReviewedThumbnail(dishId: string) {
+  // These aliases are already used by the editorial image component.
+  const exact = dishId === "carbonara" ? "pasta-carbonara" : dishId === "pad-thai" ? "pad-thai-reker" : dishId;
+  return manifest.images.find(image =>
+    image.id === exact && (image.catalogId === dishId || exact !== dishId) && Boolean(transparentDishFile(image)));
+}
+
 export function hasDishPhotoThumbnail(dishId: string): boolean {
-  return Object.hasOwn(editorialPhotoIndex, dishId) || Boolean(findAdditionalThumbnail(dishId));
+  return Boolean(findReviewedThumbnail(dishId)) || Object.hasOwn(editorialPhotoIndex, dishId) || Boolean(findAdditionalThumbnail(dishId));
 }
 
 export function DishPhotoThumbnail({ dishId, label }: { dishId: string; label: string }) {
-  const registered = manifest.images.find(image => image.id === dishId && image.catalogId === dishId);
+  const registered = findReviewedThumbnail(dishId);
   const cutout = registered && transparentDishFile(registered);
   if (registered && cutout) return (
     <span role="img" aria-label={`${registered.kind} av ${registered.label}, ikke restaurantfoto`}

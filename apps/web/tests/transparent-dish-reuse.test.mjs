@@ -9,23 +9,51 @@ import { selectMatlystCover } from "../lib/matlyst-cover.ts";
 const imageRoot = new URL("../public/dish-images/", import.meta.url);
 const { images } = JSON.parse(readFileSync(new URL("manifest.json", imageRoot), "utf8"));
 const audit = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/audit.json", import.meta.url), "utf8"));
+const batch = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/dishes-batch-01.json", import.meta.url), "utf8"));
 const sha256 = (file) => createHash("sha256").update(readFileSync(new URL(file, imageRoot))).digest("hex");
 
 test("transparent derivatives match reviewed exact source files and stored hashes", () => {
   assert.equal(audit.visual_review_completed, true);
-  const reviewed = audit.images;
-  assert.ok(Object.keys(transparentDishImages).length >= 9);
+  assert.equal(batch.visual_review_completed, true);
+  assert.equal(batch.visual_approved, 22);
+  assert.equal(batch.visual_holds, 2);
+  const reviewed = [
+    ...audit.images.map((row) => ({ ...row, public_file: "cuisine-cutouts/" + row.file })),
+    ...batch.images.filter((row) => row.visual_status === "approved"),
+  ];
+  assert.equal(Object.keys(transparentDishImages).length, 31);
+  for (const row of batch.images.filter((row) => row.visual_status === "hold")) {
+    assert.equal(transparentDishImages[row.id], undefined, row.id);
+  }
   for (const [id, cutout] of Object.entries(transparentDishImages)) {
     const entry = images.find((image) => image.id === id);
     assert.ok(entry, id);
     assert.equal(entry.atlas, cutout.source, id);
-    const evidence = reviewed.find((row) => row.source === cutout.source && "cuisine-cutouts/" + row.file === cutout.file);
+    const evidence = reviewed.find((row) => row.source === cutout.source && row.public_file === cutout.file);
     assert.ok(evidence, id);
     assert.equal(sha256(cutout.source), evidence.source_sha256, id);
     assert.equal(sha256(cutout.file), evidence.sha256, id);
     assert.equal(cutout.sourceSha256, evidence.source_sha256, id);
     assert.equal(cutout.sha256, evidence.sha256, id);
     assert.equal(transparentDishFile(entry), cutout.file, id);
+    const bytes = readFileSync(new URL(cutout.file, imageRoot));
+    assert.equal(bytes.toString("ascii", 0, 4), "RIFF", id);
+    assert.equal(bytes.toString("ascii", 8, 12), "WEBP", id);
+    let alpha = false;
+    for (let i = 12; i + 8 <= bytes.length;) {
+      const type = bytes.toString("ascii", i, i + 4);
+      const size = bytes.readUInt32LE(i + 4);
+      assert.ok(i + 8 + size <= bytes.length, id);
+      if (type === "VP8X" && size >= 10) alpha ||= Boolean(bytes[i + 8] & 0x10);
+      if (type === "VP8L" && size >= 5 && bytes[i + 8] === 0x2f) {
+        const h = bytes.readUInt32LE(i + 9);
+        alpha ||= Boolean(h & 0x10000000);
+        assert.equal((h & 0x3fff) + 1, 512, id);
+        assert.equal(((h >>> 14) & 0x3fff) + 1, 512, id);
+      }
+      i += 8 + size + (size & 1);
+    }
+    assert.ok(alpha, id + " must contain an actual alpha channel");
   }
 });
 test("transparent derivatives reject unknown identities and replaced source filenames", () => {
