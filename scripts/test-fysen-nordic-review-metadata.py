@@ -302,8 +302,8 @@ class ReviewMetadataTests(unittest.TestCase):
         venue,menu,_=stage["review"](10,slug,"dinner")
         aliases={"Lemon sole Walewska":"Lemon sole á la Madame Walewska","Venison fillet":"Danish venison fillet","Risalamande":"Ris á la mande"}
         sections=["Starters","Main Courses","Desserts"]
-        omitted={"Venison fillet","Tournedos Rossini"}
-        tables=[[[((aliases.get(r["name"],r["name"]) if r["name"] not in omitted else ("Pan-fried pigeon" if r["name"]=="Venison fillet" else "Different main"))+(" price per piece" if r.get("portion")=="per piece" else "")).lower(),str(r["priceMinor"]//100)+" kr."] for r in menu["items"] if r["section"]==sec] for sec in sections]
+        omitted={"Venison fillet","French Toast"}
+        tables=[[[((aliases.get(r["name"],r["name"]) if r["name"] not in omitted else ("Pan-fried pigeon" if r["name"]=="Venison fillet" else "Quince trifle"))+(" price per piece" if r.get("portion")=="per piece" else "")).lower(),str(r["priceMinor"]//100)+" kr."] for r in menu["items"] if r["section"]==sec] for sec in sections]
         rows=[r for r in menu["items"] if r["name"] not in omitted]
         obs=[dict(section=sec,title=title,priceMinor=int(amount.split()[0])*100) for sec,table in zip(sections,tables) for title,amount in table]
         keys=[json.dumps([r["section"],r["name"],r.get("portion")],ensure_ascii=False,separators=(",",":")) for r in rows]
@@ -319,6 +319,18 @@ class ReviewMetadataTests(unittest.TestCase):
             _,subset,actual,q=check(data)
             self.assertEqual(actual,rows)
             self.assertEqual(stage["compare"](subset,q,8),rows)
+            # Empty td lists from genuine table headers carry no price evidence.
+            header=copy.deepcopy(data)
+            for table in header["held"][0]["observedTables"]: table.insert(0,[])
+            self.assertEqual(check(header)[2],rows)
+            malformed=copy.deepcopy(data)
+            malformed["held"][0]["observedTables"][0].insert(0,["unexpected single cell"])
+            with self.assertRaises(ValueError): check(malformed)
+            replacement=copy.deepcopy(data)
+            replacement["held"][0]["observedTables"][2][-2][0]="unreviewed dessert"
+            for entry in replacement["held"][0]["revisionEvidence"]["observations"]:
+                if entry["title"]=="quince trifle": entry["title"]="unreviewed dessert"
+            with self.assertRaises(ValueError): check(replacement)
             for field,value in [("truncated",True),("identityMatches",False),("observedTables",tables[:-1]),("observedAt","2026-12-15T10:00:00Z")]:
                 bad=copy.deepcopy(data)
                 bad["held"][0][field]=value

@@ -1115,7 +1115,12 @@ def montergade_unchanged_dinner_evidence(directory,menu,city,currency,now=None):
     obs=[]
     for sec,table in zip(sections,tables):
         for cells in table:
-            require(isinstance(cells,list) and len(cells)==2 and all(isinstance(c,str) and len(c)<=500 for c in cells),"Unexpected dinner table row")
+            # Header rows with no td elements are represented as [] by the
+            # source probe. The ordinary parser also skips exactly these rows.
+            require(isinstance(cells,list),"Unexpected dinner table row type")
+            if not cells:
+                continue
+            require(len(cells)==2 and all(isinstance(c,str) and len(c)<=500 for c in cells),"Unexpected dinner table row")
             title,amount=cells
             if (title,amount)==("item","price") or (title=="fish of the day" and amount=="kr."):
                 continue
@@ -1137,6 +1142,14 @@ def montergade_unchanged_dinner_evidence(directory,menu,city,currency,now=None):
     rows=[menu["items"][i] for i in indices]
     keys=[json.dumps([r["section"],r["name"],r.get("portion")],ensure_ascii=False,separators=(",",":")) for r in rows]
     require(len(rows)==8 and e.get("matchedHistoricalKeys")==keys,"Unexpected dinner matching identities")
+    # The two unmatched historical identities were separately reviewed on
+    # 16 December. Never treat unrelated replacement dishes as old proof.
+    require({r["name"] for i,r in enumerate(menu["items"]) if i not in indices}=={"Venison fillet","French Toast"},"Unexpected historical dinner exclusions")
+    used={matches[i][0] for i in indices}
+    replacements=[o for i,o in enumerate(obs) if i not in used]
+    require(len(replacements)==2,"Unexpected replacement count")
+    for section,title,price in [("Main Courses","pan-fried pigeon",39500),("Desserts","quince trifle",12500)]:
+        require(sum(o["section"]==section and o["priceMinor"]==price and (o["title"]==title or o["title"].startswith(title+" ")) for o in replacements)==1,"Unexpected replacement identity or price")
     subset=dict(menu,items=rows)
     q={"restaurantSlug":slug,"city":city,"currency":currency,"service":"dinner","sourceUrl":source,"rawSha256":h["rawSha256"],"observedAt":h["observedAt"],"items":[dict(r,activationBlocked="montergade-partial-dinner-not-current-availability") for r in rows]}
     compare(subset,q,8)
