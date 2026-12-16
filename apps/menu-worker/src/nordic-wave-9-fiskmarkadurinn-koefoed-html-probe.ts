@@ -189,7 +189,21 @@ function fish(text:string,menu:Menu,drifts?:FishPriceDrift[]){
 }
 async function main(){
  const review=readReview("nordic-wave-9-food-review-2026-12-01.json");
- const revised=readReview("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json");
+ const revised=readReview("nordic-wave-9-fiskmarkadurinn-review-2026-12-16.json");
+ const prior=readReview("nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json");
+ const before=prior.restaurants.find(x=>x.restaurantSlugCandidate===fishSlug)?.menus.find(m=>m.service==="dinner");
+ const current=revised.restaurants.find(x=>x.restaurantSlugCandidate===fishSlug)?.menus.find(m=>m.service==="dinner");
+ if(!before||!current||before.source!==current.source)throw Error("Missing reviewed Fishmarket scope");
+ const raw=readFileSync(new URL("../../../docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",import.meta.url));
+ const baselineSha=createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex");
+ const pinned=JSON.parse(readFileSync(new URL("../../../docs/nordic-fishmarket-current-revision-2026-12-10.json",import.meta.url),"utf8")) as FishRevision;
+ const changed=before.items.filter(r=>r.section==="Sashimi tartar"&&r.name==="Redfish crudo"&&r.priceMinor===469000);
+ if(changed.length!==1)throw Error("Unexpected Fishmarket replacement");
+ const drift=fishPriceDiagnostic(changed[0]!,529000);
+ if(!drift)throw Error("Missing Fishmarket price revision");
+ fishRevisionEvidence(pinned,before.items,[drift],baselineSha);
+ const expected=before.items.map(r=>r===changed[0]?{...r,priceMinor:529000}:r);
+ if(JSON.stringify(current.items)!==JSON.stringify(expected))throw Error("Current Fishmarket review differs from pinned price revision");
  const client=new HttpMenuClient();
  const restaurants=[];
  const held:object[]=[];

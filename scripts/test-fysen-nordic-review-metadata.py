@@ -215,12 +215,21 @@ class ReviewMetadataTests(unittest.TestCase):
             for bad in [dict(data,held=[h,h]),dict(data,errors=[]),dict(data,restaurants=[dict(restaurantSlug=slug)])]:
                 with self.assertRaises(ValueError): check(bad)
 
+    def test_fishmarket_current_price_review(self):
+        slug="fiskmarkadurinn-adalstraeti-reykjavik"
+        _,menu,_=stage["review"](9,slug,"dinner")
+        prior=next(r for r in json.loads((ROOT/"docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json").read_text(encoding="utf-8"))["restaurants"] if r["restaurantSlugCandidate"]==slug)
+        old=next(m for m in prior["menus"] if m["service"]=="dinner")
+        self.assertEqual(menu["items"],[dict(r,priceMinor=529000) if r["name"]=="Redfish crudo" else r for r in old["items"]])
+        self.assertIn([slug,"dinner"],stage["HISTORICAL_ONLY"])
+
     def test_fishmarket_unchanged_isolated_scope(self):
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone
         import copy
         slug="fiskmarkadurinn-adalstraeti-reykjavik"
-        venue,menu,_=stage["review"](9,slug,"dinner")
+        venue=next(r for r in json.loads((ROOT/"docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json").read_text(encoding="utf-8"))["restaurants"] if r["restaurantSlugCandidate"]==slug)
+        menu=next(m for m in venue["menus"] if m["service"]=="dinner")
         now=datetime(2026,12,15,8,0,tzinfo=timezone.utc)
         drift=dict(section="Sashimi tartar",name="Redfish crudo",portion=None,reviewedPriceMinor=469000,observedPriceMinor=529000,activationAllowed=False)
         candidate=dict(status="candidate-matches-machine-diagnostic-not-published",sourceMatchesCandidate=True,reviewed=52,matchingAmounts=51,changedAmounts=1,readerVerifiedAdded=0,activationAllowed=False,publication="none")
