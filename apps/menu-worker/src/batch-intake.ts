@@ -4,7 +4,7 @@ import { normalizeDishName, type MenuObservedItem } from "@fysen/menu-core";
 import { z } from "zod";
 import { HttpMenuClient } from "./http-client.js";
 import { buildOperaMenuDiagnostic } from "./opera-menu-diagnostic.js";
-import { inspectHanamiMenuLines } from "./hanami-menu-diagnostic.js";
+import { inspectHanamiMenuLines, inspectHanamiResponse } from "./hanami-menu-diagnostic.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
 import { canonicalizeUniqueMenuSourceKeys } from "./menu-source-key-canonicalizer.js";
 import {
@@ -80,7 +80,7 @@ export interface RestaurantBatchIntakeResult {
   readonly extractionMethod: string | null;
   readonly extractorVersion: string | null;
   readonly error: string | null;
-  readonly diagnostic?: ReturnType<typeof buildOperaMenuDiagnostic> | (ReturnType<typeof inspectHanamiMenuLines> & { source: string; rawSha256: string; observedAt: string; runtimeCount: number; canonicalCount: number }) | { readonly error: string };
+  readonly diagnostic?: ReturnType<typeof buildOperaMenuDiagnostic> | (ReturnType<typeof inspectHanamiMenuLines> & { source: string; rawSha256: string; observedAt: string; runtimeCount: number; canonicalCount: number; responseEvidence?: ReturnType<typeof inspectHanamiResponse> }) | { readonly error: string };
 }
 
 export interface RestaurantBatchIntakeSummary {
@@ -257,6 +257,7 @@ export async function generateRestaurantCandidateBatch(
           try {
             diagnostic = {
               ...inspectHanamiMenuLines(extractHtmlVisibleText(stripExplicitlyHiddenHtmlContent(fetched.body)).split("\n")),
+              responseEvidence: inspectHanamiResponse(extractHtmlVisibleText(fetched.body).split("\n"),extractHtmlVisibleText(stripExplicitlyHiddenHtmlContent(fetched.body)).split("\n"),fetched),
               source: entry.menuSource.url,
               rawSha256: fetched.rawSha256,
               observedAt: fetched.fetchedAt,

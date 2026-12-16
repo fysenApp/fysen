@@ -1,3 +1,4 @@
+import {captureAnchorDiagnostic} from "./nordic-source-anchor-diagnostic.js";
 // Read-only diagnostics for the exact first-party Hanami response.
 const normalize=(s:string)=>s.normalize("NFKC").replace(/\s+/gu," ").trim();
 const headings=["zensai","izakaya style - japanske småretter","supper","spesialiteter","robatagrill","ceviche","salater","ekstra","barnemeny","fra sushibaren","hanamis spesialnigiri","hanamis spesialsashimi","gunkan maki - 2 biter","hoso maki - 6 biter","maki - 6 biter","tempuramaki - 6 biter","dessert"];
@@ -28,4 +29,15 @@ export function inspectHanamiMenuLines(raw:readonly string[]){
  }
  const scoped=selected!==null&&stop>selected?lines.slice(selected,stop):[];
  return {visibleLineCount:lines.length,menuStartCandidates:candidates.length,menuBoundaryFound:selected!==null&&stop>selected,sections,priceLineCount:sections.reduce((n,s)=>n+s.inline+s.standalone+s.perPiece+s.multiPrice,0),sharedNigiriSashimiUnits:scoped.some(s=>key(s)==="nigiri 2 biter")&&scoped.some(s=>key(s)==="sashimi 3 biter"),publication:"none" as const,activationAllowed:false as const};
+}
+
+// Compare visible text before and after explicit hidden-content filtering.
+// The caller supplies both views of the same response, never a second fetch.
+export function inspectHanamiResponse(rawLines:readonly string[],filteredLines:readonly string[],response:{status:number;contentType:string|null;bodyBytes:Uint8Array;durationMs:number}){
+ const rawCount=rawLines.filter(s=>s.trim()).length;
+ const filtered=filteredLines.map(s=>key(s)).filter(Boolean);
+ const anchors=[{key:"zensai",needle:"zensai",kind:"line" as const},{key:"izakaya",needle:"izakaya style - japanske småretter",kind:"line" as const},{key:"allergens",needle:"allergener",kind:"line" as const}];
+ const evidence=captureAnchorDiagnostic(filtered,anchors,"Hanami source response inspection",response);
+ const observation=filtered.length===0?(rawCount===0?"no-visible-text-before-filtering":"visible-text-removed-by-filtering"):Object.values(evidence.flags).every(v=>!v)?"visible-text-without-menu-anchors":"menu-anchor-observed";
+ return {observation,unfilteredVisibleLineCount:rawCount,filteredVisibleLineCount:filtered.length,responseShape:evidence.responseShape,flags:evidence.flags,accessPageHints:evidence.accessPageHints,publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const};
 }
