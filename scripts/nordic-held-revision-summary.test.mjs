@@ -87,3 +87,47 @@ test("reports bilingual migration results without historical source equivalence"
  assert.equal(summarize([rec([{...parent,bilingualEvidence:{...evidence,ordinaryMatches:22}}])]).diagnostics[0].secondaryDocumentAudit,undefined);
  assert.equal(summarize([rec([{...parent,bilingualEvidence:{...evidence,activationAllowed:true}}])]).diagnostics[0].secondaryDocumentAudit,undefined);
 });
+
+test("retains only enumerated Messinn hold reasons",()=>{
+ const {revisionEvidence,...base}=h;
+ const parent={...base,restaurantSlug:"messinn-laekjargata-reykjavik",service:"a-la-carte",diagnosticOnly:true,status:"competing-localized-menu-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const doc={language:"en",sourceUrl:"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf",expectedRows:22,status:"source-observation-held",amountMultisetMatches:false,exactHistoricalRows:0,holdReasons:["fetch-or-extraction-error","missing-document-hash"]};
+ const other={...doc,language:"is",sourceUrl:"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf",expectedRows:19,holdReasons:["private raw error"]};
+ const localizedAudit={status:"localized-document-audit-not-effective-menu-proof",precedence:"unresolved",publication:"none",activationAllowed:false,readerVerifiedAdded:0,documents:[doc,other]};
+ const result=summarize([rec([{...parent,localizedAudit}])]);
+ assert.deepEqual(result.diagnostics[0].secondaryDocumentAudit.documents[0].holdReasons,doc.holdReasons);
+ assert.equal(result.diagnostics[0].secondaryDocumentAudit.documents[1].holdReasons,undefined);
+ assert.equal(result.readerVerifiedAdded,0);
+});
+
+test("third Messinn PDF never establishes effective price or historical identity",()=>{
+ const {revisionEvidence,...base}=h;
+ const parent={...base,restaurantSlug:"messinn-laekjargata-reykjavik",service:"a-la-carte",sourceUrl:"https://www.messinn.com/en",diagnosticOnly:true,status:"competing-localized-menu-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const doc={status:"third-document-amount-multiset-only",sourceUrl:"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrkbbci2UF6ME0_messinnMENUis.pdf",landingUrl:"https://www.messinn.com/",rawSha256:"b".repeat(64),landingRawSha256:"c".repeat(64),observedAt:base.observedAt,landingObservedAt:base.observedAt,pageCount:1,amountCount:22,amountMultisetMatches:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const result=summarize([rec([{...parent,thirdDocument:doc}])]);
+ assert.equal(result.diagnostics[0].thirdDocumentAudit.amountCount,22);
+ assert.equal(result.diagnostics[0].thirdDocumentAudit.exactHistoricalRows,0);
+ assert.equal(result.diagnostics[0].thirdDocumentAudit.precedence,"unresolved");
+ assert.equal(result.readerVerifiedAdded,0);
+ assert.equal(result.diagnostics[0].sourceMatchesCandidate,false);
+ for(const patch of [{activationAllowed:true},{readerVerifiedAdded:22},{amountCount:21},{pageCount:2},{sourceUrl:"https://example.org/other.pdf"},{observedAt:"2000-01-01T00:00:00Z"},{rawSha256:"bad"},{amountMultisetMatches:false}]){
+  assert.equal(summarize([rec([{...parent,thirdDocument:{...doc,...patch}}])]).diagnostics[0].thirdDocumentAudit,undefined);
+ }
+ const held=summarize([rec([{...parent,thirdDocument:{status:"third-document-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:"private raw error"}}])]);
+ assert.deepEqual(held.diagnostics[0].thirdDocumentAudit,{status:"third-document-held",precedence:"unresolved"});
+ assert.ok(!JSON.stringify(held).includes("private raw error"));
+});
+
+test("Hommage diagnostic progress is an ordered prefix, not reader verification",()=>{
+ const {revisionEvidence,...base}=h;
+ const parent={...base,restaurantSlug:"hommage-stockholm",service:"a-la-carte",sourceUrl:"https://hommage.se/meny/",diagnosticOnly:true,status:"hommage-extra-revision-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,candidateRows:0,matchingHistoricalOffers:0,completedSections:["Hors d'oeuvres"],extraStartersReconciled:false,error:"Missing or ambiguous offer: Les Entrées"};
+ const result=summarize([rec([parent])]);
+ assert.deepEqual(result.diagnostics[0].completedSections,["Hors d'oeuvres"]);
+ assert.equal(result.diagnostics[0].extraStartersReconciled,true);
+ assert.equal(result.diagnostics[0].counts.matchingHistoricalOffers,0);
+ assert.equal(result.diagnostics[0].sourceMatchesCandidate,false);
+ assert.equal(result.readerVerifiedAdded,0);
+ for(const patch of [{completedSections:["Les Entrées"]},{completedSections:["Hors d'oeuvres","Hors d'oeuvres"]},{completedSections:["Hors d'oeuvres","unknown"]},{activationAllowed:true},{sourceUrl:"https://example.org/menu"}]){
+  assert.equal(summarize([rec([{...parent,...patch}])]).diagnostics[0].completedSections,undefined);
+ }
+});
