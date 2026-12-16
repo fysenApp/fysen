@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {oscarTitleWithoutBadge,oscarPriceFields,oscarDinnerLayout} from "./nordic-oscar-title.js";
+import {oscarTitleWithoutBadge,oscarPriceFields,oscarDinnerLayout,oscarLunchLayout,verifyOscarLunchUnits} from "./nordic-oscar-title.js";
 describe("Oscar exact dietary label normalization",()=>{
  it("retains the same reviewed potato title for separated and joined dietary badges",()=>{
   for(const title of ["Kartoffel","Kartoffel Vegetarisk","KartoffelVegetarisk","Kartoffel Vegetarian","KartoffelVegetarian"])expect(oscarTitleWithoutBadge(title)).toBe("kartoffel");
@@ -37,5 +37,24 @@ describe("Oscar redesigned Danish dinner menu",()=>{
  it("accepts only the observed price format and never counts plus-price supplements as dishes",()=>{
   expect(oscarPriceFields(["349 kr.","+15 kr.","200 g","349 kr. extra"],true)).toEqual(["349,-"]);
   expect(oscarPriceFields(["115,- / 219,-","349,-","349 kr."],false)).toEqual(["115,- / 219,-","349,-"]);
+ });
+});
+
+describe("Oscar redesigned lunch source",()=>{
+ it("bounds the new lunch menu independently of dinner",()=>{
+  const rows=[{level:1,title:"frokost i københavn k"},{level:2,title:"frokostmenu"},{level:3,title:"smørrebrød"},{level:4,title:"roastbeef"},{level:2,title:"smørrebrød til frokost"}];
+  expect(oscarLunchLayout(rows)).toEqual({start:1,end:4});
+  expect(oscarLunchLayout(rows.slice(0,1))).toBeNull();
+  expect(()=>oscarLunchLayout(rows.slice(0,4))).toThrow();
+  expect(()=>oscarLunchLayout([...rows,rows[1]!])).toThrow();
+ });
+ it("requires all three exact combined unit prices from the section",()=>{
+  const rows=["1 stk.","115 kr.","2 stk.","219 kr.","smørrebrødsfad, 6 valgfrie stykker","585 kr."];
+  expect(()=>verifyOscarLunchUnits(rows)).not.toThrow();
+  for(const amount of ["115 kr.","219 kr.","585 kr."])expect(()=>verifyOscarLunchUnits(rows.map(x=>x===amount?"999 kr.":x))).toThrow();
+ });
+ it("binds paired lunch prices without counting supplements or accepting different amounts",()=>{
+  expect(oscarPriceFields(["115 / 219 kr.","+10 kr. pr. stk.","585 kr."],true)).toEqual(["115,- / 219,-","585,-"]);
+  expect(oscarPriceFields(["115 / 229 kr."],true)).toEqual(["115,- / 229,-"]);
  });
 });

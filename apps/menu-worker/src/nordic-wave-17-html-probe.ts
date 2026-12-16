@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { load } from "cheerio";
-import {oscarTitleWithoutBadge,oscarPriceFields,oscarDinnerLayout} from "./nordic-oscar-title.js";
+import {oscarTitleWithoutBadge,oscarPriceFields,oscarDinnerLayout,oscarLunchLayout,verifyOscarLunchUnits} from "./nordic-oscar-title.js";
 import { HttpMenuClient } from "./http-client.js";
 import {independentServiceResults,twoMealRequirements} from "./nordic-service-layout.js";
 import { extractHtmlVisibleText, stripExplicitlyHiddenHtmlContent } from "./html-extractor.js";
@@ -129,10 +129,10 @@ function oscar(lunchHtml:string|null,dinnerHtml:string|null,menus:Menu[]){
  function read(html:string,service:"lunch"|"dinner",extra:Menu){
   const text=norm(extractHtmlVisibleText(html));
   requireText(text,"Bredgade 58");requireText(text,"1260 København K");
-  const bs=blocks(html),modern=service==="dinner"?oscarDinnerLayout(bs):null;
+  const bs=blocks(html),modern=service==="dinner"?oscarDinnerLayout(bs):oscarLunchLayout(bs);
   if(modern){
-   requireText(text,"Aftensmad i København K");
-   requireText(text,"Alle dage fra kl. 16.00");
+   requireText(text,service==="dinner"?"Aftensmad i København K":"Frokost i København K");
+   requireText(text,service==="dinner"?"Alle dage fra kl. 16.00":"Frokostkortet serveres dagligt fra kl. 12.00");
    requireText(text,"Køkkenet lukker kl. 21.00");
    requireText(text,"Åbent alle dage kl. 09.30-22.00");
   }else requireText(text,service==="lunch"?"serveret dagligt fra kl. 12.00":"Alle dage: 16.00-22:00");
@@ -147,7 +147,8 @@ function oscar(lunchHtml:string|null,dinnerHtml:string|null,menus:Menu[]){
   const platter=unique(shared.items,r=>r.name==="Smørrebrødsfad","six-piece offer");
   const sec=unique(scope,b=>b.level===(modern?3:2)&&b.title==="smørrebrød","sandwich section");
   if(service==="lunch"){
-   requireText(sec.lines.join(" "),"1 stk.: 115 kr.");requireText(sec.lines.join(" "),"2 stk.: 219 kr.");requireText(sec.lines.join(" "),"6 valgfrie stykker: 585 kr.");
+   if(modern)verifyOscarLunchUnits(sec.lines);
+   else {requireText(sec.lines.join(" "),"1 stk.: 115 kr.");requireText(sec.lines.join(" "),"2 stk.: 219 kr.");requireText(sec.lines.join(" "),"6 valgfrie stykker: 585 kr.");}
   }else{
    for(const [name,r] of [["1 stk.",sandwich[0]!],["2 stk.",pkg]] as const){
     const b=unique(h3,b=>b.title===name,name);
