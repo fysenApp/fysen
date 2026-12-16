@@ -147,7 +147,7 @@ function kbSunday(html:string,m:Menu){
 async function main(){
   const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-food-review-2026-12-03.json",import.meta.url),"utf8")) as Review;
   if(review.status!=="manual-source-review-only-not-production")fail("Invalid review status");
-  const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-kb-review-2026-12-08.json",import.meta.url),"utf8")) as Review;
+  const refreshed=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-13-kb-review-2026-12-16.json",import.meta.url),"utf8")) as Review;
   if(refreshed.status!=="manual-source-review-only-not-production"||refreshed.restaurants.length!==1||refreshed.restaurants[0]?.restaurantSlugCandidate!=="konstnarsbaren-smalandsgatan-stockholm")fail("Invalid KB revision");
   const specs=[
     {slug:"vltava-elielinaukio-helsinki",currency:"EUR",source:"https://www.raflaamo.fi/fi/ravintola/helsinki/vltava/menu/8118/ruokalista",services:[{name:"a-la-carte",parse:vltava}]},
