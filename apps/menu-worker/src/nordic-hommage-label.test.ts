@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {hommageOfferMatches,hommageHeldHorsDoeuvres,hommageExtraHeldStarters} from "./nordic-hommage-label.js";
+import {hommageOfferMatches,hommageHeldHorsDoeuvres,hommageExtraHeldStarters,hommageRevisedEntreeMatches,hommageHeldPetitTartare,hommageRevisedOtherMatches,hommageRevisedSectionExclusions} from "./nordic-hommage-label.js";
 const cases=[["manzanillaoliver65 kr","manzanillaoliver 65 kr",true],["manzanillaoliver 65 kr","manzanillaoliver 65 kr",true],["manzanillaoliver 650 kr","manzanillaoliver 65 kr",false],["manzanillaoliver65 kr extra","manzanillaoliver 65 kr",true],["tre sorters charcuterier75/pp","tre sorters charcuterier 75/pp",true],["tre sorters charcuterier75/st","tre sorters charcuterier 75/pp",false],["ostron - fine de claire40/st - 105/för 3st","ostron - fine de claire 40/st - 105/för 3st",true],["ostron - fine de claire40/st - 105/för 4st","ostron - fine de claire 40/st - 105/för 3st",false],["gratinerade ostron - café de paris 50/st","gratinerade ostron - café de paris50/st",true],["tête à tête350/pp","tête-à-tête 350/pp",true],["tartiflette295 kr","légumes 295 kr",false],["1 bit ost, äppelkompott70 kr","1 bit ost, äppelkompott 70 kr",true],["ktc - kaffe, tryffel, cognac160 kr","ktc - kaffe, tryffel, cognac 160 kr",true],["canard se tavla","canard se tavla",true],["canard 295 kr","canard se tavla",false],["manzanillaoliver65 krx","manzanillaoliver 65 kr",false]] as const;
 describe("Hommage exact label and price boundary",()=>{for(const [actual,expected,result] of cases)it(actual+" / "+expected,()=>expect(hommageOfferMatches(actual,expected)).toBe(result));});
 
@@ -52,4 +52,56 @@ describe("Hommage extra held starter candidates",()=>{
   [rows[0]!],
   [rows[0]!,"anklevermousse, vinteräpplen55/st extra 20 kr"]
  ])("rejects changed, ambiguous or missing extra starter candidates",(...lines)=>expect(()=>hommageExtraHeldStarters(lines)).toThrow());
+});
+
+describe("Hommage revised entree layout, observed December 16",()=>{
+ const pairs=[
+ ["bisque195⠀hummersoppa, krabba, räkor, krutonger","bisque 195 kr"],
+ ["oeuf180⠀ostronskivling, bakat ägg, jordärtskocka","oeuf 180 kr"],
+ ["rillettes145⠀mörbakade ankvingar och svensk gårdsgris, persiljesallad, dijon","rillettes 145 kr"],
+ ["fromage de la maison135⠀kronärtskockshjärta, husets färskost, grillad paprika","fromage de la maison 135 kr"]
+ ] as const;
+ for(const [actual,expected] of pairs)it(expected,()=>{
+  expect(hommageRevisedEntreeMatches(actual,expected)).toBe(true);
+  expect(hommageOfferMatches(actual,expected)).toBe(false);
+  expect(hommageRevisedEntreeMatches(actual.replace(/\d+/u,"999"),expected)).toBe(false);
+  expect(hommageRevisedEntreeMatches(actual+", 50 kr",expected)).toBe(false);
+  expect(hommageRevisedEntreeMatches(actual+", 50⠀",expected)).toBe(false);
+ });
+ it("holds the renamed starter without equating it to the historical Tartare",()=>{
+  const v="petit tartare165⠀tartare parisienne";
+  expect(hommageHeldPetitTartare(["other",v])).toBe(1);
+  expect(hommageRevisedEntreeMatches(v,"tartare 165 kr")).toBe(false);
+  expect(hommageOfferMatches(v,"tartare 165 kr")).toBe(false);
+  for(const rows of [[v,v],[v.replace("165","166")],[v+" extra 50 kr"]])expect(()=>hommageHeldPetitTartare(rows)).toThrow();
+ });
+});
+
+describe("Hommage revised main and dessert price layout",()=>{
+ const cases=[
+ ["tartiflette295⠀gräddstekt potatis och rotselleri, champinjoner","tartiflette 295 kr"],
+ ["tartare295⠀parisienne, sallad","tartare 295 kr"],
+ ["bavette350⠀steak au poivre","bavette 350 kr"],
+ ["crème brûlée125⠀","crème brûlée 125 kr"],
+ ["frangipane, körsbärskompott, vaniljglass120⠀","frangipane, körsbärskompott, vaniljglass 120 kr"],
+ ["meringue suisse med kolasås125⠀","meringue suisse med kolasås 125 kr"],
+ ["1 bit ost, äppelkompott70⠀","1 bit ost, äppelkompott 70 kr"],
+ ["ktc - kaffe, tryffel, cognac160⠀","ktc - kaffe, tryffel, cognac 160 kr"]
+ ] as const;
+ for(const [actual,expected] of cases)it(expected,()=>{
+  expect(hommageRevisedOtherMatches(actual,expected)).toBe(true);
+  expect(hommageRevisedOtherMatches(actual.replace(/\d+(?=⠀)/u,"999"),expected)).toBe(false);
+  expect(hommageRevisedOtherMatches(actual+", 50 kr",expected)).toBe(false);
+ });
+ it("holds only the reviewed new or ambiguous identities",()=>{
+  const starters=["petit tartare165⠀tartare parisienne","blinier185/pp löjrom, smörstekta blinis"];
+  expect(hommageRevisedSectionExclusions(starters,"Les Entrées")).toEqual([0,1]);
+  expect(()=>hommageRevisedSectionExclusions([starters[0]!,starters[1]!.replace("/pp","/st")],"Les Entrées")).toThrow();
+  const main="entrecôte - tète á téte455 - 355/pp svensk hängmörad";
+  expect(hommageRevisedSectionExclusions([main],"Les Plats Principaux")).toEqual([0]);
+  expect(()=>hommageRevisedSectionExclusions([main.replace("355","350")],"Les Plats Principaux")).toThrow();
+  const desserts=["coupe colonel115⠀","kvällens urval av glass eller sorbet55⠀"];
+  expect(hommageRevisedSectionExclusions(desserts,"Les Desserts")).toEqual([0,1]);
+  expect(()=>hommageRevisedSectionExclusions([...desserts,desserts[0]!],"Les Desserts")).toThrow();
+ });
 });
