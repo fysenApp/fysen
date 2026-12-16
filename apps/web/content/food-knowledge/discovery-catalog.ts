@@ -390,6 +390,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "olla-gitana", name: "Olla gitana", query: "olla gitana", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/top/que-comer-en-region-de-murcia/
   { id: "ensalada-murciana", name: "Ensalada murciana", query: "ensalada murciana", aliases: ["mojete", "moje murciano"], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/top/que-comer-en-region-de-murcia/
+  { id: "arroz-con-costillejas", name: "Arroz con costillejas", query: "arroz con costillejas", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
