@@ -213,7 +213,7 @@ def review(wave,slug,service,source=None):
     if slug=="bistro-bestick-bryggargatan-stockholm":
         path=ROOT/"docs/nordic-wave-12-bestick-current-review-2026-12-16.json"
     if slug=="konstnarsbaren-smalandsgatan-stockholm":
-        path=ROOT/"docs/nordic-wave-13-kb-review-2026-12-08.json"
+        path=ROOT/"docs/nordic-wave-13-kb-review-2026-12-16.json"
     if slug=="hantverket-sturegatan-stockholm":
         path=ROOT/"docs/nordic-wave-8-hantverket-review-2026-12-16.json"
     if slug=="grodan-grev-ture-stockholm":

@@ -335,6 +335,14 @@ class ReviewMetadataTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             stage["compare"](menu,dict(proof,observedAt="2026-12-08T12:00:00Z"),len(menu["items"]))
 
+    def test_kb_weekly_revision_preserves_other_services(self):
+        slug="konstnarsbaren-smalandsgatan-stockholm"
+        venue,menu,_=stage["review"](13,slug,"weekly-lunch")
+        prior=json.loads((ROOT/"docs/nordic-wave-13-kb-review-2026-12-08.json").read_text(encoding="utf-8"))["restaurants"][0]
+        self.assertEqual([(r["name"],r["priceMinor"]) for r in menu["items"]],[("Oklassisk Wallenbergare",32500),("Asiatisk nudelsallad",32500),("Smörrebröd",33500),("Viltskavgryta",32500)])
+        self.assertEqual([m for m in venue["menus"] if m["service"]!="weekly-lunch"],[m for m in prior["menus"] if m["service"]!="weekly-lunch"])
+        self.assertIn([slug,"weekly-lunch"],stage["HISTORICAL_ONLY"])
+
     def test_kb_weekly_scope_is_not_generic_child_scope(self):
         slug="konstnarsbaren-smalandsgatan-stockholm"
         _,menu,_=stage["review"](13,slug,"weekly-lunch")
