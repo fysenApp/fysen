@@ -24,6 +24,10 @@ on:
       - "docs/nordic-reader-priority-source-review-*.json"
       - ".github/workflows/nordic-consolidated-review.yml"
       - "scripts/stage-fysen-nordic-reviewed-subsets.py"
+      - "scripts/nordic-old-iceland-partial-evidence.py"
+      - "scripts/test-nordic-old-iceland-partial-evidence.py"
+      - "scripts/build-fysen-nordic-wave3-subset.py"
+      - "scripts/verify-fysen-nordic-wave3-subset.mjs"
       - "scripts/stage-fysen-nordic-wave7-10.py"
       - "scripts/audit-fysen-nordic-stage-plan.py"
       - "scripts/audit-fysen-nordic-coverage.py"
@@ -90,6 +94,7 @@ jobs:
           python3 scripts/test-fysen-nordic-dated-schedules.py || status=1
           python3 scripts/test-fysen-nordic-nyhavn-calendar.py || status=1
           python3 scripts/test-fysen-nordic-review-metadata.py || status=1
+          python3 scripts/test-nordic-old-iceland-partial-evidence.py || status=1
           python3 scripts/test-fysen-lisa-pdf-evidence.py || status=1
           python3 scripts/audit-fysen-nordic-order-channel.py --self-test || status=1
           node --test scripts/nordic-scoped-evidence.test.mjs || status=1
