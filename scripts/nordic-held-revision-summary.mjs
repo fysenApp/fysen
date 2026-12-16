@@ -27,7 +27,9 @@ function secondaryDocumentAudit(h){
    if(d.expectedRows!==count||typeof d.amountMultisetMatches!=="boolean"||![0,language==="en"?22:0].includes(d.exactHistoricalRows))return undefined;
    if(d.status==="source-observation-held"){
     if(d.exactHistoricalRows!==0||d.amountMultisetMatches)return undefined;
-    documents.push({language,expectedRows:count,status:d.status,amountMultisetMatches:false,exactHistoricalRows:0});
+    const allowed=["fetch-or-extraction-error","page-count-unconfirmed","complete-text-unconfirmed","line-count-unconfirmed","invalid-diagnostic-authority","missing-document-hash","observation-time-unconfirmed"];
+    const holdReasons=Array.isArray(d.holdReasons)&&d.holdReasons.length>0&&d.holdReasons.length<=allowed.length&&new Set(d.holdReasons).size===d.holdReasons.length&&d.holdReasons.every(reason=>allowed.includes(reason))?d.holdReasons:undefined;
+    documents.push({language,expectedRows:count,status:d.status,amountMultisetMatches:false,exactHistoricalRows:0,...(holdReasons?{holdReasons}:{})});
     continue;
    }
    if(!digest(d.rawSha256)||!dated(d.observedAt)||!Number.isSafeInteger(d.observedAmounts)||d.observedAmounts<0||d.observedAmounts>180)return undefined;
