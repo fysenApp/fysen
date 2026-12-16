@@ -46,6 +46,19 @@ function secondaryDocumentAudit(h){
  }
  return undefined;
 }
+// The third locale document is a separate diagnostic, not reader proof.
+function thirdMessinnDocument(h){
+ const d=h.thirdDocument;
+ if(h.restaurantSlug!=="messinn-laekjargata-reykjavik"||h.service!=="a-la-carte"||h.sourceUrl!=="https://www.messinn.com/en"||!d||d.publication!=="none"||d.activationAllowed!==false||d.readerVerifiedAdded!==0)return undefined;
+ if(["third-document-held","third-document-unavailable"].includes(d.status))return {status:d.status,precedence:"unresolved"};
+ if(!["third-document-amount-multiset-only","third-document-amount-evidence-held"].includes(d.status)||d.sourceUrl!=="https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrkbbci2UF6ME0_messinnMENUis.pdf"||d.landingUrl!=="https://www.messinn.com/")return undefined;
+ if(![d.rawSha256,d.landingRawSha256].every(x=>typeof x==="string"&&/^[a-f0-9]{64}$/u.test(x)))return undefined;
+ const times=[h.observedAt,d.landingObservedAt,d.observedAt].map(x=>typeof x==="string"?Date.parse(x):NaN);
+ if(!times.every(Number.isFinite)||Math.max(...times)-Math.min(...times)>600000)return undefined;
+ if(!Number.isSafeInteger(d.pageCount)||d.pageCount<1||d.pageCount>100||!Number.isSafeInteger(d.amountCount)||d.amountCount<0||d.amountCount>180||typeof d.amountMultisetMatches!=="boolean")return undefined;
+ if(d.amountMultisetMatches!==(d.status==="third-document-amount-multiset-only")||(d.amountMultisetMatches&&(d.pageCount!==1||d.amountCount!==22)))return undefined;
+ return {status:d.status,precedence:"unresolved",sourceUrl:d.sourceUrl,rawSha256:d.rawSha256,observedAt:d.observedAt,landingRawSha256:d.landingRawSha256,landingObservedAt:d.landingObservedAt,pageCount:d.pageCount,amountCount:d.amountCount,amountMultisetMatches:d.amountMultisetMatches,exactHistoricalRows:0};
+}
 // Report held diagnostic evidence without making it a successful source report.
 export function summarizeHeldRevisions(records){
  const results=[],seen=new Set();
@@ -67,7 +80,8 @@ export function summarizeHeldRevisions(records){
    const counts=Object.fromEntries(fields.filter(k=>Number.isSafeInteger(e[k])&&e[k]>=0).map(k=>[k,e[k]]));
    const shape=safe&&h.diagnosticOnly===true&&e.status==="source-anchor-check-held"?safeResponseShape(e.responseShape):undefined;
    const secondary=safe&&h.diagnosticOnly===true?secondaryDocumentAudit(h):undefined;
-   results.push({...(secondary?{secondaryDocumentAudit:secondary}:{}),...(shape?{responseShape:shape}:{}),file,restaurantSlug:slug,service,sourceUrl:source,observedAt:h.observedAt??null,rawSha256:digest,status:safe?String(e.status??"diagnostic-only").slice(0,100):"invalid-diagnostic-authority",sourceMatchesCandidate:safe&&e.sourceMatchesCandidate===true,counts:safe?counts:{},...(safe&&typeof e.currentDaySpecialObserved==="boolean"?{currentDaySpecialObserved:e.currentDaySpecialObserved}:{}),...(typeof e.error==="string"?{error:e.error.slice(0,400)}:{}),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
+   const third=safe&&h.diagnosticOnly===true?thirdMessinnDocument(h):undefined;
+   results.push({...(third?{thirdDocumentAudit:third}:{}),...(secondary?{secondaryDocumentAudit:secondary}:{}),...(shape?{responseShape:shape}:{}),file,restaurantSlug:slug,service,sourceUrl:source,observedAt:h.observedAt??null,rawSha256:digest,status:safe?String(e.status??"diagnostic-only").slice(0,100):"invalid-diagnostic-authority",sourceMatchesCandidate:safe&&e.sourceMatchesCandidate===true,counts:safe?counts:{},...(safe&&typeof e.currentDaySpecialObserved==="boolean"?{currentDaySpecialObserved:e.currentDaySpecialObserved}:{}),...(typeof e.error==="string"?{error:e.error.slice(0,400)}:{}),publication:"none",activationAllowed:false,readerVerifiedAdded:0});
   }
  }
  const byFingerprint=new Map();
