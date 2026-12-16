@@ -261,6 +261,34 @@ class ReviewMetadataTests(unittest.TestCase):
         self.assertIn("Uke 51",result)
         self.assertNotIn("Uke 50",result)
 
+    def test_hommage_unchanged_isolated_scope(self):
+        import copy
+        from tempfile import TemporaryDirectory
+        from datetime import datetime,timezone
+        slug="hommage-stockholm"
+        venue,menu,_=stage["review"](24,slug,"a-la-carte")
+        held={"Manzanillaoliver","Tre sorters charcuterier","Brandade","Entrecôte","Tête-à-tête"}
+        current=[dict(r,name="Tartiflette" if r["name"]=="Légumes" else r["name"]) for r in menu["items"] if r["name"] not in held and not (r["name"]=="Tartare" and r.get("portion")=="starter")]
+        for r in current:
+            portion=r.get("portion")
+            r.update(priceScope="per-person" if portion=="per person" else "per-piece" if portion in ("1 pc","per piece") else "portion-specific" if portion else "individual",activationBlocked="holiday-closure-and-service-review-required",closureNotice="24 December through 4 January")
+        h=dict(restaurantSlug=slug,service="a-la-carte",sourceUrl=menu["source"],diagnosticOnly=True,publication="none",activationAllowed=False,readerVerifiedAdded=0,status="hommage-extra-revision-held",diagnosticCompleted=True,completedSections=["Hors d'oeuvres","Les Entrées","Les Plats Principaux","Les Desserts"],closureNotice="24 December through 4 January",candidateRows=14,matchingHistoricalOffers=13,extraStartersReconciled=True,heldNames=["Manzanillaoliver","Tre sorters charcuterier","Tartare (starter)","Brandade","Entrecôte","Tête-à-tête"],rawSha256="a"*64,identityRawSha256="b"*64,observedAt="2026-12-16T10:00:00Z",identityObservedAt="2026-12-16T10:00:05Z",observations=current)
+        data=dict(status="partial-review-not-published",publication="none",restaurants=[],errors=[dict(restaurantSlug=slug,service="a-la-carte",error="Hommage revised menu still held")],held=[h])
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            file=root/"diagnostic-wave-24-probe-1.json"
+            def check(d):
+                file.write_text(json.dumps(d),encoding="utf-8")
+                return stage["hommage_unchanged_evidence"](root,menu,venue["city"],venue["currency"],datetime(2026,12,16,10,1,tzinfo=timezone.utc))
+            _,subset,rows,q=check(data)
+            self.assertEqual(len(rows),13)
+            self.assertNotIn("Tartiflette",[r["name"] for r in rows])
+            self.assertEqual(stage["compare"](subset,q,13),rows)
+            for field,value in [("diagnosticCompleted",False),("candidateRows",13),("identityObservedAt","2026-12-15T10:00:00Z"),("observations",current[:-1])]:
+                bad=copy.deepcopy(data)
+                bad["held"][0][field]=value
+                with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
+
     def test_kopar_unchanged_isolated_scope(self):
         from tempfile import TemporaryDirectory
         from datetime import datetime,timezone

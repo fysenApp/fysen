@@ -512,9 +512,12 @@ def compare(menu,q,count):
         check_nyhavn(menu,q)
     elif q.get("restaurantSlug")=="hommage-stockholm":
         require(menu["service"]=="a-la-carte" and menu.get("scope")=="HOLD entire menu until directly retrieved and reconciled","Unexpected Hommage review scope")
+        partial=q.get("hommageHistoricalSubset") is True
+        require(count==(13 if partial else 20),"Unexpected Hommage evidence count")
+        closure="24 December through 4 January" if partial else "24 December through 2 January"
         for x in actual:
             unit="per-person" if x.get("portion")=="per person" else "per-piece" if x.get("portion") in ("1 pc","per piece") else "portion-specific" if x.get("portion") else "individual"
-            require(x.get("priceScope")==unit and x.get("activationBlocked")=="holiday-closure-and-service-review-required" and x.get("closureNotice")=="24 December through 2 January","Missing Hommage price scope or holiday hold")
+            require(x.get("priceScope")==unit and x.get("activationBlocked")=="holiday-closure-and-service-review-required" and x.get("closureNotice")==closure,"Missing Hommage price scope or holiday hold")
     elif "scope" in menu and not (riche_daily or sturehof or q.get("restaurantSlug")=="sea-horse-kapteeninkatu-helsinki" or (q.get("restaurantSlug")=="konstnarsbaren-smalandsgatan-stockholm" and menu["service"]=="weekly-lunch")):
         # The named exceptions have already passed their exact, restaurant-specific scope and activation-hold checks above.
         require(menu["service"] in ("children","christmas-group-menu"),"Unsupported menu scope")
@@ -644,6 +647,7 @@ def labels(menu,row,observed):
         result.append("Oppgitt søndagsåpning 13–22; kjøkkenet stenger én time før. Stengt 24.–27. desember og 1.–3. januar; særskilt menytilgjengelighet ikke bekreftet.")
     if observed.get("activationBlocked")=="weekly-validity-not-stated": result.append("Uke og gyldighetsdato ikke oppgitt; kun dokumentert menyhistorikk")
     if observed.get("closureNotice")=="24 December through 2 January": result.append("Oppgitt stengt 24. desember–2. januar")
+    if observed.get("closureNotice")=="24 December through 4 January": result.append("Delvis menyhistorikk; oppgitt stengt 24. desember–4. januar; tilgjengelighet ikke bekreftet")
     if observed.get("packageOnly") is True: result.append("Kun tillegg til meny")
     if observed.get("wholePartyRequired") is True: result.append("Må bestilles av hele bordet")
     if observed.get("priceScope")=="per-person-package-addon": result.append("Tillegg til meny, pris per person")
@@ -995,6 +999,44 @@ def bestick_unchanged_evidence(directory,menu,city,currency,now=None):
     compare(subset,q,20)
     return p,subset,rows,q
 
+def hommage_unchanged_evidence(directory,menu,city,currency,now=None):
+    """Admit only the 13 exact historical matches from a complete revised diagnostic."""
+    slug="hommage-stockholm"
+    source="https://hommage.se/meny/"
+    service="a-la-carte"
+    require(menu["service"]==service and menu["source"]==source and city=="Stockholm" and currency=="SEK" and len(menu["items"])==20,"Unexpected Hommage scope")
+    base=ROOT/"docs/nordic-wave-24-food-review-2026-12-03.json"
+    raw=base.read_bytes()
+    require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="8ed5c826a6f83a5ec3335c276d1c5c673c5c8252","Unreviewed Hommage baseline")
+    _,reviewed,_=review(24,slug,service)
+    require(menu==reviewed,"Changed Hommage baseline")
+    for p in sorted(directory.glob("wave-24-probe-*.json")):
+        require(not any(r.get("restaurantSlug")==slug for r in load(p).get("restaurants",[])),"Conflicting successful Hommage report")
+    hits=[(p,d,h) for p in sorted(directory.glob("diagnostic-wave-24-probe-*.json")) for d in [load(p)] for h in d.get("held",[]) if h.get("restaurantSlug")==slug and h.get("service")==service]
+    require(len(hits)==1,"Missing or ambiguous Hommage diagnostic")
+    p,d,h=hits[0]
+    require(d.get("status")=="partial-review-not-published" and d.get("publication")=="none" and d.get("restaurants")==[] and d.get("errors")==[{"restaurantSlug":slug,"service":service,"error":"Hommage revised menu still held"}],"Unexpected Hommage envelope")
+    expected={"sourceUrl":source,"diagnosticOnly":True,"publication":"none","activationAllowed":False,"readerVerifiedAdded":0,"status":"hommage-extra-revision-held","diagnosticCompleted":True,"completedSections":["Hors d'oeuvres","Les Entrées","Les Plats Principaux","Les Desserts"],"closureNotice":"24 December through 4 January","candidateRows":14,"matchingHistoricalOffers":13,"extraStartersReconciled":True,"heldNames":["Manzanillaoliver","Tre sorters charcuterier","Tartare (starter)","Brandade","Entrecôte","Tête-à-tête"]}
+    require(all(h.get(k)==v for k,v in expected.items()),"Incomplete Hommage revised reconciliation")
+    require(all(re.fullmatch(r"[a-f0-9]{64}",h.get(k,"")) for k in ("rawSha256","identityRawSha256")),"Missing Hommage digests")
+    now=now or datetime.now(timezone.utc)
+    times=[datetime.fromisoformat(h[k].replace("Z","+00:00")) for k in ("observedAt","identityObservedAt")]
+    require(all(x.tzinfo is not None and timedelta(0)<=now-x<=timedelta(hours=2) for x in times) and abs(times[0]-times[1])<=timedelta(minutes=10),"Stale or incoherent Hommage evidence")
+    held={"Manzanillaoliver","Tre sorters charcuterier","Brandade","Entrecôte","Tête-à-tête","Légumes"}
+    rows=[r for r in menu["items"] if r["name"] not in held and not (r["name"]=="Tartare" and r.get("portion")=="starter")]
+    replacement=next(r for r in menu["items"] if r["name"]=="Légumes")
+    current=rows+[dict(replacement,name="Tartiflette")]
+    def observed_row(r):
+        portion=r.get("portion")
+        unit="per-person" if portion=="per person" else "per-piece" if portion in ("1 pc","per piece") else "portion-specific" if portion else "individual"
+        return dict(r,priceScope=unit,activationBlocked="holiday-closure-and-service-review-required",closureNotice="24 December through 4 January")
+    actual=h.get("observations",[])
+    require(len(rows)==13 and len(actual)==14 and sorted(json.dumps(r,sort_keys=True,ensure_ascii=False) for r in actual)==sorted(json.dumps(observed_row(r),sort_keys=True,ensure_ascii=False) for r in current),"Changed Hommage row identities or amounts")
+    subset=dict(menu,items=rows)
+    q={"restaurantSlug":slug,"city":city,"currency":currency,"service":service,"sourceUrl":source,"rawSha256":h["rawSha256"],"observedAt":h["observedAt"],"identityProof":{"url":"https://hommage.se/hitta-hit/","rawSha256":h["identityRawSha256"],"observedAt":h["identityObservedAt"]},"hommageHistoricalSubset":True,"items":[observed_row(r) for r in rows]}
+    compare(subset,q,13)
+    return p,subset,rows,q
+
 def kopar_unchanged_evidence(directory,menu,city,currency,now=None):
     """Only the pinned, fully reconciled seasonal candidate supports the 13 common rows."""
     slug="kopar-geirsgata-reykjavik"
@@ -1073,6 +1115,9 @@ def main():
                         elif slug=="islenski-barinn-ingolfsstraeti-reykjavik" and service=="a-la-carte" and n==48 and any(x["name"]=="Flatkaka með hangikjöti" for x in m["items"]):
                             path,subset,rows,q=islenski_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="15 changed prices and 2 changed identities; separate revision held"
+                        elif slug=="hommage-stockholm" and service=="a-la-carte" and n==20:
+                            path,subset,rows,q=hommage_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
+                            reason="Seven historical identities held; 13 exact matches in revised menu"
                         elif slug=="kopar-geirsgata-reykjavik" and service=="a-la-carte-and-set-menus" and n==27:
                             path,subset,rows,q=kopar_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="14 historical titles absent from seasonal menu; separate revision held"
