@@ -15,10 +15,19 @@ export function auditMessinnLocalized(observations:readonly LocalizedObservation
   const v=versions.find(v=>v.language===language&&v.source===url),o=observations.find(o=>o.sourceUrl===url);
   if(!v||!o)throw Error("Unexpected localized source");
   need(v.pageCount===1&&v.items.length===count&&v.items.every(r=>r.page===1&&r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0),"Invalid pinned menu");
-  if(o.error||o.pageCount!==1||o.truncated!==false||!Array.isArray(o.lines)||o.lines.length!==o.lineCount||o.publication!=="none"||o.activationAllowed!==false||o.readerVerifiedAdded!==0||!(/^[a-f0-9]{64}$/u.test(o.rawSha256??""))||!o.observedAt||!Number.isFinite(Date.parse(o.observedAt))||Math.abs(Date.parse(o.observedAt)-landing)>600000){
-   return {language,sourceUrl:url,expectedRows:count,status:"source-observation-held",amountMultisetMatches:false,exactHistoricalRows:0};
+  const reasons:string[]=[];
+  if(o.error)reasons.push("fetch-or-extraction-error");
+  if(o.pageCount!==1)reasons.push("page-count-unconfirmed");
+  if(o.truncated!==false)reasons.push("complete-text-unconfirmed");
+  if(!Array.isArray(o.lines)||o.lines.length!==o.lineCount)reasons.push("line-count-unconfirmed");
+  if(o.publication!=="none"||o.activationAllowed!==false||o.readerVerifiedAdded!==0)reasons.push("invalid-diagnostic-authority");
+  if(!(/^[0-9a-f]{64}$/u.test(o.rawSha256??"")))reasons.push("missing-document-hash");
+  if(!o.observedAt||!Number.isFinite(Date.parse(o.observedAt))||Math.abs(Date.parse(o.observedAt)-landing)>600000)reasons.push("observation-time-unconfirmed");
+  if(reasons.length){
+   return {language,sourceUrl:url,expectedRows:count,status:"source-observation-held",holdReasons:reasons,amountMultisetMatches:false,exactHistoricalRows:0};
   }
-  const observed=prices(o.lines);
+
+  const observed=prices(o.lines!);
   const same=observed.length===o.standaloneAmountCount&&JSON.stringify(sorted(observed))===JSON.stringify(sorted(v.items.map(r=>r.priceMinor)));
   const exact=language==="en"&&same&&o.matchesHistoricalEnglish===true;
   return {language,sourceUrl:url,expectedRows:count,observedAt:o.observedAt,rawSha256:o.rawSha256,observedAmounts:observed.length,amountMultisetMatches:same,exactHistoricalRows:exact?22:0,status:exact?"historical-english-document-reconciled":same?"amount-multiset-only-not-row-proof":"amount-evidence-held"};
