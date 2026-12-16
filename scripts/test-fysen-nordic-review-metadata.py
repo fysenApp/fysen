@@ -294,6 +294,39 @@ class ReviewMetadataTests(unittest.TestCase):
                 bad["held"][0][field]=value
                 with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
 
+    def test_montergade_unchanged_dinner_isolated_scope(self):
+        import copy
+        from tempfile import TemporaryDirectory
+        from datetime import datetime,timezone
+        slug="montergade-kobenhavn"
+        venue,menu,_=stage["review"](10,slug,"dinner")
+        aliases={"Lemon sole Walewska":"Lemon sole á la Madame Walewska","Venison fillet":"Danish venison fillet","Risalamande":"Ris á la mande"}
+        sections=["Starters","Main Courses","Desserts"]
+        omitted={"Venison fillet","Tournedos Rossini"}
+        tables=[[[((aliases.get(r["name"],r["name"]) if r["name"] not in omitted else ("Pan-fried pigeon" if r["name"]=="Venison fillet" else "Different main"))+(" price per piece" if r.get("portion")=="per piece" else "")).lower(),str(r["priceMinor"]//100)+" kr."] for r in menu["items"] if r["section"]==sec] for sec in sections]
+        rows=[r for r in menu["items"] if r["name"] not in omitted]
+        obs=[dict(section=sec,title=title,priceMinor=int(amount.split()[0])*100) for sec,table in zip(sections,tables) for title,amount in table]
+        keys=[json.dumps([r["section"],r["name"],r.get("portion")],ensure_ascii=False,separators=(",",":")) for r in rows]
+        e=dict(status="dinner-comparison-diagnostic-only",comparable=True,matchingHistoricalOffers=8,observedCurrentRows=10,unmatchedHistoricalOffers=2,publication="none",activationAllowed=False,readerVerifiedAdded=0,observations=obs,matchedHistoricalKeys=keys)
+        h=dict(restaurantSlug=slug,service="dinner",sourceUrl=menu["source"],diagnosticOnly=True,status="dinner-revision-held",publication="none",activationAllowed=False,readerVerifiedAdded=0,identityMatches=True,serviceMatches=True,tableCount=3,truncated=False,rawSha256="a"*64,observedAt="2026-12-16T10:00:00Z",error="Changed item identity: pan-fried pigeon",observedTables=tables,revisionEvidence=e)
+        data=dict(status="partial-review-not-published",publication="none",restaurants=[],errors=[dict(restaurantSlug=slug,service="dinner",error=h["error"])],held=[h])
+        with TemporaryDirectory() as directory:
+            root=Path(directory)
+            file=root/"diagnostic-wave-10-probe-2.json"
+            def check(d):
+                file.write_text(json.dumps(d),encoding="utf-8")
+                return stage["montergade_unchanged_dinner_evidence"](root,menu,venue["city"],venue["currency"],datetime(2026,12,16,10,1,tzinfo=timezone.utc))
+            _,subset,actual,q=check(data)
+            self.assertEqual(actual,rows)
+            self.assertEqual(stage["compare"](subset,q,8),rows)
+            for field,value in [("truncated",True),("identityMatches",False),("observedTables",tables[:-1]),("observedAt","2026-12-15T10:00:00Z")]:
+                bad=copy.deepcopy(data)
+                bad["held"][0][field]=value
+                with self.subTest(field=field),self.assertRaises(ValueError): check(bad)
+            bad=copy.deepcopy(data)
+            bad["held"][0]["observedTables"][0][0][1]="999 kr."
+            with self.assertRaises(ValueError): check(bad)
+
     def test_hommage_unchanged_isolated_scope(self):
         import copy
         from tempfile import TemporaryDirectory

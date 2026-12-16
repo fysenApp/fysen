@@ -564,6 +564,8 @@ def labels(menu,row,observed):
     if observed.get("activationBlocked")=="bilingual-source-migration-not-current-availability":
         result.append("Menyhistorikk: svensk og engelsk kilde samsvarer; nytt kildepunkt; tilgjengelighet ikke bekreftet")
         if observed.get("sourceTitle")!=row["name"]: result.append("Kildens rettsnavn: "+observed["sourceTitle"])
+    if observed.get("activationBlocked")=="montergade-partial-dinner-not-current-availability":
+        result.append("Delvis middagshistorikk: åtte uendrede tilbud; to uavklarte tilbud utelatt; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="kopar-seasonal-price-observation-not-current-availability":
         result.append("Sesongmeny: uendret pris og identitet; 14 historiske retter ikke vist; tilgjengelighet ikke bekreftet")
     if observed.get("activationBlocked")=="bestick-partial-price-observation-not-current-availability":
@@ -1044,6 +1046,62 @@ def borgmastarn_migrated_evidence(directory,menu,city,currency,now=None):
     compare(migrated,q,20)
     return p,migrated,rows,q
 
+def montergade_unchanged_dinner_evidence(directory,menu,city,currency,now=None):
+    """Independently reconstruct eight exact historical matches from three complete dinner tables."""
+    slug="montergade-kobenhavn"
+    source="https://montergade.dk/en/aftenkort"
+    require(menu["service"]=="dinner" and menu["source"]==source and city=="København" and currency=="DKK" and len(menu["items"])==10 and menu.get("localService")=="Monday–Saturday 18:00–21:00","Unexpected Møntergade scope")
+    base=ROOT/"docs/nordic-wave-10-montergade-review-2026-12-04.json"
+    raw=base.read_bytes()
+    require(hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()=="c8db7dcf7af52d52da40e9d8b88aca931429df49","Unreviewed Møntergade baseline")
+    _,reviewed,_=review(10,slug,"dinner")
+    require(menu==reviewed,"Changed Møntergade baseline")
+    for p in sorted(directory.glob("wave-10-probe-*.json")):
+        require(not any(r.get("restaurantSlug")==slug and r.get("service")=="dinner" for r in load(p).get("restaurants",[])),"Conflicting successful dinner proof")
+    hits=[(p,d,h) for p in sorted(directory.glob("diagnostic-wave-10-probe-*.json")) for d in [load(p)] for h in d.get("held",[]) if h.get("restaurantSlug")==slug and h.get("service")=="dinner"]
+    require(len(hits)==1,"Missing or ambiguous Møntergade diagnostic")
+    p,d,h=hits[0]
+    require(d.get("status")=="partial-review-not-published" and d.get("publication")=="none" and not any(r.get("restaurantSlug")==slug and r.get("service")=="dinner" for r in d.get("restaurants",[])),"Invalid dinner envelope")
+    errors=[e for e in d.get("errors",[]) if e.get("restaurantSlug")==slug and e.get("service")=="dinner"]
+    require(len(errors)==1 and errors[0].get("error")==h.get("error") and str(h.get("error","")).startswith("Changed item identity: "),"Unexpected dinner failure")
+    expected={"status":"dinner-revision-held","sourceUrl":source,"diagnosticOnly":True,"publication":"none","activationAllowed":False,"readerVerifiedAdded":0,"identityMatches":True,"serviceMatches":True,"tableCount":3,"truncated":False}
+    require(all(h.get(k)==v for k,v in expected.items()),"Incomplete dinner source evidence")
+    now=now or datetime.now(timezone.utc)
+    observed=datetime.fromisoformat(h["observedAt"].replace("Z","+00:00"))
+    require(re.fullmatch(r"[a-f0-9]{64}",h.get("rawSha256","")) and observed.tzinfo is not None and timedelta(0)<=now-observed<=timedelta(hours=2),"Invalid or stale dinner proof")
+    sections=["Starters","Main Courses","Desserts"]
+    tables=h.get("observedTables",[])
+    require(len(tables)==3 and all(isinstance(table,list) and 0<len(table)<=50 for table in tables),"Missing complete dinner tables")
+    obs=[]
+    for sec,table in zip(sections,tables):
+        for cells in table:
+            require(isinstance(cells,list) and len(cells)==2 and all(isinstance(c,str) and len(c)<=500 for c in cells),"Unexpected dinner table row")
+            title,amount=cells
+            if (title,amount)==("item","price") or (title=="fish of the day" and amount=="kr."):
+                continue
+            # Unpriced market dish text may contain a description, but must retain its exact heading and no amount.
+            if title.startswith("fish of the day ") and amount=="kr.":
+                continue
+            m=re.fullmatch(r"(\d{1,4})\s*kr\.",amount)
+            require(m and int(m[1])>0 and title,"Unexpected unpriced or malformed dinner row")
+            obs.append({"section":sec,"title":title,"priceMinor":int(m[1])*100})
+    e=h.get("revisionEvidence",{})
+    require(all(e.get(k)==v for k,v in {"status":"dinner-comparison-diagnostic-only","comparable":True,"matchingHistoricalOffers":8,"observedCurrentRows":10,"unmatchedHistoricalOffers":2,"publication":"none","activationAllowed":False,"readerVerifiedAdded":0}.items()) and e.get("observations")==obs and len(obs)==10,"Dinner comparison mismatch")
+    aliases={"Lemon sole Walewska":"Lemon sole á la Madame Walewska","Venison fillet":"Danish venison fillet","Risalamande":"Ris á la mande"}
+    normalize=lambda s:" ".join(unicodedata.normalize("NFKC",s).replace("’","'").replace("‘","'").replace("–","-").replace("—","-").lower().split())
+    matches=[]
+    for row in menu["items"]:
+        anchor=normalize(aliases.get(row["name"],row["name"]))
+        matches.append([i for i,o in enumerate(obs) if o["section"]==row["section"] and o["priceMinor"]==row["priceMinor"] and (o["title"]==anchor or o["title"].startswith(anchor+" ") or o["title"].startswith(anchor+",")) and (row.get("portion")!="per piece" or "price per piece" in o["title"])])
+    indices=[i for i,hit in enumerate(matches) if len(hit)==1 and sum(hit[0] in other for other in matches)==1]
+    rows=[menu["items"][i] for i in indices]
+    keys=[json.dumps([r["section"],r["name"],r.get("portion")],ensure_ascii=False,separators=(",",":")) for r in rows]
+    require(len(rows)==8 and e.get("matchedHistoricalKeys")==keys,"Unexpected dinner matching identities")
+    subset=dict(menu,items=rows)
+    q={"restaurantSlug":slug,"city":city,"currency":currency,"service":"dinner","sourceUrl":source,"rawSha256":h["rawSha256"],"observedAt":h["observedAt"],"items":[dict(r,activationBlocked="montergade-partial-dinner-not-current-availability") for r in rows]}
+    compare(subset,q,8)
+    return p,subset,rows,q
+
 def hommage_unchanged_evidence(directory,menu,city,currency,now=None):
     """Admit only the 13 exact historical matches from a complete revised diagnostic."""
     slug="hommage-stockholm"
@@ -1164,6 +1222,9 @@ def main():
                         elif slug=="islenski-barinn-ingolfsstraeti-reykjavik" and service=="a-la-carte" and n==48 and any(x["name"]=="Flatkaka með hangikjöti" for x in m["items"]):
                             path,subset,rows,q=islenski_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="15 changed prices and 2 changed identities; separate revision held"
+                        elif slug=="montergade-kobenhavn" and service=="dinner" and n==10:
+                            path,subset,rows,q=montergade_unchanged_dinner_evidence(evidence_dir,m,r["city"],r["currency"])
+                            reason="Two changed or unresolved dinner offers held; eight exact historical matches"
                         elif slug=="hommage-stockholm" and service=="a-la-carte" and n==20:
                             path,subset,rows,q=hommage_unchanged_evidence(evidence_dir,m,r["city"],r["currency"])
                             reason="Seven historical identities held; 13 exact matches in revised menu"
