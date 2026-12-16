@@ -45,6 +45,15 @@ describe("Independent English migration corroboration",()=>{
  it("matches 22 bilingual prices but retains four historical unit or missing-amount holds",()=>{
   expect(reconcileBorgmastarnEnglish(blocks,bilingual.rows,report.rows)).toEqual({status:"bilingual-source-migration-reconciled",observedCurrentRows:22,bilingualPriceMatches:22,ordinaryMatches:20,unresolvedUnitRows:2,absentSecondAmounts:2,publication:"none",activationAllowed:false,readerVerifiedAdded:0});
  });
+ it("accepts joined currency nodes only when the exact reviewed title and amount still match",()=>{
+  const joined=blocks.map(b=>({...b,text:b.text.replace(/ SEK /gu,"SEK ")}));
+  expect(reconcileBorgmastarnEnglish(joined,bilingual.rows,report.rows).ordinaryMatches).toBe(20);
+  const change=(text:string)=>joined.map((b,i)=>i===0?{...b,text}:b);
+  expect(()=>reconcileBorgmastarnEnglish(change(joined[0]!.text.replace("Marinated olives","Unreviewed Marinated olives extra")),bilingual.rows,report.rows)).toThrow();
+  expect(()=>reconcileBorgmastarnEnglish(change(joined[0]!.text.replace("SEK 85","SEK 850")),bilingual.rows,report.rows)).toThrow();
+  expect(()=>reconcileBorgmastarnEnglish(change(joined[0]!.text+" surpriseSEK 99"),bilingual.rows,report.rows)).toThrow();
+  expect(()=>reconcileBorgmastarnEnglish(change(joined[0]!.text.replace("SEK 85","SEK 85x")),bilingual.rows,report.rows)).toThrow();
+ });
  it("rejects changed English prices, titles, sections, extra amounts, and unsupported unit claims",()=>{
   const change=(i:number,text:string)=>blocks.map((b,j)=>j===i?{...b,text}:b);
   expect(()=>reconcileBorgmastarnEnglish(change(0,blocks[0]!.text.replace("SEK 85","SEK 86")),bilingual.rows,report.rows)).toThrow();
