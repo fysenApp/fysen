@@ -67,3 +67,10 @@ export function captureLuzetteWeeklyEvidence(entries:readonly {section:string;te
  const weekly=splitLuzetteLunch(entries).weekly;
  return {diagnosticOnly:true as const,status:"weekly-lunch-revision-held",publication:"none" as const,activationAllowed:false as const,readerVerifiedAdded:0 as const,lineCount:weekly.length,truncated:weekly.length>40||weekly.some(e=>e.text.length>500),observations:weekly.slice(0,40).map(e=>({section:e.section,text:e.text.slice(0,500)}))};
 }
+
+// Narrow typographic equivalence for the reviewed French soup title only.
+// NFKC expands a spacing acute accent into space + combining acute; handle
+// that form and the raw apostrophe before the general normalization pass.
+export function normalizeLuzetteOnionTitle(text:string){
+ return text.replace(/\b(soupe\s+[àa]\s+l)(?:[\u2018\u2019\u00b4']|\s+\u0301)(?=oignon\b)/giu,"$1'");
+}

@@ -2,12 +2,12 @@ import {readFileSync} from "node:fs";
 import {load} from "cheerio";
 import {HttpMenuClient} from "./http-client.js";
 import {extractHtmlVisibleText,stripExplicitlyHiddenHtmlContent} from "./html-extractor.js";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeeklyDates,verifyLuzetteBreakfastHours,captureLuzetteWeeklyEvidence} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeeklyDates,verifyLuzetteBreakfastHours,captureLuzetteWeeklyEvidence,normalizeLuzetteOnionTitle} from "./nordic-service-layout.js";
 
 type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;validFrom?:string;validUntil?:string;publishEligible:false};
 type Menu={service:string;source:string;sourceDeclaredWeek?:number;validFrom?:string;validUntil?:string;items:Row[]};
 type Review={status:string;restaurants:{restaurantSlugCandidate:string;city:string;currency:string;menus:Menu[]}[]};
-const norm=(s:string)=>s.normalize("NFKC").replace(/[‘’´]/gu,"'").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
+const norm=(s:string)=>normalizeLuzetteOnionTitle(s).normalize("NFKC").replace(/[‘’´]/gu,"'").replace(/[–—]/gu,"-").replace(/\s+/gu," ").trim().toLowerCase();
 function assert(x:unknown,reason:string):asserts x {if(!x)throw new Error(reason);}
 function validate(m:Menu,n:number){
  assert(m.items.length===n&&m.items.every(r=>r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0),"Invalid reviewed scope");

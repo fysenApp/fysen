@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,luzetteWeeklyDates,verifyLuzetteBreakfastHours,twoMealRequirements,captureLuzetteWeeklyEvidence} from "./nordic-service-layout.js";
+import {splitLuzetteLunch,independentServiceResults,luzetteRequirements,luzetteWeek50Dates,luzetteWeeklyDates,verifyLuzetteBreakfastHours,twoMealRequirements,captureLuzetteWeeklyEvidence,normalizeLuzetteOnionTitle} from "./nordic-service-layout.js";
 describe("independent service evidence",()=>{
  it("isolates weekly rows without dropping unknown ordinary sections",()=>{
   const rows=[{section:"veckans rätt",name:"soup"},{section:"plat du jour v. 50",name:"new lunch"},{section:"varmrätter",name:"fish"},{section:"unknown",name:"new dish"}];
@@ -95,5 +95,15 @@ describe("Luzette week 51 dates",()=>{
   expect(()=>luzetteWeeklyDates({section:"Veckans rätt"},52)).toThrow();
   expect(()=>luzetteWeeklyDates({section:"Plat du jour v. 50",portion:"Monday",validFrom:"2026-12-14",validUntil:"2026-12-14"},51)).toThrow();
   expect(()=>luzetteWeeklyDates({section:"Plat du jour v. 51",portion:"Monday",validFrom:"2026-12-15",validUntil:"2026-12-15"},51)).toThrow();
+ });
+});
+
+describe("Luzette reviewed onion soup typography",()=>{
+ it("normalizes the source spacing acute before NFKC and retains price",()=>{
+  for(const s of ["Soupe à l´oignon, 185","Soupe à l’oignon, 185","Soupe à l\u0020\u0301oignon, 185"])expect(normalizeLuzetteOnionTitle(s).normalize("NFKC")).toBe("Soupe à l'oignon, 185");
+ });
+ it("does not alter other titles or accept a changed price",()=>{
+  expect(normalizeLuzetteOnionTitle("Soupe à l´ail 185")).toBe("Soupe à l´ail 185");
+  expect(normalizeLuzetteOnionTitle("Soupe à l´oignon 195")).toBe("Soupe à l'oignon 195");
  });
 });
