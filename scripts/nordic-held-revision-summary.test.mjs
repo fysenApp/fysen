@@ -99,3 +99,21 @@ test("retains only enumerated Messinn hold reasons",()=>{
  assert.equal(result.diagnostics[0].secondaryDocumentAudit.documents[1].holdReasons,undefined);
  assert.equal(result.readerVerifiedAdded,0);
 });
+
+test("third Messinn PDF never establishes effective price or historical identity",()=>{
+ const {revisionEvidence,...base}=h;
+ const parent={...base,restaurantSlug:"messinn-laekjargata-reykjavik",service:"a-la-carte",sourceUrl:"https://www.messinn.com/en",diagnosticOnly:true,status:"competing-localized-menu-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const doc={status:"third-document-amount-multiset-only",sourceUrl:"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrkbbci2UF6ME0_messinnMENUis.pdf",landingUrl:"https://www.messinn.com/",rawSha256:"b".repeat(64),landingRawSha256:"c".repeat(64),observedAt:base.observedAt,landingObservedAt:base.observedAt,pageCount:1,amountCount:22,amountMultisetMatches:true,publication:"none",activationAllowed:false,readerVerifiedAdded:0};
+ const result=summarize([rec([{...parent,thirdDocument:doc}])]);
+ assert.equal(result.diagnostics[0].thirdDocumentAudit.amountCount,22);
+ assert.equal(result.diagnostics[0].thirdDocumentAudit.exactHistoricalRows,0);
+ assert.equal(result.diagnostics[0].thirdDocumentAudit.precedence,"unresolved");
+ assert.equal(result.readerVerifiedAdded,0);
+ assert.equal(result.diagnostics[0].sourceMatchesCandidate,false);
+ for(const patch of [{activationAllowed:true},{readerVerifiedAdded:22},{amountCount:21},{pageCount:2},{sourceUrl:"https://example.org/other.pdf"},{observedAt:"2000-01-01T00:00:00Z"},{rawSha256:"bad"},{amountMultisetMatches:false}]){
+  assert.equal(summarize([rec([{...parent,thirdDocument:{...doc,...patch}}])]).diagnostics[0].thirdDocumentAudit,undefined);
+ }
+ const held=summarize([rec([{...parent,thirdDocument:{status:"third-document-held",publication:"none",activationAllowed:false,readerVerifiedAdded:0,error:"private raw error"}}])]);
+ assert.deepEqual(held.diagnostics[0].thirdDocumentAudit,{status:"third-document-held",precedence:"unresolved"});
+ assert.ok(!JSON.stringify(held).includes("private raw error"));
+});
