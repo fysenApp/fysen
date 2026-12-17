@@ -2075,6 +2075,12 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/tocino-de-cielo.webp",
     "sourceSha256": "79ffeaf3fd12d07c4bd90e4ef2eb38f704705fc615061c8c00e05217beb5b4e3",
     "sha256": "f5b87ac1bd12d75c497480414f0244a9183651efbeefd26a07d3f1d0042ae84d"
+  },
+  "esqueixada-catalana": {
+    "source": "esqueixada-catalana-thumb-512.avif",
+    "file": "dish-cutouts/esqueixada-catalana.webp",
+    "sourceSha256": "a1d5ef5e8056210fb96294360cd122a984a1d6b7e915148ea1f30af38eb8aacd",
+    "sha256": "9b0bab129d92b4542ffd8b0e41e927d1c537de60527a39d63ffe9cc7de3c5107"
   }
 };
 

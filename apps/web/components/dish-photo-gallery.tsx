@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePreviewLocale } from "./language-preview";
-import { selectMatlystCover } from "../lib/matlyst-cover";
+import { nextMatlystCover } from "../lib/matlyst-cover";
 import { transparentDishCovers, transparentDishFile } from "../lib/transparent-dish-images";
 import { galleryName, visualText } from "../lib/visual-messages";
 import { dishSearchHref, withPublicBasePath } from "../lib/public-path";
@@ -91,41 +91,90 @@ const availableOriginals = new Set(manifest.images
   .filter((entry) => entry.largeViewEnabled && entry.largeSource && transparentDishFile(entry))
   .map((entry) => entry.id));
 
+// Inline the existing food-icons/pizza.svg so the fallback needs no network request.
+function OfflineCover() {
+  return (
+    <svg className="dishPhotosCover dishPhotosCoverFallback" viewBox="0 0 96 96" fill="none" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <ellipse cx="48" cy="82" rx="29" ry="5" fill="#20170f" opacity=".12"/>
+      <path d="M12 19 Q45 3 79 24 L44 82 Z" fill="#d99353" stroke="#47382c" strokeWidth="2.5"/>
+      <path d="M19 25 Q46 13 72 28 L44 73Z" fill="#f4d17c" stroke="#47382c" strokeWidth="1.5"/>
+      <path d="M15 20 Q45 4 80 23" fill="none" stroke="#a65a33" strokeWidth="8" strokeLinecap="round"/>
+      <circle cx="40" cy="34" r="7" fill="#d9573e" />
+      <circle cx="58" cy="33" r="6" fill="#d9573e" />
+      <circle cx="42" cy="55" r="6" fill="#d9573e" />
+      <path d="M37 39Q28 30 26 22Q37 22 40 33Z" fill="#65984c" />
+      <path d="M52 53Q60 43 70 43Q64 55 52 57Z" fill="#65984c" />
+    </svg>
+  );
+}
+
 export function DishPhotoGallery({city="Oslo"}:{city?:string} = {}) {
   const locale = usePreviewLocale();
   const [originalId, setOriginalId] = useState<string | null>(null);
   // Keep the initial server and client markup identical for static exports.
   const [cover, setCover] = useState<CoverImage | null>(coverImages[0] ?? null);
   const currentCover = useRef<CoverImage | null>(coverImages[0] ?? null);
+  const imageElement = useRef<HTMLImageElement>(null);
   const initialized = useRef(false);
   const failedImages = useRef(new Set<string>());
+  const lastDisplayed = useRef<string | null>(null);
+
+  const chooseCover = useCallback(() => {
+    const next = nextMatlystCover(coverImages, lastDisplayed.current, failedImages.current);
+    currentCover.current = next ?? null;
+    setCover(next ?? null);
+  }, []);
+
+  const replaceFailedCover = useCallback((id: string) => {
+    if (!initialized.current || currentCover.current?.id !== id) return;
+    failedImages.current.add(id);
+    chooseCover();
+  }, [chooseCover]);
+
+  const confirmCover = useCallback((id: string) => {
+    if (!initialized.current || currentCover.current?.id !== id) return;
+    lastDisplayed.current = id;
+    rememberCover(id);
+  }, []);
 
   useEffect(() => {
     function chooseForVisit() {
-      failedImages.current.clear();
-      const next = selectMatlystCover(coverImages, readLastCover() ?? (initialized.current ? currentCover.current?.id ?? null : null));
       initialized.current = true;
-      currentCover.current = next ?? null;
-      setCover(next ?? null);
-      if (next) rememberCover(next.id);
+      failedImages.current.clear();
+      lastDisplayed.current ??= readLastCover();
+      chooseCover();
     }
 
     if (!initialized.current) chooseForVisit();
     function onPageShow(event: PageTransitionEvent) {
       if (event.persisted) chooseForVisit();
     }
+    function onOnline() {
+      if (!currentCover.current) chooseForVisit();
+    }
     window.addEventListener("pageshow", onPageShow);
-    return () => window.removeEventListener("pageshow", onPageShow);
-  }, []);
+    window.addEventListener("online", onOnline);
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("online", onOnline);
+    };
+  }, [chooseCover]);
 
-  function replaceFailedCover(id: string) {
-    if (currentCover.current?.id !== id) return;
-    failedImages.current.add(id);
-    const next = selectMatlystCover(coverImages.filter((image) => !failedImages.current.has(image.id)), id);
-    currentCover.current = next ?? null;
-    setCover(next ?? null);
-    if (next) rememberCover(next.id);
-  }
+  useEffect(() => {
+    const image = imageElement.current;
+    if (!cover || !image || currentCover.current?.id !== cover.id) return;
+    // A cached image may have completed before React attached its listeners.
+    if (image.complete) {
+      if (image.naturalWidth > 0) confirmCover(cover.id);
+      else replaceFailedCover(cover.id);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (!image.complete || !image.naturalWidth) replaceFailedCover(cover.id);
+    }, 6000);
+    return () => window.clearTimeout(timer);
+  }, [cover, confirmCover, replaceFailedCover]);
+
   return (
     <details className="dishPhotos" lang={locale} aria-labelledby="dish-photos-title">
       <summary className="dishPhotosPreview">
@@ -139,15 +188,19 @@ export function DishPhotoGallery({city="Oslo"}:{city?:string} = {}) {
         {cover ? (
           <img
             key={cover.id}
+            ref={imageElement}
             className="dishPhotosCover"
             src={withPublicBasePath(`/dish-images/${cover.cutout}`)}
             alt={galleryName(cover.id, cover.label, locale)}
             width={132}
             height={132}
             decoding="async"
+            onLoad={() => confirmCover(cover.id)}
             onError={() => replaceFailedCover(cover.id)}
           />
-        ) : null}
+        ) : (
+          <OfflineCover />
+        )}
       </summary>
       <div id="matlyst" className="dishPhotosInside">
         <div className="dishPhotosHeading">

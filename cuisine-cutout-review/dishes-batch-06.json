@@ -1,0 +1,32 @@
+{
+  "source_commit": "ba263f1a82dfc4252a1d1b069dab5d4128c3ad68",
+  "attempted": 1,
+  "visual_approved": 1,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "Compared the Esqueixada catalana thumbnail from #1798 with its lossless WebP on black and light backgrounds. All 512 × 512 decoded RGBA pixels match, with transparent corners.",
+  "images": [
+    {
+      "id": "esqueixada-catalana",
+      "label": "Esqueixada catalana",
+      "source": "esqueixada-catalana-thumb-512.avif",
+      "source_sha256": "a1d5ef5e8056210fb96294360cd122a984a1d6b7e915148ea1f30af38eb8aacd",
+      "clear_fraction": 0.4322,
+      "solid_fraction": 0.5533,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "esqueixada-catalana.webp",
+      "sha256": "9b0bab129d92b4542ffd8b0e41e927d1c537de60527a39d63ffe9cc7de3c5107",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/esqueixada-catalana.webp"
+    }
+  ]
+}
