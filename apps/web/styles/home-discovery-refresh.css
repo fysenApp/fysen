@@ -461,3 +461,26 @@
   font-weight: 600;
   line-height: 1.25;
 }
+
+/* The search link covers the card. Keep the original-image control independently tappable. */
+.dishPhotos .dishPhotoCard { background: #000; }
+.dishPhotos .dishPhotoOriginal {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #525952;
+  border-radius: 22px;
+  color: #fff;
+  background: #000;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.dishPhotos .dishPhotoOriginal[aria-pressed="true"] {
+  color: #000;
+  background: var(--color-brand, #90ed80);
+}
+.dishPhotos .dishPhotoOriginal:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { transparentDishFile } from "../lib/transparent-dish-images.ts";
 import { chromium } from "playwright-core";
 import { checkRestaurantProfiles } from "./restaurant-profile-browser-proof.mjs";
 
@@ -299,13 +300,30 @@ try {
       assert.equal(await cards.getByRole("link", { name: /^Vis stort bilde av /u }).count(), 0);
       for (const [index, entry] of manifest.images.entries()) {
         const image = cards.nth(index).locator("img.dishEditorialImage");
-        const file = entry.largeViewEnabled === true && entry.largeSource ? entry.largeSource : entry.atlas;
+        const file = transparentDishFile(entry) ?? entry.atlas;
         assert.ok((await image.getAttribute("src")).endsWith(`/dish-images/${file}`), entry.id);
+      }
+      const toggles = cards.locator(".dishPhotoOriginal");
+      assert.equal(await toggles.count(), approved.filter((entry) => transparentDishFile(entry)).length);
+      async function toggleOriginal(entry, pressed) {
+        const card = cards.nth(manifest.images.indexOf(entry));
+        const thumb = card.locator("img.dishEditorialImage");
+        const button = card.locator(".dishPhotoOriginal");
+        await button.tap();
+        assert.equal(await button.getAttribute("aria-pressed"), String(pressed));
+        const expected = pressed ? entry.largeSource : transparentDishFile(entry);
+        assert.ok((await thumb.getAttribute("src")).endsWith("/dish-images/" + expected));
       }
       const carbonara = approved.find((image) => image.id === "pasta-carbonara");
       assert.ok(carbonara);
       const carbonaraImage = cards.nth(manifest.images.indexOf(carbonara)).locator("img.dishEditorialImage");
       await carbonaraImage.scrollIntoViewIfNeeded();
+      assert.deepEqual(await carbonaraImage.evaluate(async (node) => {
+        await node.decode();
+        return [node.naturalWidth, node.naturalHeight, window.getComputedStyle(node).backgroundColor,
+          window.getComputedStyle(node.closest(".dishPhotoCard")).backgroundColor];
+      }), [512, 512, "rgba(0, 0, 0, 0)", "rgb(0, 0, 0)"]);
+      await toggleOriginal(carbonara, true);
       const carbonaraDimensions = await carbonaraImage.evaluate(async (node) => {
         await node.decode();
         return [node.naturalWidth, node.naturalHeight];
@@ -314,8 +332,10 @@ try {
       if (output) await carbonaraImage.screenshot({
         path: path.join(output, `${viewport.name}-carbonara.png`), animations: "disabled",
       });
+      await toggleOriginal(carbonara, false);
       const prosciutto = approved.find((image) => image.id === "pizza-prosciutto");
       assert.ok(prosciutto);
+      await toggleOriginal(prosciutto, true);
       const card = cards.nth(manifest.images.indexOf(prosciutto));
       const image = card.locator("img");
       await image.scrollIntoViewIfNeeded();
@@ -324,6 +344,7 @@ try {
         return [node.naturalWidth, node.naturalHeight];
       });
       assert.deepEqual(dimensions, [prosciutto.largeSourceNativeWidth, prosciutto.largeSourceNativeHeight]);
+      await toggleOriginal(prosciutto, false);
       const menuLink = card.getByRole("link", { name: /Pizza med prosciutto.*Se menytreff/u });
       const menuUrl = new URL(await menuLink.getAttribute("href"), base);
       assert.equal(menuUrl.pathname, "/search");
