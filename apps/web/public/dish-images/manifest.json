@@ -5043,6 +5043,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "79ffeaf3fd12d07c4bd90e4ef2eb38f704705fc615061c8c00e05217beb5b4e3"
+    },
+    {
+      "id": "esqueixada-catalana",
+      "label": "Esqueixada catalana",
+      "query": "esqueixada catalana",
+      "index": 345,
+      "atlas": "esqueixada-catalana-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "esqueixada-catalana",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "a1d5ef5e8056210fb96294360cd122a984a1d6b7e915148ea1f30af38eb8aacd"
     }
   ]
 }
