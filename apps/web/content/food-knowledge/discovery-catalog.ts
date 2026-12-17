@@ -396,6 +396,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "asado-de-pierna", name: "Asado de pierna", query: "asado de pierna", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/arroz-caldero/
   { id: "arroz-en-caldero", name: "Arroz en caldero", query: "arroz en caldero", aliases: ["arroz del Mar Menor"], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/top/que-comer-en-region-de-murcia/
+  { id: "pulpo-al-horno", name: "Pulpo al horno", query: "pulpo al horno", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));

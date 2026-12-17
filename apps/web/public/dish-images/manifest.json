@@ -5017,6 +5017,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "f7c027ecbda730b74c0d263988c30ca9e7082efe04b9f39e4213f51a666a19e2"
+    },
+    {
+      "id": "pulpo-al-horno",
+      "label": "Pulpo al horno",
+      "query": "pulpo al horno",
+      "index": 343,
+      "atlas": "pulpo-al-horno-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "pulpo-al-horno",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "f31d7f875705c2fadfca8e495935b2d2b44bc6351496d99ea47fe2f884931cb5"
     }
   ]
 }
