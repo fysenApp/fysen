@@ -479,6 +479,582 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/banh-com.webp",
     "sourceSha256": "7eb1e66dbae91400ac6a580b6ec83576bcc1ba7457f28ec630ccc8f436b1b570",
     "sha256": "25e55e231f0c9c311709fbdf7ca288013c8f1f20837356e86439f2094fabc42f"
+  },
+  "bun-moc": {
+    "source": "bun-moc-thumb-512.avif",
+    "file": "dish-cutouts/bun-moc.webp",
+    "sourceSha256": "19eefba2da1d2d0b16120cf640cba7a056aa5e04e798560b86f08b47785a9734",
+    "sha256": "4b8caab5e26c44bcd9ee6b62f4d03d28084aa32b2bdd1e1e7afb14b51591c712"
+  },
+  "xoi-xeo": {
+    "source": "xoi-xeo-thumb-512.avif",
+    "file": "dish-cutouts/xoi-xeo.webp",
+    "sourceSha256": "983d63d70f15761829e83a72a4d5c069ca888e0c6f4792c93e63889a088f176f",
+    "sha256": "787382155b5a4aa39928d7b118fe960a304219aabd816d640fb31a324bc509ff"
+  },
+  "banh-it": {
+    "source": "banh-it-thumb-512.avif",
+    "file": "dish-cutouts/banh-it.webp",
+    "sourceSha256": "2022bc8d8529bc193c2934d7f5046d1b2acb13163b3febefd69dcad2e2e562e8",
+    "sha256": "9220ccedbdde433a5af055eaf3b9a6ab178a6b0791c4686eb0933b809ba7393b"
+  },
+  "banh-hoi-thit-nuong": {
+    "source": "banh-hoi-thit-nuong-thumb-512.avif",
+    "file": "dish-cutouts/banh-hoi-thit-nuong.webp",
+    "sourceSha256": "90237e11f98042b0a554ffee318a4bc3c3f8d43186e460acb2dfee693f401064",
+    "sha256": "d9aeaace1a3ef8d1ab6bc6afbd123bc6afde253bc82b8ebf6d5b503d02999e6f"
+  },
+  "bun-oc": {
+    "source": "bun-oc-thumb-512.avif",
+    "file": "dish-cutouts/bun-oc.webp",
+    "sourceSha256": "1026e42a65d0d2b35333a0ce070a874eecbbb5e3ff89e1d2565a06561fc86482",
+    "sha256": "2259fb5ee14ce3e393d331e26b469e858b3f198bac9211e4ae838f11d9c5e8c2"
+  },
+  "banh-flan": {
+    "source": "banh-flan-thumb-512.avif",
+    "file": "dish-cutouts/banh-flan.webp",
+    "sourceSha256": "be9ed3657860921877a9a8c1051afb92d63d68018ce36a41522436a9a7332697",
+    "sha256": "fe00981a5f34b4d97f709a90096fc05069c6c871e2ae83a3fed81bf2b4c3001e"
+  },
+  "banh-duc": {
+    "source": "banh-duc-thumb-512.avif",
+    "file": "dish-cutouts/banh-duc.webp",
+    "sourceSha256": "44317a38d0d183fd7a4eb33c510924efe9858611b532477028dad9e8131e1bc8",
+    "sha256": "1a8f7b2db1b06adfc51c8eec24cc8eb6c343b4f806800677bfaf2b4723ad555d"
+  },
+  "banh-gio": {
+    "source": "banh-gio-thumb-512.avif",
+    "file": "dish-cutouts/banh-gio.webp",
+    "sourceSha256": "e18b235842db2ab85c5182e532438faa4639d37adf6e37070152d835ea6e4cba",
+    "sha256": "795ee26fcea54ed1a78261202f1b413acec5efd998dafa7fe5e459bd66a71a5d"
+  },
+  "banh-bao": {
+    "source": "banh-bao-thumb-512.avif",
+    "file": "dish-cutouts/banh-bao.webp",
+    "sourceSha256": "c0d576cf2c5130a28fee04cf5197d0d9376ffe2ec6ba52c8b8148b336ce41849",
+    "sha256": "fdab088901add24c2a1e13032f4430e9679eb58cb8fa9460a86a4d04f16afcdf"
+  },
+  "banh-pia": {
+    "source": "banh-pia-thumb-512.avif",
+    "file": "dish-cutouts/banh-pia.webp",
+    "sourceSha256": "a86ef3459e23cbbfe1e51d87fc2ae4b52f7fc153caab942f20067d7f5c2c6fb5",
+    "sha256": "6081d08c81b9255e2a70f25132f8aaa2b0bb9b61bf5664f9b9dc9ab1b90dba4d"
+  },
+  "bot-chien": {
+    "source": "bot-chien-thumb-512.avif",
+    "file": "dish-cutouts/bot-chien.webp",
+    "sourceSha256": "6f7ddc3e8e551f669b7bdc31edce6ad743bba5cf7f530ea4edda06a925acbb7a",
+    "sha256": "1c4a1f7318fd1837a93f376b767f0f54c3e2893ecc9677d8d4402375d84ce031"
+  },
+  "banh-tieu": {
+    "source": "banh-tieu-thumb-512.avif",
+    "file": "dish-cutouts/banh-tieu.webp",
+    "sourceSha256": "c83e8030e3094c8fa2b922cb21e33a74378b9aedaac13fe27fd69d783b8c92f4",
+    "sha256": "d6b18b281d6d19510aa10f406455a8a0ba213846de8b976b9688432a99810006"
+  },
+  "banh-beo": {
+    "source": "banh-beo-thumb-512.avif",
+    "file": "dish-cutouts/banh-beo.webp",
+    "sourceSha256": "104e394bfc497e9164ca1844f368e3f2caaa65b17954beaf87a9ff7ef5902ca1",
+    "sha256": "8f7dc38d54c6da8a736da2586795a50871c19769777601a42215af85e7c3d23d"
+  },
+  "banh-da-lon": {
+    "source": "banh-da-lon-thumb-512.avif",
+    "file": "dish-cutouts/banh-da-lon.webp",
+    "sourceSha256": "f7a342f51a1550a51c0f0ba0338c43995dd6d8f2fbaa666878f05d121faf2b60",
+    "sha256": "7d11297c717b80bf3803b7fe76298b9d7c0341bdfc4d53ea3f1e7bf0e0908f22"
+  },
+  "causa": {
+    "source": "causa-thumb-512.avif",
+    "file": "dish-cutouts/causa.webp",
+    "sourceSha256": "8ad5d697a8087a1e08b67c6e2b03288176033015e8eff7ba35be498a69e88fb3",
+    "sha256": "b9beebe57688ebfaf2999f8ce58d78ba7f659772f42217197e2bd13a5161c7e4"
+  },
+  "banh-khot": {
+    "source": "banh-khot-thumb-512.avif",
+    "file": "dish-cutouts/banh-khot.webp",
+    "sourceSha256": "8e21d5f185caddf991a84362126588466228ef6d390c4aa698a06bb81ad17cfd",
+    "sha256": "f3e03881e2b99a33c50575d3ee98fa0d612ca86c4caa7a3ebfffc4952d1ef272"
+  },
+  "mi-quang": {
+    "source": "mi-quang-thumb-512.avif",
+    "file": "dish-cutouts/mi-quang.webp",
+    "sourceSha256": "7206ecd75d07d87239c08127e7566b506c480f1ef7a868010c404e55295cd746",
+    "sha256": "656651d5b023e305af9d64a550c787cd1c06783559753ec8c210b97c8c3a872c"
+  },
+  "ceviche": {
+    "source": "ceviche-thumb-512.avif",
+    "file": "dish-cutouts/ceviche.webp",
+    "sourceSha256": "62984c5aa380cdebd0fdffb22a63eba4f85361aae9e2036876f8ef640a42b3a9",
+    "sha256": "616874bc93fa09e33f66ccf0d10ce0517336e73f172882f27623cae2f603894f"
+  },
+  "lomo-saltado": {
+    "source": "lomo-saltado-thumb-512.avif",
+    "file": "dish-cutouts/lomo-saltado.webp",
+    "sourceSha256": "3f0dbe724ae1d58c3a3df3582e77a25ce2b46c8004acf84f4018bc5f40a6ec0b",
+    "sha256": "cb07ad5350418f4975315f6a7b3f80e53a4addf63861bbe4b093546ba5d72507"
+  },
+  "aji-de-gallina": {
+    "source": "aji-de-gallina-thumb-512.avif",
+    "file": "dish-cutouts/aji-de-gallina.webp",
+    "sourceSha256": "bbab5e08810d1b270214892517da2d46face8f5102930ddcd01ef6eb191166ea",
+    "sha256": "de3b21b571a4102fd797b65428997ca9d96c5cffde7b7392e94257639676ee2f"
+  },
+  "papa-a-la-huancaina": {
+    "source": "papa-a-la-huancaina-thumb-512.avif",
+    "file": "dish-cutouts/papa-a-la-huancaina.webp",
+    "sourceSha256": "cdd09d3ee67207ad99a20b409b4b31c7952dbcea42e5bf469bc64c121f538cfd",
+    "sha256": "072687943e2876df2525ebbf08e527c548a68f76bb784cb478c3ae513fe71324"
+  },
+  "cao-lau": {
+    "source": "cao-lau-thumb-512.avif",
+    "file": "dish-cutouts/cao-lau.webp",
+    "sourceSha256": "dcaa23e693bf29175465a2f834ba79d9b8f0e21965cc07cdf6a6b07e7bb67cee",
+    "sha256": "05b2c738dbd8258ba397a97edb74c66126e4a2972076701edbea30ee02a63501"
+  },
+  "com-tam": {
+    "source": "com-tam-thumb-512.avif",
+    "file": "dish-cutouts/com-tam.webp",
+    "sourceSha256": "60510aa33b4ee794a4276a6d918c3cf0c9ce45ef599935657f9666609673ca84",
+    "sha256": "eda15cff0638d99492a5671013d57bf201bbc87e978d968b1444504b733ab963"
+  },
+  "bun-rieu": {
+    "source": "bun-rieu-thumb-512.avif",
+    "file": "dish-cutouts/bun-rieu.webp",
+    "sourceSha256": "43befdcd53a5e140660b18a3fcd913afb2ef094b2059690bc89c28e14a094f33",
+    "sha256": "523a10585a3156bb96a212467e6fa29ac8e7c3a6c3809fbc6cf6b7b678837f69"
+  },
+  "samgyeopsal": {
+    "source": "samgyeopsal-thumb-512.avif",
+    "file": "dish-cutouts/samgyeopsal.webp",
+    "sourceSha256": "f0bc0abfc8ae92c9bff872807c248d79867a869d489f7a631dcc70dfa89cb845",
+    "sha256": "f1bd6edb0d4e3ba30dc4292727ee31d8bbc0bc33198f231095ab6e368aed18b2"
+  },
+  "pozole-rojo": {
+    "source": "pozole-rojo-thumb-512.avif",
+    "file": "dish-cutouts/pozole-rojo.webp",
+    "sourceSha256": "bb69fd91a56efecf2e587d1d5440b971f3174dc1eac61d4adc259a28e95c2d74",
+    "sha256": "87f47819a98a83118da67b8ee801503f9696388f37079897e8c1ba6e8f34d1da"
+  },
+  "banh-xeo": {
+    "source": "banh-xeo-thumb-512.avif",
+    "file": "dish-cutouts/banh-xeo.webp",
+    "sourceSha256": "407be41320a01be918e0bc6d174dafd6c0eaf924223c4fcfe73c7d67f9a756ba",
+    "sha256": "d81a6b85e4bbf4efd91c6e6f81db78ea3dd46e145092fca0b8060e255e82c7b6"
+  },
+  "tteokbokki": {
+    "source": "tteokbokki-thumb-512.avif",
+    "file": "dish-cutouts/tteokbokki.webp",
+    "sourceSha256": "39bbd3848db05fd99bd7dbcac0eea77d87d0aaf5290db8225a5717edb8ca80f7",
+    "sha256": "15281dd2dc469620855cc121269410c182921e15e1c0db8ba1b2791aad18e962"
+  },
+  "caponata": {
+    "source": "caponata-thumb-512.avif",
+    "file": "dish-cutouts/caponata.webp",
+    "sourceSha256": "51a63713b4a806a41c62e876c91f7b1bc3b22352a74d9b1e5e61a5b8ea810297",
+    "sha256": "0bf2f513e7265e60bce317fdf31fd5d48801ed90c22dc9a6114f25604cc64c85"
+  },
+  "fattoush": {
+    "source": "fattoush-thumb-512.avif",
+    "file": "dish-cutouts/fattoush.webp",
+    "sourceSha256": "9ff22ca87301a72b8e07cb3148f274e5b997cb7545c37b2aab433433a8ea119f",
+    "sha256": "24882726d759d5a5a9c518484f88ea4de88271ea89220adb77182d669c4eacce"
+  },
+  "ful-medames": {
+    "source": "ful-medames-thumb-512.avif",
+    "file": "dish-cutouts/ful-medames.webp",
+    "sourceSha256": "73801bbd5867738d0d37582652d7af078f86eb57c18b85174dfe93c29076ca1f",
+    "sha256": "95ed5d8c056b37edc7448dc9b28452bafbf1a3a496d05527c0b301a9abe2a642"
+  },
+  "lahmacun": {
+    "source": "lahmacun-thumb-512.avif",
+    "file": "dish-cutouts/lahmacun.webp",
+    "sourceSha256": "2512137ba6c1c0e052ddfd4027b1a7815672ea92437b5d22fd5aea2c10782fa0",
+    "sha256": "de985df6131620ce027ed8affd411a5c264b2d0ed79536e25b5fb7d425f49cac"
+  },
+  "manti": {
+    "source": "manti-thumb-512.avif",
+    "file": "dish-cutouts/manti.webp",
+    "sourceSha256": "50f0b28afe33a123e3823582d3f4015424c1d8f07de48cb14b063eb03e99f3cc",
+    "sha256": "1e3f7d9b266c23480a3643387cbedf701b2c89a129a80ffb5822d279e2fbb963"
+  },
+  "taameya": {
+    "source": "taameya-thumb-512.avif",
+    "file": "dish-cutouts/taameya.webp",
+    "sourceSha256": "b3b4b792d5cf43fc7fe82ce891d7a49f5e1e85d399980d80d6fff817393ea1c0",
+    "sha256": "14b307cba64b59cb202721eaeddce592cc7b3df2009bd9f8939629a6ceb617c0"
+  },
+  "sfogliatella": {
+    "source": "sfogliatella-thumb-512.avif",
+    "file": "dish-cutouts/sfogliatella.webp",
+    "sourceSha256": "57d9c75821f3e5d3ee446bf917a90f508e225cf2e4a74f10af46aba934860d82",
+    "sha256": "5a8304ef822f1e8b456dcfc4382dabfd676ae9ec8924ffa81f12824bad5dee69"
+  },
+  "frittatina": {
+    "source": "frittatina-thumb-512.avif",
+    "file": "dish-cutouts/frittatina.webp",
+    "sourceSha256": "321cdd96af5d6ab0365c4e697fb0d25953333d8a8890b539ee28c5be209804ae",
+    "sha256": "f252ce12ebf8355b3ac520320600c078cf0009ed1d3d97293da6c69cdfccb2e9"
+  },
+  "haleem": {
+    "source": "haleem-thumb-512.avif",
+    "file": "dish-cutouts/haleem.webp",
+    "sourceSha256": "e3db9835b8a340a0fcce270bded9998954087a84b83452490c5589769c3ce507",
+    "sha256": "e67d4bc84f40ed1d07d50e6ab9a126336b5f9da02453c0440a7eb9f4bb8e4a83"
+  },
+  "tlacoyo": {
+    "source": "tlacoyo-thumb-512.avif",
+    "file": "dish-cutouts/tlacoyo.webp",
+    "sourceSha256": "5c7d7cd56b726f684860a74340e7c6396c8d969c6774d9e5876985c2c381531a",
+    "sha256": "61ae941fe74d808c4892b067f74275504219df5478788c5e46d906934ea61a72"
+  },
+  "sopa-de-lima": {
+    "source": "sopa-de-lima-thumb-512.avif",
+    "file": "dish-cutouts/sopa-de-lima.webp",
+    "sourceSha256": "f3bd0969fa96bc59a9f64669c106253924b1a6c925c2b94c1ba5851782f1929d",
+    "sha256": "694ec372542fc0237a3a2f40112b1111f4a8d5601fe5a36351daa25456da242f"
+  },
+  "papadzules": {
+    "source": "papadzules-thumb-512.avif",
+    "file": "dish-cutouts/papadzules.webp",
+    "sourceSha256": "0b8883d78bbf3dce0aa97b9830c1b59b296ea6bfe89ae46b73844893cdc92684",
+    "sha256": "ac9864fc6b77f1c0fd03203362ac0cddc695e65c4b5fa75a9acc15e1cc075257"
+  },
+  "panuchos": {
+    "source": "panuchos-thumb-512.avif",
+    "file": "dish-cutouts/panuchos.webp",
+    "sourceSha256": "9cf1bbe9a971cdf17d99ef31682f9a9d40430d6943a9b2e512d00db462da9895",
+    "sha256": "2e82e98b3014e5d457dbd9aae80513e2f1f9386e5e2c4629f5d4ddb9bb3a7a50"
+  },
+  "torta-ahogada": {
+    "source": "torta-ahogada-thumb-512.avif",
+    "file": "dish-cutouts/torta-ahogada.webp",
+    "sourceSha256": "ce81fcdf14e3ea0e9ccb277743b572ff54ad06ed05afefc033221100da634186",
+    "sha256": "c6f839a332e103b0eb6791b679abff409d475a0cea7efb2effdc4f033d2ac1f1"
+  },
+  "carne-en-su-jugo": {
+    "source": "carne-en-su-jugo-thumb-512.avif",
+    "file": "dish-cutouts/carne-en-su-jugo.webp",
+    "sourceSha256": "19cd2a690d81069b8587435befc05bbb91c28f7e17c6815d818d70b08b7e4e83",
+    "sha256": "85b8fe7968dd16d81d2af8fd8f3758b0142686e16b29916aca5e18981a55116a"
+  },
+  "mirchi-ka-salan": {
+    "source": "mirchi-ka-salan-thumb-512.avif",
+    "file": "dish-cutouts/mirchi-ka-salan.webp",
+    "sourceSha256": "5ac9333c751b17eae02711173d363169ce47908ba4e00919876f31b2d5364477",
+    "sha256": "3fea69c008cc5df46a754c31445296569c448e1310d9293f8bf077ea258f84b0"
+  },
+  "fattah": {
+    "source": "fattah-thumb-512.avif",
+    "file": "dish-cutouts/fattah.webp",
+    "sourceSha256": "f4295a09bc9abd9528ff7562ca55eaf4ae362240e7e9537a83d7b444f268183e",
+    "sha256": "4251fb389f92ef3afa31e28e8cfc2a923db34e51ce1bbc89aed47721fe31e962"
+  },
+  "shrimp-taco": {
+    "source": "shrimp-taco-thumb-512.avif",
+    "file": "dish-cutouts/shrimp-taco.webp",
+    "sourceSha256": "f32b0d6f2d9f3d435d232d3a5bbf4c5326b2bcd082c05be24f070ed1bfb4559e",
+    "sha256": "ebd14a66d50f4676672aba358bb3bfd13449ad8b3605b593352cbe3762fd1451"
+  },
+  "hot-chicken": {
+    "source": "hot-chicken-thumb-512.avif",
+    "file": "dish-cutouts/hot-chicken.webp",
+    "sourceSha256": "53fefa67f2dc0ccc7076dd5216cb0e32ad17f32e61d1f0e831aa9933f6d083a7",
+    "sha256": "2f93e858efb294fd7e11b8fd268ebae7658d5b9a2b7a2e27ff36e5ebf2595e01"
+  },
+  "chili-dog": {
+    "source": "chili-dog-thumb-512.avif",
+    "file": "dish-cutouts/chili-dog.webp",
+    "sourceSha256": "e722ada014f838ded9ca7bab920264e892c8fbb76a59accf01e2871d4b7cd156",
+    "sha256": "7d6b46251727b56699bd5bafba64b562aed0afdb992946fe5b3192e111098eee"
+  },
+  "che-dau-do": {
+    "source": "che-dau-do-thumb-512.avif",
+    "file": "dish-cutouts/che-dau-do.webp",
+    "sourceSha256": "57b24753d5d38297b68778a1f46681de78bac6daf4426d4768c18b23510af20e",
+    "sha256": "88166f68acc621b26352762f2d7e8d46462c14b22f9c7ffe21ec535ab2671c33"
+  },
+  "saltimbocca": {
+    "source": "saltimbocca-thumb-512.avif",
+    "file": "dish-cutouts/saltimbocca.webp",
+    "sourceSha256": "5a447e6ac42e79335b4ee03b5683f25b2e4ade616fe76b21e57fc103be8e144f",
+    "sha256": "e4821fe4f63b9512175ba1d491e62df43b9af880c7a338e3120d1428793a93df"
+  },
+  "chicken-tenders": {
+    "source": "chicken-tenders-thumb-512.avif",
+    "file": "dish-cutouts/chicken-tenders.webp",
+    "sourceSha256": "40345a226f1b1da19a2292a828b1d40ef05d63bab9300b2d610b5de0ea663e8b",
+    "sha256": "9a41bf1d157f0ad862300906b48d581693646e409de461178d04ffcd5365cb9a"
+  },
+  "corn-dog": {
+    "source": "corn-dog-thumb-512.avif",
+    "file": "dish-cutouts/corn-dog.webp",
+    "sourceSha256": "7c8e6ab0a3c7f92494b84bb1a75f0340abf22d2cbe79d7c5eb0d33406b2e2ac7",
+    "sha256": "b1c9a1c1b9c96d5acb0bc15ec1ac259bd984477f43cd62fa0f7a26200c20022a"
+  },
+  "chicken-burger": {
+    "source": "chicken-burger-thumb-512.avif",
+    "file": "dish-cutouts/chicken-burger.webp",
+    "sourceSha256": "61329d240f758e63cbffb9521618312e9d8f224604ac1dae80f530a4c8c5e498",
+    "sha256": "407a77a04051a71d6f5600d4be17532a32859e0a17848a0f6fb1849c864c18d5"
+  },
+  "veggie-burger": {
+    "source": "veggie-burger-thumb-512.avif",
+    "file": "dish-cutouts/veggie-burger.webp",
+    "sourceSha256": "7698c647959c02af2a18c9b8a55439384e989a95adf93645bd3766e3a557f7ef",
+    "sha256": "554119d6565458e6b21bfab2d542f263ac5367b18b77a6093ece370c476c8cf5"
+  },
+  "chicken-wings": {
+    "source": "chicken-wings-thumb-512.avif",
+    "file": "dish-cutouts/chicken-wings.webp",
+    "sourceSha256": "693c8b33dbb6ee86f0a71b6ee071873d9348e23c88eb6da9239e8bf4c6fd8544",
+    "sha256": "e1e1621ddf47b2893e90812f56153276716d7fdb3518f4cca42a8d508acb0540"
+  },
+  "fried-chicken": {
+    "source": "fried-chicken-thumb-512.avif",
+    "file": "dish-cutouts/fried-chicken.webp",
+    "sourceSha256": "db6c415a8d162d5c79323365b7118c402fdb1e5379ba84bd1c5c82a7415595f8",
+    "sha256": "29cac3abea675842366deff08e3824facbc6421ec83e44df1a5d11548ec361c3"
+  },
+  "hot-dog": {
+    "source": "hot-dog-thumb-512.avif",
+    "file": "dish-cutouts/hot-dog.webp",
+    "sourceSha256": "65f480f9c554ab93e9a07dc41c9aaff0b0ddce4973816a5ecae9471a99f4608e",
+    "sha256": "724f248763435aae1ab7474a7c7f6002ba1fb7615b61c048db1e932614ea61de"
+  },
+  "doner": {
+    "source": "doner-thumb-512.avif",
+    "file": "dish-cutouts/doner.webp",
+    "sourceSha256": "14411be74264665256c4fe69c2a939cb163ca15f91465f37fe6e885bbd3d3f3e",
+    "sha256": "fae51082e3d6ce8d02f51c266fd1785736359f1d3f8fa08e0f2a6359c3b59f4e"
+  },
+  "pad-see-ew": {
+    "source": "pad-see-ew-thumb-512.avif",
+    "file": "dish-cutouts/pad-see-ew.webp",
+    "sourceSha256": "cc517f8035d80a749dd35ecbd143fe4b8bf8ec6932ee3f61d772e491a42bd10f",
+    "sha256": "38c856cd2715c56d4f32ece3849d1e177566e78808a1d8e1a211416a3e40704a"
+  },
+  "massaman-curry": {
+    "source": "massaman-curry-thumb-512.avif",
+    "file": "dish-cutouts/massaman-curry.webp",
+    "sourceSha256": "c5365940b4f270d10141a7685af27064d6fe65596a53be316634c2dd255cf7cc",
+    "sha256": "3d9f34cdae63a3646e035154e5309ce7e0c76baecb770364d81e40a24ad25d25"
+  },
+  "khao-pad": {
+    "source": "khao-pad-thumb-512.avif",
+    "file": "dish-cutouts/khao-pad.webp",
+    "sourceSha256": "14a8afa3b6df1f8f43a1c7d099f301e1c2361193991035243557930904579a5f",
+    "sha256": "214ad8c87b31d5c36300d9f9b93cfb4b6105a6878b0cbb19956f60135860a821"
+  },
+  "panang-curry": {
+    "source": "panang-curry-thumb-512.avif",
+    "file": "dish-cutouts/panang-curry.webp",
+    "sourceSha256": "672b14e84f34e1f1177b5e41f88b5c21f2edf9413342d513aab4b01fdd55e7a8",
+    "sha256": "1b1befbcf44673561fe5c4944fae4abde2c027bb7a2d6bc1217ef82bc5086f80"
+  },
+  "som-tam": {
+    "source": "som-tam-thumb-512.avif",
+    "file": "dish-cutouts/som-tam.webp",
+    "sourceSha256": "c975d0bfe0c86ac4387d9c04cb13abee0cdfefc177e98604c4f8a3b0067f743d",
+    "sha256": "0d55bf2027f97dc2a7ed4da7fc1dece942e2b4331296423bb46371f3c5b3c585"
+  },
+  "tom-kha-gai": {
+    "source": "tom-kha-gai-thumb-512.avif",
+    "file": "dish-cutouts/tom-kha-gai.webp",
+    "sourceSha256": "09ce65cc6e87add820dfefa6e54f7f9bcfd5f084ac483ae295079fb10dedbb06",
+    "sha256": "9bca2dfd7df8a43b0463936ed6bd9faa69f08e929c98a65e778ab1b6997f8ba3"
+  },
+  "nasi-goreng": {
+    "source": "nasi-goreng-thumb-512.avif",
+    "file": "dish-cutouts/nasi-goreng.webp",
+    "sourceSha256": "ad53a673506e2548a7e8df23b3970f16bf956b53bc7361ccd29ab0d2df89dae7",
+    "sha256": "91b6c1a5b87bf72fe98a22b39f1a229e70e57d80a29902938ebfafc3732fb851"
+  },
+  "rendang": {
+    "source": "rendang-thumb-512.avif",
+    "file": "dish-cutouts/rendang.webp",
+    "sourceSha256": "a23591f8482ea27f7273d398e06370e8fbec4569cc71abb974b4129f71681963",
+    "sha256": "9fbd5b96d2e6e7bafac3fc338f44cc1e068333a58b3f75203ad92d80ceb71f89"
+  },
+  "satay": {
+    "source": "satay-thumb-512.avif",
+    "file": "dish-cutouts/satay.webp",
+    "sourceSha256": "dc3400f8bef153284a760eecb3aab278a85d49b615de9c211d9ed2f19fcd7dac",
+    "sha256": "8b3e49f06b4d7a47fe4c43db6376ea8a8af751919566ef5fc1f3a081f2ac8907"
+  },
+  "laksa": {
+    "source": "laksa-thumb-512.avif",
+    "file": "dish-cutouts/laksa.webp",
+    "sourceSha256": "a2e146353d80d5aca546bb809ad1b5d4c37197c88f0524a7de5258ed7e75d01f",
+    "sha256": "8535ed737ab6730fc250730ffcfe350365deeb2e57b8d25814b346b126c97fb9"
+  },
+  "nasi-lemak": {
+    "source": "nasi-lemak-thumb-512.avif",
+    "file": "dish-cutouts/nasi-lemak.webp",
+    "sourceSha256": "3347e4d21d4bf111a37f3a4a7cfed2dda7b519ecec47c4d45525419f045c0dba",
+    "sha256": "b0903a18c2ebe3d8a32b7fe192ef7f373738ad08826b30be894fb3e0daba3601"
+  },
+  "sisig": {
+    "source": "sisig-thumb-512.avif",
+    "file": "dish-cutouts/sisig.webp",
+    "sourceSha256": "cc14297519534e3ac7a740bd5dfcc5ef5124a8ea5c66d192affff153fc69023d",
+    "sha256": "6b3bfbb8b324eca93165cd997c797f0e7c413611d6b3599c22293b47f74ccfb7"
+  },
+  "pork-adobo": {
+    "source": "pork-adobo-thumb-512.avif",
+    "file": "dish-cutouts/pork-adobo.webp",
+    "sourceSha256": "c2b4e7480571beacacfcbcc2ec03d6506b849499c56744af24905869178e565b",
+    "sha256": "d35cbc37ddea5fee0019ad09a36615331d9f5c2bf04c49cec0f1aa15c297e587"
+  },
+  "kare-kare": {
+    "source": "kare-kare-thumb-512.avif",
+    "file": "dish-cutouts/kare-kare.webp",
+    "sourceSha256": "7cd9435a97549395e1a8ec2e78e2179b4c418c62ae4265473ff812117fa90b86",
+    "sha256": "46a1ce482d2c6197b2b4b15167d35b1789b28e9299e2fe7ceae8f134fe305b73"
+  },
+  "chicken-inasal": {
+    "source": "chicken-inasal-thumb-512.avif",
+    "file": "dish-cutouts/chicken-inasal.webp",
+    "sourceSha256": "c195fd9c6e44da364134f3378f4a809d4ecda0c432761d5bdb74a3e565c576ac",
+    "sha256": "029477a816f4dcdfbf34188f264b5a75070781445276b45f4b6f00ffc1acf9e6"
+  },
+  "sinuglaw": {
+    "source": "sinuglaw-thumb-512.avif",
+    "file": "dish-cutouts/sinuglaw.webp",
+    "sourceSha256": "efc027fb725a20c6e94423517f86f3bcbe51fa783b56f60f2c667d7678cb88a2",
+    "sha256": "6859406e5e57121165c50eb8d0c6e0f9ed60cbaf76f63cae759f1cce3b6ba271"
+  },
+  "pinakbet": {
+    "source": "pinakbet-thumb-512.avif",
+    "file": "dish-cutouts/pinakbet.webp",
+    "sourceSha256": "dabc3aad3d12cb53ee1560561ec5f243da678963ebdc2e931e3918ead415ea48",
+    "sha256": "42a666c210b2174d60d7188fbf4246d0a8bbcf27d1a1ebb8f7c8d45a0150309d"
+  },
+  "doro-wat": {
+    "source": "doro-wat-thumb-512.avif",
+    "file": "dish-cutouts/doro-wat.webp",
+    "sourceSha256": "834bf63b87378180f89d86e04a0908a5b4df0cf24aa8f92dc2a89c97962773f1",
+    "sha256": "85676ad20bbaff52f40fa17fe9c3d1a0bb67795d8811b51a2b2a36c3725af667"
+  },
+  "tibs": {
+    "source": "tibs-thumb-512.avif",
+    "file": "dish-cutouts/tibs.webp",
+    "sourceSha256": "dd324d4f4b4d349d6615b26fe08eb5b3df025c594876547071ce38c16e889bb0",
+    "sha256": "97d9c258c7734b976c32d985391e62ee6eb617dbab7d06b4962ceee441c0b684"
+  },
+  "shiro": {
+    "source": "shiro-thumb-512.avif",
+    "file": "dish-cutouts/shiro.webp",
+    "sourceSha256": "df1c2d2e6669fa33c210f6b935cd301c0b33ad04830545ac7050afdc56a61d1e",
+    "sha256": "de7912b7a353cc6123841a409d23e5ae13da7a4f1a6ed2420a7c94f654b63ff6"
+  },
+  "bolinhos-de-bacalhau": {
+    "source": "bolinhos-de-bacalhau-thumb-512.avif",
+    "file": "dish-cutouts/bolinhos-de-bacalhau.webp",
+    "sourceSha256": "9d6339958109b34c9120814cebfed9a827d851886ad4b91d4a3adadacc782cc7",
+    "sha256": "d77a2a0c0296e0870dd8ec4108da86641827da6eaf8a6ed8d17ae097d437ba0c"
+  },
+  "pao-de-queijo": {
+    "source": "pao-de-queijo-thumb-512.avif",
+    "file": "dish-cutouts/pao-de-queijo.webp",
+    "sourceSha256": "4e3dc5e66ad3041c61bc02a01e02dd849556546a58920421f00f4866d90b15a2",
+    "sha256": "03fef6ff76cc82f6af4a2684228ccbf407699351c55c27b7dd148a05e45a6878"
+  },
+  "coxinha": {
+    "source": "coxinha-thumb-512.avif",
+    "file": "dish-cutouts/coxinha.webp",
+    "sourceSha256": "13fa7cd7e39fac61f511aebf14cc0a82f06119631deffa2ce27cf7831120d027",
+    "sha256": "64b17357de38bdec9db5ed8e7774d824ad24202561cbd9fffccbe0f49a9ce257"
+  },
+  "mandioca-frita": {
+    "source": "mandioca-frita-thumb-512.avif",
+    "file": "dish-cutouts/mandioca-frita.webp",
+    "sourceSha256": "ef71d9816c7b7a0cc47a90e02310b80743370690e768d62cc95f38ef90a7488c",
+    "sha256": "7f28c794d3bd978bd48a63b1b4faacae5db5c394413b883ff2f21631c6d9abfd"
+  },
+  "frango-a-passarinho": {
+    "source": "frango-a-passarinho-thumb-512.avif",
+    "file": "dish-cutouts/frango-a-passarinho.webp",
+    "sourceSha256": "58d9181b2f50b60a6f5ab165cfa94d029e805452a71b75d035dcc00a96b3b072",
+    "sha256": "975a801861ddfdd183a73fb2d2669f10cac562e61508fbd85a878528b7419a3e"
+  },
+  "camarao-alho-oleo": {
+    "source": "camarao-alho-oleo-thumb-512.avif",
+    "file": "dish-cutouts/camarao-alho-oleo.webp",
+    "sourceSha256": "caa2b4f79eca671b06a50d0604156db89ac6cc5e912197ab9d1b1631c417e5a9",
+    "sha256": "b6837226c69a9f0cffcfc4f6ec516a2a703a9b2b2f0a62f129313df71a9031eb"
+  },
+  "pierogi": {
+    "source": "pierogi-thumb-512.avif",
+    "file": "dish-cutouts/pierogi.webp",
+    "sourceSha256": "9b75824d5c6954e33f3722cfda5e0660e3ef86b546e0bbcebe55ec9f351d9c66",
+    "sha256": "69af6a792291bd8b379e480531b6c266270ee92efba5a6b7c7da1685c4a857ca"
+  },
+  "bigos": {
+    "source": "bigos-thumb-512.avif",
+    "file": "dish-cutouts/bigos.webp",
+    "sourceSha256": "75a15720c4d5bddb9a9821573baa82c5d263e7b6ef093031fc57ede98acd5734",
+    "sha256": "e83736f80785e78bff71b7ac223637403e8a04879904ec5f2554b1bf892b876c"
+  },
+  "zurek": {
+    "source": "zurek-thumb-512.avif",
+    "file": "dish-cutouts/zurek.webp",
+    "sourceSha256": "21f22b6fd00439a152707059d1bdb1a8c115ba764f9614ba46f2080c0c744c11",
+    "sha256": "45940553560035fdcd8cf9257b3fc2db79b9880588fa344c061e14e2bd5ee846"
+  },
+  "ghormeh-sabzi": {
+    "source": "ghormeh-sabzi-thumb-512.avif",
+    "file": "dish-cutouts/ghormeh-sabzi.webp",
+    "sourceSha256": "72147e06c7e443f566da1f58b015ab261ca993bae73810d53895492fb5b4ffe9",
+    "sha256": "64119b4f1f5cc66b50444eeb05614adf7f9104d25f2eca90b30e9fef08fdd1e5"
+  },
+  "koobideh": {
+    "source": "koobideh-thumb-512.avif",
+    "file": "dish-cutouts/koobideh.webp",
+    "sourceSha256": "4bd767827da4a896b53f265e091e2357bf285b3330231c9b55c5eb6bc5434a72",
+    "sha256": "e4257e0d703ac902097e0d2232eacb3fe8b77caf64e5577bf1a1428ae4324de0"
+  },
+  "zereshk-polo": {
+    "source": "zereshk-polo-thumb-512.avif",
+    "file": "dish-cutouts/zereshk-polo.webp",
+    "sourceSha256": "d8184f7f7898ca4f766f538ee234b76128809af71ecca16c01203f9f33ea0ba8",
+    "sha256": "d0dfa63e91c6fda5298cfa1cbcbf92af0dabccff8eadd9ec213c899862e15ff5"
+  },
+  "kashke-bademjan": {
+    "source": "kashke-bademjan-thumb-512.avif",
+    "file": "dish-cutouts/kashke-bademjan.webp",
+    "sourceSha256": "c62db7869adee92740f5a2036f41ee8fa8a022c43e40edf7ca89c27202186bbf",
+    "sha256": "24f2f2e514e19155c617e1aad3fe8a64aa43be34b4afb8965ac0df26bd958b58"
+  },
+  "mirza-ghasemi": {
+    "source": "mirza-ghasemi-thumb-512.avif",
+    "file": "dish-cutouts/mirza-ghasemi.webp",
+    "sourceSha256": "f43f0d2ace2dae0f1ac7f9ed90fe0049cca0b9f48b64f9104ad47b1cdd90109b",
+    "sha256": "fa1f70d94972b06af2a782a96e5e6551d37ba1e27cf39dbbbedbb78fbfeb9488"
+  },
+  "joojeh": {
+    "source": "joojeh-thumb-512.avif",
+    "file": "dish-cutouts/joojeh.webp",
+    "sourceSha256": "7237e9df86b8c9251e8b51016694f151fdb216503c9935d062284a4c0ff36c82",
+    "sha256": "3bf899540bf005aef965ecc03b616e711d7766d0850c8c415e218a480a5a6b78"
+  },
+  "baghali-polo": {
+    "source": "baghali-polo-thumb-512.avif",
+    "file": "dish-cutouts/baghali-polo.webp",
+    "sourceSha256": "5eefdbc7522db5a4c51a90f3cf7e77c85743cac8ba52e6cd75d24d990b5cab2f",
+    "sha256": "5f8b4da18fbc3904f79bf1c4a1834317f35140717786795ec4c644498c12a930"
+  },
+  "momo": {
+    "source": "momo-thumb-512.avif",
+    "file": "dish-cutouts/momo.webp",
+    "sourceSha256": "cdfcf50a6a3f41f7902e10e8afd6869642a213bfba798a4fd63ae5187adb410c",
+    "sha256": "c3f4d9a341732383dbafcf9177ab45319477299006506493364111b33093f814"
+  },
+  "jhol-momo": {
+    "source": "jhol-momo-thumb-512.avif",
+    "file": "dish-cutouts/jhol-momo.webp",
+    "sourceSha256": "c739cf5c53429891d698ee454c06bb2543d082b439e8f43175856151465846b4",
+    "sha256": "ec570fd251cb44150237a746efe9a7f698a9851cae18189b3d51c00a3ed14f00"
   }
 };
 

@@ -25,14 +25,19 @@ assert.equal(refinement.visual_review_completed, true);
 assert.equal(batch2.visual_review_completed, true);
 assert.equal(refined.length, 2);
 assert.equal(approvedBatch2.length, 46);
+const batch3 = JSON.parse(readFileSync(path.join(repoRoot, "cuisine-cutout-review/dishes-batch-03.json"), "utf8"));
+const approvedBatch3 = batch3.images.filter((image) => image.visual_status === "approved");
+assert.equal(batch3.visual_review_completed, true);
+assert.equal(approvedBatch3.length, 96);
 const allReviewed = [
   ...cutoutAudit.images.map((image) => ({ ...image, public_file: "cuisine-cutouts/" + image.file })),
   ...approvedBatch,
   ...refined,
   ...approvedBatch2,
+  ...approvedBatch3,
 ];
 const allReviewedPaths = allReviewed.map((image) => "/dish-images/" + image.public_file);
-assert.equal(new Set(allReviewedPaths).size, 82);
+assert.equal(new Set(allReviewedPaths).size, 178);
 const base = (process.env.FYSEN_PUBLIC_WEB_URL || "https://fysen.vercel.app").replace(/\/$/, "");
 
 async function fetchWithRetry(uri, validate, tries = 15) {

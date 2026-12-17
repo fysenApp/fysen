@@ -12,6 +12,7 @@ const audit = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/au
 const batch = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/dishes-batch-01.json", import.meta.url), "utf8"));
 const refinement = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/dishes-batch-01-refinement.json", import.meta.url), "utf8"));
 const batch2 = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/dishes-batch-02.json", import.meta.url), "utf8"));
+const batch3 = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/dishes-batch-03.json", import.meta.url), "utf8"));
 const sha256 = (file) => createHash("sha256").update(readFileSync(new URL(file, imageRoot))).digest("hex");
 
 test("transparent derivatives match reviewed exact source files and stored hashes", () => {
@@ -24,14 +25,18 @@ test("transparent derivatives match reviewed exact source files and stored hashe
   assert.equal(batch2.visual_review_completed, true);
   assert.equal(batch2.visual_approved, 46);
   assert.equal(batch2.visual_holds, 2);
+  assert.equal(batch3.visual_review_completed, true);
+  assert.equal(batch3.visual_approved, 96);
+  assert.equal(batch3.visual_holds, 0);
   const reviewed = [
     ...audit.images.map((row) => ({ ...row, public_file: "cuisine-cutouts/" + row.file })),
     ...batch.images.filter((row) => row.visual_status === "approved"),
     ...refinement.images.filter((row) => row.visual_status === "approved"),
     ...batch2.images.filter((row) => row.visual_status === "approved"),
+    ...batch3.images.filter((row) => row.visual_status === "approved"),
   ];
-  assert.equal(Object.keys(transparentDishImages).length, 79);
-  assert.equal(new Set(reviewed.map((row) => row.public_file)).size, 82);
+  assert.equal(Object.keys(transparentDishImages).length, 175);
+  assert.equal(new Set(reviewed.map((row) => row.public_file)).size, 178);
   assert.deepEqual(refinement.images.map((row) => row.id).sort(), batch.images.filter((row) => row.visual_status === "hold").map((row) => row.id).sort());
   for (const row of batch2.images.filter((row) => row.visual_status === "hold")) {
     assert.equal(transparentDishImages[row.id], undefined, row.id);
