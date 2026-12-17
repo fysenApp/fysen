@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { URL } from "node:url";
 
 function readReview(name) {
   const file = new URL(`../../../cuisine-cutout-review/${name}.json`, import.meta.url);

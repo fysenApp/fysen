@@ -82,8 +82,18 @@ function rememberCover(id: string): void {
   try { window.localStorage.setItem(coverStorageKey, id); } catch { /* Storage is optional. */ }
 }
 
+const originalLabels = {
+  nb: "Original", nn: "Original", sv: "Original", da: "Original", fi: "Alkuperäinen",
+  is: "Frummynd", en: "Original", fr: "Original", pt: "Original", es: "Original", de: "Original",
+};
+
+const availableOriginals = new Set(manifest.images
+  .filter((entry) => entry.largeViewEnabled && entry.largeSource && transparentDishFile(entry))
+  .map((entry) => entry.id));
+
 export function DishPhotoGallery({city="Oslo"}:{city?:string} = {}) {
   const locale = usePreviewLocale();
+  const [originalId, setOriginalId] = useState<string | null>(null);
   // Keep the initial server and client markup identical for static exports.
   const [cover, setCover] = useState<CoverImage | null>(coverImages[0] ?? null);
   const currentCover = useRef<CoverImage | null>(coverImages[0] ?? null);
@@ -117,7 +127,7 @@ export function DishPhotoGallery({city="Oslo"}:{city?:string} = {}) {
     if (next) rememberCover(next.id);
   }
   return (
-    <details className="dishPhotos" lang={locale} aria-labelledby="dish-photos-title">
+    <details className="dishPhotos" onToggle={(event) => { if (!event.currentTarget.open) setOriginalId(null); }} lang={locale} aria-labelledby="dish-photos-title">
       <summary className="dishPhotosPreview">
         <span className="dishPhotosIntro">
           <span className="dishPhotosKicker">{visualText(locale, "kicker")}</span>
@@ -150,7 +160,18 @@ export function DishPhotoGallery({city="Oslo"}:{city?:string} = {}) {
         <div className="dishPhotosGrid">
           {illustratedDishes.map((dish) => (
             <div key={dish.id} className="dishPhotoCard">
-              <DishEditorialImage dishId={dish.id} className="dishPhotoThumb" />
+              <DishEditorialImage dishId={dish.id} className="dishPhotoThumb" thumbnail={originalId !== dish.id} />
+              {availableOriginals.has(dish.id) && (
+                <button
+                  type="button"
+                  className="dishPhotoOriginal"
+                  aria-label={originalLabels[locale] + " · " + galleryName(dish.id, dish.label, locale)}
+                  aria-pressed={originalId === dish.id}
+                  onClick={() => setOriginalId((id) => id === dish.id ? null : dish.id)}
+                >
+                  {originalLabels[locale]}
+                </button>
+              )}
               <div className="dishPhotoCardContent">
                 <a href={dishSearchHref(dish.query, city)} className="dishPhotoSearch">
                   <strong>{galleryName(dish.id, dish.label, locale)}</strong>
