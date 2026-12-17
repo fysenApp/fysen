@@ -98,6 +98,8 @@ await fetchWithRetry(`${base}/`, async (response) => {
   const choices = html.indexOf('class="cuisineBrowseList"');
   const gallery = html.indexOf('class="dishPhotos"');
   assert.ok(choices !== -1 && choices < gallery, "Cuisine choices must precede imagery");
+  const availableCards = html.split('class="dishPhotoCard"').length - 1;
+  assert.equal(availableCards, manifest.images.length, "Not all approved images remain available in the opt-in Matlyst gallery");
   checkMatlystCards(html, manifest.images);
   for (const entry of manifest.images) {
     assert.ok(html.includes(entry.label), `Missing dish image card: ${entry.id}`);
