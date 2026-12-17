@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { transparentDishFile } from "../lib/transparent-dish-images.ts";
+import { checkMatlystCards } from "./matlyst-card-check.mjs";
 import { chromium } from "playwright-core";
 import { checkRestaurantProfiles } from "./restaurant-profile-browser-proof.mjs";
 
@@ -35,6 +36,7 @@ try {
       const page = await context.newPage();
       const response = await page.goto(base, { waitUntil: "domcontentloaded", timeout: 60_000 });
       assert.equal(response?.status(), 200, "Home page must respond HTTP 200");
+      checkMatlystCards(await response.text(), manifest.images);
       await page.getByRole("heading", { name: "Hva har du lyst på?" }).waitFor({ state: "visible" });
       await page.getByRole("searchbox", { name: "Retten du vil spise" }).waitFor({ state: "visible" });
 

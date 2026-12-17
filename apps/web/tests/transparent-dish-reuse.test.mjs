@@ -6,6 +6,7 @@ import test from "node:test";
 import { transparentDishImages, transparentDishFile, transparentDishCovers } from "../lib/transparent-dish-images.ts";
 import { selectMatlystCover } from "../lib/matlyst-cover.ts";
 
+import { checkMatlystCards } from "./matlyst-card-check.mjs";
 import { allReviewed, reviewedDishes } from "./reviewed-dish-images.mjs";
 
 const imageRoot = new URL("../public/dish-images/", import.meta.url);
@@ -13,7 +14,7 @@ const { images } = JSON.parse(readFileSync(new URL("manifest.json", imageRoot), 
 const sha256 = (file) => createHash("sha256").update(readFileSync(new URL(file, imageRoot))).digest("hex");
 
 test("transparent derivatives match reviewed exact source files and stored hashes", () => {
-  assert.equal(Object.keys(transparentDishImages).length, 345);
+  assert.equal(Object.keys(transparentDishImages).length, 346);
   for (const row of reviewedDishes) {
     const registered = transparentDishImages[row.id];
     assert.equal(registered?.file, row.public_file, row.id);
@@ -73,4 +74,24 @@ test("food discovery reuses reviewed derivatives without altering full-size edit
   assert.match(gallery, /transparentDishCovers\(manifest\.images\)/u);
   assert.match(gallery, /dishPhotoSmall dishPhotoRegistered dishPhotoCutout/u);
   assert.match(editorial, /thumbnail \? \(transparentDishFile\(image\) \?\? image\.atlas\) : master \|\| image\.atlas/u);
+});
+
+test("gallery proof detects swapped images and incorrect original controls", () => {
+  const sample = [
+    images.find((entry) => entry.id === "ramen"),
+    images.find((entry) => entry.id === "esqueixada-catalana"),
+    { id: "pending", atlas: "pending.avif" },
+  ];
+  const card = (file, original = false) =>
+    '<div class="dishPhotoCard"><img src="/dish-images/' + file + '" class="dishEditorialImage"/>' +
+    (original ? '<button class="dishPhotoOriginal"></button>' : "") +
+    '<div class="dishPhotoCardContent"></div></div>';
+  const ramen = transparentDishFile(sample[0]);
+  const esqueixada = transparentDishFile(sample[1]);
+  const rest = card(esqueixada) + card("pending.avif");
+  checkMatlystCards(card(ramen, true) + rest, sample);
+  assert.throws(() => checkMatlystCards(card(esqueixada, true) + rest, sample), /ramen must show/u);
+  assert.throws(() => checkMatlystCards(card(ramen) + rest, sample), /ramen original toggle/u);
+  assert.throws(() => checkMatlystCards(card(ramen, true) + card(esqueixada, true) + card("pending.avif"), sample),
+    /esqueixada-catalana original toggle/u);
 });
