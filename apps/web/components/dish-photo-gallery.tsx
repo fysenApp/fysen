@@ -127,7 +127,7 @@ export function DishPhotoGallery({city="Oslo"}:{city?:string} = {}) {
     if (next) rememberCover(next.id);
   }
   return (
-    <details className="dishPhotos" onToggle={(event) => { if (!event.currentTarget.open) setOriginalId(null); }} lang={locale} aria-labelledby="dish-photos-title">
+    <details className="dishPhotos" lang={locale} aria-labelledby="dish-photos-title">
       <summary className="dishPhotosPreview">
         <span className="dishPhotosIntro">
           <span className="dishPhotosKicker">{visualText(locale, "kicker")}</span>

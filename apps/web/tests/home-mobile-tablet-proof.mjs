@@ -320,8 +320,9 @@ try {
       await carbonaraImage.scrollIntoViewIfNeeded();
       assert.deepEqual(await carbonaraImage.evaluate(async (node) => {
         await node.decode();
-        return [node.naturalWidth, node.naturalHeight, window.getComputedStyle(node).backgroundColor];
-      }), [512, 512, "rgb(0, 0, 0)"]);
+        return [node.naturalWidth, node.naturalHeight, window.getComputedStyle(node).backgroundColor,
+          window.getComputedStyle(node.closest(".dishPhotoCard")).backgroundColor];
+      }), [512, 512, "rgba(0, 0, 0, 0)", "rgb(0, 0, 0)"]);
       await toggleOriginal(carbonara, true);
       const carbonaraDimensions = await carbonaraImage.evaluate(async (node) => {
         await node.decode();
