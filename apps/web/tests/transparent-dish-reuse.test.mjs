@@ -6,41 +6,24 @@ import test from "node:test";
 import { transparentDishImages, transparentDishFile, transparentDishCovers } from "../lib/transparent-dish-images.ts";
 import { selectMatlystCover } from "../lib/matlyst-cover.ts";
 
+import { allReviewed, reviewedDishes } from "./reviewed-dish-images.mjs";
+
 const imageRoot = new URL("../public/dish-images/", import.meta.url);
 const { images } = JSON.parse(readFileSync(new URL("manifest.json", imageRoot), "utf8"));
-const audit = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/audit.json", import.meta.url), "utf8"));
-const batch = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/dishes-batch-01.json", import.meta.url), "utf8"));
-const refinement = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/dishes-batch-01-refinement.json", import.meta.url), "utf8"));
-const batch2 = JSON.parse(readFileSync(new URL("../../../cuisine-cutout-review/dishes-batch-02.json", import.meta.url), "utf8"));
 const sha256 = (file) => createHash("sha256").update(readFileSync(new URL(file, imageRoot))).digest("hex");
 
 test("transparent derivatives match reviewed exact source files and stored hashes", () => {
-  assert.equal(audit.visual_review_completed, true);
-  assert.equal(batch.visual_review_completed, true);
-  assert.equal(batch.visual_approved, 22);
-  assert.equal(batch.visual_holds, 2);
-  assert.equal(refinement.visual_review_completed, true);
-  assert.equal(refinement.visual_approved, 2);
-  assert.equal(batch2.visual_review_completed, true);
-  assert.equal(batch2.visual_approved, 46);
-  assert.equal(batch2.visual_holds, 2);
-  const reviewed = [
-    ...audit.images.map((row) => ({ ...row, public_file: "cuisine-cutouts/" + row.file })),
-    ...batch.images.filter((row) => row.visual_status === "approved"),
-    ...refinement.images.filter((row) => row.visual_status === "approved"),
-    ...batch2.images.filter((row) => row.visual_status === "approved"),
-  ];
-  assert.equal(Object.keys(transparentDishImages).length, 79);
-  assert.equal(new Set(reviewed.map((row) => row.public_file)).size, 82);
-  assert.deepEqual(refinement.images.map((row) => row.id).sort(), batch.images.filter((row) => row.visual_status === "hold").map((row) => row.id).sort());
-  for (const row of batch2.images.filter((row) => row.visual_status === "hold")) {
-    assert.equal(transparentDishImages[row.id], undefined, row.id);
+  assert.equal(Object.keys(transparentDishImages).length, 345);
+  for (const row of reviewedDishes) {
+    const registered = transparentDishImages[row.id];
+    assert.equal(registered?.file, row.public_file, row.id);
+    assert.equal(registered?.sha256, row.sha256, row.id);
   }
   for (const [id, cutout] of Object.entries(transparentDishImages)) {
     const entry = images.find((image) => image.id === id);
     assert.ok(entry, id);
     assert.equal(entry.atlas, cutout.source, id);
-    const evidence = reviewed.find((row) => row.source === cutout.source && row.public_file === cutout.file);
+    const evidence = allReviewed.find((row) => row.source === cutout.source && row.public_file === cutout.file);
     assert.ok(evidence, id);
     assert.equal(sha256(cutout.source), evidence.source_sha256, id);
     assert.equal(sha256(cutout.file), evidence.sha256, id);

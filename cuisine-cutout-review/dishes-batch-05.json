@@ -1,0 +1,142 @@
+{
+  "source_commit": "e342f0f5c78356b069763ff825f3b802ee6dd1b6",
+  "attempted": 6,
+  "visual_approved": 6,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "Six additional Murcia dishes from the updated registry. Compared all six originals and WebP thumbnails on black and light. Verified identical decoded RGBA values for every pixel.",
+  "images": [
+    {
+      "id": "ensalada-murciana",
+      "label": "Ensalada murciana",
+      "source": "ensalada-murciana-thumb-512.avif",
+      "source_sha256": "5f5e01189a5dc6b495638ec8322112e4fb8df17316a34a9c5205333a56ec8031",
+      "clear_fraction": 0.6213,
+      "solid_fraction": 0.3706,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "ensalada-murciana.webp",
+      "sha256": "6fc78ccf73173efa19ff364c32e667e6f7318c5974b788a4dcba5eaee522dafc",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/ensalada-murciana.webp"
+    },
+    {
+      "id": "arroz-con-costillejas",
+      "label": "Arroz con costillejas",
+      "source": "arroz-con-costillejas-thumb-512.avif",
+      "source_sha256": "fecb88cf0d4163bb5279c06d246d21d12cfac055504dd315301e5b25320dfb43",
+      "clear_fraction": 0.5726,
+      "solid_fraction": 0.4197,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "arroz-con-costillejas.webp",
+      "sha256": "8c16ac9c28820281b5d41bcb9c299e79e5e6f583eaf428e308281286253b8bbc",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/arroz-con-costillejas.webp"
+    },
+    {
+      "id": "asado-de-pierna",
+      "label": "Asado de pierna",
+      "source": "asado-de-pierna-thumb-512.avif",
+      "source_sha256": "49dc1073de1c7a145cfa5d6f98199781536674d2bb0220c706a09c224b08a087",
+      "clear_fraction": 0.6065,
+      "solid_fraction": 0.3848,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "asado-de-pierna.webp",
+      "sha256": "8b6bd4096c076379f59fda24a60bd1013d7a9e373f38b4eb1b0369f5bf8aae9c",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/asado-de-pierna.webp"
+    },
+    {
+      "id": "arroz-en-caldero",
+      "label": "Arroz en caldero",
+      "source": "arroz-en-caldero-thumb-512.avif",
+      "source_sha256": "f7c027ecbda730b74c0d263988c30ca9e7082efe04b9f39e4213f51a666a19e2",
+      "clear_fraction": 0.6358,
+      "solid_fraction": 0.3531,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "arroz-en-caldero.webp",
+      "sha256": "a79f03b40ace5c3207fb1fb0ef837a613e6ad64fc6a4356f488b68bfff00d422",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/arroz-en-caldero.webp"
+    },
+    {
+      "id": "pulpo-al-horno",
+      "label": "Pulpo al horno",
+      "source": "pulpo-al-horno-thumb-512.avif",
+      "source_sha256": "f31d7f875705c2fadfca8e495935b2d2b44bc6351496d99ea47fe2f884931cb5",
+      "clear_fraction": 0.5742,
+      "solid_fraction": 0.4174,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "pulpo-al-horno.webp",
+      "sha256": "af8c3d008d5dd06d06de5e001c249c72fe123187e71afd7aab4e02aba768f25e",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/pulpo-al-horno.webp"
+    },
+    {
+      "id": "tocino-de-cielo",
+      "label": "Tocino de cielo",
+      "source": "tocino-de-cielo-thumb-512.avif",
+      "source_sha256": "79ffeaf3fd12d07c4bd90e4ef2eb38f704705fc615061c8c00e05217beb5b4e3",
+      "clear_fraction": 0.6613,
+      "solid_fraction": 0.3309,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "tocino-de-cielo.webp",
+      "sha256": "f5b87ac1bd12d75c497480414f0244a9183651efbeefd26a07d3f1d0042ae84d",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/tocino-de-cielo.webp"
+    }
+  ]
+}
