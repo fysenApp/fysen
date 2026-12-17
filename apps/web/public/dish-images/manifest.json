@@ -5030,6 +5030,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "f31d7f875705c2fadfca8e495935b2d2b44bc6351496d99ea47fe2f884931cb5"
+    },
+    {
+      "id": "tocino-de-cielo",
+      "label": "Tocino de cielo",
+      "query": "tocino de cielo",
+      "index": 344,
+      "atlas": "tocino-de-cielo-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "tocino-de-cielo",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "79ffeaf3fd12d07c4bd90e4ef2eb38f704705fc615061c8c00e05217beb5b4e3"
     }
   ]
 }
