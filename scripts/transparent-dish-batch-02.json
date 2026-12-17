@@ -1,0 +1,392 @@
+{
+  "version": 1,
+  "sourceCommit": "7a8fe5ec7c0eb492775827bf6562756293d4a609",
+  "visualReviewRequired": true,
+  "excludedPreviousBatchSources": 36,
+  "images": [
+    {
+      "id": "dan-dan-noodles",
+      "label": "Dan dan-nudler med kjøtt",
+      "source": "dan-dan-noodles-thumb-512.avif",
+      "credit": "ZhengZhou / Wikimedia Commons · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dandan_Noodles.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "green-curry",
+      "label": "Grønn curry med kylling",
+      "source": "green-curry-thumb-512.avif",
+      "credit": "Acabashi / Wikimedia Commons · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_at_Highgate_Cricket_Club,_Crouch_End,_London_1.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "tom-yum",
+      "label": "Tom yum med reker",
+      "source": "tom-yum-thumb-512.avif",
+      "credit": "UNDO KIM / Pexels (bearbeidet)",
+      "sourceUrl": "https://www.pexels.com/photo/delicious-tom-yum-goong-soup-on-rustic-table-34699478/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "pad-kra-pao",
+      "label": "Pad kra pao med speilegg",
+      "source": "pad-kra-pao-thumb-512.avif",
+      "credit": "Vee Satayamas / Wikimedia Commons · CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%82%E0%B9%89%E0%B8%B2%E0%B8%A7%E0%B8%A3%E0%B8%B2%E0%B8%94%E0%B8%9C%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%B0%E0%B9%80%E0%B8%9E%E0%B8%A3%E0%B8%B2%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%84%E0%B8%82%E0%B9%88%E0%B8%94%E0%B8%B2%E0%B8%A7.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "banh-mi",
+      "label": "Bánh mì med kjøtt og syltede grønnsaker",
+      "source": "banh-mi-thumb-512.avif",
+      "credit": "Junyu-K / Wikimedia Commons · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20240704_%E8%B6%8A%E5%BC%8F%E7%83%A4%E8%B1%AC%E8%82%89%E6%B3%95%E5%9C%8B%E9%BA%B5%E5%8C%85.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "bun-cha",
+      "label": "Bún chả med grillet svinekjøtt",
+      "source": "bun-cha-thumb-512.avif",
+      "credit": "Kiraface / Wikimedia Commons · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_ch%E1%BA%A3_with_chili_peppers_and_fresh_garlic.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "vietnamese-spring-rolls",
+      "label": "Gỏi cuốn med reker",
+      "source": "goi-cuon-thumb-512.avif",
+      "credit": "Ser Amantio di Nicolao / Wikimedia Commons · CC BY-SA 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:G%E1%BB%8Fi_cu%E1%BB%91n,_Hai_Duong_restaurant,_Eden_Center.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "tandoori",
+      "label": "Tandoorikylling",
+      "source": "tandoori-chicken-thumb-512.avif",
+      "credit": "Alberta Studios / Pexels · Pexels-lisensen",
+      "sourceUrl": "https://www.pexels.com/photo/delicious-tandoori-chicken-on-a-sizzling-plate-9738994/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "naan",
+      "label": "Hvitløksnaan med urter",
+      "source": "naan-thumb-512.avif",
+      "credit": "Nosh Caterers / Pexels · Pexels-lisensen",
+      "sourceUrl": "https://www.pexels.com/photo/flavorful-garlic-naan-bread-close-up-30203311/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "dal-makhani",
+      "label": "Dal makhani med smør og fløte",
+      "source": "dal-makhani-thumb-512.avif",
+      "credit": "dhiraj jain / Pexels · Pexels-lisensen",
+      "sourceUrl": "https://www.pexels.com/photo/dal-makhani-on-a-white-bowl-12737916/",
+      "license": "https://www.pexels.com/license/"
+    },
+    {
+      "id": "idli",
+      "label": "Idli med sambar og kokoschutney",
+      "source": "idli-thumb-512.avif",
+      "credit": "Sarathprabhavu / Wikimedia Commons · CC BY 4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Idly_Chutney_Sambar.jpg",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "sambar",
+      "label": "Tiffin sambar med linser",
+      "source": "sambar-thumb-512.avif",
+      "credit": "Raksanand / Wikimedia Commons · CC BY-SA 4.0 · manuell frilegging",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tiffin_sambar.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "vada",
+      "label": "Medu vada med sambar og chutney",
+      "source": "medu-vada-thumb-512.avif",
+      "credit": "Andy Li / Wikimedia Commons · CC0 1.0 · AI-assistert frilegging",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Medu_Vada_-_Calcutta_16_2026-07-11.jpg",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "id": "pasta-alla-norma",
+      "label": "Pasta alla Norma",
+      "source": "pasta-alla-norma-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "arancini",
+      "label": "Arancini",
+      "source": "arancini-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "cannoli",
+      "label": "Cannoli",
+      "source": "cannoli-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "biryani",
+      "label": "Kyllingbiryani med tilbehør",
+      "source": "biryani-thumb-512.avif",
+      "credit": "Chinchu.c / Wikimedia Commons · CC BY-SA 4.0 · manuell frilegging",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chicken_Biryani_in_plate.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "id": "manakish",
+      "label": "Manakish med za’atar",
+      "source": "manakish-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-cuon",
+      "label": "Bánh cuốn",
+      "source": "banh-cuon-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bun-bo-hue",
+      "label": "Bún bò Huế",
+      "source": "bun-bo-hue-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "kimchi-jjigae",
+      "label": "Kimchi jjigae",
+      "source": "kimchi-jjigae-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "pozole",
+      "label": "Pozole",
+      "source": "pozole-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bun-chay",
+      "label": "Bún chay",
+      "source": "bun-chay-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "che-suong-sao",
+      "label": "Chè sương sáo",
+      "source": "che-suong-sao-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-pate-so",
+      "label": "Bánh patê sô",
+      "source": "banh-pate-so-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bun-bung",
+      "label": "Bún bung",
+      "source": "bun-bung-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-da-cua",
+      "label": "Bánh đa cua",
+      "source": "banh-da-cua-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "shawarma",
+      "label": "Shawarma",
+      "source": "shawarma-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "pide",
+      "label": "Pide",
+      "source": "pide-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "birria",
+      "label": "Birria",
+      "source": "birria-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "cochinita-pibil",
+      "label": "Cochinita pibil",
+      "source": "cochinita-pibil-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "amatriciana",
+      "label": "Amatriciana",
+      "source": "amatriciana-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "smashburger",
+      "label": "Smashburger",
+      "source": "smashburger-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "japchae",
+      "label": "Japchae",
+      "source": "japchae-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bulgogi",
+      "label": "Bulgogi",
+      "source": "bulgogi-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "fish-taco",
+      "label": "Fish taco",
+      "source": "fish-taco-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "quesadilla",
+      "label": "Quesadilla",
+      "source": "quesadilla-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "nem-nuong",
+      "label": "Nem nướng",
+      "source": "nem-nuong-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "xoi-ga",
+      "label": "Xôi gà",
+      "source": "xoi-ga-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "che-chuoi",
+      "label": "Chè chuối",
+      "source": "che-chuoi-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "canh-chua-ca",
+      "label": "Canh chua cá",
+      "source": "canh-chua-ca-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "che-bap",
+      "label": "Chè bắp",
+      "source": "che-bap-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bo-luc-lac",
+      "label": "Bò lúc lắc",
+      "source": "bo-luc-lac-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "ca-kho-to",
+      "label": "Cá kho tộ",
+      "source": "ca-kho-to-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bun-thang",
+      "label": "Bún thang",
+      "source": "bun-thang-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "bun-mam",
+      "label": "Bún mắm",
+      "source": "bun-mam-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-canh-cua",
+      "label": "Bánh canh cua",
+      "source": "banh-canh-cua-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    },
+    {
+      "id": "banh-com",
+      "label": "Bánh cốm",
+      "source": "banh-com-thumb-512.avif",
+      "credit": null,
+      "sourceUrl": null,
+      "license": null
+    }
+  ]
+}
