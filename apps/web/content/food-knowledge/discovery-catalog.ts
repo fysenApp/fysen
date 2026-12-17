@@ -398,6 +398,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "arroz-en-caldero", name: "Arroz en caldero", query: "arroz en caldero", aliases: ["arroz del Mar Menor"], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/top/que-comer-en-region-de-murcia/
   { id: "pulpo-al-horno", name: "Pulpo al horno", query: "pulpo al horno", aliases: [], cuisine: "Spansk", region: "Murcia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/tocino-cielo/
+  { id: "tocino-de-cielo", name: "Tocino de cielo", query: "tocino de cielo", aliases: [], cuisine: "Spansk", region: "Andalucía, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
