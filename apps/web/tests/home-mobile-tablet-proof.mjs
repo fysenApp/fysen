@@ -22,6 +22,44 @@ assert.deepEqual(upgraded.map((entry) => entry.id),
   ["pizza-margherita", "cheeseburger", "grillet-laks", "grillet-biff", "rekesmorbrod"]);
 if (output) mkdirSync(output, { recursive: true });
 
+async function checkCoverRecovery(context, viewport) {
+  const page = await context.newPage();
+  const key = "fysen:matlyst:last-cover";
+  const previous = manifest.images[0].id;
+  // Simulate an image host outage without interrupting other browser checks.
+  const images = /\/dish-images\/(?:cuisine-cutouts|dish-cutouts)\/[^/]+\.webp$/u;
+  try {
+    await page.addInitScript(({ key, previous }) => {
+      if (window.top === window) window.localStorage.setItem(key, previous);
+    }, { key, previous });
+    await page.route(images, (route) => route.abort("failed"));
+    await page.goto(base, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    const fallback = page.locator(".dishPhotosCoverFallback");
+    await fallback.waitFor({ state: "visible", timeout: 25_000 });
+    assert.equal(await page.evaluate((key) => window.localStorage.getItem(key), key), previous);
+    assert.ok(await page.locator(".dishPhotosPreview").isVisible());
+    if (output) await page.locator(".dishPhotosPreview").screenshot({
+      path: path.join(output, viewport.name + "-cover-offline.png"), animations: "disabled",
+    });
+
+    await page.unroute(images);
+    await page.evaluate(() => window.dispatchEvent(new window.Event("online")));
+    await page.waitForFunction(({ key, previous }) => {
+      const image = document.querySelector("img.dishPhotosCover");
+      return image?.complete && image.naturalWidth > 0 && window.localStorage.getItem(key) !== previous;
+    }, { key, previous });
+    const displayed = await page.evaluate((key) => window.localStorage.getItem(key), key);
+    const entry = manifest.images.find((image) => image.id === displayed);
+    assert.ok(entry);
+    assert.equal(await page.locator("img.dishPhotosCover").getAttribute("src"),
+      "/dish-images/" + transparentDishFile(entry));
+    assert.equal(await fallback.count(), 0);
+    process.stdout.write(`PASS ${viewport.name}: offline cover, last good image preserved and online recovery\n`);
+  } finally {
+    await page.close();
+  }
+}
+
 const browser = await chromium.launch({ channel: "chrome", headless: true, chromiumSandbox: true });
 try {
   for (const viewport of viewports) {
@@ -440,6 +478,7 @@ try {
       await knowledge.getByRole("button", { name: "Lukk kunnskap om Dal makhani" }).click();
       await knowledge.waitFor({ state: "hidden" });
       await checkRestaurantProfiles({ page, base, output, viewport });
+      await checkCoverRecovery(context, viewport);
       process.stdout.write(`PASS ${viewport.name} ${viewport.width}x${viewport.height}: gallery, Dal makhani image and Matleksikon, no overflow\n`);
     } finally {
       await context.close();
