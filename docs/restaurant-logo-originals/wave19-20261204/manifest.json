@@ -1,0 +1,23 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "88-street-burger-storgata-oslo",
+      "name": "88 Street Burger Storgata",
+      "catalog_address": "Storgata 8, 0155 Oslo",
+      "source_page": "https://88streetburger.agiorder.no/en",
+      "note": "Visually confirmed blue and white circular 88 Street Burger logo, 600x600 published artwork; address corroborated by ordering index and VisMeny. Preserve exact served bytes. Do not claim design master or usage permission.",
+      "activation": false,
+      "files": [
+        {
+          "file": "88-street-burger-storgata-oslo-1.webp.bin",
+          "url": "https://agiorder.s3.eu-north-1.amazonaws.com/images/origin/6a44192e5f5d05141c6e6f91.webp",
+          "sha256": "eb9526fbcac88fcb95bd8bf406d8d515caedf3a119df2175ba539f00a14d20ff",
+          "bytes": 25166,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
