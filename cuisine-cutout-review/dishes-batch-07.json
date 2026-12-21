@@ -1,7 +1,7 @@
 {
   "source_commit": "4ef2d0df076e8559d94ba15d25459b50e8ce89da",
-  "attempted": 1,
-  "visual_approved": 1,
+  "attempted": 2,
+  "visual_approved": 2,
   "visual_holds": 0,
   "visual_review_completed": true,
   "review_scope": "Visually checked the full dark plate. Lossless WebP matches the decoded 512 × 512 AVIF in all RGBA pixels, with transparent corners.",
@@ -27,6 +27,28 @@
       "visual_review_completed": true,
       "visual_status": "approved",
       "public_file": "dish-cutouts/bacalao-con-samfaina.webp"
+    },
+    {
+      "id": "fricando-amb-moixernons",
+      "label": "Fricandó amb moixernons",
+      "source": "fricando-amb-moixernons-thumb-512.avif",
+      "source_sha256": "d94bf6bcbfec8a180e6930417537015e4a6612db3610d41dcd14790a9959de66",
+      "clear_fraction": 0.5875,
+      "solid_fraction": 0.0013,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "fricando-amb-moixernons.webp",
+      "sha256": "dad0c5c786a3b8834dd49394fe15ed376db783761cc47f9115179064da9e5a2b",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/fricando-amb-moixernons.webp"
     }
   ]
 }

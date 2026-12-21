@@ -2087,6 +2087,12 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/bacalao-con-samfaina.webp",
     "sourceSha256": "4cd035976e408296cdf0da1f54601ff0d8fe9b44ec40498cf0b109d20c00c74a",
     "sha256": "9abbc2d979a6312f53baab572a5210d824f731dec0619b82880182526abd5fe3"
+  },
+  "fricando-amb-moixernons": {
+    "source": "fricando-amb-moixernons-thumb-512.avif",
+    "file": "dish-cutouts/fricando-amb-moixernons.webp",
+    "sourceSha256": "d94bf6bcbfec8a180e6930417537015e4a6612db3610d41dcd14790a9959de66",
+    "sha256": "dad0c5c786a3b8834dd49394fe15ed376db783761cc47f9115179064da9e5a2b"
   }
 };
 
