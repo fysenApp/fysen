@@ -5056,6 +5056,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "a1d5ef5e8056210fb96294360cd122a984a1d6b7e915148ea1f30af38eb8aacd"
+    },
+    {
+      "id": "bacalao-con-samfaina",
+      "label": "Bacalao con samfaina",
+      "query": "bacalao con samfaina",
+      "index": 346,
+      "atlas": "bacalao-con-samfaina-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "bacalao-con-samfaina",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "4cd035976e408296cdf0da1f54601ff0d8fe9b44ec40498cf0b109d20c00c74a"
     }
   ]
 }

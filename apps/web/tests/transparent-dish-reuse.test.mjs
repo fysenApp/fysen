@@ -14,7 +14,7 @@ const { images } = JSON.parse(readFileSync(new URL("manifest.json", imageRoot), 
 const sha256 = (file) => createHash("sha256").update(readFileSync(new URL(file, imageRoot))).digest("hex");
 
 test("transparent derivatives match reviewed exact source files and stored hashes", () => {
-  assert.equal(Object.keys(transparentDishImages).length, 346);
+  assert.equal(Object.keys(transparentDishImages).length, images.length);
   for (const row of reviewedDishes) {
     const registered = transparentDishImages[row.id];
     assert.equal(registered?.file, row.public_file, row.id);

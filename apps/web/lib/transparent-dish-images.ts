@@ -2081,6 +2081,12 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/esqueixada-catalana.webp",
     "sourceSha256": "a1d5ef5e8056210fb96294360cd122a984a1d6b7e915148ea1f30af38eb8aacd",
     "sha256": "9b0bab129d92b4542ffd8b0e41e927d1c537de60527a39d63ffe9cc7de3c5107"
+  },
+  "bacalao-con-samfaina": {
+    "source": "bacalao-con-samfaina-thumb-512.avif",
+    "file": "dish-cutouts/bacalao-con-samfaina.webp",
+    "sourceSha256": "4cd035976e408296cdf0da1f54601ff0d8fe9b44ec40498cf0b109d20c00c74a",
+    "sha256": "9abbc2d979a6312f53baab572a5210d824f731dec0619b82880182526abd5fe3"
   }
 };
 
