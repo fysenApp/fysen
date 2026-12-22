@@ -2111,6 +2111,12 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/botifarra-amb-mongetes.webp",
     "sourceSha256": "99b157808dd3dd7c31375ffeccd42fa18085b5d567ddbc42bd78e620d81d54e7",
     "sha256": "6f0ae4dfe459fb896ac94fd5cb0e96db3df16aeb3221d04cce28cbae49f33d99"
+  },
+  "arros-negre": {
+    "source": "arros-negre-thumb-512.avif",
+    "file": "dish-cutouts/arros-negre.webp",
+    "sourceSha256": "cc9384b1ad4e83a144fbc3530c0794693d3af36bc0e034641e54ff80c961eb3f",
+    "sha256": "1a8db3f17bb3c6343aa86120ec5d65f421709ecdaa90ba69716d7acd16a02dac"
   }
 };
 

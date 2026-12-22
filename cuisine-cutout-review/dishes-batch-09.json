@@ -1,0 +1,32 @@
+{
+  "source_commit": "0bc8580b81cbc54b63dd3f85a9df150c4c24bc4b",
+  "attempted": 1,
+  "visual_approved": 1,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "Visually checked full dark plate; lossless WebP matches decoded 512 × 512 AVIF RGBA pixels. Transparent corners verified.",
+  "images": [
+    {
+      "id": "arros-negre",
+      "label": "Arròs negre",
+      "source": "arros-negre-thumb-512.avif",
+      "source_sha256": "cc9384b1ad4e83a144fbc3530c0794693d3af36bc0e034641e54ff80c961eb3f",
+      "clear_fraction": 0.601,
+      "solid_fraction": 0.0002,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "arros-negre.webp",
+      "sha256": "1a8db3f17bb3c6343aa86120ec5d65f421709ecdaa90ba69716d7acd16a02dac",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/arros-negre.webp"
+    }
+  ]
+}
