@@ -5108,6 +5108,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "9ef589238671f0497a176d329d437549379a4f29cebb6f4eab9a3571c8d16c0e"
+    },
+    {
+      "id": "botifarra-amb-mongetes",
+      "label": "Botifarra amb mongetes",
+      "query": "botifarra amb mongetes",
+      "index": 350,
+      "atlas": "botifarra-amb-mongetes-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "botifarra-amb-mongetes",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "99b157808dd3dd7c31375ffeccd42fa18085b5d567ddbc42bd78e620d81d54e7"
     }
   ]
 }

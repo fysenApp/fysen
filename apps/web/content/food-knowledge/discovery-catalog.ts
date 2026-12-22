@@ -410,6 +410,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "suquet-de-peix", name: "Suquet de peix", query: "suquet de peix", aliases: ["suquet de pescado"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.barcelona.cat/culturapopular/ca/festes-i-tradicions/gastronomia/coca-de-recapte
   { id: "coca-de-recapte", name: "Coca de recapte", query: "coca de recapte", aliases: ["coca de recapte amb arengada"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://continguts-www.barcelona.cat/internationalwelcome/sites/default/files/Travel_Notebook_ENG.pdf#page=19
+  { id: "botifarra-amb-mongetes", name: "Botifarra amb mongetes", query: "botifarra amb mongetes", aliases: ["butifarra con judías", "butifarra con alubias"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
