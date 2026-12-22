@@ -5095,6 +5095,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "47c9f7f116802249778720d9ce16f402a48c822d46b29a28136c5fa92cb55b15"
+    },
+    {
+      "id": "coca-de-recapte",
+      "label": "Coca de recapte",
+      "query": "coca de recapte",
+      "index": 349,
+      "atlas": "coca-de-recapte-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "coca-de-recapte",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "9ef589238671f0497a176d329d437549379a4f29cebb6f4eab9a3571c8d16c0e"
     }
   ]
 }

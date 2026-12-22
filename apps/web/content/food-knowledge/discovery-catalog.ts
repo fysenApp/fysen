@@ -408,6 +408,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "fricando-amb-moixernons", name: "Fricandó amb moixernons", query: "fricandó amb moixernons", aliases: ["fricandó"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.catalunya.com/en/continguts/article/suquet-de-peix-26-1-15
   { id: "suquet-de-peix", name: "Suquet de peix", query: "suquet de peix", aliases: ["suquet de pescado"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.barcelona.cat/culturapopular/ca/festes-i-tradicions/gastronomia/coca-de-recapte
+  { id: "coca-de-recapte", name: "Coca de recapte", query: "coca de recapte", aliases: ["coca de recapte amb arengada"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
