@@ -5121,6 +5121,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "99b157808dd3dd7c31375ffeccd42fa18085b5d567ddbc42bd78e620d81d54e7"
+    },
+    {
+      "id": "arros-negre",
+      "label": "Arròs negre",
+      "query": "arròs negre",
+      "index": 351,
+      "atlas": "arros-negre-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "arros-negre",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "cc9384b1ad4e83a144fbc3530c0794693d3af36bc0e034641e54ff80c961eb3f"
     }
   ]
 }

@@ -412,6 +412,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "coca-de-recapte", name: "Coca de recapte", query: "coca de recapte", aliases: ["coca de recapte amb arengada"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://continguts-www.barcelona.cat/internationalwelcome/sites/default/files/Travel_Notebook_ENG.pdf#page=19
   { id: "botifarra-amb-mongetes", name: "Botifarra amb mongetes", query: "botifarra amb mongetes", aliases: ["butifarra con judías", "butifarra con alubias"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/ca/continguts/article/setembre-arros-catalunya-1766059808521
+  { id: "arros-negre", name: "Arròs negre", query: "arròs negre", aliases: ["arroz negro", "arros negre"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
