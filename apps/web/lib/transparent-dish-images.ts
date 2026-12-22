@@ -2093,6 +2093,24 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/fricando-amb-moixernons.webp",
     "sourceSha256": "d94bf6bcbfec8a180e6930417537015e4a6612db3610d41dcd14790a9959de66",
     "sha256": "dad0c5c786a3b8834dd49394fe15ed376db783761cc47f9115179064da9e5a2b"
+  },
+  "suquet-de-peix": {
+    "source": "suquet-de-peix-thumb-512.avif",
+    "file": "dish-cutouts/suquet-de-peix.webp",
+    "sourceSha256": "47c9f7f116802249778720d9ce16f402a48c822d46b29a28136c5fa92cb55b15",
+    "sha256": "e8fd9e589f3f3a591e33b9543ec8d0bfe523d1753bff79fb1493418c04097cda"
+  },
+  "coca-de-recapte": {
+    "source": "coca-de-recapte-thumb-512.avif",
+    "file": "dish-cutouts/coca-de-recapte.webp",
+    "sourceSha256": "9ef589238671f0497a176d329d437549379a4f29cebb6f4eab9a3571c8d16c0e",
+    "sha256": "03793905922bd6fdceb87bcc2835946cf30b62838b8364274c1d64bbb4192eca"
+  },
+  "botifarra-amb-mongetes": {
+    "source": "botifarra-amb-mongetes-thumb-512.avif",
+    "file": "dish-cutouts/botifarra-amb-mongetes.webp",
+    "sourceSha256": "99b157808dd3dd7c31375ffeccd42fa18085b5d567ddbc42bd78e620d81d54e7",
+    "sha256": "6f0ae4dfe459fb896ac94fd5cb0e96db3df16aeb3221d04cce28cbae49f33d99"
   }
 };
 
