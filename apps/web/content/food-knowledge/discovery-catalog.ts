@@ -402,6 +402,10 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "tocino-de-cielo", name: "Tocino de cielo", query: "tocino de cielo", aliases: [], cuisine: "Spansk", region: "Andalucía, Spania", explorerPriority: 80 },
   // https://www.spain.info/es/receta/esqueixada-bacalao/
   { id: "esqueixada-catalana", name: "Esqueixada catalana", query: "esqueixada catalana", aliases: ["esqueixada de bacallà", "esqueixada de bacalao"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/es/receta/bacalao-con-samfaina/
+  { id: "bacalao-con-samfaina", name: "Bacalao con samfaina", query: "bacalao con samfaina", aliases: ["bacallà amb samfaina"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/en/continguts/article/fricando-amb-moixernons-26-1-75
+  { id: "fricando-amb-moixernons", name: "Fricandó amb moixernons", query: "fricandó amb moixernons", aliases: ["fricandó"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
