@@ -5082,6 +5082,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "d94bf6bcbfec8a180e6930417537015e4a6612db3610d41dcd14790a9959de66"
+    },
+    {
+      "id": "trinxat-de-cerdanya",
+      "label": "Trinxat de Cerdanya",
+      "query": "trinxat de cerdanya",
+      "index": 348,
+      "atlas": "trinxat-de-cerdanya-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "trinxat-de-cerdanya",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "ed99ad70008bc72ebf9eb01c0d6bbe76b8aa6d0f6651c21b63a59d82eb72544b"
     }
   ]
 }

@@ -2093,6 +2093,12 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/fricando-amb-moixernons.webp",
     "sourceSha256": "d94bf6bcbfec8a180e6930417537015e4a6612db3610d41dcd14790a9959de66",
     "sha256": "dad0c5c786a3b8834dd49394fe15ed376db783761cc47f9115179064da9e5a2b"
+  },
+  "trinxat-de-cerdanya": {
+    "source": "trinxat-de-cerdanya-thumb-512.avif",
+    "file": "dish-cutouts/trinxat-de-cerdanya.webp",
+    "sourceSha256": "ed99ad70008bc72ebf9eb01c0d6bbe76b8aa6d0f6651c21b63a59d82eb72544b",
+    "sha256": "8327028063fa959e895e84b8eff515e0bb5a7989f2b28f77007aa0235c03dead"
   }
 };
 
