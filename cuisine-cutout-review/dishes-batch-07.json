@@ -1,7 +1,7 @@
 {
   "source_commit": "4ef2d0df076e8559d94ba15d25459b50e8ce89da",
-  "attempted": 2,
-  "visual_approved": 2,
+  "attempted": 3,
+  "visual_approved": 3,
   "visual_holds": 0,
   "visual_review_completed": true,
   "review_scope": "Visually checked the full dark plate. Lossless WebP matches the decoded 512 × 512 AVIF in all RGBA pixels, with transparent corners.",
@@ -49,6 +49,28 @@
       "visual_review_completed": true,
       "visual_status": "approved",
       "public_file": "dish-cutouts/fricando-amb-moixernons.webp"
+    },
+    {
+      "id": "trinxat-de-cerdanya",
+      "label": "Trinxat de Cerdanya",
+      "source": "trinxat-de-cerdanya-thumb-512.avif",
+      "source_sha256": "ed99ad70008bc72ebf9eb01c0d6bbe76b8aa6d0f6651c21b63a59d82eb72544b",
+      "clear_fraction": 0.5915,
+      "solid_fraction": 0.0016,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "trinxat-de-cerdanya.webp",
+      "sha256": "8327028063fa959e895e84b8eff515e0bb5a7989f2b28f77007aa0235c03dead",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/trinxat-de-cerdanya.webp"
     }
   ]
 }
