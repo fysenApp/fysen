@@ -1,0 +1,76 @@
+{
+  "source_commit": "889791adb6e51e076f2dfffbe52edcfd49763674",
+  "attempted": 3,
+  "visual_approved": 3,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "Visually checked full dark plates; lossless WebP matches decoded 512 × 512 AVIF RGBA pixels. Transparent corners verified.",
+  "images": [
+    {
+      "id": "suquet-de-peix",
+      "label": "Suquet de peix",
+      "source": "suquet-de-peix-thumb-512.avif",
+      "source_sha256": "47c9f7f116802249778720d9ce16f402a48c822d46b29a28136c5fa92cb55b15",
+      "clear_fraction": 0.4356,
+      "solid_fraction": 0.0017,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "suquet-de-peix.webp",
+      "sha256": "e8fd9e589f3f3a591e33b9543ec8d0bfe523d1753bff79fb1493418c04097cda",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/suquet-de-peix.webp"
+    },
+    {
+      "id": "coca-de-recapte",
+      "label": "Coca de recapte",
+      "source": "coca-de-recapte-thumb-512.avif",
+      "source_sha256": "9ef589238671f0497a176d329d437549379a4f29cebb6f4eab9a3571c8d16c0e",
+      "clear_fraction": 0.5968,
+      "solid_fraction": 0.3837,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "coca-de-recapte.webp",
+      "sha256": "03793905922bd6fdceb87bcc2835946cf30b62838b8364274c1d64bbb4192eca",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/coca-de-recapte.webp"
+    },
+    {
+      "id": "botifarra-amb-mongetes",
+      "label": "Botifarra amb mongetes",
+      "source": "botifarra-amb-mongetes-thumb-512.avif",
+      "source_sha256": "99b157808dd3dd7c31375ffeccd42fa18085b5d567ddbc42bd78e620d81d54e7",
+      "clear_fraction": 0.5945,
+      "solid_fraction": 0.0003,
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "file": "botifarra-amb-mongetes.webp",
+      "sha256": "6f0ae4dfe459fb896ac94fd5cb0e96db3df16aeb3221d04cce28cbae49f33d99",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/botifarra-amb-mongetes.webp"
+    }
+  ]
+}
