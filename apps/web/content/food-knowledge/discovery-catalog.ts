@@ -406,6 +406,8 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "bacalao-con-samfaina", name: "Bacalao con samfaina", query: "bacalao con samfaina", aliases: ["bacallà amb samfaina"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.catalunya.com/en/continguts/article/fricando-amb-moixernons-26-1-75
   { id: "fricando-amb-moixernons", name: "Fricandó amb moixernons", query: "fricandó amb moixernons", aliases: ["fricandó"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/en/continguts/article/suquet-de-peix-26-1-15
+  { id: "suquet-de-peix", name: "Suquet de peix", query: "suquet de peix", aliases: ["suquet de pescado"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));

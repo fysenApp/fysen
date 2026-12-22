@@ -5082,6 +5082,19 @@
       "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
       "largeViewEnabled": false,
       "thumbnailSha256": "d94bf6bcbfec8a180e6930417537015e4a6612db3610d41dcd14790a9959de66"
+    },
+    {
+      "id": "suquet-de-peix",
+      "label": "Suquet de peix",
+      "query": "suquet de peix",
+      "index": 348,
+      "atlas": "suquet-de-peix-thumb-512.avif",
+      "surface": "Matlyst",
+      "kind": "KI-illustrasjon",
+      "catalogId": "suquet-de-peix",
+      "variantCaution": "Representativ KI-illustrasjon. Transparent bakgrunn. Kun miniatyrvisning; ikke restaurantfoto.",
+      "largeViewEnabled": false,
+      "thumbnailSha256": "47c9f7f116802249778720d9ce16f402a48c822d46b29a28136c5fa92cb55b15"
     }
   ]
 }
