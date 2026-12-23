@@ -1,0 +1,220 @@
+{
+  "source_commit": "a075ab4c0516e73491193c4c80da43cb0b5531ca",
+  "attempted": 10,
+  "visual_approved": 10,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "Visually inspected full dark plates and representative dishes. Transparent corners verified. Lossless WebP matches decoded AVIF in visible RGBA pixels.",
+  "images": [
+    {
+      "id": "empedrat",
+      "label": "Empedrat",
+      "source": "empedrat-thumb-512.avif",
+      "source_sha256": "4322a3f0597c60b229979ae427582911b0247b0988ff65787e98a2b98969b38c",
+      "file": "empedrat.webp",
+      "sha256": "32a7666c509a075d244fccfbe6202bef342c838e61e2374e16e03e5394ee1262",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/empedrat.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/receptes/empedrat/"
+    },
+    {
+      "id": "xato",
+      "label": "Xató",
+      "source": "xato-thumb-512.avif",
+      "source_sha256": "b7294a7e901c536ca7f8c1908855ec8a52b41b5493fda22e80a84cd8cfb188e7",
+      "file": "xato.webp",
+      "sha256": "ec7208de954117e704bf805daffff20536a267718e27e6169699b16ca01d2902",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/xato.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.spain.info/en/destination/sitges/"
+    },
+    {
+      "id": "pollastre-amb-escamarlans",
+      "label": "Pollastre amb escamarlans",
+      "source": "pollastre-amb-escamarlans-thumb-512.avif",
+      "source_sha256": "b1c5c32b2f4fda315f2ededfcd5245c992fe9fdea411aacca4ad1b7282797b03",
+      "file": "pollastre-amb-escamarlans.webp",
+      "sha256": "1e20c67f90e74f5bbd5809f7b5dbede98bdbb6c8e0dfea5ff2f40bf009e195d9",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/pollastre-amb-escamarlans.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/pollastre-amb-escamarlans/1665/"
+    },
+    {
+      "id": "mandonguilles-amb-sepia",
+      "label": "Mandonguilles amb sèpia",
+      "source": "mandonguilles-amb-sepia-thumb-512.avif",
+      "source_sha256": "55af8bf93bd0ea6c21d2e94cd3c48dae8694db2a8d284f4a724ef788665a2030",
+      "file": "mandonguilles-amb-sepia.webp",
+      "sha256": "f8f1e69addc0c41f8b9fc47ffa96bfe79acec5a1b09d62227b3c02018fea51f1",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/mandonguilles-amb-sepia.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://gremipeixaters.cat/sepia-amb-mandonguilles/"
+    },
+    {
+      "id": "all-cremat",
+      "label": "All cremat",
+      "source": "all-cremat-thumb-512.avif",
+      "source_sha256": "5c2b8676f71bf0b809b1d375aa5f32017fb9f40226b22bb812c9c82fa0b40dd3",
+      "file": "all-cremat.webp",
+      "sha256": "77dbee6aa5489dd0d0b0f54f625c9954655f95019fc4222e9abd30c5fc4b2971",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/all-cremat.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.vilanovaturisme.cat/gastronomia/all_cremat"
+    },
+    {
+      "id": "arros-caldos-amb-llamantol",
+      "label": "Arròs caldós amb llamàntol",
+      "source": "arros-caldos-amb-llamantol-thumb-512.avif",
+      "source_sha256": "fd38f9f217bd6fc615875e9c842ecb5f5b5e1341bb3ba90fe2f36341065327b4",
+      "file": "arros-caldos-amb-llamantol.webp",
+      "sha256": "1252776f8ce04cfe51432b58d1acf9741fafddb8099606268cd70750f4248751",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/arros-caldos-amb-llamantol.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/receptes/arros-caldos-amb-llamantol/"
+    },
+    {
+      "id": "panellets",
+      "label": "Panellets",
+      "source": "panellets-thumb-512.avif",
+      "source_sha256": "b359541495508a428623cd0099e085968ea4ce39f7150eacf15289d31c33daab",
+      "file": "panellets.webp",
+      "sha256": "f1ddeac86fbee29ae9ed8e488a905292c9f33fdb7b5f39a0179a2b5ce39207ce",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/panellets.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.catalunya.com/en/continguts/article/panellets-23-1-28"
+    },
+    {
+      "id": "carquinyolis",
+      "label": "Carquinyolis",
+      "source": "carquinyolis-thumb-512.avif",
+      "source_sha256": "c32cee38af1c3d410f8e9a964af5306cda77106356e0b801a3a589a0260ac052",
+      "file": "carquinyolis.webp",
+      "sha256": "4a3734e048a016a458aa2c10b997d24765211c50f9d292806a7914dcf04b6d6b",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/carquinyolis.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.catalunya.com/en/continguts/article/carquinyolis-26-1-62"
+    },
+    {
+      "id": "cargols-a-la-llauna",
+      "label": "Cargols a la llauna",
+      "source": "cargols-a-la-llauna-thumb-512.avif",
+      "source_sha256": "bf217fdb4d7789eb483a5383d0cc2d0892ca749233df0614888e6fb15e65adb6",
+      "file": "cargols-a-la-llauna.webp",
+      "sha256": "3a0f139af5598949d1c32b29a36232eff5ede122d84265ac817b505fff08ad33",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/cargols-a-la-llauna.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.catalunya.com/en/continguts/article/cargols-a-la-llauna-26-1-61"
+    },
+    {
+      "id": "canelons-despinacs",
+      "label": "Canelons d’espinacs",
+      "source": "canelons-despinacs-thumb-512.avif",
+      "source_sha256": "c5d71a98619a581aa503ed5bfb867603d0db050167163fef85c82a9400d65a6b",
+      "file": "canelons-despinacs.webp",
+      "sha256": "4f510ec71705c42f4b43d2eefa0a3772ea1af74741751e369aa9b7b994b10a0e",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/canelons-despinacs.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/canelons-despinacs-a-la-catalana/9131/"
+    }
+  ]
+}
