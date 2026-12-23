@@ -2177,6 +2177,66 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/canelons-despinacs.webp",
     "sourceSha256": "c5d71a98619a581aa503ed5bfb867603d0db050167163fef85c82a9400d65a6b",
     "sha256": "4f510ec71705c42f4b43d2eefa0a3772ea1af74741751e369aa9b7b994b10a0e"
+  },
+  "calcots-amb-romesco": {
+    "source": "calcots-amb-romesco-thumb-512.avif",
+    "file": "dish-cutouts/calcots-amb-romesco.webp",
+    "sourceSha256": "4010af81730d783f2d6dbe54cdf02b42000b7d6723f01a9e93f920fb10aedbe7",
+    "sha256": "b1a7487ee9911112f81c5f0aa61b411c43c580f0b95d6e16dd06b3eb8bcde572"
+  },
+  "faves-ofegades": {
+    "source": "faves-ofegades-thumb-512.avif",
+    "file": "dish-cutouts/faves-ofegades.webp",
+    "sourceSha256": "34e4bcf2e025cae495586a634475bb2f450c3cdf1ca3d0c8d01a9591da1552f1",
+    "sha256": "00bfef7b35d2309d7a024c45626fef70c17033c51b7a480ad041a21e88b6a8c4"
+  },
+  "espinacs-a-la-catalana": {
+    "source": "espinacs-a-la-catalana-thumb-512.avif",
+    "file": "dish-cutouts/espinacs-a-la-catalana.webp",
+    "sourceSha256": "cfc64ffcc1bed439a3433868b8d85b51560583d6784a8d13651a86826f1ad9b6",
+    "sha256": "cdccf91eb2b37d592573834add62a82118a111fd3312c8a973ca6493f6f5b929"
+  },
+  "romesco-de-peix": {
+    "source": "romesco-de-peix-thumb-512.avif",
+    "file": "dish-cutouts/romesco-de-peix.webp",
+    "sourceSha256": "6ea99d578547b34d9f0862060f9aa546c2f0175a6f6656f9ba35b5e542d8e73b",
+    "sha256": "ea532c68cf3144429e4199c807214d764686f5179fb905a093f8c529b810d016"
+  },
+  "arros-a-banda": {
+    "source": "arros-a-banda-thumb-512.avif",
+    "file": "dish-cutouts/arros-a-banda.webp",
+    "sourceSha256": "b930d234eec04b5a9f2c4b1ce4a6d174f8519ac3f2cd30f8fca57209fe106604",
+    "sha256": "d1e49ef7b53aa812e942750add96e209fa3b6ba84f2b73dc847b652989a57807"
+  },
+  "sarsuela": {
+    "source": "sarsuela-thumb-512.avif",
+    "file": "dish-cutouts/sarsuela.webp",
+    "sourceSha256": "3c22d85215c95683ff227a85adef17f1dd24d2f68d6d398eac4feeb43310c90c",
+    "sha256": "2331b264008f3354a67dea5b3d90b90ac306af8267bc0f3481b33fa615f8a9a9"
+  },
+  "anec-amb-peres": {
+    "source": "anec-amb-peres-thumb-512.avif",
+    "file": "dish-cutouts/anec-amb-peres.webp",
+    "sourceSha256": "069c0705cae3feb3a433b078fdaae37e166ac23de6a654bcc5952a66c7f761ad",
+    "sha256": "98b485d65fd1a36d9b49569ef617a08f3efa21bb2fc8418bf89f072f1c5107c3"
+  },
+  "bacalla-a-la-llauna": {
+    "source": "bacalla-a-la-llauna-thumb-512.avif",
+    "file": "dish-cutouts/bacalla-a-la-llauna.webp",
+    "sourceSha256": "3fc6e8169e6811987c7169361d1dda812c683392e7363f4945b91083078cdb06",
+    "sha256": "d10a467ff1fb7a922bd4847db162c7376a03ebebdbceb3f8316f677ccb4afb9c"
+  },
+  "mel-i-mato": {
+    "source": "mel-i-mato-thumb-512.avif",
+    "file": "dish-cutouts/mel-i-mato.webp",
+    "sourceSha256": "5fe338e067df3588b9a849eb11929d0f15cf01382a6592087cc3f611b817dce7",
+    "sha256": "e421161a9ad5d34512d58b9cbd68b95c61831d5e79575d02082f2eb8da3443f7"
+  },
+  "xuixo-de-girona": {
+    "source": "xuixo-de-girona-thumb-512.avif",
+    "file": "dish-cutouts/xuixo-de-girona.webp",
+    "sourceSha256": "34ffe6b48824e390ed54412b11694d70aeaeae85291c744dfde35d8904512cac",
+    "sha256": "423a5a10d5b21fe9cb9244e579793319e942d8d6cd493446adb569220fdff48f"
   }
 };
 
