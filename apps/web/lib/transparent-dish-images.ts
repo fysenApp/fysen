@@ -2117,6 +2117,66 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/arros-negre.webp",
     "sourceSha256": "cc9384b1ad4e83a144fbc3530c0794693d3af36bc0e034641e54ff80c961eb3f",
     "sha256": "1a8db3f17bb3c6343aa86120ec5d65f421709ecdaa90ba69716d7acd16a02dac"
+  },
+  "empedrat": {
+    "source": "empedrat-thumb-512.avif",
+    "file": "dish-cutouts/empedrat.webp",
+    "sourceSha256": "4322a3f0597c60b229979ae427582911b0247b0988ff65787e98a2b98969b38c",
+    "sha256": "32a7666c509a075d244fccfbe6202bef342c838e61e2374e16e03e5394ee1262"
+  },
+  "xato": {
+    "source": "xato-thumb-512.avif",
+    "file": "dish-cutouts/xato.webp",
+    "sourceSha256": "b7294a7e901c536ca7f8c1908855ec8a52b41b5493fda22e80a84cd8cfb188e7",
+    "sha256": "ec7208de954117e704bf805daffff20536a267718e27e6169699b16ca01d2902"
+  },
+  "pollastre-amb-escamarlans": {
+    "source": "pollastre-amb-escamarlans-thumb-512.avif",
+    "file": "dish-cutouts/pollastre-amb-escamarlans.webp",
+    "sourceSha256": "b1c5c32b2f4fda315f2ededfcd5245c992fe9fdea411aacca4ad1b7282797b03",
+    "sha256": "1e20c67f90e74f5bbd5809f7b5dbede98bdbb6c8e0dfea5ff2f40bf009e195d9"
+  },
+  "mandonguilles-amb-sepia": {
+    "source": "mandonguilles-amb-sepia-thumb-512.avif",
+    "file": "dish-cutouts/mandonguilles-amb-sepia.webp",
+    "sourceSha256": "55af8bf93bd0ea6c21d2e94cd3c48dae8694db2a8d284f4a724ef788665a2030",
+    "sha256": "f8f1e69addc0c41f8b9fc47ffa96bfe79acec5a1b09d62227b3c02018fea51f1"
+  },
+  "all-cremat": {
+    "source": "all-cremat-thumb-512.avif",
+    "file": "dish-cutouts/all-cremat.webp",
+    "sourceSha256": "5c2b8676f71bf0b809b1d375aa5f32017fb9f40226b22bb812c9c82fa0b40dd3",
+    "sha256": "77dbee6aa5489dd0d0b0f54f625c9954655f95019fc4222e9abd30c5fc4b2971"
+  },
+  "arros-caldos-amb-llamantol": {
+    "source": "arros-caldos-amb-llamantol-thumb-512.avif",
+    "file": "dish-cutouts/arros-caldos-amb-llamantol.webp",
+    "sourceSha256": "fd38f9f217bd6fc615875e9c842ecb5f5b5e1341bb3ba90fe2f36341065327b4",
+    "sha256": "1252776f8ce04cfe51432b58d1acf9741fafddb8099606268cd70750f4248751"
+  },
+  "panellets": {
+    "source": "panellets-thumb-512.avif",
+    "file": "dish-cutouts/panellets.webp",
+    "sourceSha256": "b359541495508a428623cd0099e085968ea4ce39f7150eacf15289d31c33daab",
+    "sha256": "f1ddeac86fbee29ae9ed8e488a905292c9f33fdb7b5f39a0179a2b5ce39207ce"
+  },
+  "carquinyolis": {
+    "source": "carquinyolis-thumb-512.avif",
+    "file": "dish-cutouts/carquinyolis.webp",
+    "sourceSha256": "c32cee38af1c3d410f8e9a964af5306cda77106356e0b801a3a589a0260ac052",
+    "sha256": "4a3734e048a016a458aa2c10b997d24765211c50f9d292806a7914dcf04b6d6b"
+  },
+  "cargols-a-la-llauna": {
+    "source": "cargols-a-la-llauna-thumb-512.avif",
+    "file": "dish-cutouts/cargols-a-la-llauna.webp",
+    "sourceSha256": "bf217fdb4d7789eb483a5383d0cc2d0892ca749233df0614888e6fb15e65adb6",
+    "sha256": "3a0f139af5598949d1c32b29a36232eff5ede122d84265ac817b505fff08ad33"
+  },
+  "canelons-despinacs": {
+    "source": "canelons-despinacs-thumb-512.avif",
+    "file": "dish-cutouts/canelons-despinacs.webp",
+    "sourceSha256": "c5d71a98619a581aa503ed5bfb867603d0db050167163fef85c82a9400d65a6b",
+    "sha256": "4f510ec71705c42f4b43d2eefa0a3772ea1af74741751e369aa9b7b994b10a0e"
   }
 };
 

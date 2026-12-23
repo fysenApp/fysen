@@ -414,6 +414,26 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "botifarra-amb-mongetes", name: "Botifarra amb mongetes", query: "botifarra amb mongetes", aliases: ["butifarra con judías", "butifarra con alubias"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.catalunya.com/ca/continguts/article/setembre-arros-catalunya-1766059808521
   { id: "arros-negre", name: "Arròs negre", query: "arròs negre", aliases: ["arroz negro", "arros negre"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/empedrat/
+  { id: "empedrat", name: "Empedrat", query: "empedrat", aliases: ["empedrat de bacallà"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/en/destination/sitges/
+  { id: "xato", name: "Xató", query: "xató", aliases: ["xato"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/pollastre-amb-escamarlans/1665/
+  { id: "pollastre-amb-escamarlans", name: "Pollastre amb escamarlans", query: "pollastre amb escamarlans", aliases: ["pollo con cigalas"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://gremipeixaters.cat/sepia-amb-mandonguilles/
+  { id: "mandonguilles-amb-sepia", name: "Mandonguilles amb sèpia", query: "mandonguilles amb sèpia", aliases: ["sèpia amb mandonguilles"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.vilanovaturisme.cat/gastronomia/all_cremat
+  { id: "all-cremat", name: "All cremat", query: "all cremat", aliases: ["all cremat de peix"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/arros-caldos-amb-llamantol/
+  { id: "arros-caldos-amb-llamantol", name: "Arròs caldós amb llamàntol", query: "arròs caldós amb llamàntol", aliases: ["arroz caldoso con bogavante"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/en/continguts/article/panellets-23-1-28
+  { id: "panellets", name: "Panellets", query: "panellets", aliases: ["panellets de pinyons"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/en/continguts/article/carquinyolis-26-1-62
+  { id: "carquinyolis", name: "Carquinyolis", query: "carquinyolis", aliases: ["almond biscotti"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/en/continguts/article/cargols-a-la-llauna-26-1-61
+  { id: "cargols-a-la-llauna", name: "Cargols a la llauna", query: "cargols a la llauna", aliases: ["caragols a la llauna"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/canelons-despinacs-a-la-catalana/9131/
+  { id: "canelons-despinacs", name: "Canelons d’espinacs", query: "canelons d’espinacs", aliases: ["canelones de espinacas","canelons d'espinacs"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
