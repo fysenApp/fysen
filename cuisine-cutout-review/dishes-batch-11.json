@@ -1,0 +1,220 @@
+{
+  "source_commit": "061b0cec5d5dffff0726590b33d5eaa5ec6efe42",
+  "attempted": 10,
+  "visual_approved": 10,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "Visually inspected full dark plates and representative dishes. Transparent corners verified. Lossless WebP matches decoded AVIF in visible RGBA pixels.",
+  "images": [
+    {
+      "id": "calcots-amb-romesco",
+      "label": "Calçots amb romesco",
+      "source": "calcots-amb-romesco-thumb-512.avif",
+      "source_sha256": "4010af81730d783f2d6dbe54cdf02b42000b7d6723f01a9e93f920fb10aedbe7",
+      "file": "calcots-amb-romesco.webp",
+      "sha256": "b1a7487ee9911112f81c5f0aa61b411c43c580f0b95d6e16dd06b3eb8bcde572",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/calcots-amb-romesco.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/productes-agroalimentaris/calcot-de-valls/"
+    },
+    {
+      "id": "faves-ofegades",
+      "label": "Faves ofegades",
+      "source": "faves-ofegades-thumb-512.avif",
+      "source_sha256": "34e4bcf2e025cae495586a634475bb2f450c3cdf1ca3d0c8d01a9591da1552f1",
+      "file": "faves-ofegades.webp",
+      "sha256": "00bfef7b35d2309d7a024c45626fef70c17033c51b7a480ad041a21e88b6a8c4",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/faves-ofegades.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/receptes/faves-ofegades/"
+    },
+    {
+      "id": "espinacs-a-la-catalana",
+      "label": "Espinacs a la catalana",
+      "source": "espinacs-a-la-catalana-thumb-512.avif",
+      "source_sha256": "cfc64ffcc1bed439a3433868b8d85b51560583d6784a8d13651a86826f1ad9b6",
+      "file": "espinacs-a-la-catalana.webp",
+      "sha256": "cdccf91eb2b37d592573834add62a82118a111fd3312c8a973ca6493f6f5b929",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/espinacs-a-la-catalana.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.catalunya.com/en/continguts/article/espinacs-a-la-catalana-26-1-70"
+    },
+    {
+      "id": "romesco-de-peix",
+      "label": "Romesco de peix",
+      "source": "romesco-de-peix-thumb-512.avif",
+      "source_sha256": "6ea99d578547b34d9f0862060f9aa546c2f0175a6f6656f9ba35b5e542d8e73b",
+      "file": "romesco-de-peix.webp",
+      "sha256": "ea532c68cf3144429e4199c807214d764686f5179fb905a093f8c529b810d016",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/romesco-de-peix.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/cassola-de-peix-amb-romesco/296/"
+    },
+    {
+      "id": "arros-a-banda",
+      "label": "Arròs a banda",
+      "source": "arros-a-banda-thumb-512.avif",
+      "source_sha256": "b930d234eec04b5a9f2c4b1ce4a6d174f8519ac3f2cd30f8fca57209fe106604",
+      "file": "arros-a-banda.webp",
+      "sha256": "d1e49ef7b53aa812e942750add96e209fa3b6ba84f2b73dc847b652989a57807",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/arros-a-banda.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/arros-a-banda/1519/"
+    },
+    {
+      "id": "sarsuela",
+      "label": "Sarsuela",
+      "source": "sarsuela-thumb-512.avif",
+      "source_sha256": "3c22d85215c95683ff227a85adef17f1dd24d2f68d6d398eac4feeb43310c90c",
+      "file": "sarsuela.webp",
+      "sha256": "2331b264008f3354a67dea5b3d90b90ac306af8267bc0f3481b33fa615f8a9a9",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/sarsuela.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/sarsuela/6302/"
+    },
+    {
+      "id": "anec-amb-peres",
+      "label": "Ànec amb peres",
+      "source": "anec-amb-peres-thumb-512.avif",
+      "source_sha256": "069c0705cae3feb3a433b078fdaae37e166ac23de6a654bcc5952a66c7f761ad",
+      "file": "anec-amb-peres.webp",
+      "sha256": "98b485d65fd1a36d9b49569ef617a08f3efa21bb2fc8418bf89f072f1c5107c3",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/anec-amb-peres.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/receptes/anec-amb-peres/"
+    },
+    {
+      "id": "bacalla-a-la-llauna",
+      "label": "Bacallà a la llauna",
+      "source": "bacalla-a-la-llauna-thumb-512.avif",
+      "source_sha256": "3fc6e8169e6811987c7169361d1dda812c683392e7363f4945b91083078cdb06",
+      "file": "bacalla-a-la-llauna.webp",
+      "sha256": "d10a467ff1fb7a922bd4847db162c7376a03ebebdbceb3f8316f677ccb4afb9c",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/bacalla-a-la-llauna.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/bacalla-a-la-llauna/17615/"
+    },
+    {
+      "id": "mel-i-mato",
+      "label": "Mel i mató",
+      "source": "mel-i-mato-thumb-512.avif",
+      "source_sha256": "5fe338e067df3588b9a849eb11929d0f15cf01382a6592087cc3f611b817dce7",
+      "file": "mel-i-mato.webp",
+      "sha256": "e421161a9ad5d34512d58b9cbd68b95c61831d5e79575d02082f2eb8da3443f7",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/mel-i-mato.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.catalunya.com/ca/continguts/article/postres-catalanes-1792763030163"
+    },
+    {
+      "id": "xuixo-de-girona",
+      "label": "Xuixo de Girona",
+      "source": "xuixo-de-girona-thumb-512.avif",
+      "source_sha256": "34ffe6b48824e390ed54412b11694d70aeaeae85291c744dfde35d8904512cac",
+      "file": "xuixo-de-girona.webp",
+      "sha256": "423a5a10d5b21fe9cb9244e579793319e942d8d6cd493446adb569220fdff48f",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/xuixo-de-girona.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.catalunya.com/ca/continguts/article/postres-catalanes-1792763030163"
+    }
+  ]
+}

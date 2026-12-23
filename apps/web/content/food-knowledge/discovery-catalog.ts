@@ -434,6 +434,26 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "cargols-a-la-llauna", name: "Cargols a la llauna", query: "cargols a la llauna", aliases: ["caragols a la llauna"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.3cat.cat/tv3/cuines/recepta/canelons-despinacs-a-la-catalana/9131/
   { id: "canelons-despinacs", name: "Canelons d’espinacs", query: "canelons d’espinacs", aliases: ["canelones de espinacas","canelons d'espinacs"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/productes-agroalimentaris/calcot-de-valls/
+  { id: "calcots-amb-romesco", name: "Calçots amb romesco", query: "calçots amb romesco", aliases: ["calçotada"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/faves-ofegades/
+  { id: "faves-ofegades", name: "Faves ofegades", query: "faves ofegades", aliases: ["faves a la catalana"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/en/continguts/article/espinacs-a-la-catalana-26-1-70
+  { id: "espinacs-a-la-catalana", name: "Espinacs a la catalana", query: "espinacs a la catalana", aliases: ["espinacas a la catalana"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/cassola-de-peix-amb-romesco/296/
+  { id: "romesco-de-peix", name: "Romesco de peix", query: "romesco de peix", aliases: ["romesco de pescado"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/arros-a-banda/1519/
+  { id: "arros-a-banda", name: "Arròs a banda", query: "arròs a banda", aliases: ["arroz a banda"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/sarsuela/6302/
+  { id: "sarsuela", name: "Sarsuela", query: "sarsuela", aliases: ["zarzuela de mariscos"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/anec-amb-peres/
+  { id: "anec-amb-peres", name: "Ànec amb peres", query: "ànec amb peres", aliases: ["pato con peras"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/bacalla-a-la-llauna/17615/
+  { id: "bacalla-a-la-llauna", name: "Bacallà a la llauna", query: "bacallà a la llauna", aliases: ["bacalao a la llauna"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/ca/continguts/article/postres-catalanes-1792763030163
+  { id: "mel-i-mato", name: "Mel i mató", query: "mel i mató", aliases: ["miel y mató"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/ca/continguts/article/postres-catalanes-1792763030163
+  { id: "xuixo-de-girona", name: "Xuixo de Girona", query: "xuixo de girona", aliases: ["xuixo"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));

@@ -53,7 +53,8 @@ export const reviewedDishes = [
   ...approvedBatch("08", 3),
   ...approvedBatch("09", 1),
   ...approvedBatch("10", 10),
+  ...approvedBatch("11", 10),
 ];
 export const allReviewed = [...cuisineImages, ...reviewedDishes];
-assert.equal(new Set(reviewedDishes.map((row) => row.id)).size, 353);
-assert.equal(new Set(allReviewed.map((row) => row.public_file)).size, 365);
+assert.equal(new Set(reviewedDishes.map((row) => row.id)).size, 363);
+assert.equal(new Set(allReviewed.map((row) => row.public_file)).size, 375);
