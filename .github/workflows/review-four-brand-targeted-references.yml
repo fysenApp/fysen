@@ -1,0 +1,56 @@
+name: Collect targeted brand references after rejected generic candidates
+on:
+  push:
+    branches: [fysen-four-additional-brand-originals-20261203]
+    paths: ['.github/workflows/review-four-brand-targeted-references.yml']
+permissions:
+  contents: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Preserve exact reference response bytes (no rendering or activation)
+        run: |
+          python - <<'PY'
+          import hashlib,json,urllib.request
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          sources = [
+            ('big-horn-agency', 'https://mrwho.no/wp-content/uploads/2018/10/logo2.jpg', 'https://mrwho.no/portfolio-item/bighorn-steakhouse/', 'Visually verified agency logo presentation on patterned background; reference only, not standalone master.'),
+            ('der-peppern-metric', 'https://metricdesign.imgix.net/Work/Der-Peppern-Gror/Peppern_Metric_02_1.jpg?fp-x=0.5&fp-y=0.5&ixlib=php-2.1.1&w=400', 'https://www.metricdesign.no/work/der-peppern-gror', 'Visually verified blue logo presentation; published resized rendition, not master.'),
+            ('der-peppern-kleivan', 'https://images.squarespace-cdn.com/content/v1/629a6b4462934d29024fe72a/a123fb3b-72bd-4912-9e39-93e065fde116/Der%2BPeppern%2BGror_AreKleivan_.jpg', 'https://www.arekleivan.com/derpepperngror', 'Visually verified signage photograph; reference only.'),
+            ('corrals-vendor-reference', 'https://images.deliveryhero.io/image/fd-no/LH/dndt-hero.jpg', 'https://www.foodora.no/en/chain/co6ft/corrals-tacos', 'Platform labels as vendor logo but artwork not visually verified; candidate reference only.')
+          ]
+          out=Path('reference-review');out.mkdir()
+          records=[]
+          for key,url,page,note in sources:
+              row=dict(key=key,url=url,source_page=page,note=note,status='reference only; no use permission inferred')
+              host=urlsplit(url).hostname
+              class Redirect(urllib.request.HTTPRedirectHandler):
+                  def redirect_request(self,req,fp,code,msg,headers,newurl):
+                      u=urlsplit(newurl)
+                      if u.scheme!='https' or u.hostname!=host or u.username or u.password:
+                          raise ValueError('redirect outside allowed host')
+                      return super().redirect_request(req,fp,code,msg,headers,newurl)
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'identity'})
+                  with urllib.request.build_opener(Redirect()).open(req,timeout=15) as r:
+                      raw=r.read(5000001)
+                  if not 0<len(raw)<=5000000 or not raw.startswith(b'\xff\xd8\xff'):
+                      raise ValueError('not a bounded JPEG response')
+                  target=out/(key+'.jpg.bin')
+                  target.write_bytes(raw)
+                  digest=hashlib.sha256(raw).hexdigest()
+                  assert hashlib.sha256(target.read_bytes()).hexdigest()==digest
+                  row.update(file=target.name,sha256=digest,bytes=len(raw))
+              except Exception as e:
+                  row['error']=str(e)[:250]
+              records.append(row)
+          (out/'manifest.json').write_text(json.dumps({'references':records,'missing_masters':['big-horn','der-peppern-gror','corrals','bob-the-bagel'],'bob_source':'https://bobthebagel.com/','rejected_previous':'Wolt, Vink, Restaurant Guru; all eight rejected','activation':False},ensure_ascii=False,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: four-brand-targeted-references
+          path: reference-review/
+          retention-days: 30
