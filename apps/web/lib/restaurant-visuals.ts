@@ -873,6 +873,273 @@ function normalized(value: string): string {
   return value.normalize("NFKC").toLocaleLowerCase("nb-NO").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 }
 
+const reviewedRestaurantLogos = [
+  {
+    "name": "Japo Sushi Skøyen",
+    "street": "Karenslyst Allé 9",
+    "visual": {
+      "logo": "/restaurants/japo-sushi/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://japosushi.no/wp-content/uploads/2023/11/japo_web_sortbg.png",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Lofoten Fiskerestaurant",
+    "street": "Stranden 75",
+    "visual": {
+      "logo": "/restaurants/lofoten/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5d64da7e63361300018b58d3/1566911087678-IF1J4OZUS12P8QBSI9BB/logo.png",
+      "markerBacking": "light",
+      "cardBacking": "light"
+    }
+  },
+  {
+    "name": "Sjømagasinet",
+    "street": "Tjuvholmen Allé 14",
+    "visual": {
+      "logo": "/restaurants/sjomagasinet/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://images.squarespace-cdn.com/content/v1/69a81872861b9b4751f925c8/1772624051984-D6O3SW6ZYII6Y5DFMMKX/logo.png?format=1500w",
+      "markerBacking": "light",
+      "cardBacking": "light"
+    }
+  },
+  {
+    "name": "Hy's Sushi & Asian Dining",
+    "street": "Hovinveien 39",
+    "visual": {
+      "logo": "/restaurants/hys-hasle/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://static.wixstatic.com/media/0ad60f_60170d35e05541b8bb6e7e19b6bab645~mv2.png/v1/crop/x_0,y_0,w_1024,h_244/fill/w_214,h_51,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Hylogo.png",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Hy's Sushi & Bubble Tea Ensjø",
+    "street": "Ensjøveien 21G",
+    "visual": {
+      "logo": "/restaurants/hys-ensjo/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://static.wixstatic.com/media/0ad60f_f648ebfb48604c6eb7aaeea77ad0055c~mv2.png/v1/fill/w_75,h_79,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Hy's%20Logo-ensjo_hvit__uten-bg.png",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Kebabbiten",
+    "street": "Trondheimsveien 154",
+    "visual": {
+      "logo": "/restaurants/kebabbiten/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5ef887f688c3f23a6d5df3d3/1593346771570-SBLFGCK44HLVKMUODAUY/kebabbiten%2Blogo.png?format=1500w",
+      "markerBacking": "light",
+      "cardBacking": "light"
+    }
+  },
+  {
+    "name": "Koi Sushi & Wok Vollebekk",
+    "street": "Midtveien 58",
+    "visual": {
+      "logo": "/restaurants/koi-sushi/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://landing-data.orderaapp.com/koisushi/logo.png",
+      "markerBacking": "light",
+      "cardBacking": "light"
+    }
+  },
+  {
+    "name": "Brasserie Hansken",
+    "street": "Christiania Torv 4",
+    "visual": {
+      "logo": "/restaurants/brasserie-hansken/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://brasseriehansken.no/uploads/GggLEwM1/320x0_320x0/f138e9b6-a3b0-4737-8501-510dbda131d4.png",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Rorbua",
+    "street": "Stranden 71",
+    "visual": {
+      "logo": "/restaurants/rorbua/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://www.rorbua.as/resources/Rorbua%20Logo.png",
+      "markerBacking": "light",
+      "cardBacking": "light"
+    }
+  },
+  {
+    "name": "Brisket Boyz",
+    "street": "Skovveien 8",
+    "visual": {
+      "logo": "/restaurants/brisket-boyz/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://www.brisketboyz.no/images/logo-header.png",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Feniqia Oslo",
+    "street": "Rostockgata 66",
+    "visual": {
+      "logo": "/restaurants/feniqia/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://images.squarespace-cdn.com/content/v1/6548f8c1f154ec662e9103e9/bca8ccb7-e264-4ff2-9a77-4b0d1138781c/FEniqia-logo.png?format=1500w",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Gate of India",
+    "street": "Bogstadveien 66A",
+    "visual": {
+      "logo": "/restaurants/gate-of-india/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://gateofindia.no/images/header-logo.png",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Kain Neo-Filipino Bistro",
+    "street": "Hammersborggata 9",
+    "visual": {
+      "logo": "/restaurants/kain/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://static.wixstatic.com/media/84574d_5573be41b741495aa90781acf0bfe2f5~mv2.png/v1/fill/w_220,h_150,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Kain%20logo%20Neo-Filipino%20Bistro.png",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Katla",
+    "street": "Universitetsgata 12",
+    "visual": {
+      "logo": "/restaurants/katla/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://images.squarespace-cdn.com/content/v1/5ecb7d5ad83f90785cbcd987/c7bfa34e-ef69-4367-99db-aefa9cbb88e1/Katla_logo_white.png?format=1500w",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "MoMo Ghar",
+    "street": "Pilestredet 63C",
+    "visual": {
+      "logo": "/restaurants/momo-ghar/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://www.momoghar.no/_next/image?url=%2Flogo-momo-ghar.png&w=3840&q=75",
+      "markerBacking": "light",
+      "cardBacking": "light"
+    }
+  },
+  {
+    "name": "Nepal House",
+    "street": "Toftes gate 19B",
+    "visual": {
+      "logo": "/restaurants/nepal-house/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://nepalhouse.no/nepal-house-logo.png",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Spice Bazaar",
+    "street": "Maridalsveien 154A",
+    "visual": {
+      "logo": "/restaurants/spice-bazaar/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://spicebazaar.no/wp-content/uploads/2026/01/cropped-Spixce-Bazaar-logo-192x192.png",
+      "markerBacking": "light",
+      "cardBacking": "light"
+    }
+  },
+  {
+    "name": "Al-Shahba",
+    "street": "Grønlandsleiret 37",
+    "visual": {
+      "logo": "/restaurants/al-shahba/logo.webp",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://alshahba.no/wp-content/uploads/2026/05/logo_transparent.webp",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Rolis Bodega",
+    "street": "Nordstrandveien 32",
+    "visual": {
+      "logo": "/restaurants/rolis-bodega/logo.webp",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://images.squarespace-cdn.com/content/v1/69b83a08180a3f15b4291138/8d982423-6141-47eb-b35a-4d449321047d/Rolis-Logo-Light-Beige.png?format=1500w",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Boom Sushi",
+    "street": "Trondheimsveien 21",
+    "visual": {
+      "logo": "/restaurants/boom-sushi/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://www.boomsushi.no/wp-content/uploads/2024/10/cropped-logo-biale-na-przezroczystym-tle.png",
+      "markerBacking": "dark",
+      "cardBacking": "dark"
+    }
+  },
+  {
+    "name": "Eat Thai Steen & Strøm",
+    "street": "Kongens gate 23",
+    "visual": {
+      "logo": "/restaurants/eat-thai/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://www.eatthai.no/images/logo.png",
+      "markerBacking": "light",
+      "cardBacking": "light"
+    }
+  },
+  {
+    "name": "Il Colosseo",
+    "street": "Sørkedalsveien 3A",
+    "visual": {
+      "logo": "/restaurants/il-colosseo/logo.png",
+      "exterior": null,
+      "interior": null,
+      "sourceUrl": "https://ilcolosseo.no/wp-content/uploads/2020/08/cropped-Il-colosseo-3.png",
+      "markerBacking": "light",
+      "cardBacking": "light"
+    }
+  }
+] as const;
+
 /** Match the branch and street address, independent of archive/live IDs. */
 export function restaurantVisuals(restaurant: RestaurantIdentity) {
   const address = normalized(restaurant.address);
@@ -886,7 +1153,24 @@ export function restaurantVisuals(restaurant: RestaurantIdentity) {
       (/^rosenkrantz ?gate 8(?: |$)/u.test(address) || /^kristian ivs gate 2(?: |$)/u.test(address))) return kaffistova;
   const name = normalized(restaurant.name);
   if (name === "big horn steakhouse aker brygge" && address === "fjordalléen 2 0250 oslo") return bigHornAkerBryggePhoto;
-  if (name === "feniqia oslo" && address === "rostockgata 66 0194 oslo") return feniqiaPhoto;
+  const reviewed = reviewedRestaurantLogos.find(row => {
+    const street = normalized(row.street);
+    if (name !== normalized(row.name)) return false;
+    if (address === street) return true;
+    if (!address.startsWith(street + " ")) return false;
+    return /^(?:\d{4}(?: oslo)?|oslo)$/u.test(address.slice(street.length + 1));
+  });
+  // Keep branch-specific photography and its independent provenance.
+  if (name === "feniqia oslo" && address === "rostockgata 66 0194 oslo") {
+    return reviewed ? {
+      ...feniqiaPhoto,
+      logo: reviewed.visual.logo,
+      logoSourceUrl: reviewed.visual.sourceUrl,
+      markerBacking: reviewed.visual.markerBacking,
+      cardBacking: reviewed.visual.cardBacking,
+    } : feniqiaPhoto;
+  }
+  if (reviewed) return reviewed.visual;
   if (name === "indispice oslo" && address === "welhavens gate 2 0166 oslo") return indiSpicePhoto;
   if (name === "punjab tandoori" && /^grønland 24(?:$| (?:0188(?: oslo)?|oslo)$)/u.test(address)) return punjabTandooriPhoto;
   if (([
