@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "activation": false,
+  "scope": "technical review only; no public use permission inferred; no production binding",
+  "requirements": [
+    "Preserve archived source bytes and exact git blob when copying to production.",
+    "Require recorded use basis before activation.",
+    "Validate exact restaurant name and address; reject adjacent street numbers and unrelated restaurants.",
+    "Do not replace existing visuals or invent photos.",
+    "For Madonna keep ordinary map dot pending small-size marker review; for Buteco keep ordinary map dot and seek larger original."
+  ],
+  "records": [
+    {
+      "slug": "madonna-oslo",
+      "name": "Madonna",
+      "address": "Operagata 17, 0194 Oslo",
+      "street": "Operagata 17",
+      "source_page": "https://www.madonnaoslo.no/",
+      "source_url": "https://images.squarespace-cdn.com/content/v1/6a96c397ee35694f6742f060/376f1c2b-86b0-46a6-b289-78c59c9eaf16/Madonna_oslo_restaurant_bjorvika_hvitlogo.webp",
+      "archive": {
+        "commit": "ce1275bed4242c074d0d53ccb6bdc75a025a2dcf",
+        "path": "docs/restaurant-logo-originals/wave6-20261204/madonna-oslo-1.png.bin",
+        "git_blob": "26b2d6a33764b32e5aad85a8030e8cbdb224e374",
+        "sha256": "a9ecc77349d0fff5b2fea16606c181fb530444358ffaad489ae248f723e81fc9",
+        "bytes": 4255
+      },
+      "png": {
+        "width": 480,
+        "height": 480,
+        "color_type": 3
+      },
+      "proposed": {
+        "logo": "/restaurants/madonna/logo.png",
+        "cardBacking": "dark",
+        "markerLogo": null,
+        "markerBacking": null,
+        "exterior": null,
+        "interior": null
+      },
+      "state": "ready for technical review; use clearance pending",
+      "activation": false
+    },
+    {
+      "slug": "em-oi-brugata-oslo",
+      "name": "Em Oi",
+      "address": "Brugata 15, 0186 Oslo",
+      "street": "Brugata 15",
+      "source_page": "https://www.emoicafe.no/",
+      "source_url": "https://landing-data.orderaapp.com/emoicafe/logo.png",
+      "archive": {
+        "commit": "66054705e8a592a47c160a56ee2b422282c115cb",
+        "path": "docs/restaurant-logo-originals/wave7-20261204/em-oi-brugata-oslo-1.png.bin",
+        "git_blob": "b73d0b23a7aab278d81d98c28c5fa6c56dbe1003",
+        "sha256": "e6b26766225d40d65398aca151ea7aa6158a1fb3b9b38e42e2c0e5e2ed399f0f",
+        "bytes": 23852
+      },
+      "png": {
+        "width": 202,
+        "height": 200,
+        "color_type": 6
+      },
+      "proposed": {
+        "logo": "/restaurants/em-oi/logo.png",
+        "cardBacking": "light",
+        "markerLogo": "/restaurants/em-oi/logo.png",
+        "markerBacking": "light",
+        "exterior": null,
+        "interior": null
+      },
+      "state": "ready for technical review; use clearance pending",
+      "activation": false
+    },
+    {
+      "slug": "buteco-ipanema-storgata-oslo",
+      "name": "Buteco Ipanema",
+      "address": "Storgata 13, 0155 Oslo",
+      "street": "Storgata 13",
+      "source_page": "https://buteco.no/",
+      "source_url": "https://static.readdy.ai/image/95cffec15c777387ffc8a8f0a8061c03/7a6b2325604429027a8091ac9f4dc28e.png",
+      "archive": {
+        "commit": "66054705e8a592a47c160a56ee2b422282c115cb",
+        "path": "docs/restaurant-logo-originals/wave7-20261204/buteco-ipanema-storgata-oslo-1.png.bin",
+        "git_blob": "3e0153d341e5a89f92698120e4d62bdfee2aa6a3",
+        "sha256": "8e9f79dac732bd474de66a1446670389573cf9c3a98f5da3b053349c46d54316",
+        "bytes": 16763
+      },
+      "png": {
+        "width": 127,
+        "height": 61,
+        "color_type": 6
+      },
+      "proposed": {
+        "logo": "/restaurants/buteco-ipanema/logo.png",
+        "cardBacking": null,
+        "markerLogo": null,
+        "markerBacking": null,
+        "exterior": null,
+        "interior": null
+      },
+      "state": "hold: small source rendition; seek larger original",
+      "activation": false
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "activation": false,
+  "records": [
+    {
+      "slug": "175c-k-fried-vulkan-oslo",
+      "name": "175C K-Fried",
+      "catalog_address": "Vulkan 7, 0178 Oslo",
+      "source_page": "https://www.175k-fried.no/",
+      "note": "Official address confirmed; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "aina-poke-radhusgata-oslo",
+      "name": "Aina Poké",
+      "catalog_address": "Rådhusgata 20, 0151 Oslo",
+      "source_page": "https://www.ainapoke.com/home",
+      "note": "Official address confirmed; candidate header image inaccessible to web preview; not verified as logo",
+      "activation": false,
+      "files": [],
+      "errors": [
+        "HTTP Error 403: Forbidden"
+      ]
+    },
+    {
+      "slug": "albertino-nydalen-oslo",
+      "name": "Albertino",
+      "catalog_address": "Sandakerveien 106, 0484 Oslo",
+      "source_page": "https://www.albertino.no/",
+      "note": "Official address confirmed; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "bella-bistro-grefsen-oslo",
+      "name": "Bella Bistro",
+      "catalog_address": "Grefsenveien 94A, 0492 Oslo",
+      "source_page": "https://www.bellabistro.no/",
+      "note": "Official page says 94; hold exact binding",
+      "activation": false,
+      "files": [
+        {
+          "file": "bella-bistro-grefsen-oslo-1.png.bin",
+          "url": "https://static.wixstatic.com/media/989a90_879f10f4d5324e3b85ef4a072dedee83~mv2.png/v1/fill/w_39,h_39,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/989a90_879f10f4d5324e3b85ef4a072dedee83~mv2.png",
+          "sha256": "a746ab3213a6227425a8ba472fe07dee4fde745ce9086beb06f8152f3916ac89",
+          "bytes": 2720,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "buteco-ipanema-storgata-oslo",
+      "name": "Buteco Ipanema",
+      "catalog_address": "Storgata 13, 0155 Oslo",
+      "source_page": "https://buteco.no/",
+      "note": "Official address confirmed; page labels PNG as ButeCo Logo; visual preview unavailable",
+      "activation": false,
+      "files": [
+        {
+          "file": "buteco-ipanema-storgata-oslo-1.png.bin",
+          "url": "https://static.readdy.ai/image/95cffec15c777387ffc8a8f0a8061c03/7a6b2325604429027a8091ac9f4dc28e.png",
+          "sha256": "8e9f79dac732bd474de66a1446670389573cf9c3a98f5da3b053349c46d54316",
+          "bytes": 16763,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "casbar-olav-vs-gate-oslo",
+      "name": "Casbar",
+      "catalog_address": "Olav Vs gate 2, 0161 Oslo",
+      "source_page": "https://www.casbar.no/",
+      "note": "Official address confirmed; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": [
+        "HTTP Error 403: Forbidden"
+      ]
+    },
+    {
+      "slug": "colletts-parkservering-oslo",
+      "name": "Collett's Parkservering",
+      "catalog_address": "Colletts gate 33, 0169 Oslo",
+      "source_page": "https://collettsparkservering.com/",
+      "note": "Official search index confirms address; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "em-oi-brugata-oslo",
+      "name": "Em Oi",
+      "catalog_address": "Brugata 15, 0186 Oslo",
+      "source_page": "https://www.emoicafe.no/",
+      "note": "Official address and Brreg match; artwork pending",
+      "activation": false,
+      "files": [
+        {
+          "file": "em-oi-brugata-oslo-1.png.bin",
+          "url": "https://landing-data.orderaapp.com/emoicafe/logo.png",
+          "sha256": "e6b26766225d40d65398aca151ea7aa6158a1fb3b9b38e42e2c0e5e2ed399f0f",
+          "bytes": 23852,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "eckers-frogner-oslo",
+      "name": "Eckers Frogner",
+      "catalog_address": "Eckersbergs gate 41, 0267 Oslo",
+      "source_page": "https://www.eckers.no/",
+      "note": "Official site gives postcode 0266; hold binding",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "eckers-lokka-oslo",
+      "name": "Eckers Løkka",
+      "catalog_address": "Markveien 34, 0554 Oslo",
+      "source_page": "https://www.eckers.no/",
+      "note": "Not listed among two current cafes on official site; hold binding; no closure claim",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "eckers-ulleval-oslo",
+      "name": "Eckers Ullevål",
+      "catalog_address": "Vestgrensa 2, 0851 Oslo",
+      "source_page": "https://www.eckers.no/",
+      "note": "Official address confirmed; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "falafel-n-juice-majorstuen-oslo",
+      "name": "FALAFEL n' JUICE Majorstuen",
+      "catalog_address": "Bogstadveien 51, 0366 Oslo",
+      "source_page": "https://falafelnjuice.no/",
+      "note": "Official address confirmed; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": [
+        "HTTP Error 403: Forbidden"
+      ]
+    },
+    {
+      "slug": "district4-sagene-oslo",
+      "name": "District 4",
+      "catalog_address": "Kristiansands gate 1, 0463 Oslo",
+      "source_page": "https://district4.no/",
+      "note": "Official site gives Arendalsgata 8; hold address binding",
+      "activation": false,
+      "files": [
+        {
+          "file": "district4-sagene-oslo-1.png.bin",
+          "url": "https://district4.no/wp-content/uploads/2025/08/D4_Logo-red@3x-scaled.png",
+          "sha256": "f7bad2ae6a4c1dbb00fbd99e9120b20fd5c7fb3d61e2c40422ff6b55699c43b1",
+          "bytes": 37766,
+          "classification": "source response; not approved for display"
+        },
+        {
+          "file": "district4-sagene-oslo-2.png.bin",
+          "url": "https://district4.no/wp-content/uploads/2025/08/D4_Logo-black@3x-scaled.png",
+          "sha256": "dddb9cca7713aef715b08a42b07991fd0567667b6048fa95ad6b4abe06f0ee17",
+          "bytes": 39709,
+          "classification": "source response; not approved for display"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "slug": "carmel-grill-dronningens-gate-oslo",
+      "name": "Carmel Grill",
+      "catalog_address": "Dronningens gate 27, 0154 Oslo",
+      "source_page": "https://carmelgrill.no/",
+      "note": "Official website under construction; no exact address confirmed here",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "bloom-brew-stenersgata-oslo",
+      "name": "Bloom & Brew Stenersgata",
+      "catalog_address": "Stenersgata 10, 0184 Oslo",
+      "source_page": "https://bloomandbrew.no/",
+      "note": "Brreg underunit 934561732 confirms address; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    },
+    {
+      "slug": "bloom-brew-vulkan-oslo",
+      "name": "Bloom & Brew Vulkan",
+      "catalog_address": "Vulkan 28, 0178 Oslo",
+      "source_page": "https://bloomandbrew.no/",
+      "note": "Brreg underunit 933621014 confirms address; artwork pending",
+      "activation": false,
+      "files": [],
+      "errors": []
+    }
+  ]
+}
