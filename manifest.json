@@ -4,8 +4,8 @@
   "restaurants": 986,
   "sources": 1001,
   "dishes": 47790,
-  "bytes": 1278629,
-  "sha256": "7d659dc77ac4cf0bf3a2121c78fc5542a956b27a2708586304370fddfc53e884",
+  "bytes": 1278628,
+  "sha256": "8feefda3caf1a410f0c06b131d961aebb8fe242da0afbe1a8f09df38aaf2d1ed",
   "disclaimer": "Historiske, sist verifiserte menyer. Ikke sanntid. Sjekk restauranten for dagens pris og tilgjengelighet.",
   "lastRefreshAt": "2026-12-26T17:01:28.296Z",
   "refreshedSourceIndices": [
