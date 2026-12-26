@@ -1,0 +1,220 @@
+{
+  "source_commit": "aad435caf5154779df8a3f0ae3d32f6a6181972d",
+  "attempted": 10,
+  "visual_approved": 10,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "Visually reviewed each complete dark serving dish and representative food. All four thumbnail corners are transparent. WebP decoded visible pixels match the AVIF.",
+  "images": [
+    {
+      "id": "cargols-amb-peus-de-porc",
+      "label": "Cargols amb peus de porc",
+      "source": "cargols-amb-peus-de-porc-thumb-512.avif",
+      "source_sha256": "147930df6961ae1a95b7c76edeff2e88406fcb4536b344f274a10f4704b2229c",
+      "file": "cargols-amb-peus-de-porc.webp",
+      "sha256": "3e54b8ce294c4143457df514247bea0d38c34e9dd068bf443d5fb607ef72ea14",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/cargols-amb-peus-de-porc.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/receptes/cargols-amb-peus-de-porc/"
+    },
+    {
+      "id": "coca-de-llardons",
+      "label": "Coca de llardons",
+      "source": "coca-de-llardons-thumb-512.avif",
+      "source_sha256": "261c85693d7a16265c2d022fce04c2ae405079710c21531ddf37c09c9437a400",
+      "file": "coca-de-llardons.webp",
+      "sha256": "1109baf5f21547d8ac4c5e3f74f018a4e16a08a24a70277f4123fad81324c9fb",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/coca-de-llardons.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/productes-agroalimentaris/coca-de-llardons/"
+    },
+    {
+      "id": "truita-de-mongetes",
+      "label": "Truita de mongetes",
+      "source": "truita-de-mongetes-thumb-512.avif",
+      "source_sha256": "2e60bc4dc39d542814e7ded63006cca84a8389cd174c6233cbc36f45850a6463",
+      "file": "truita-de-mongetes.webp",
+      "sha256": "4ac509f310d85fbd391b83ce17596234a4f58af6d02b705e0a8674bb7dde2244",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/truita-de-mongetes.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/xato/2954/"
+    },
+    {
+      "id": "conill-amb-cargols",
+      "label": "Conill amb cargols",
+      "source": "conill-amb-cargols-thumb-512.avif",
+      "source_sha256": "b351fedf4afc259f7cd920bf5ce56af86757887b8f61af2bad082f71f884ec76",
+      "file": "conill-amb-cargols.webp",
+      "sha256": "7ed06f86fa88db07d73cf1004366e201294cc1e7a3ea045a7c3dc62a469375ed",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/conill-amb-cargols.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/conill-amb-cargols/8313/"
+    },
+    {
+      "id": "bacalla-amb-panses-i-pinyons",
+      "label": "Bacallà amb panses i pinyons",
+      "source": "bacalla-amb-panses-i-pinyons-thumb-512.avif",
+      "source_sha256": "6457ab2cf1d930662135ad6a6f52cbd96c3e72db43e6357d2ced07b5e6e40b7b",
+      "file": "bacalla-amb-panses-i-pinyons.webp",
+      "sha256": "94b8f290886d7ad36179f41580efbb15c8b42e609fd40b16ff4bfeb20a077d0c",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/bacalla-amb-panses-i-pinyons.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/bacalla-amb-panses-pinyons-i-tapadora/320/"
+    },
+    {
+      "id": "bunyols-de-vent",
+      "label": "Bunyols de vent",
+      "source": "bunyols-de-vent-thumb-512.avif",
+      "source_sha256": "453b1cbfa46adfeee4bfc59781fbbb733d11a6d0a9659beade6f51c7edae3993",
+      "file": "bunyols-de-vent.webp",
+      "sha256": "841a0a459c5a9a89b27554d64e58e58c57aa1aa90a525e603b1487df0c54f999",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/bunyols-de-vent.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/wp-content/uploads/CAT-Apats_Catalunya-manual.pdf#page=122"
+    },
+    {
+      "id": "arros-de-muntanya",
+      "label": "Arròs de muntanya",
+      "source": "arros-de-muntanya-thumb-512.avif",
+      "source_sha256": "b44f5b3428479837c141f7db1000fe9af7c1d04c64fc6312a650041478a93fa9",
+      "file": "arros-de-muntanya.webp",
+      "sha256": "928ec66c3be192feee10f95d688f35131847ec1ddf341f28589cd60a0ce8b5db",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/arros-de-muntanya.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/receptes/arros-de-muntanya-bescaran/"
+    },
+    {
+      "id": "canelons-de-sant-esteve",
+      "label": "Canelons de Sant Esteve",
+      "source": "canelons-de-sant-esteve-thumb-512.avif",
+      "source_sha256": "f1f7d6176eabdc1cf5f28e13d919f3b3ac2263ec869b8a10d49bf1aa97fd7ee7",
+      "file": "canelons-de-sant-esteve.webp",
+      "sha256": "a6f68f475a4555494da178caebcedbf984e39a57fa0abadf256e7c868935b3b6",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/canelons-de-sant-esteve.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/3cat/canelons-rostits-tradicionals-de-la-ma-del-xef-jan-fargas/video/6375452/"
+    },
+    {
+      "id": "botifarra-de-perol",
+      "label": "Botifarra de perol",
+      "source": "botifarra-de-perol-thumb-512.avif",
+      "source_sha256": "8c9004298a9c03311d100287ef169ae895a84a7a5a6325a319f225b73abebb4c",
+      "file": "botifarra-de-perol.webp",
+      "sha256": "dbb7ae8cc81081581821ec0d88fc08cc54dd263991fff6d22605e8ff0a7a04b5",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/botifarra-de-perol.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.gastroteca.cat/productes-agroalimentaris/botifarra-de-perol/"
+    },
+    {
+      "id": "sopa-de-farigola",
+      "label": "Sopa de farigola",
+      "source": "sopa-de-farigola-thumb-512.avif",
+      "source_sha256": "03ae9d7e255d93aa57acfc6da5254bec09c5b59a90c5374263555940b9e57ef3",
+      "file": "sopa-de-farigola.webp",
+      "sha256": "cf8d24bda01bfb4adf665925c463fc851471be64d08195a52130f1252938175a",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/sopa-de-farigola.webp",
+      "method": "existing-alpha",
+      "status": "candidate",
+      "approved_for_production": false,
+      "reference_url": "https://www.3cat.cat/tv3/cuines/recepta/sopa-de-farigola/8600/"
+    }
+  ]
+}

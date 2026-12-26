@@ -474,6 +474,26 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "coca-de-sant-joan", name: "Coca de Sant Joan", query: "coca de sant joan", aliases: ["coca de san juan"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.spain.info/en/recipe/menjar-blanc/
   { id: "menjar-blanc", name: "Menjar blanc", query: "menjar blanc", aliases: ["menjablanc de reus"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/cargols-amb-peus-de-porc/
+  { id: "cargols-amb-peus-de-porc", name: "Cargols amb peus de porc", query: "cargols amb peus de porc", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/productes-agroalimentaris/coca-de-llardons/
+  { id: "coca-de-llardons", name: "Coca de llardons", query: "coca de llardons", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/xato/2954/
+  { id: "truita-de-mongetes", name: "Truita de mongetes", query: "truita de mongetes", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/conill-amb-cargols/8313/
+  { id: "conill-amb-cargols", name: "Conill amb cargols", query: "conill amb cargols", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/bacalla-amb-panses-pinyons-i-tapadora/320/
+  { id: "bacalla-amb-panses-i-pinyons", name: "Bacallà amb panses i pinyons", query: "bacallà amb panses i pinyons", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/wp-content/uploads/CAT-Apats_Catalunya-manual.pdf#page=122
+  { id: "bunyols-de-vent", name: "Bunyols de vent", query: "bunyols de vent", aliases: ["buñuelos de viento"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/arros-de-muntanya-bescaran/
+  { id: "arros-de-muntanya", name: "Arròs de muntanya", query: "arròs de muntanya", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/3cat/canelons-rostits-tradicionals-de-la-ma-del-xef-jan-fargas/video/6375452/
+  { id: "canelons-de-sant-esteve", name: "Canelons de Sant Esteve", query: "canelons de sant esteve", aliases: ["canelons de rostit"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/productes-agroalimentaris/botifarra-de-perol/
+  { id: "botifarra-de-perol", name: "Botifarra de perol", query: "botifarra de perol", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/sopa-de-farigola/8600/
+  { id: "sopa-de-farigola", name: "Sopa de farigola", query: "sopa de farigola", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
