@@ -1,0 +1,13 @@
+{
+  "locale": "nb-NO",
+  "appName": "Fysen",
+  "shortDescription": "Finn retter, utforsk restauranter og samle matfavorittene dine.",
+  "fullDescription": "Hva har du lyst på?\n\nFysen hjelper deg med å utforske mat og finne restauranter med utgangspunkt i retter og menyer. Søk etter det du har lyst på, eller la deg inspirere av Matlyst og matleksikonet.\n\n• Søk etter retter og bla i registrerte restaurantmenyer.\n• Utforsk spisesteder på kartet, med valgfri posisjon for å finne steder i nærheten.\n• Samle favoritter og før din egen måltidsdagbok i Min mat.\n• Se menykilder og informasjon om restaurantene der det finnes.\n\nMenyopplysninger og priser bygger på tilgjengelige kilder og kan endres. Fysen garanterer ikke at en rett er tilgjengelig akkurat nå. Kontroller opplysningene hos restauranten før du bestiller.",
+  "categoryCandidate": "Food & Drink",
+  "releaseNotes": "Søk, Matlyst, matleksikon, restaurantkart og Min mat samlet i Fysen.",
+  "supportEmail": null,
+  "privacyPolicyUrl": null,
+  "developerIdentity": null,
+  "priceDecision": null,
+  "status": "draft-not-submitted"
+}
