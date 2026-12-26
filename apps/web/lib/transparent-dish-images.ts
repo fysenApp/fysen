@@ -2237,6 +2237,66 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/xuixo-de-girona.webp",
     "sourceSha256": "34ffe6b48824e390ed54412b11694d70aeaeae85291c744dfde35d8904512cac",
     "sha256": "423a5a10d5b21fe9cb9244e579793319e942d8d6cd493446adb569220fdff48f"
+  },
+  "cassola-de-tros": {
+    "source": "cassola-de-tros-thumb-512.avif",
+    "file": "dish-cutouts/cassola-de-tros.webp",
+    "sourceSha256": "d1bc30deb2ddf24aa509876e7abff3d3a73d815109c6b431da3c69470f38eb02",
+    "sha256": "d9ec35260a22c70c5228f5c7fca57c9184b977a81cd2cf90c2e3fbddc0cbb7da"
+  },
+  "capipota-amb-cigrons": {
+    "source": "capipota-amb-cigrons-thumb-512.avif",
+    "file": "dish-cutouts/capipota-amb-cigrons.webp",
+    "sourceSha256": "88ccca0218aba7964d9b19b8b4c29b9fc3f5b274865fa0cecdae81b4c5636a4f",
+    "sha256": "37d857a0803f9db619392a8c6cec7e95dfc27ddcf656d16874682d094abd0a16"
+  },
+  "sardines-en-escabetx": {
+    "source": "sardines-en-escabetx-thumb-512.avif",
+    "file": "dish-cutouts/sardines-en-escabetx.webp",
+    "sourceSha256": "952572c40ca0166423be1b4a97507d2351ec30709a0975298f6a77d28c297c99",
+    "sha256": "db837da27e911102f08e0a0747785a8b0cd1c6154f06da23eefc7717904711d3"
+  },
+  "arros-a-la-cassola": {
+    "source": "arros-a-la-cassola-thumb-512.avif",
+    "file": "dish-cutouts/arros-a-la-cassola.webp",
+    "sourceSha256": "45396a396563490dfe4252203bdb1b932316d176230765ef7dc7a6040c75fab5",
+    "sha256": "7922f8b9fb3aae3f7d47fad294d15de2a797792ae6a314eb9a793ceef64a6a5f"
+  },
+  "fideus-a-la-cassola": {
+    "source": "fideus-a-la-cassola-thumb-512.avif",
+    "file": "dish-cutouts/fideus-a-la-cassola.webp",
+    "sourceSha256": "702657a91c8dbe60a97f4194861e914265ee815bca72fce041797c2f9d8f1242",
+    "sha256": "d19be6a616f169efa3a409dbc2e97c5b0041879c92afee3787c1c2843892068d"
+  },
+  "pa-amb-tomaquet-i-anxoves": {
+    "source": "pa-amb-tomaquet-i-anxoves-thumb-512.avif",
+    "file": "dish-cutouts/pa-amb-tomaquet-i-anxoves.webp",
+    "sourceSha256": "75ebef0443455f6b699b4032f18cad718feb0716fa9cb3154897816b41e9746c",
+    "sha256": "7aa0914cb568b8aba6b392e79ca5875126fbb189ce21a8a4fe81e249b1febfa8"
+  },
+  "cigrons-a-la-catalana": {
+    "source": "cigrons-a-la-catalana-thumb-512.avif",
+    "file": "dish-cutouts/cigrons-a-la-catalana.webp",
+    "sourceSha256": "426eba4794bb69f6b4821507a1f39befb984c0b48b81c028da5500fef3dfd10c",
+    "sha256": "8313e361e49786f0473cf1e4907bef6747e9ba3e9c87f55721d5501e320ed657"
+  },
+  "taps-de-cadaques": {
+    "source": "taps-de-cadaques-thumb-512.avif",
+    "file": "dish-cutouts/taps-de-cadaques.webp",
+    "sourceSha256": "8a2a8fad88a085dede762eb69806ecc423f2aeea696d1e0c30fac6d7536ca8af",
+    "sha256": "6dc407cbbeb4aa99775adc3279ed3aa02584f055a7d2b022b5464ad207c7eb3a"
+  },
+  "coca-de-sant-joan": {
+    "source": "coca-de-sant-joan-thumb-512.avif",
+    "file": "dish-cutouts/coca-de-sant-joan.webp",
+    "sourceSha256": "e366d470a197a95e40355cbcaeaf15e917ff37f40cc871d1001836e64dbae1cd",
+    "sha256": "709b1ec0a5f97ff47cab80a97a04b383b4787d56a288436523d55b0f493abcb2"
+  },
+  "menjar-blanc": {
+    "source": "menjar-blanc-thumb-512.avif",
+    "file": "dish-cutouts/menjar-blanc.webp",
+    "sourceSha256": "89c79972840aada06fbe8bf6b58a16174767ed210861d6dac785e68f6b27b5ea",
+    "sha256": "b1ecc1427e01ce70be9dffc948f176445a1b453f6d2ed33ea7bc62da193c5ebb"
   }
 };
 

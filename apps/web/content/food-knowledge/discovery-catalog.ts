@@ -454,6 +454,26 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "mel-i-mato", name: "Mel i mató", query: "mel i mató", aliases: ["miel y mató"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.catalunya.com/ca/continguts/article/postres-catalanes-1792763030163
   { id: "xuixo-de-girona", name: "Xuixo de Girona", query: "xuixo de girona", aliases: ["xuixo"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/cassola-de-tros/3915/
+  { id: "cassola-de-tros", name: "Cassola de tros", query: "cassola de tros", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/capipota/
+  { id: "capipota-amb-cigrons", name: "Capipota amb cigrons", query: "capipota amb cigrons", aliases: ["cap i pota amb cigrons"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/sardines-en-escabetx/
+  { id: "sardines-en-escabetx", name: "Sardines en escabetx", query: "sardines en escabetx", aliases: ["sardinas en escabeche"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/arros-a-la-cassola/
+  { id: "arros-a-la-cassola", name: "Arròs a la cassola", query: "arròs a la cassola", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.3cat.cat/tv3/cuines/recepta/fideus-a-la-cassola/8919/
+  { id: "fideus-a-la-cassola", name: "Fideus a la cassola", query: "fideus a la cassola", aliases: ["fideus a la catalana"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.catalunya.com/en/continguts/article/pa-amb-tomaquet-i-anxoves-26-1-82
+  { id: "pa-amb-tomaquet-i-anxoves", name: "Pa amb tomàquet i anxoves", query: "pa amb tomàquet i anxoves", aliases: ["pa amb tomàquet amb anxoves"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/cigrons-a-la-catalana-la-seu-durgell/
+  { id: "cigrons-a-la-catalana", name: "Cigrons a la catalana", query: "cigrons a la catalana", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.visitcadaques.org/img/documents/Cadaques_FRA_ENG_DEU_4ta_Edicion.pdf#page=10
+  { id: "taps-de-cadaques", name: "Taps de Cadaqués", query: "taps de cadaqués", aliases: ["taps de cadaques"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.gastroteca.cat/receptes/coca-de-sant-joan/
+  { id: "coca-de-sant-joan", name: "Coca de Sant Joan", query: "coca de sant joan", aliases: ["coca de san juan"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // https://www.spain.info/en/recipe/menjar-blanc/
+  { id: "menjar-blanc", name: "Menjar blanc", query: "menjar blanc", aliases: ["menjablanc de reus"], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
