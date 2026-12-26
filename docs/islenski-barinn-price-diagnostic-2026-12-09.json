@@ -1,0 +1,164 @@
+{
+  "status": "held-source-diagnostic-not-publication",
+  "publication": "none",
+  "activationAllowed": false,
+  "restaurantSlug": "islenski-barinn-ingolfsstraeti-reykjavik",
+  "service": "a-la-carte",
+  "currency": "ISK",
+  "source": "https://islenskibarinn.is/",
+  "baselinePath": "docs/nordic-wave-10-food-review-2026-12-01.json",
+  "baselineBlobSha": "c31a4b801799e9828b48610dde0beaf75980d2ea",
+  "evidence": {
+    "run": 48408290938,
+    "artifact": 16337631157,
+    "path": "evidence/diagnostic-wave-10-probe-1.json",
+    "observedAt": "2026-12-09T21:25:06.956Z",
+    "rawSha256": "e997fe314d99ae0be3a95e1a78dd60d5b8180cc9eaf0b56d8715172b91e41b6b"
+  },
+  "expectedOffers": 48,
+  "acceptedForDiagnosticOnly": 31,
+  "candidates": [
+    {
+      "name": "Kjúklingasalat",
+      "section": "Salöt",
+      "portion": null,
+      "reviewedPriceMinor": 435000,
+      "observedPriceMinor": 445000,
+      "publishEligible": false
+    },
+    {
+      "name": "Humar- og ostasalat",
+      "section": "Salöt",
+      "portion": null,
+      "reviewedPriceMinor": 485000,
+      "observedPriceMinor": 495000,
+      "publishEligible": false
+    },
+    {
+      "name": "Laxasalat",
+      "section": "Salöt",
+      "portion": null,
+      "reviewedPriceMinor": 445000,
+      "observedPriceMinor": 455000,
+      "publishEligible": false
+    },
+    {
+      "name": "Íslandsborgari",
+      "section": "Borgarar",
+      "portion": null,
+      "reviewedPriceMinor": 385000,
+      "observedPriceMinor": 395000,
+      "publishEligible": false
+    },
+    {
+      "name": "Lambaborgari",
+      "section": "Borgarar",
+      "portion": null,
+      "reviewedPriceMinor": 415000,
+      "observedPriceMinor": 425000,
+      "publishEligible": false
+    },
+    {
+      "name": "Sigguborgari",
+      "section": "Borgarar",
+      "portion": null,
+      "reviewedPriceMinor": 395000,
+      "observedPriceMinor": 405000,
+      "publishEligible": false
+    },
+    {
+      "name": "Kjúklingaborgari",
+      "section": "Borgarar",
+      "portion": null,
+      "reviewedPriceMinor": 395000,
+      "observedPriceMinor": 405000,
+      "publishEligible": false
+    },
+    {
+      "name": "Hreindýraborgari",
+      "section": "Borgarar",
+      "portion": null,
+      "reviewedPriceMinor": 485000,
+      "observedPriceMinor": 495000,
+      "publishEligible": false
+    },
+    {
+      "name": "Haf og hagi",
+      "section": "Borgarar",
+      "portion": null,
+      "reviewedPriceMinor": 485000,
+      "observedPriceMinor": 495000,
+      "publishEligible": false
+    },
+    {
+      "name": "Fiskur dagsins",
+      "section": "Aðalréttir",
+      "portion": null,
+      "reviewedPriceMinor": 475000,
+      "observedPriceMinor": 485000,
+      "publishEligible": false
+    },
+    {
+      "name": "Fiskur og franskar",
+      "section": "Aðalréttir",
+      "portion": null,
+      "reviewedPriceMinor": 425000,
+      "observedPriceMinor": 435000,
+      "publishEligible": false
+    },
+    {
+      "name": "Gratineraður plokkfiskur",
+      "section": "Aðalréttir",
+      "portion": null,
+      "reviewedPriceMinor": 415000,
+      "observedPriceMinor": 425000,
+      "publishEligible": false
+    },
+    {
+      "name": "Grilluð langreyðarsteik",
+      "section": "Aðalréttir",
+      "portion": null,
+      "reviewedPriceMinor": 555000,
+      "observedPriceMinor": 565000,
+      "publishEligible": false
+    },
+    {
+      "name": "Hægeldaður lambaskanki",
+      "section": "Aðalréttir",
+      "portion": null,
+      "reviewedPriceMinor": 585000,
+      "observedPriceMinor": 595000,
+      "publishEligible": false
+    },
+    {
+      "name": "Sviðakjammi",
+      "section": "Aðalréttir",
+      "portion": null,
+      "reviewedPriceMinor": 445000,
+      "observedPriceMinor": 455000,
+      "publishEligible": false
+    }
+  ],
+  "unresolved": [
+    {
+      "name": "Flatkaka með hangikjöti",
+      "section": "Minni réttir",
+      "reviewedPriceMinor": 285000,
+      "observedPriceMinor": null,
+      "publishEligible": false,
+      "reason": "Not accepted in diagnostic, no price issue emitted; exact current source identity or layout unresolved"
+    },
+    {
+      "name": "Gratineraðir laukhringir",
+      "section": "Meðlæti og snarl",
+      "reviewedPriceMinor": 165000,
+      "observedPriceMinor": null,
+      "publishEligible": false,
+      "reason": "Not accepted in diagnostic, no price issue emitted; exact current source identity or layout unresolved"
+    }
+  ],
+  "notes": [
+    "All 15 observed amount changes match historical row identity and price. No production revision or stage authorization.",
+    "Two remaining rows lack accepted identity or price evidence. A complete fresh service review is required."
+  ]
+}

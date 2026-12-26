@@ -1,0 +1,163 @@
+{
+  "status": "manual-hold-reconciliation-not-production",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-08",
+  "inventoryHead": "92d0474215127500812e7085e10fef266dc179d5",
+  "inventory": {
+    "reviewed": 2898,
+    "coveredByThreePlans": 2850,
+    "outsideAllThreePlans": 48,
+    "unresolved": 47,
+    "intentionalExclusion": 1
+  },
+  "groups": [
+    {
+      "wave": 15,
+      "slug": "reykjavik-rost-old-harbour-reykjavik",
+      "service": "cafe-food",
+      "offers": 11,
+      "source": "https://reykjavikrost.is/food/",
+      "manualTextPriceMatches": 11,
+      "hold": [
+        "canonical-unit-address",
+        "conflicting-official-hours"
+      ],
+      "observations": [
+        {
+          "url": "https://reykjavikrost.is/location/",
+          "finding": "Old Harbour; 08:00–18:00; no explicit street address"
+        },
+        {
+          "url": "https://reykjavikrost.is/",
+          "finding": "10:00–18:00"
+        },
+        {
+          "url": "https://visitorsguide.is/reykjavik-rost",
+          "finding": "Geirsgata 5"
+        },
+        {
+          "url": "https://www.kandis.is/budir",
+          "finding": "Geirsgata 5c"
+        }
+      ]
+    },
+    {
+      "wave": 19,
+      "slug": "krost-hlemmur-reykjavik",
+      "service": "unresolved",
+      "offers": 11,
+      "source": "https://krost.is/wp-content/uploads/2026/10/Enska-Sept-26-DINNER.pdf",
+      "hold": [
+        "service-link-label-conflicts-with-filename",
+        "current-first-party-landing-unavailable"
+      ],
+      "observations": [
+        {
+          "url": "https://krost.is/en/",
+          "finding": "Direct access unsuccessful; indexed older landing calls link Lunch Menu; not fresh proof"
+        },
+        {
+          "url": "https://www.hlemmurmatholl.is/english",
+          "finding": "Food hall identity corroborated, not menu service"
+        }
+      ]
+    },
+    {
+      "wave": 7,
+      "slug": "lisa-elmqvist-nybrogatan-stockholm",
+      "service": "unresolved",
+      "offers": 10,
+      "source": "https://www.lisaelmqvist.se/files/restaurang/matochvinmeny.pdf",
+      "hold": [
+        "unlabeled-price-pairs"
+      ],
+      "dishes": [
+        "Matjessill",
+        "Lisas hummersoppa",
+        "Gravad lax",
+        "Kanadensisk hummer",
+        "Husets tryfflar"
+      ]
+    },
+    {
+      "wave": 16,
+      "slug": "brass-laugavegur-reykjavik",
+      "service": "unresolved",
+      "offers": 9,
+      "source": "https://www.brass.is/",
+      "hold": [
+        "dynamic-menu-prices-not-extracted",
+        "indexed-price-evidence-not-direct-reader-proof"
+      ],
+      "observations": [
+        {
+          "url": "https://www.brass.is/",
+          "finding": "Address Laugavegur 66–68 and kitchen daily 14:00–22:00 explicitly visible; menu tabs but no food prices in available text."
+        },
+        {
+          "url": "https://www.brass.is/",
+          "finding": "Recheck 2026-12-08: indexed first-party text matches all nine existing names/variants and minor-unit prices; direct page extraction exposes only menu controls, identity and service hours. Christmas burger indexed with validity through 2027-01-03, absent in direct extraction. Neither host variant supplies direct price proof."
+        }
+      ],
+      "indexedTextPriceMatches": 9,
+      "directReaderPriceMatches": 0
+    },
+    {
+      "wave": 5,
+      "slug": "borgmastarn-stora-nygatan-stockholm",
+      "service": "a-la-carte",
+      "offers": 4,
+      "source": "https://www.borgmastarn.se/",
+      "hold": [
+        "unlabeled-price-pairs"
+      ],
+      "dishes": [
+        "Toast Skagen",
+        "Chevre Chaud"
+      ],
+      "observations": [
+        {
+          "url": "https://www.borgmastarn.se/borgmastarn-meny?brand=1",
+          "finding": "First-party menu lists both price pairs (185/275 SEK and 165/235 SEK) without portion labels. Keep all four rows held; do not infer starter/main or small/large variants."
+        }
+      ]
+    },
+    {
+      "wave": 21,
+      "slug": "hermans-stockholm",
+      "service": "christmas-buffet",
+      "offers": 2,
+      "source": "https://hermans.se/julbordsbuffe/",
+      "manualTextPriceMatches": 2,
+      "hold": [
+        "headline-price-conflict",
+        "holiday-ordinary-service-override-unverified"
+      ],
+      "observations": [
+        {
+          "url": "https://hermans.se/julbordsbuffe/",
+          "finding": "18–20 December; Friday lunch 550 SEK, other sittings 695 SEK, headline from 545 SEK; student price excluded from ordinary adult scope."
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "slug": "matarkjallarinn-adalstraeti-reykjavik",
+      "service": "dinner",
+      "offers": 1,
+      "source": "https://matarkjallarinn.is/en/dinner-menu/",
+      "disposition": "intentional-exclusion",
+      "hold": [
+        "duplicate-source-offer"
+      ],
+      "dishes": [
+        "Baked Brie and Honey"
+      ]
+    }
+  ],
+  "notes": [
+    "Static independent review of existing scope and overlays, plus manual web text observations; no executable source proof, raw SHA-256, reader staging, calendar integration or authorization claimed.",
+    "No menu price changes. Keep unresolved rows on hold until exact source and service evidence; do not count intentional duplicate as a missing product."
+  ]
+}

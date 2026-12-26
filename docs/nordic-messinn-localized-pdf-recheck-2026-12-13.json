@@ -1,0 +1,418 @@
+{
+  "status": "localized-pdf-conflict-visual-recheck-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "restaurantSlug": "messinn-laekjargata-reykjavik",
+  "currency": "ISK",
+  "address": "Lækjargata 6b, 101 Reykjavík",
+  "landing": "https://www.messinn.com/en",
+  "baselinePath": "docs/nordic-wave-7-food-review-2026-12-01.json",
+  "baselineBlobSha": "46d3815f88c8ce9b75c96410a28626e9dcad4acd",
+  "evidenceHead": "b4453e01ea73d58a89b66babc218c4a6d8dedab2",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "versions": [
+    {
+      "language": "en",
+      "source": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf",
+      "landingLinkPlacement": "main navigation",
+      "pageCount": 1,
+      "matchingHistoricalOffers": 22,
+      "items": [
+        {
+          "section": "Appetizers",
+          "name": "Creamy Cognac Lobster Soup",
+          "priceMinor": 399000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 399000
+        },
+        {
+          "section": "Appetizers",
+          "name": "Salat à la Messinn",
+          "priceMinor": 329000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 329000
+        },
+        {
+          "section": "Appetizers",
+          "name": "Giant shrimps and scallops",
+          "priceMinor": 376000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 376000
+        },
+        {
+          "section": "Appetizers",
+          "name": "Smoked Arctic Char",
+          "priceMinor": 410000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 410000
+        },
+        {
+          "section": "Appetizers",
+          "name": "Grilled Shrimp",
+          "priceMinor": 395000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 395000
+        },
+        {
+          "section": "Appetizers",
+          "name": "Oven Baked Lobster",
+          "priceMinor": 525000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 525000
+        },
+        {
+          "section": "Appetizers",
+          "name": "Bread Basket",
+          "priceMinor": 155000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 155000
+        },
+        {
+          "section": "Main Course",
+          "name": "Chickpea and Carrot Fritters",
+          "priceMinor": 485000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 485000
+        },
+        {
+          "section": "Main Course",
+          "name": "Fish Burger",
+          "priceMinor": 490000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 490000
+        },
+        {
+          "section": "Main Course",
+          "name": "Seafood Pasta",
+          "priceMinor": 555000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 555000
+        },
+        {
+          "section": "Fish pans",
+          "name": "Icelandic Plokkfiskur",
+          "priceMinor": 545000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 545000
+        },
+        {
+          "section": "Fish pans",
+          "name": "Cod Tongue",
+          "priceMinor": 550000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 550000
+        },
+        {
+          "section": "Fish pans",
+          "name": "Plaice",
+          "priceMinor": 575000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 575000
+        },
+        {
+          "section": "Fish pans",
+          "name": "Ling",
+          "priceMinor": 580000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 580000
+        },
+        {
+          "section": "Fish pans",
+          "name": "Atlantic Wolffish",
+          "priceMinor": 580000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 580000
+        },
+        {
+          "section": "Fish pans",
+          "name": "Fillet of Cod",
+          "priceMinor": 590000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 590000
+        },
+        {
+          "section": "Fish pans",
+          "name": "Arctic Char",
+          "priceMinor": 590000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 590000
+        },
+        {
+          "section": "Fish pans",
+          "name": "Salmon",
+          "priceMinor": 590000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 590000
+        },
+        {
+          "section": "Fish pans",
+          "name": "Luxury pan",
+          "priceMinor": 795000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 795000
+        },
+        {
+          "section": "Desserts",
+          "name": "Warm Chocolate Cake",
+          "priceMinor": 290000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 290000
+        },
+        {
+          "section": "Desserts",
+          "name": "Apple Crumble",
+          "priceMinor": 290000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 290000
+        },
+        {
+          "section": "Desserts",
+          "name": "Skyr Vanilla Custard",
+          "priceMinor": 290000,
+          "page": 1,
+          "publishEligible": false,
+          "observedPriceMinor": 290000
+        }
+      ]
+    },
+    {
+      "language": "is",
+      "source": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/Z_2vZuvxEdbNPCjS_messinnmat.pdf",
+      "landingLinkPlacement": "footer",
+      "pageCount": 1,
+      "items": [
+        {
+          "section": "Forréttir",
+          "name": "Kremuð Skelfisksúpa",
+          "priceMinor": 329000,
+          "page": 1,
+          "publishEligible": false
+        },
+        {
+          "section": "Forréttir",
+          "name": "Rækjuspjót",
+          "priceMinor": 249000,
+          "page": 1,
+          "publishEligible": false
+        },
+        {
+          "section": "Forréttir",
+          "name": "Hörpuskelsgratín",
+          "priceMinor": 329000,
+          "page": 1,
+          "publishEligible": false
+        },
+        {
+          "section": "Forréttir",
+          "name": "Humar og Risarækjur",
+          "priceMinor": 399000,
+          "page": 1,
+          "publishEligible": false
+        },
+        {
+          "section": "Forréttir",
+          "name": "Reyktur lax",
+          "priceMinor": 345000,
+          "page": 1,
+          "publishEligible": false
+        },
+        {
+          "section": "Forréttir",
+          "name": "Brauðkarfa",
+          "priceMinor": 110000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Bread Basket",
+            "englishPriceMinor": 155000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Aðalréttir",
+          "name": "Kjúklingabauna- og gulrótabuff",
+          "priceMinor": 415000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Chickpea and Carrot Fritters",
+            "englishPriceMinor": 485000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Aðalréttir",
+          "name": "Fiskiborgari",
+          "priceMinor": 389000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Fish Burger",
+            "englishPriceMinor": 490000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Aðalréttir",
+          "name": "Sjávarréttapasta",
+          "priceMinor": 449000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Seafood Pasta",
+            "englishPriceMinor": 555000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Fiskipönnur",
+          "name": "Plokkfiskur",
+          "priceMinor": 419000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Icelandic Plokkfiskur",
+            "englishPriceMinor": 545000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Fiskipönnur",
+          "name": "Gellur",
+          "priceMinor": 419000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Cod Tongue",
+            "englishPriceMinor": 550000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Fiskipönnur",
+          "name": "Koli",
+          "priceMinor": 485000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Plaice",
+            "englishPriceMinor": 575000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Fiskipönnur",
+          "name": "Langa",
+          "priceMinor": 455000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Ling",
+            "englishPriceMinor": 580000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Fiskipönnur",
+          "name": "Steinbítur",
+          "priceMinor": 474000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Atlantic Wolffish",
+            "englishPriceMinor": 580000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Fiskipönnur",
+          "name": "Þorskhnakki",
+          "priceMinor": 459000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Fillet of Cod",
+            "englishPriceMinor": 590000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Fiskipönnur",
+          "name": "Bleikja",
+          "priceMinor": 469000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Arctic Char",
+            "englishPriceMinor": 590000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Fiskipönnur",
+          "name": "Landeldis Lax",
+          "priceMinor": 475000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Salmon",
+            "englishPriceMinor": 590000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Eftirréttir",
+          "name": "Súkkulaðikaka",
+          "priceMinor": 249000,
+          "page": 1,
+          "comparisonOnly": {
+            "englishName": "Warm Chocolate Cake",
+            "englishPriceMinor": 290000,
+            "identityEquivalenceApproved": false
+          },
+          "publishEligible": false
+        },
+        {
+          "section": "Eftirréttir",
+          "name": "Epla og Rababara Panna",
+          "priceMinor": 249000,
+          "page": 1,
+          "publishEligible": false
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "englishOffers": 22,
+    "icelandicOffers": 19,
+    "historicalPreserved": 22,
+    "possibleCrossLanguageComparisons": 13
+  },
+  "notes": [
+    "Both exact PDF links followed from the English landing page, both single pages inspected visually and compared to extracted text. Web retrieval is not the worker raw-byte evidence.",
+    "Icelandic section headings resolved visually because extracted text order is interleaved. No date or official statement identifies the operative menu version.",
+    "Cross-language comparisons indicate similar dish families only, not ingredient or offer equivalence. No cross-language merges, price substitutions, or inferred tourist/local pricing policy. Keep the existing conflict hold until source precedence is independently established."
+  ]
+}

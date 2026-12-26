@@ -1,0 +1,854 @@
+{
+  "status": "manual-web-text-comparison-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "reviewed": 87,
+  "matchingAmounts": 87,
+  "groups": [
+    {
+      "slug": "bastard-brew-food-reykjavik",
+      "service": "a-la-carte",
+      "source": "https://www.bastard.is/en/menu",
+      "baselinePath": "docs/nordic-wave-12-food-review-2026-12-03.json",
+      "baselineBlobSha": "fc4df2f5484f0c95b8625b45d1997e6be9485922",
+      "currency": "ISK",
+      "reviewed": 29,
+      "matched": 29,
+      "rows": [
+        {
+          "section": "Main Courses",
+          "name": "The Bastard of Louisiana",
+          "priceMinor": 429000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 429000,
+          "observedPriceMinor": 429000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "The Bastard Steak Sandwich",
+          "priceMinor": 509000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 509000,
+          "observedPriceMinor": 509000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Fat Bastard Burger",
+          "priceMinor": 429000,
+          "portion": "150 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 429000,
+          "observedPriceMinor": 429000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Double Bastard Burger",
+          "priceMinor": 409000,
+          "portion": "2 × 80 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 409000,
+          "observedPriceMinor": 409000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Skinny Bastard",
+          "priceMinor": 409000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 409000,
+          "observedPriceMinor": 409000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Reindeer burger",
+          "priceMinor": 459000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 459000,
+          "observedPriceMinor": 459000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Fish and chips",
+          "priceMinor": 479000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 479000,
+          "observedPriceMinor": 479000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Steak and Fries",
+          "priceMinor": 799000,
+          "portion": "200 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 799000,
+          "observedPriceMinor": 799000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Fish of the day",
+          "priceMinor": 479000,
+          "note": "Daily catch",
+          "publishEligible": false,
+          "reviewedPriceMinor": 479000,
+          "observedPriceMinor": 479000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Swap fries for salad",
+          "priceMinor": 69000,
+          "note": "Substitution surcharge only",
+          "publishEligible": false,
+          "reviewedPriceMinor": 69000,
+          "observedPriceMinor": 69000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Grilled Flatbreads",
+          "name": "Goat Cheese and Pears",
+          "priceMinor": 375000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Grilled Flatbreads",
+          "name": "Beef Carpaccio",
+          "priceMinor": 375000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Grilled Flatbreads",
+          "name": "Chicken",
+          "priceMinor": 375000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Grilled Flatbreads",
+          "name": "Grilled Beef",
+          "priceMinor": 375000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Grilled Flatbreads",
+          "name": "Chorizo and Cheese",
+          "priceMinor": 375000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Tacos",
+          "name": "Tacos",
+          "priceMinor": 339000,
+          "portion": "2 pcs",
+          "note": "Combined price for taco serving; selection rules not stated",
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Tacos",
+          "name": "Tacos",
+          "priceMinor": 405000,
+          "portion": "3 pcs",
+          "note": "Combined price for taco serving; selection rules not stated",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sharing",
+          "name": "Wings — Korean BBQ",
+          "priceMinor": 309000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 309000,
+          "observedPriceMinor": 309000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sharing",
+          "name": "Deep Fried Cauliflower",
+          "priceMinor": 309000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 309000,
+          "observedPriceMinor": 309000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sharing",
+          "name": "Pretzel",
+          "priceMinor": 309000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 309000,
+          "observedPriceMinor": 309000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sharing",
+          "name": "Nachos",
+          "priceMinor": 309000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 309000,
+          "observedPriceMinor": 309000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sharing",
+          "name": "Garlic Tiger Prawns",
+          "priceMinor": 309000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 309000,
+          "observedPriceMinor": 309000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sharing",
+          "name": "Baked Camembert",
+          "priceMinor": 329000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 329000,
+          "observedPriceMinor": 329000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Fries",
+          "priceMinor": 159000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 159000,
+          "observedPriceMinor": 159000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Small Salad",
+          "priceMinor": 159000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 159000,
+          "observedPriceMinor": 159000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sides",
+          "name": "Extra Sauce",
+          "priceMinor": 39000,
+          "note": "Choice of sauces; supplement",
+          "publishEligible": false,
+          "reviewedPriceMinor": 39000,
+          "observedPriceMinor": 39000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Hot Caramel Cinnamon Roll",
+          "priceMinor": 229000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 229000,
+          "observedPriceMinor": 229000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Cinnamon Churros",
+          "priceMinor": 229000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 229000,
+          "observedPriceMinor": 229000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Chocolate Brownie with Vanilla Ice Cream",
+          "priceMinor": 225000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 225000,
+          "observedPriceMinor": 225000,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "All food groups present in web view crawled yesterday. Substitution surcharge moved earlier in rendered order; matched by heading. Taco serving 2/3 pcs; no individual filling allocation. Optional alcohol addition excluded; worker boundary unverified."
+    },
+    {
+      "slug": "snaps-bistro-thorsgata-reykjavik",
+      "service": "dinner",
+      "source": "https://www.snaps.is/en/dinner",
+      "baselinePath": "docs/nordic-wave-14-food-review-2026-12-03.json",
+      "baselineBlobSha": "e4f5004ec03042e1656863cabf75d4112da68973",
+      "currency": "ISK",
+      "reviewed": 29,
+      "matched": 29,
+      "rows": [
+        {
+          "section": "Small dishes",
+          "name": "French fries",
+          "priceMinor": 159000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 159000,
+          "observedPriceMinor": 159000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small dishes",
+          "name": "French onion soup",
+          "priceMinor": 329000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 329000,
+          "observedPriceMinor": 329000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small dishes",
+          "name": "Tomato soup",
+          "priceMinor": 329000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 329000,
+          "observedPriceMinor": 329000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small dishes",
+          "name": "Mushroom pâté",
+          "priceMinor": 298000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 298000,
+          "observedPriceMinor": 298000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small dishes",
+          "name": "Goat cheese",
+          "priceMinor": 349000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 349000,
+          "observedPriceMinor": 349000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small dishes",
+          "name": "Tuna tartar",
+          "priceMinor": 379000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 379000,
+          "observedPriceMinor": 379000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small dishes",
+          "name": "Carpaccio",
+          "priceMinor": 379000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 379000,
+          "observedPriceMinor": 379000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small dishes",
+          "name": "Snaps escargots",
+          "priceMinor": 369000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 369000,
+          "observedPriceMinor": 369000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Salads & sandwiches",
+          "name": "Snaps bistro salad",
+          "priceMinor": 420000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 420000,
+          "observedPriceMinor": 420000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Salads & sandwiches",
+          "name": "Caesar salad",
+          "priceMinor": 499000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Salads & sandwiches",
+          "name": "Duck salad",
+          "priceMinor": 499000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Salads & sandwiches",
+          "name": "Croque Madame / Monsieur",
+          "priceMinor": 399000,
+          "note": "Shared price",
+          "publishEligible": false,
+          "reviewedPriceMinor": 399000,
+          "observedPriceMinor": 399000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Salads & sandwiches",
+          "name": "Club sandwich",
+          "priceMinor": 449000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Fish of the day",
+          "priceMinor": 649000,
+          "note": "Ask waiter",
+          "publishEligible": false,
+          "reviewedPriceMinor": 649000,
+          "observedPriceMinor": 649000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Boeuf bourguignon",
+          "priceMinor": 749000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 749000,
+          "observedPriceMinor": 749000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Confit de canard",
+          "priceMinor": 799000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 799000,
+          "observedPriceMinor": 799000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Snaps hamburger",
+          "priceMinor": 499000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Vegan hamburger",
+          "priceMinor": 449000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Ratatouille",
+          "priceMinor": 449000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Chicken breast",
+          "priceMinor": 549000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 549000,
+          "observedPriceMinor": 549000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Lamb chops",
+          "priceMinor": 898000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 898000,
+          "observedPriceMinor": 898000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Beef tenderloin",
+          "priceMinor": 898000,
+          "portion": "180 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 898000,
+          "observedPriceMinor": 898000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Mains",
+          "name": "Beef ribeye",
+          "priceMinor": 998000,
+          "portion": "300 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 998000,
+          "observedPriceMinor": 998000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Set menu",
+          "name": "Three course menu",
+          "priceMinor": 1290000,
+          "note": "Total for three courses; choices included",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1290000,
+          "observedPriceMinor": 1290000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Crème brûlée",
+          "priceMinor": 249000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 249000,
+          "observedPriceMinor": 249000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Tiramisu",
+          "priceMinor": 249000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 249000,
+          "observedPriceMinor": 249000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Tarte au citron",
+          "priceMinor": 249000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 249000,
+          "observedPriceMinor": 249000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "French chocolate cake",
+          "priceMinor": 249000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 249000,
+          "observedPriceMinor": 249000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Date cake",
+          "priceMinor": 249000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 249000,
+          "observedPriceMinor": 249000,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Web view crawled two days ago; dinner from 16:00. Set menu total 12900 ISK; tenderloin 180g, ribeye 300g. Brunch excluded; holiday service unconfirmed."
+    },
+    {
+      "slug": "vita-store-kongensgade-kobenhavn",
+      "service": "lunch",
+      "source": "https://restaurantvita.dk/frokost/",
+      "baselinePath": "docs/nordic-wave-23-food-review-2026-12-03.json",
+      "baselineBlobSha": "3d4965c73b2a5df9036c05ec81388558bbcb10e8",
+      "currency": "DKK",
+      "reviewed": 29,
+      "matched": 29,
+      "rows": [
+        {
+          "section": "Lunch dishes",
+          "name": "Vitas luksus platte",
+          "priceMinor": 32500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 32500,
+          "observedPriceMinor": 32500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lunch dishes",
+          "name": "Vitas traditionelle burger",
+          "priceMinor": 18900,
+          "portion": "200 g patty",
+          "publishEligible": false,
+          "reviewedPriceMinor": 18900,
+          "observedPriceMinor": 18900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lunch dishes",
+          "name": "Skaldyrshotdog",
+          "priceMinor": 15900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15900,
+          "observedPriceMinor": 15900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lunch dishes",
+          "name": "Fish and chips",
+          "priceMinor": 15900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15900,
+          "observedPriceMinor": 15900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Smørrebrødsfad",
+          "priceMinor": 54900,
+          "portion": "6 pieces",
+          "note": "Combined offer",
+          "publishEligible": false,
+          "reviewedPriceMinor": 54900,
+          "observedPriceMinor": 54900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Karrysild",
+          "priceMinor": 9900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 9900,
+          "observedPriceMinor": 9900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Æg og rejer",
+          "priceMinor": 9900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 9900,
+          "observedPriceMinor": 9900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Fiskefilet",
+          "priceMinor": 10900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 10900,
+          "observedPriceMinor": 10900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Kartoffelmad",
+          "priceMinor": 8900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 8900,
+          "observedPriceMinor": 8900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Hønsesalat",
+          "priceMinor": 10900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 10900,
+          "observedPriceMinor": 10900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Frikadeller",
+          "priceMinor": 9900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 9900,
+          "observedPriceMinor": 9900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Roastbeef",
+          "priceMinor": 10900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 10900,
+          "observedPriceMinor": 10900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Avocadomad",
+          "priceMinor": 10900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 10900,
+          "observedPriceMinor": 10900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Flæskesteg",
+          "priceMinor": 10900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 10900,
+          "observedPriceMinor": 10900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Smørrebrød",
+          "name": "Andeleverpaté",
+          "priceMinor": 10900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 10900,
+          "observedPriceMinor": 10900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lune & lette hovedretter",
+          "name": "Stjerneskud",
+          "priceMinor": 17900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 17900,
+          "observedPriceMinor": 17900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lune & lette hovedretter",
+          "name": "Pariserbøf",
+          "priceMinor": 17900,
+          "portion": "200 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 17900,
+          "observedPriceMinor": 17900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lune & lette hovedretter",
+          "name": "Tartar",
+          "priceMinor": 12500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 12500,
+          "observedPriceMinor": 12500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lune & lette hovedretter",
+          "name": "Caesar salat",
+          "priceMinor": 16900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16900,
+          "observedPriceMinor": 16900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Lune & lette hovedretter",
+          "name": "Rigatoni Vodka Pasta",
+          "priceMinor": 17900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 17900,
+          "observedPriceMinor": 17900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Klassikere",
+          "name": "Wienerschnitzel",
+          "priceMinor": 23800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 23800,
+          "observedPriceMinor": 23800,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Klassikere",
+          "name": "Stegt flæsk",
+          "priceMinor": 18900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18900,
+          "observedPriceMinor": 18900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Klassikere",
+          "name": "Gammeldags andesteg",
+          "priceMinor": 29500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 29500,
+          "observedPriceMinor": 29500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sandwich",
+          "name": "Flæskestegssandwich",
+          "priceMinor": 18900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18900,
+          "observedPriceMinor": 18900,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Citron fromage",
+          "priceMinor": 9000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 9000,
+          "observedPriceMinor": 9000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Gammeldags æblekage",
+          "priceMinor": 9000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 9000,
+          "observedPriceMinor": 9000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Friteret camembert",
+          "priceMinor": 9000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 9000,
+          "observedPriceMinor": 9000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Gateau Marcel",
+          "priceMinor": 9000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 9000,
+          "observedPriceMinor": 9000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Ris a la mande",
+          "priceMinor": 9900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 9900,
+          "observedPriceMinor": 9900,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Web view crawled today. Lunch 11:30–16:30, combined platter 6 pieces, burger and Pariserbøf 200g. Food before drinks; social feeds and holiday offers excluded."
+    }
+  ],
+  "notes": [
+    "Official web text manually matched by dish and serving identity and compared programmatically to reviewed blobs. No raw HTTP digest or successful reader run asserted. No canonical price changes or scope additions."
+  ]
+}

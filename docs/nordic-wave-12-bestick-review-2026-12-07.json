@@ -1,0 +1,260 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-07",
+  "supersedes": "docs/nordic-wave-12-food-review-2026-12-03.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "bistro-bestick-bryggargatan-stockholm",
+      "name": "Bistro Bestick City",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Bryggargatan 8, 111 21 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://bistrobestick.se/a-la-carte",
+          "items": [
+            {
+              "section": "Tilltugg",
+              "name": "Nocellara oliver",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Maraconamandlar",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Prosciutto",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Sotad lax",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Bistrons kantarelltoast",
+              "priceMinor": 18000,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Råskuren tonfisk",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Tartar på oxe",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Eldad röding",
+              "priceMinor": 36500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Torskrygg",
+              "priceMinor": 36500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Hängmörad ryggbiff",
+              "priceMinor": 36500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Lammrostbiff",
+              "priceMinor": 35500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kryddstekt Iberico-kotlett",
+              "priceMinor": 33500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Bistrons handrullade köttbullar",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Råstekt broccoli",
+              "priceMinor": 27500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Variation på hallon",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Choklad-romkaka",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée med parmesan och tryffel",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Bistrons chokladtryffel",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Menyer",
+              "name": "3-rätters",
+              "priceMinor": 62000,
+              "note": "Per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Menyer",
+              "name": "5-rätters",
+              "priceMinor": 89500,
+              "note": "Per person",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "weekday-lunch",
+          "source": "https://bistrobestick.se/lunch/",
+          "sourceDeclaredWeek": 50,
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-11",
+          "items": [
+            {
+              "section": "Lunch v. 50",
+              "name": "Lax",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Osso buco på lammlägg",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Rimmad oxbringa",
+              "priceMinor": 22500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "lunch-classics",
+          "source": "https://bistrobestick.se/lunch/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Råskuren tonfisk",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Tartar på oxe",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Handrullade köttbullar",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Ryggbiff",
+              "priceMinor": 36000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Fisk- och skaldjursgryta",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Lenrimmad lax",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Råstekt broccoli",
+              "priceMinor": 27500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Caesarsallad",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Choklad-romkaka",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "En kula glass eller sorbet",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 5500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "City location only, not Gamla Stan. Current opened pages differ from earlier search snapshots; current raspberry dessert and week-49 lunch used. Classic lunch prices retained separately where service scope differs. Set-menu prices per person; wine pairings excluded.",
+        "2026-12-07: Swedish official lunch page explicitly Lunch v. 50; Lax 245, Osso buco på lammlägg 255, Rimmad oxbringa 225 SEK; weekday service 11–14, bread included. Actual availability not established. Previous week remains in original review."
+      ]
+    }
+  ]
+}

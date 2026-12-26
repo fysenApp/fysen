@@ -1,0 +1,23 @@
+{
+  "status": "manual-source-and-worker-boundary-review-not-publication",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "old-iceland-laugavegur-reykjavik",
+  "source": "https://www.oldiceland.is/menu",
+  "workerEvidence": {
+    "run": 49765262031,
+    "job": 153309974845,
+    "nextAmountToken": "2.990",
+    "nextKind": "other-priced-line",
+    "expectedHitsInRemainingSection": 0
+  },
+  "manualReview": {
+    "replacement": "Chocolate and marengie",
+    "standalonePriceMinor": 299000,
+    "nextExactHeading": "1947 kr. 2.990",
+    "nextHistoricalPriceMinor": 299000
+  },
+  "decision": "If the standalone replacement price is absent and the next exact reviewed heading follows, isolate the unpriced replacement without assigning its price. All thirteen original rows must still pass strict verification; no credit for replaced rows or current availability.",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

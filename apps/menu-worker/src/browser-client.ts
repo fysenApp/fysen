@@ -1,5 +1,6 @@
-import { chromium, type BrowserContext, type Route } from "playwright-core";
+import { chromium, type BrowserContext, type Route, type Page } from "playwright-core";
 import { sha256 } from "@fysen/menu-core";
+import { captureBastardPublicTabs, type BastardTabSnapshot } from "./nordic-bastard-browser-tabs.js";
 import { assertPublicHttpUrl } from "./security.js";
 import {
   HttpMenuClient,
@@ -55,6 +56,8 @@ export interface BrowserRequestPolicyInput {
   readonly sourceOrigin: string;
   readonly requestUrl: string;
   readonly resourceType: string;
+  readonly requestMethod?: string;
+  readonly documentFrame?: "main" | "subframe" | "unknown";
   readonly redirectOrigins?: readonly string[];
   readonly browserDataOrigins?: readonly string[];
   readonly browserBlockedOrigins?: readonly string[];
@@ -104,6 +107,10 @@ function isNonEssentialTelemetryRequest(requestUrl: URL): boolean {
   }
 
   if (hostname !== "www.google.com" && hostname !== "google.com") return false;
+  // Exact Google Analytics collection endpoint. Still blocked; never allow
+  // a whole /g/ family. Bastard's archived run 48619363083 observed a
+  // POST in that family; only this known endpoint is non-fatal.
+  if (requestUrl.pathname === "/g/collect") return true;
   return googleMeasurementPathPrefixes.some((prefix) =>
     requestUrl.pathname.startsWith(prefix),
   );
@@ -131,6 +138,39 @@ export function browserRequestDecision(input: BrowserRequestPolicyInput): Browse
       reason: `blocked non-essential telemetry origin: ${requestUrl.origin}`,
       fatal: false,
     };
+  }
+
+  // Archived run 48798807414 observed a third-party POST in the /events
+  // family. An exact event POST must never leave the browser. Permit
+  // read-only DOM capture to continue only if all visible menu checks pass.
+  if (input.sourceOrigin === "https://www.bastard.is" &&
+      requestUrl.origin === "https://fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws" &&
+      requestUrl.pathname === "/events" && input.requestMethod === "POST" &&
+      (input.resourceType === "fetch" || input.resourceType === "xhr")) {
+    return { action: "block", reason: "blocked external Bastard event POST", fatal: false };
+  }
+
+  // Run 48960987500 independently reproduced a blocked POST in the
+  // Cloud Run /events family. Only the exact endpoint can be ignored;
+  // no request is forwarded and all other cross-origin checks remain.
+  if (input.sourceOrigin === "https://www.bastard.is" &&
+      requestUrl.origin === "https://cvw425zxroht.cloud.run" &&
+      requestUrl.pathname === "/events" && input.requestMethod === "POST" &&
+      (input.resourceType === "fetch" || input.resourceType === "xhr")) {
+    return { action: "block", reason: "blocked external Bastard Cloud Run event POST", fatal: false };
+  }
+
+  // Run 49035584451 identified a Facebook tracking document in a child frame.
+  // Run 49082423788 confirmed a POST to the exact tracking path.
+  // Both GET and POST remain blocked; only this known child-frame event
+  // is non-fatal. Main/unknown frames and other paths stay fatal.
+  if (input.sourceOrigin === "https://www.bastard.is" &&
+      requestUrl.origin === "https://www.facebook.com" &&
+      requestUrl.pathname === "/tr/" &&
+      input.resourceType === "document" &&
+      (input.requestMethod === "GET" || input.requestMethod === "POST") &&
+      input.documentFrame === "subframe") {
+    return { action: "block", reason: "blocked Bastard Facebook tracking subframe", fatal: false };
   }
 
   if ((input.browserBlockedOrigins ?? []).includes(requestUrl.origin)) {
@@ -198,6 +238,35 @@ export function accountBrowserRequest(
   };
 }
 
+// Classify the unresolved Bastard request without logging arbitrary paths,
+// query values, bodies, or changing the network decision.
+export function bastardCloudRunRequestFamily(sourceOrigin:string,requestUrl:string,method:string){
+ try{
+  const url=new URL(requestUrl);
+  if(sourceOrigin!=="https://www.bastard.is"||url.origin!=="https://cvw425zxroht.cloud.run")return "";
+  const family=["/analytics","/telemetry","/collect","/events","/track","/api","/v1","/v2","/graphql","/menu","/health"].find(p=>url.pathname===p||url.pathname.startsWith(p+"/"));
+  const safeMethod=["GET","HEAD","POST","PUT","PATCH","DELETE","OPTIONS"].includes(method)?method:"OTHER";
+  return "; request family="+(url.pathname==="/"?"/":family??"unclassified")+"; method="+safeMethod;
+ }catch{return "";}
+}
+
+// Distinguish a failed exact-pixel policy match from a broader path family.
+ // Report the same frame classification used in the decision, not a second lookup.
+export function bastardFacebookDocumentDiagnostic(input: BrowserRequestPolicyInput): string {
+  try {
+    const url = new URL(input.requestUrl);
+    if (input.sourceOrigin !== "https://www.bastard.is" ||
+        url.origin !== "https://www.facebook.com" || input.resourceType !== "document") return "";
+    const family = ["/plugins/", "/dialog/", "/login/", "/share", "/sharer/", "/tr/"].find(p =>
+      url.pathname === p || p.endsWith("/") && url.pathname.startsWith(p));
+    const method = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"].includes(input.requestMethod ?? "")
+      ? input.requestMethod : "OTHER";
+    const frame = input.documentFrame === "main" || input.documentFrame === "subframe" ? input.documentFrame : "unknown";
+    return "; request family=" + (family ?? "unclassified") + "; frame=" + frame +
+      "; method=" + method + "; exact tracking path=" + (url.pathname === "/tr/" ? "yes" : "no");
+  } catch { return ""; }
+}
+
 async function installNetworkPolicy(
   context: BrowserContext,
   sourceOrigin: string,
@@ -210,10 +279,17 @@ async function installNetworkPolicy(
   await context.route("**/*", async (route: Route) => {
     try {
       const request = route.request();
+      let documentFrame: "main" | "subframe" | "unknown" = "unknown";
+      if (request.resourceType() === "document") {
+        try { documentFrame = request.frame().parentFrame() ? "subframe" : "main"; }
+        catch { /* A navigation frame may not exist yet; fail closed. */ }
+      }
       const decision = browserRequestDecision({
         sourceOrigin,
         requestUrl: request.url(),
         resourceType: request.resourceType(),
+        requestMethod: request.method(),
+        documentFrame,
         redirectOrigins: support.redirectOrigins,
         browserDataOrigins: support.browserDataOrigins,
         ...(support.browserBlockedOrigins !== undefined
@@ -230,7 +306,28 @@ async function installNetworkPolicy(
 
       if (decision.action === "block") {
         if (decision.fatal) {
-          violation.value ??= new MenuFetchError("BROWSER_REQUEST_BLOCKED", decision.reason);
+          // Report only the path classification for the specific unresolved
+          // Google request. Do not disclose query strings or relax policy.
+          let reason=decision.reason+bastardCloudRunRequestFamily(sourceOrigin,request.url(),request.method());
+          reason+=bastardFacebookDocumentDiagnostic({
+            sourceOrigin, requestUrl: request.url(), resourceType: request.resourceType(),
+            requestMethod: request.method(), documentFrame,
+          });
+          try{
+            const blocked=new URL(request.url());
+            if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://www.google.com"){
+              const families=["/g/collect","/recaptcha/","/maps/","/search","/gen_204","/g/","/ccm/","/pagead/","/complete/","/url"];
+              const family=families.find(p=>blocked.pathname===p||p.endsWith("/")&&blocked.pathname.startsWith(p));
+              reason+="; request family="+(family??"unclassified")+"; method="+request.method();
+            }
+            // Do not allow the observed third-party host. A coarse family
+            // and method are enough to identify whether it is menu-related.
+            if(sourceOrigin==="https://www.bastard.is"&&blocked.origin==="https://fh-118116076e9a4c2a96a99fbb70bea2a0.ecs.us-west-2.on.aws"){
+              const family=["/analytics","/telemetry","/collect","/events","/track","/api","/v1","/v2","/graphql","/menu","/health"].find(p=>blocked.pathname===p||blocked.pathname.startsWith(p+"/"));
+              reason+="; request family="+(family??"unclassified")+"; method="+request.method();
+            }
+          }catch{/* Invalid URLs remain blocked. */}
+          violation.value ??= new MenuFetchError("BROWSER_REQUEST_BLOCKED", reason);
         }
         await route.abort("blockedbyclient");
         return;
@@ -259,6 +356,18 @@ export class BrowserMenuClient {
   constructor(private readonly httpClient = new HttpMenuClient()) {}
 
   async fetchSource(source: BrowserMenuSource): Promise<RenderedMenuFetch> {
+    return this.renderSource(source);
+  }
+
+  // Only the exact reviewed public menu is eligible for this read-only action.
+  async fetchBastardTabs(source: BrowserMenuSource): Promise<{source:RenderedMenuFetch;tabs:BastardTabSnapshot[]}> {
+    if(source.url!=="https://www.bastard.is/en/menu"||source.sourceSupport!==undefined)throw new Error("Unexpected Bastard public menu source");
+    let tabs:BastardTabSnapshot[]=[];
+    const response=await this.renderSource(source,async page=>{tabs=await captureBastardPublicTabs(page);});
+    return {source:response,tabs};
+  }
+
+  private async renderSource(source: BrowserMenuSource, capture?: (page:Page)=>Promise<void>): Promise<RenderedMenuFetch> {
     const started = Date.now();
     const target = await assertPublicHttpUrl(source.url);
     const support: BrowserMenuSourceSupport = source.sourceSupport ?? {
@@ -323,6 +432,8 @@ export class BrowserMenuClient {
           .catch(() => undefined);
       }
 
+      if (violation.value) throw violation.value;
+      if (capture) await capture(page);
       if (violation.value) throw violation.value;
       const finalUrl = new URL(page.url());
       const allowedDocumentOrigins = new Set([target.origin, ...support.redirectOrigins]);

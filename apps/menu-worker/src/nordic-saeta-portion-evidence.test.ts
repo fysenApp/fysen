@@ -1,0 +1,21 @@
+import {describe,it,expect} from "vitest";
+import {saetaPortionMatches} from "./nordic-saeta-portion-evidence.js";
+describe("Saeta reviewed portion evidence",()=>{
+ it("portion scenario 1: accept",()=>expect(saetaPortionMatches("2 pcs","hot cod tacos 2 pcs, cod tempura")).toBe(true));
+ it("portion scenario 2: reject",()=>expect(saetaPortionMatches("2 pcs","hot cod tacos 12 pcs")).toBe(false));
+ it("portion scenario 3: reject",()=>expect(saetaPortionMatches("2 pcs","hot cod tacos 2 pcs or 3 pcs")).toBe(false));
+ it("portion scenario 4: reject",()=>expect(saetaPortionMatches("2 pcs","hot cod tacos")).toBe(false));
+ it("portion scenario 5: reject",()=>expect(saetaPortionMatches("2 pcs","hot cod tacos 1.2 pcs")).toBe(false));
+ it("portion scenario 6: accept",()=>expect(saetaPortionMatches("1 pc","canadian lobster / 1 pcs")).toBe(true));
+ it("portion scenario 7: accept",()=>expect(saetaPortionMatches("3 pcs","canadian lobster / 3 pcs")).toBe(true));
+ it("portion scenario 8: reject",()=>expect(saetaPortionMatches("1 pc","canadian lobster / 11 pcs")).toBe(false));
+ it("portion scenario 9: accept",()=>expect(saetaPortionMatches("800–900 g","lamb shoulder 800–900 g")).toBe(true));
+ it("portion scenario 10: reject",()=>expect(saetaPortionMatches("800–900 g","lamb shoulder 1800–900 g")).toBe(false));
+ it("portion scenario 11: reject",()=>expect(saetaPortionMatches("200 g","beef tenderloin 1200 g")).toBe(false));
+ it("portion scenario 12: accept",()=>expect(saetaPortionMatches("200 g","beef tenderloin 200 g")).toBe(true));
+ it("portion scenario 13: accept",()=>expect(saetaPortionMatches("approx. 400 g","rib eye about 400 g")).toBe(true));
+ it("portion scenario 14: accept",()=>expect(saetaPortionMatches("approx. 1.2 kg","tomahawk c.a 1,2 kg")).toBe(true));
+ it("portion scenario 15: reject",()=>expect(saetaPortionMatches("approx. 1.2 kg","tomahawk 11,2 kg")).toBe(false));
+ it("portion scenario 16: reject",()=>expect(saetaPortionMatches("unreviewed","anything")).toBe(false));
+ it("portion scenario 17: accept",()=>expect(saetaPortionMatches("raspberry","cream puff raspberry")).toBe(true));
+});

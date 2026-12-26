@@ -1,0 +1,136 @@
+{
+  "status": "order-channel-research-only-not-publication",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "historicalIntakeRun": 48326754935,
+  "seedPath": "apps/menu-worker/research/oslo-batch-03.seed.json",
+  "seedBlobSha": "0454f293a704418fa49efb1238762d7febe47f6f",
+  "officialGroupLink": "https://order.ninito.no/group/digg",
+  "resolvedGroupDirectory": "https://order.ninito.com/group/digg",
+  "officialHome": "https://digg.no/",
+  "groups": [
+    {
+      "restaurantSlug": "digg-majorstuen-oslo",
+      "officialLocation": "https://digg.no/majorstuen",
+      "canonicalAddress": "Bogstadveien 62, 0366 Oslo",
+      "oldMenuSource": "https://digg.no/meny-2",
+      "oldSourceStatus": "HTTP 404 in exact-head intake run 48326754935",
+      "orderChannelCandidate": "https://order.ninito.com/no/group/digg/digg-majorstuen",
+      "observedOrderAddress": "Bogstadveien 62, 0366 Oslo",
+      "addressMatches": true,
+      "sourceFreshness": "2026-11 (indexed approximately three weeks earlier)",
+      "sourceScope": "online-order-only-unverified-in-store-parity",
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "digg-torggata-oslo",
+      "officialLocation": "https://digg.no/torggata",
+      "canonicalAddress": "Torggata 18, 0181 Oslo",
+      "oldMenuSource": "https://digg.no/meny-2",
+      "oldSourceStatus": "HTTP 404 in exact-head intake run 48326754935",
+      "orderChannelCandidate": "https://order.ninito.com/no/group/digg/digg-torggata",
+      "observedOrderAddress": "Torggata 18, 0181 Oslo",
+      "addressMatches": true,
+      "sourceFreshness": "indexed last month",
+      "sourceScope": "online-order-only-unverified-in-store-parity",
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "digg-storo-oslo",
+      "officialLocation": "https://digg.no/diggstoro",
+      "canonicalAddress": "Vitaminveien 7-9, 0485 Oslo",
+      "oldMenuSource": "https://digg.no/meny-2",
+      "oldSourceStatus": "HTTP 404 in exact-head intake run 48326754935",
+      "orderChannelCandidate": "https://order.ninito.com/no/group/digg/storo",
+      "observedOrderAddress": "Vitaminveien 7-9, 0485 Oslo",
+      "addressMatches": true,
+      "sourceFreshness": "indexed today",
+      "sourceScope": "online-order-only-unverified-in-store-parity",
+      "publishEligible": false
+    },
+    {
+      "restaurantSlug": "digg-grunerlokka-oslo",
+      "officialLocation": "https://digg.no/grunerlokka",
+      "canonicalAddress": "Thorvald Meyers gate 40A, 0555 Oslo",
+      "oldMenuSource": "https://digg.no/meny-2",
+      "oldSourceStatus": "HTTP 404 in exact-head intake run 48326754935",
+      "orderChannelCandidate": "https://order.ninito.com/no/group/digg/tmg",
+      "observedOrderAddress": "Thorvald Meyers gate 40, 0552 Oslo",
+      "addressMatches": false,
+      "sourceFreshness": "indexed today",
+      "sourceScope": "online-order-only-unverified-in-store-parity",
+      "publishEligible": false,
+      "identityCorroboration": {
+        "checkedOn": "2026-12-09",
+        "officialLocation": {
+          "url": "https://digg.no/grunerlokka",
+          "observedStreetAddress": "Thorvald Meyers gate 40 A"
+        },
+        "registeredSubunit": {
+          "url": "https://virksomhet.brreg.no/nb/oppslag/underenheter/933279286",
+          "organisationNumber": "933279286",
+          "observedAddress": "Thorvald Meyers gate 40A, 0555 Oslo"
+        },
+        "foodSafetyRegister": {
+          "url": "https://smilefjes.mattilsynet.no/kommune/oslo/",
+          "observedAddress": "Thorvald Meyers gate 40, 0555 Oslo"
+        },
+        "orderPage": {
+          "url": "https://order.ninito.com/no/group/digg/tmg",
+          "observedAddress": "Thorvald Meyers gate 40, 0552 Oslo"
+        },
+        "decision": "retain-canonical-address-order-channel-held",
+        "reason": "Official location and business register support 40A; food safety register omits suffix but retains 0555. Ordering provider differs on suffix and postcode; no automatic address alias or in-store price parity."
+      }
+    },
+    {
+      "restaurantSlug": "digg-bislett-oslo",
+      "officialLocation": "https://digg.no/bislett",
+      "canonicalAddress": "Pilestredet 65, 0350 Oslo",
+      "oldMenuSource": "https://digg.no/meny-2",
+      "oldSourceStatus": "HTTP 404 in exact-head intake run 48326754935",
+      "orderChannelCandidate": "https://order.ninito.com/no/group/digg/bislett",
+      "observedOrderAddress": "Pilestredet 65, 0350 Oslo",
+      "addressMatches": true,
+      "sourceFreshness": "indexed today",
+      "sourceScope": "online-order-only-unverified-in-store-parity",
+      "publishEligible": false
+    }
+  ],
+  "observedSamples": {
+    "currency": "NOK",
+    "sourceScope": "online-order",
+    "restaurants": [
+      "digg-majorstuen-oslo",
+      "digg-torggata-oslo",
+      "digg-storo-oslo",
+      "digg-grunerlokka-oslo",
+      "digg-bislett-oslo"
+    ],
+    "offers": [
+      {
+        "name": "Spenstig Kylling Meny",
+        "priceMinor": 22400,
+        "scope": "pizza+drink+dressing"
+      },
+      {
+        "name": "Margherita Barnemeny",
+        "priceMinor": 9900,
+        "scope": "child-size pizza+drink"
+      },
+      {
+        "name": "Skinke Barnemeny",
+        "priceMinor": 9900,
+        "scope": "child-size pizza+drink"
+      }
+    ]
+  },
+  "notes": [
+    "All five branch order menus expose text in indexed views; Storo now has visible prices. Indexed observations are not same-byte live worker proof.",
+    "Do not replace the historical first-party menu seed with order-channel observations. Chain group links establish provider relationship, not branch price equivalence to dine-in.",
+    "Grünerløkka order address differs from official location and seed; resolve before order-channel activation.",
+    "No new prices in canonical archive. No order, payment or purchase actions.",
+    "The canonical Grünerløkka address is corroborated by the official location and Brønnøysund subunit. The order channel remains held pending branch linkage confirmation."
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "status": "manual-weekly-menu-source-observations-not-reader-proof",
+  "reviewDate": "2026-12-12",
+  "evidenceCommit": "2af099f132935aa56ea83bb8e650dd2fd0e9dd1a",
+  "previousPacket": "docs/nordic-weekly-menu-rollover-review-packet-2026-12-12.json",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "historicalRowsReconciled": 22,
+  "otherServiceBaselineOffers": 113,
+  "baselineBlobChecks": 3,
+  "observationMethod": "public web text crawled today; no raw worker bytes, no service availability proof",
+  "groups": [
+    {
+      "restaurantSlug": "grodan-grev-ture-stockholm",
+      "source": "https://www.grodan.se/grevture/menyer",
+      "service": "lunch",
+      "currency": "SEK",
+      "observedWeek": 50,
+      "reviewDecision": "expired-week-no-extension",
+      "historicalRows": 8,
+      "observedHistoricalPriceMatches": 8,
+      "validUntil": "2026-12-11",
+      "newRows": [],
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    },
+    {
+      "restaurantSlug": "luzette-centralplan-stockholm",
+      "source": "https://luzette.se/meny/",
+      "service": "weekly-lunch",
+      "currency": "SEK",
+      "observedWeek": 50,
+      "reviewDecision": "conflicting-same-week-version-retain-history",
+      "historicalRows": 8,
+      "observedTitleAndAmountMatches": 3,
+      "newRows": [
+        {
+          "name": "Soupe à l´oignon",
+          "priceMinor": 22500,
+          "publishEligible": false,
+          "slot": "weekly"
+        },
+        {
+          "name": "Confitkokt anklår",
+          "priceMinor": 23500,
+          "publishEligible": false,
+          "slot": "Monday",
+          "date": "2026-12-07"
+        },
+        {
+          "name": "Bouillabaisse",
+          "priceMinor": 23500,
+          "publishEligible": false,
+          "slot": "Tuesday",
+          "date": "2026-12-08"
+        },
+        {
+          "name": "Bouillabaisse",
+          "priceMinor": 23500,
+          "publishEligible": false,
+          "slot": "Wednesday",
+          "date": "2026-12-09"
+        },
+        {
+          "name": "Havets wallenbergare",
+          "priceMinor": 23500,
+          "publishEligible": false,
+          "slot": "Thursday",
+          "date": "2026-12-10"
+        }
+      ],
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    },
+    {
+      "restaurantSlug": "knut-regeringsgatan-stockholm",
+      "source": "https://restaurangknut.se/regeringsgatan-meny/",
+      "service": "lunch",
+      "currency": "SEK",
+      "observedWeek": 51,
+      "weekBounds": {
+        "from": "2026-12-14",
+        "through": "2026-12-20"
+      },
+      "reviewDecision": "future-week-requires-service-days-and-fresh-worker-reconciliation",
+      "historicalRows": 6,
+      "newRows": [
+        {
+          "name": "Fläskytterfile",
+          "priceMinor": 16900,
+          "publishEligible": false
+        },
+        {
+          "name": "Fisk- & skaldjursgryta",
+          "priceMinor": 16900,
+          "publishEligible": false
+        },
+        {
+          "name": "Karamelliserad lök- & Västerbottensostpaj",
+          "priceMinor": 16900,
+          "publishEligible": false
+        },
+        {
+          "name": "Tunnbrödspizza",
+          "priceMinor": 23500,
+          "publishEligible": false
+        },
+        {
+          "name": "Norrlandstallrik - Perfekt att dela på som en förrätt",
+          "priceMinor": 22000,
+          "publishEligible": false
+        },
+        {
+          "name": "Hjortköttbullar",
+          "priceMinor": 26000,
+          "publishEligible": false
+        }
+      ],
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    }
+  ],
+  "notes": [
+    "Knut week bounds are calendar bounds, not confirmed daily lunch availability; same titles and prices do not prove unchanged recipe or offer identity.",
+    "Luzette observed five changed weekday/weekly placements, including two dated occurrences of Bouillabaisse, not five unique dish names. Do not replace historic rows or infer present availability.",
+    "Grodan retains week 50 heading and matching historical prices, but weekday service expired Friday 11 December. No week 51 observation.",
+    "No new reader credit or production changes."
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "reviewDate": "2026-12-14",
+  "status": "manual-public-page-recheck-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "exactHead": "aa874678d2525cc77cba5c34e7300a30b28e2b7f",
+  "failedRun": 49223379432,
+  "baseline": {
+    "path": "docs/nordic-wave-10-food-review-2026-12-01.json",
+    "blob": "c31a4b801799e9828b48610dde0beaf75980d2ea"
+  },
+  "restaurantSlug": "zinnkeller-meritullinkatu-helsinki",
+  "source": "https://www.zinnkeller.fi/our-menu/",
+  "currency": "EUR",
+  "observedIdentity": "Meritullinkatu 25, 00170 Helsinki",
+  "takeawayCondition": "10 percent discount for takeaway à la carte dishes; not ordinary restaurant prices",
+  "closure": {
+    "from": "2026-12-23",
+    "through": "2027-01-06"
+  },
+  "reviewedRows": 40,
+  "matchingRows": 40,
+  "items": [
+    {
+      "section": "Alkuruoat",
+      "name": "Brezel ja tuorejuustolevite",
+      "priceMinor": 450,
+      "publishEligible": false,
+      "observedTitle": "Brezel ja tuorejuustolevite",
+      "observedPriceMinor": 450
+    },
+    {
+      "section": "Alkuruoat",
+      "name": "Melonia ja Schwarzwaldinkinkkua",
+      "priceMinor": 1050,
+      "publishEligible": false,
+      "observedTitle": "Melonia ja Schwarzwaldinkinkkua",
+      "observedPriceMinor": 1050
+    },
+    {
+      "section": "Alkuruoat",
+      "name": "Punajuuricarpaccio ja appelsiinia",
+      "priceMinor": 1050,
+      "publishEligible": false,
+      "observedTitle": "Punajuuricarpaccio ja appelsiinia",
+      "observedPriceMinor": 1050
+    },
+    {
+      "section": "Alkuruoat",
+      "name": "Gratinoidut etanat",
+      "priceMinor": 1150,
+      "portion": "6 pcs",
+      "publishEligible": false,
+      "observedTitle": "Gratinoidut etanat talon tapaan (6 kpl)",
+      "observedPriceMinor": 1150
+    },
+    {
+      "section": "Alkuruoat",
+      "name": "Jättikatkarapuja chili-valkosipuliöljyssä",
+      "priceMinor": 1260,
+      "portion": "6 pcs",
+      "publishEligible": false,
+      "observedTitle": "Jättikatkarapuja chili–valkosipuliöljyssä (6 kpl)",
+      "observedPriceMinor": 1260
+    },
+    {
+      "section": "Alkuruoat",
+      "name": "Unkarilainen gulassikeitto",
+      "priceMinor": 950,
+      "publishEligible": false,
+      "observedTitle": "Unkarilainen gulassikeitto",
+      "observedPriceMinor": 950
+    },
+    {
+      "section": "Alkuruoat",
+      "name": "Bayrischer Vesperteller",
+      "priceMinor": 1600,
+      "publishEligible": false,
+      "observedTitle": "Bayrischer Vesperteller – Naposteltavaa",
+      "observedPriceMinor": 1600
+    },
+    {
+      "section": "Flammkuchen",
+      "name": "Original",
+      "priceMinor": 1450,
+      "publishEligible": false,
+      "observedTitle": "Original",
+      "observedPriceMinor": 1450
+    },
+    {
+      "section": "Flammkuchen",
+      "name": "Pekoni & purjo",
+      "priceMinor": 1450,
+      "publishEligible": false,
+      "observedTitle": "Pekoni & purjo",
+      "observedPriceMinor": 1450
+    },
+    {
+      "section": "Flammkuchen",
+      "name": "Lohi",
+      "priceMinor": 1600,
+      "publishEligible": false,
+      "observedTitle": "Lohi",
+      "observedPriceMinor": 1600
+    },
+    {
+      "section": "Flammkuchen",
+      "name": "Schwarzwald",
+      "priceMinor": 1450,
+      "publishEligible": false,
+      "observedTitle": "Schwarzwald",
+      "observedPriceMinor": 1450
+    },
+    {
+      "section": "Flammkuchen",
+      "name": "Vegetarian",
+      "priceMinor": 1550,
+      "publishEligible": false,
+      "observedTitle": "Vegetarian",
+      "observedPriceMinor": 1550
+    },
+    {
+      "section": "Flammkuchen",
+      "name": "Savuporo",
+      "priceMinor": 1600,
+      "publishEligible": false,
+      "observedTitle": "Savuporo",
+      "observedPriceMinor": 1600
+    },
+    {
+      "section": "Pääruoat",
+      "name": "Wieninleike ja paistetut perunat",
+      "priceMinor": 2000,
+      "publishEligible": false,
+      "observedTitle": "Wieninleike ja paistetut perunat",
+      "observedPriceMinor": 2000
+    },
+    {
+      "section": "Pääruoat",
+      "name": "Saksanhirvenfileetä pekonissa",
+      "priceMinor": 2800,
+      "publishEligible": false,
+      "observedTitle": "Saksanhirvenfileetä pekonissa",
+      "observedPriceMinor": 2800
+    },
+    {
+      "section": "Pääruoat",
+      "name": "Valkosipulihärkä",
+      "priceMinor": 2800,
+      "publishEligible": false,
+      "observedTitle": "Valkosipulihärkä",
+      "observedPriceMinor": 2800
+    },
+    {
+      "section": "Pääruoat",
+      "name": "Hanhenpaistia ja punakaalia",
+      "priceMinor": 3000,
+      "publishEligible": false,
+      "observedTitle": "Hanhenpaistia ja punakaalia",
+      "observedPriceMinor": 3000
+    },
+    {
+      "section": "Pääruoat",
+      "name": "Fasaaninrintaa pekonissa",
+      "priceMinor": 2800,
+      "publishEligible": false,
+      "observedTitle": "Fasaaninrintaa pekonissa",
+      "observedPriceMinor": 2800
+    },
+    {
+      "section": "Pääruoat",
+      "name": "Voissa paistettua karpinfileetä",
+      "priceMinor": 2700,
+      "publishEligible": false,
+      "observedTitle": "Voissa paistettua karpinfileetä (ruodoton)",
+      "observedPriceMinor": 2700
+    },
+    {
+      "section": "Pääruoat",
+      "name": "Metsästäjänleipä",
+      "priceMinor": 1600,
+      "publishEligible": false,
+      "observedTitle": "Metsästäjänleipä",
+      "observedPriceMinor": 1600
+    },
+    {
+      "section": "Pääruoat",
+      "name": "Currybratwurst & ranskalaiset",
+      "priceMinor": 1550,
+      "publishEligible": false,
+      "observedTitle": "Currybratwurst & ranskalaiset",
+      "observedPriceMinor": 1550
+    },
+    {
+      "section": "Vegetarian",
+      "name": "Perunarösti & herkkusienikastike",
+      "priceMinor": 1600,
+      "publishEligible": false,
+      "observedTitle": "Perunarösti & herkkusienikastike",
+      "observedPriceMinor": 1600
+    },
+    {
+      "section": "Vegetarian",
+      "name": "Linssi-vihannespihvi",
+      "priceMinor": 1600,
+      "publishEligible": false,
+      "observedTitle": "Linssi–vihannespihvi",
+      "observedPriceMinor": 1600
+    },
+    {
+      "section": "Vegetarian",
+      "name": "Spätzle kasvis-juustokastikkeella",
+      "priceMinor": 1600,
+      "publishEligible": false,
+      "observedTitle": "Spätzle kasvis–juustokastikkeella",
+      "observedPriceMinor": 1600
+    },
+    {
+      "section": "Saksan erikoisuuksia",
+      "name": "Berlin",
+      "priceMinor": 2000,
+      "publishEligible": false,
+      "observedTitle": "Berlin",
+      "observedPriceMinor": 2000
+    },
+    {
+      "section": "Saksan erikoisuuksia",
+      "name": "Schleswig-Holstein",
+      "priceMinor": 2000,
+      "publishEligible": false,
+      "observedTitle": "Schleswig-Holstein",
+      "observedPriceMinor": 2000
+    },
+    {
+      "section": "Saksan erikoisuuksia",
+      "name": "Hamburg",
+      "priceMinor": 2800,
+      "publishEligible": false,
+      "observedTitle": "Hamburg",
+      "observedPriceMinor": 2800
+    },
+    {
+      "section": "Saksan erikoisuuksia",
+      "name": "München",
+      "priceMinor": 2200,
+      "publishEligible": false,
+      "observedTitle": "München",
+      "observedPriceMinor": 2200
+    },
+    {
+      "section": "Saksan erikoisuuksia",
+      "name": "Niedersachsen",
+      "priceMinor": 2500,
+      "publishEligible": false,
+      "observedTitle": "Niedersachsen",
+      "observedPriceMinor": 2500
+    },
+    {
+      "section": "Saksan erikoisuuksia",
+      "name": "Bayern",
+      "priceMinor": 2400,
+      "publishEligible": false,
+      "observedTitle": "Bayern",
+      "observedPriceMinor": 2400
+    },
+    {
+      "section": "Saksan erikoisuuksia",
+      "name": "Hessen",
+      "priceMinor": 2300,
+      "publishEligible": false,
+      "observedTitle": "Hessen",
+      "observedPriceMinor": 2300
+    },
+    {
+      "section": "Saksan erikoisuuksia",
+      "name": "Thüringen",
+      "priceMinor": 1500,
+      "publishEligible": false,
+      "observedTitle": "Thüringen",
+      "observedPriceMinor": 1500
+    },
+    {
+      "section": "Jälkiruoat",
+      "name": "Omenastrudel & vaniljakastike",
+      "priceMinor": 980,
+      "publishEligible": false,
+      "observedTitle": "Omenastrudel & vaniljakastike",
+      "observedPriceMinor": 980
+    },
+    {
+      "section": "Jälkiruoat",
+      "name": "Creme Brulee",
+      "priceMinor": 950,
+      "publishEligible": false,
+      "observedTitle": "Creme Brulee",
+      "observedPriceMinor": 950
+    },
+    {
+      "section": "Jälkiruoat",
+      "name": "Lettu",
+      "priceMinor": 1080,
+      "publishEligible": false,
+      "observedTitle": "Lettu talon hillolla, jäätelöllä ja suklaakastikkeella",
+      "observedPriceMinor": 1080
+    },
+    {
+      "section": "Jälkiruoat",
+      "name": "Vaniljajäätelöpallo",
+      "priceMinor": 550,
+      "publishEligible": false,
+      "observedTitle": "Vaniljajäätelöpallo",
+      "observedPriceMinor": 550
+    },
+    {
+      "section": "Jälkiruoat",
+      "name": "Vadelma-mansikkasorbet",
+      "priceMinor": 600,
+      "publishEligible": false,
+      "observedTitle": "Vadelma–mansikkasorbet",
+      "observedPriceMinor": 600
+    },
+    {
+      "section": "Lisukkeet",
+      "name": "Kinuskikastike",
+      "priceMinor": 80,
+      "publishEligible": false,
+      "observedTitle": "Kinuskikastike",
+      "observedPriceMinor": 80
+    },
+    {
+      "section": "Lisukkeet",
+      "name": "Suklaakastike",
+      "priceMinor": 80,
+      "publishEligible": false,
+      "observedTitle": "Suklaakastike",
+      "observedPriceMinor": 80
+    },
+    {
+      "section": "Lisukkeet",
+      "name": "Mansikkahillo",
+      "priceMinor": 80,
+      "publishEligible": false,
+      "observedTitle": "Mansikkahillo",
+      "observedPriceMinor": 80
+    }
+  ],
+  "held": [
+    {
+      "name": "Perunarösti kylmäsavulohella / tomaatti & mozzarella",
+      "observedPriceMinor": [
+        1050,
+        1650
+      ],
+      "reason": "retain unverified price mapping; outside the 40 reviewed rows"
+    },
+    {
+      "name": "Munalikööri 4 cl",
+      "observedPriceMinor": 870,
+      "reason": "alcohol supplement outside food review"
+    }
+  ],
+  "machineFailure": "Restaurant or takeaway condition changed",
+  "decision": "Publicly retrieved menu shows both expected anchors and matching prices, but does not prove runner received identical bytes. Do not relax parser, claim current availability or count reader proof."
+}

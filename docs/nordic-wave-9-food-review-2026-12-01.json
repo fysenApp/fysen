@@ -1,0 +1,977 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-01",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "fiskmarkadurinn-adalstraeti-reykjavik",
+      "name": "Fiskmarkaðurinn",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Aðalstræti 12, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "dinner",
+          "source": "https://www.fiskmarkadurinn.is/menu",
+          "items": [
+            {
+              "section": "Set menus",
+              "name": "The Journey",
+              "priceMinor": 1690000,
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "The Experience",
+              "priceMinor": 1990000,
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "Starters and steak",
+              "priceMinor": 1490000,
+              "note": "Per person, entire table, minimum two; repeated listing counted once",
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "Starter platter",
+              "priceMinor": 819000,
+              "note": "Per person, minimum two",
+              "publishEligible": false
+            },
+            {
+              "section": "Individual starters",
+              "name": "Salmon tataki",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Individual starters",
+              "name": "Miso eggplant",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Grilled oyster mushrooms",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Seafood soup",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Sourdough bread",
+              "priceMinor": 159000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Edamame",
+              "priceMinor": 199000,
+              "note": "Choice of seasoning",
+              "publishEligible": false
+            },
+            {
+              "section": "Starters, soup and sides",
+              "name": "Shishito pepper",
+              "priceMinor": 279000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tempura",
+              "name": "Squid tempura",
+              "priceMinor": 479000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tempura",
+              "name": "Mackerel tempura",
+              "priceMinor": 479000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tempura",
+              "name": "Soft-shell crab",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tempura",
+              "name": "King prawn tempura",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Mixed sashimi",
+              "priceMinor": 679000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Arctic char sashimi",
+              "priceMinor": 549000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Yellowtail sashimi",
+              "priceMinor": 549000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Arctic char tartare",
+              "priceMinor": 299000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Beef tataki",
+              "priceMinor": 559000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Tuna tartare",
+              "priceMinor": 299000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Yellowtail tartare",
+              "priceMinor": 299000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Tartare platter",
+              "priceMinor": 879000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sashimi tartar",
+              "name": "Redfish crudo",
+              "priceMinor": 469000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Langoustine maki",
+              "priceMinor": 599000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Vegetable maki",
+              "priceMinor": 499000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Soft-shell crab maki",
+              "priceMinor": 589000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Spicy tuna maki",
+              "priceMinor": 589000,
+              "publishEligible": false
+            },
+            {
+              "section": "Maki",
+              "name": "Prawn maki",
+              "priceMinor": 559000,
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Fatty salmon nigiri",
+              "priceMinor": 119000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Teriyaki salmon nigiri",
+              "priceMinor": 129000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Arctic char nigiri",
+              "priceMinor": 129000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Yellowtail nigiri",
+              "priceMinor": 139000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Tuna nigiri",
+              "priceMinor": 129000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Redfish nigiri",
+              "priceMinor": 139000,
+              "portion": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Nigiri",
+              "name": "Mixed nigiri",
+              "priceMinor": 789000,
+              "portion": "12 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Specials",
+              "name": "Lightly salted cod",
+              "priceMinor": 789000,
+              "publishEligible": false
+            },
+            {
+              "section": "Specials",
+              "name": "Vegetable spring rolls",
+              "priceMinor": 759000,
+              "publishEligible": false
+            },
+            {
+              "section": "Specials",
+              "name": "Miso black cod",
+              "priceMinor": 929000,
+              "publishEligible": false
+            },
+            {
+              "section": "Specials",
+              "name": "Mixed fish plate",
+              "priceMinor": 959000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Halibut steak",
+              "priceMinor": 799000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Beef ribeye",
+              "priceMinor": 1199000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Iberico pork",
+              "priceMinor": 1199000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Salmon",
+              "priceMinor": 799000,
+              "publishEligible": false
+            },
+            {
+              "section": "Robata grill",
+              "name": "Wagyu Angus ribeye",
+              "priceMinor": 1790000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Chocolate cake",
+              "priceMinor": 380000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "White chocolate cheesecake",
+              "priceMinor": 380000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Sorbet selection",
+              "priceMinor": 350000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Yuzu chawan muchi",
+              "priceMinor": 380000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Dessert selection",
+              "priceMinor": 680000,
+              "note": "Shared by 2–3; listed total",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Repeated set-menu headings counted once. Ambiguous standalone scallop entries withheld because they appear inside platter and specials sections without unambiguous individual price association. Separate Christmas menu and omakase not reviewed. Prices scaled by 100 as elsewhere in archive; abbreviated identifiers require exact heading reconciliation."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "lasipalatsi-mannerheimintie-helsinki",
+      "name": "Ravintola Lasipalatsi",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Mannerheimintie 22–24, 00100 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.raflaamo.fi/fi/ravintola/helsinki/ravintola-lasipalatsi/menu/15171/lasipalatsin-a-la-carte-12102026-1642027",
+          "validFrom": "2026-10-12",
+          "validUntil": "2027-04-16",
+          "items": [
+            {
+              "section": "Alkuruoat",
+              "name": "Glaseerattua porkkanaa",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Kampasimpukka",
+              "priceMinor": 1700,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Fenkoligraavattua siikaa",
+              "priceMinor": 1700,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Lammasvorsmack",
+              "priceMinor": 1600,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Peuratartar",
+              "priceMinor": 1800,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Taimen",
+              "priceMinor": 3600,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Kuhaa Mannerheimin tapaan",
+              "priceMinor": 3700,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Haudutettua naudanposkea",
+              "priceMinor": 3600,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Poron paahtopaisti",
+              "priceMinor": 4200,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Lammasvorsmack",
+              "priceMinor": 2550,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Kaalikääryle",
+              "priceMinor": 2530,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Millefeuille",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Amos-suklaaleivos",
+              "priceMinor": 1300,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Créme brûlée",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Menut",
+              "name": "Klassikkomenu",
+              "priceMinor": 6400,
+              "publishEligible": false
+            },
+            {
+              "section": "Menut",
+              "name": "Menu Lasipalatsi",
+              "priceMinor": 6700,
+              "publishEligible": false
+            },
+            {
+              "section": "Menut",
+              "name": "Menu Amos",
+              "priceMinor": 5300,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas-lunch",
+          "source": "https://www.raflaamo.fi/fi/ravintola/helsinki/ravintola-lasipalatsi/menu/13883/lasipalatsin-joululounas-3011-23122026",
+          "validFrom": "2026-11-30",
+          "validUntil": "2026-12-23",
+          "localService": "weekdays 11:00–15:00, last reservation 14:30",
+          "items": [
+            {
+              "section": "Christmas three-course menu",
+              "name": "Joululounas – maa-artisokkaohratto",
+              "priceMinor": 5900,
+              "publishEligible": false,
+              "note": "Total for three courses; choice of starter and dessert included, not individual main price"
+            },
+            {
+              "section": "Christmas three-course menu",
+              "name": "Joululounas – siika",
+              "priceMinor": 6300,
+              "publishEligible": false,
+              "note": "Total for three courses; choice of starter and dessert included, not individual main price"
+            },
+            {
+              "section": "Christmas three-course menu",
+              "name": "Joululounas – kuha",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "note": "Total for three courses; choice of starter and dessert included, not individual main price"
+            },
+            {
+              "section": "Christmas three-course menu",
+              "name": "Joululounas – poro",
+              "priceMinor": 6700,
+              "publishEligible": false,
+              "note": "Total for three courses; choice of starter and dessert included, not individual main price"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Exclude member discount prices. Christmas lunch is exclusive during its service window; business lunch paused 30 Nov–6 Jan per lunch page. Four package choices priced as total three-course menus, not individually priced courses. Separate cafe, group and future blini menus excluded."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "koefoed-landgreven-kobenhavn",
+      "name": "Restaurant Koefoed",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Landgreven 3, 1301 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://www.restaurant-koefoed.dk/frokost/",
+          "localService": "11:30–15:00",
+          "items": [
+            {
+              "section": "Christmas packages",
+              "name": "Koefoeds juleplatte",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas packages",
+              "name": "Den Bornholmske Julefrokost",
+              "priceMinor": 49500,
+              "portion": "3 courses",
+              "note": "Whole table",
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas packages",
+              "name": "Den Bornholmske Julefrokost",
+              "priceMinor": 55000,
+              "portion": "4 courses",
+              "note": "Whole table",
+              "publishEligible": false
+            },
+            {
+              "section": "Package supplements",
+              "name": "Paneret fiskefilet",
+              "priceMinor": 7500,
+              "note": "Only as package add-on",
+              "publishEligible": false
+            },
+            {
+              "section": "Package supplements",
+              "name": "Mørbrad a la crème",
+              "priceMinor": 7500,
+              "note": "Only as package add-on",
+              "publishEligible": false
+            },
+            {
+              "section": "Package supplements",
+              "name": "Ost eller dessert",
+              "priceMinor": 13500,
+              "note": "Juleplatte add-on",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Sol over Gudhjem",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Koefoeds julesild",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Karrysild",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Saltstegt sild",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Caviar Caviar",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Æg og rejer",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Røget laks",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Paneret fiskefilet",
+              "priceMinor": 14500,
+              "portion": "remoulade",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Paneret fiskefilet",
+              "priceMinor": 16500,
+              "portion": "rejer",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Hønsesalat",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Mørbrad a la crème",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Ribbensteg",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Roastbeef",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese and dessert",
+              "name": "Danske oste",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese and dessert",
+              "name": "Mørk chokolade",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese and dessert",
+              "name": "Ris a la mande",
+              "priceMinor": 13500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://www.restaurant-koefoed.dk/aften/",
+          "items": [
+            {
+              "section": "Set menus",
+              "name": "Julemenu",
+              "priceMinor": 59500,
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "Smagsmenu",
+              "priceMinor": 59500,
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "Prestigemenu",
+              "priceMinor": 99500,
+              "publishEligible": false
+            },
+            {
+              "section": "Package supplements",
+              "name": "Paneret fiskefilet",
+              "priceMinor": 7500,
+              "note": "Christmas menu supplement",
+              "publishEligible": false
+            },
+            {
+              "section": "Package supplements",
+              "name": "Gold caviar med jomfruhummer",
+              "priceMinor": 29500,
+              "note": "Tasting menu supplement",
+              "publishEligible": false
+            },
+            {
+              "section": "Package supplements",
+              "name": "Danske oste",
+              "priceMinor": 13500,
+              "note": "Tasting/prestige menu supplement",
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Saltet kuller",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Tatar af røget laks",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Confiteret kyllingevinge",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Forretter",
+              "name": "Gold caviar med jomfruhummer",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Stegt flynder",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Vagtel",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Kalv",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Danske oste",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Mørk chokolade",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Ris a la mande",
+              "priceMinor": 13500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Separate add-ons, set menus and ordinary dishes even when same names/prices. Shared package add-ons counted once per service scope; beverage pairings excluded. Christmas scope observed but expiry not stated on reviewed pages; confirm service dates before import."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "knut-regeringsgatan-stockholm",
+      "name": "Knut Regeringsgatan",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Regeringsgatan 77, Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://restaurangknut.se/regeringsgatan-meny/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Sotad kronhjortscarpaccio",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Langos med blåbärsgravad regnbåge",
+              "priceMinor": 20500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Norrlandstallrik",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Karl Johan-svampsoppa",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Älgwallenbergare",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Lättrökt rödingfilé",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kryddgrillat renkalvinnanlår",
+              "priceMinor": 38500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Hjortskav",
+              "priceMinor": 27000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Pumpagnocchi",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Norrskenet",
+              "priceMinor": 25000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Kalixälven",
+              "priceMinor": 27000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Tryffelsvinet",
+              "priceMinor": 24000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Kantarellen",
+              "priceMinor": 23000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Tunnbrödstacos – Vedträet",
+              "priceMinor": 25500,
+              "note": "Three tacos, one combined price",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Choklad- och nougatganache",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Mandel- och apelsinkaka",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Hjortron",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Lingonsorbet",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Tryfflar",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Norrländska ostar",
+              "priceMinor": 15000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "lunch",
+          "source": "https://restaurangknut.se/regeringsgatan-meny/",
+          "sourceDeclaredWeek": 49,
+          "validFrom": "2026-11-30",
+          "validUntil": "2026-12-06",
+          "items": [
+            {
+              "section": "Lunch v. 49",
+              "name": "Fläskschnitzel",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 49",
+              "name": "Bakad lax",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 49",
+              "name": "Svamp- och spenatlasagne",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 49",
+              "name": "Tunnbrödspizza",
+              "priceMinor": 23500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 49",
+              "name": "Norrlandstallrik",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 49",
+              "name": "Hjortköttbullar",
+              "priceMinor": 26000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "brunch",
+          "source": "https://restaurangknut.se/regeringsgatan-meny/",
+          "items": [
+            {
+              "section": "Brunch",
+              "name": "Brunchbuffé",
+              "priceMinor": 36500,
+              "note": "Per person; includes coffee/tea; component dishes not separately priced",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Only Regeringsgatan location, not Upplandsgatan. Week 49 lunch expiry inferred from ISO week, not guaranteed service every day. Confirm brunch service dates and Christmas restrictions before import."
+      ]
+    }
+  ],
+  "held": [
+    {
+      "name": "Blå Dörren",
+      "source": "https://bla-dorren.se/a-la-carte/",
+      "reason": "Food menu presented as images, not yet visually reviewed."
+    },
+    {
+      "name": "Rolfs Kök",
+      "source": "https://rolfskok.se/meny",
+      "reason": "Linked menu widget provided no readable text."
+    }
+  ]
+}

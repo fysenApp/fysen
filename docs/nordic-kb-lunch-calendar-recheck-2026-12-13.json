@@ -1,0 +1,254 @@
+{
+  "status": "manual-web-text-recheck-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+  "address": "Smålandsgatan 7, 111 46 Stockholm, Sweden",
+  "currency": "SEK",
+  "baselinePath": "docs/nordic-wave-13-kb-review-2026-12-08.json",
+  "baselineBlobSha": "bb107cd0a0b3685c13a2af48057e5e23e689211a",
+  "evidenceHead": "27383de5a9541584ce3e6bff573d4b8de4926251",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "sources": [
+    {
+      "url": "https://konstnarsbaren.se/lunch/",
+      "crawlAgeDays": 3
+    },
+    {
+      "url": "https://konstnarsbaren.se/sondagsklassiker/",
+      "crawlAgeDays": 1
+    }
+  ],
+  "counts": {
+    "ordinaryMatches": 14,
+    "weeklyMatches": 4,
+    "sundayMatches": 1,
+    "priorDatedOfferRetained": 1,
+    "newDatedOffer": 1,
+    "ambiguousPricePairs": 1
+  },
+  "menus": [
+    {
+      "service": "lunch",
+      "source": "https://konstnarsbaren.se/lunch/",
+      "items": [
+        {
+          "section": "Förrätter",
+          "name": "Gammaldags matjessill",
+          "priceMinor": 19500,
+          "publishEligible": false,
+          "observedPriceMinor": 19500
+        },
+        {
+          "section": "Förrätter",
+          "name": "Råbiff",
+          "priceMinor": 22500,
+          "publishEligible": false,
+          "observedPriceMinor": 22500
+        },
+        {
+          "section": "Förrätter",
+          "name": "Svamp",
+          "priceMinor": 20500,
+          "publishEligible": false,
+          "observedPriceMinor": 20500
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Röding",
+          "priceMinor": 39500,
+          "publishEligible": false,
+          "observedPriceMinor": 39500
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Isterband",
+          "priceMinor": 24500,
+          "publishEligible": false,
+          "observedPriceMinor": 24500
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Wallenbergare",
+          "priceMinor": 32500,
+          "publishEligible": false,
+          "observedPriceMinor": 32500
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Fläskschnitzel",
+          "priceMinor": 34500,
+          "publishEligible": false,
+          "observedPriceMinor": 34500
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Råbiff",
+          "priceMinor": 32500,
+          "variant": "1/1 with fries",
+          "publishEligible": false,
+          "observedPriceMinor": 32500
+        },
+        {
+          "section": "Desserter",
+          "name": "Chokladtarte",
+          "priceMinor": 14500,
+          "publishEligible": false,
+          "observedPriceMinor": 14500
+        },
+        {
+          "section": "Desserter",
+          "name": "Bakat äpple",
+          "priceMinor": 13500,
+          "publishEligible": false,
+          "observedPriceMinor": 13500
+        },
+        {
+          "section": "Desserter",
+          "name": "Citrus & champagne",
+          "priceMinor": 11000,
+          "publishEligible": false,
+          "observedPriceMinor": 11000
+        },
+        {
+          "section": "Desserter",
+          "name": "Crème brûlée",
+          "priceMinor": 11500,
+          "publishEligible": false,
+          "observedPriceMinor": 11500
+        },
+        {
+          "section": "Desserter",
+          "name": "En kula glass eller sorbet",
+          "priceMinor": 5500,
+          "publishEligible": false,
+          "observedPriceMinor": 5500
+        },
+        {
+          "section": "Desserter",
+          "name": "Chokladtryffel",
+          "priceMinor": 5500,
+          "publishEligible": false,
+          "observedPriceMinor": 5500
+        }
+      ]
+    },
+    {
+      "service": "weekly-lunch",
+      "source": "https://konstnarsbaren.se/lunch/",
+      "scope": "Weekly block; exact validity not stated, recheck before use",
+      "items": [
+        {
+          "section": "Veckans",
+          "name": "Oklassisk Wallenbergare",
+          "priceMinor": 32500,
+          "publishEligible": false,
+          "observedPriceMinor": 32500
+        },
+        {
+          "section": "Veckans",
+          "name": "Räksallad",
+          "priceMinor": 32500,
+          "publishEligible": false,
+          "observedPriceMinor": 32500
+        },
+        {
+          "section": "Veckans",
+          "name": "Lax",
+          "priceMinor": 33500,
+          "publishEligible": false,
+          "observedPriceMinor": 33500
+        },
+        {
+          "section": "Veckans",
+          "name": "Råbiff special",
+          "priceMinor": 32500,
+          "publishEligible": false,
+          "observedPriceMinor": 32500
+        }
+      ],
+      "validFrom": null,
+      "validUntil": null
+    },
+    {
+      "service": "sunday-set-menu",
+      "source": "https://konstnarsbaren.se/sondagsklassiker/",
+      "items": [
+        {
+          "section": "Söndagsklassiker",
+          "name": "Toast Skagen och Wallenbergare",
+          "priceMinor": 39500,
+          "note": "Combined two-course menu price",
+          "publishEligible": false
+        }
+      ]
+    },
+    {
+      "service": "dated-lunch",
+      "source": "https://konstnarsbaren.se/lunch/",
+      "validFrom": "2026-12-11",
+      "validUntil": "2026-12-11",
+      "items": [
+        {
+          "section": "Dagens rätt",
+          "name": "Raggmunk",
+          "priceMinor": 22500,
+          "publishEligible": false
+        }
+      ],
+      "archiveTreatment": "expired-historical-observation-only"
+    }
+  ],
+  "priorDatedMenu": {
+    "service": "dated-lunch",
+    "source": "https://konstnarsbaren.se/lunch/",
+    "validFrom": "2026-12-08",
+    "validUntil": "2026-12-08",
+    "items": [
+      {
+        "section": "Dagens rätt",
+        "name": "Kolja",
+        "priceMinor": 22500,
+        "publishEligible": false
+      }
+    ]
+  },
+  "held": [
+    {
+      "name": "Toast Skagen",
+      "priceMinorOptions": [
+        24500,
+        33500
+      ],
+      "reason": "Portion labels absent."
+    }
+  ],
+  "calendar": {
+    "timezone": "Europe/Stockholm",
+    "closedIntervals": [
+      {
+        "from": "2026-12-24",
+        "through": "2026-12-27"
+      },
+      {
+        "from": "2027-01-01",
+        "through": "2027-01-03"
+      }
+    ],
+    "specialOpening": {
+      "from": "2026-12-28",
+      "through": "2026-12-30",
+      "start": "13:00",
+      "end": "23:00"
+    },
+    "newYearsEve": "not specified",
+    "kitchenClosesMinutesBeforeClosing": 60,
+    "serviceCalendarVerified": false
+  },
+  "notes": [
+    "Official lunch page crawl is three days old, Sunday page one day old. No assertion of current or week 51 lunch availability. The 11 December dated entry is expired. Older dated entries are not newly counted.",
+    "Toast Skagen 245/335 SEK remains unbound to specific portion labels. Citrus & champagne is preserved from the baseline but explicitly contains champagne; no new activation or scope approval. Tre godingar includes an alcoholic beverage and is excluded.",
+    "Both pages display holiday opening exceptions. Restaurant opening hours do not establish lunch-service hours. No raw-byte worker evidence or new reader proof."
+  ]
+}

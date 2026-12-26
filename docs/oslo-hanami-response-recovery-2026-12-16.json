@@ -1,0 +1,54 @@
+{
+  "status": "diagnostic-only-not-menu-completeness-proof",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "hanami-tjuvholmen-oslo",
+  "source": "https://hanami.no/meny/",
+  "priorFailure": {
+    "run": 49770613583,
+    "job": 153328133402,
+    "observedAt": "2026-12-16T10:05:46.991Z",
+    "rawSha256": "3c4854a08576761973e6c74320dcf743a4f757caf0b33c4711d91b28742b5839",
+    "visibleLineCount": 0,
+    "canonicalCount": 0
+  },
+  "recoveredObservation": {
+    "run": 49773480866,
+    "job": 153337925757,
+    "observedAt": "2026-12-16T10:21:08.058Z",
+    "rawSha256": "d4cc98d907a80bbf6a486ac990f8e4bb8f328b532ddfc6459c6268de94a45203",
+    "httpStatus": 200,
+    "mediaType": "html",
+    "byteCount": 185245,
+    "rawBodyShape": "html-document-markers",
+    "unfilteredVisibleLineCount": 258,
+    "filteredVisibleLineCount": 258,
+    "anchors": {
+      "zensai": true,
+      "izakaya": true,
+      "allergens": true
+    },
+    "accessPageHints": [],
+    "priceLineCount": 88,
+    "runtimeCount": 41,
+    "canonicalCount": 41,
+    "qualityAccepted": true,
+    "minimumExpectedItems": 41,
+    "menuFingerprint": "c3da680f5fe839fe8409c60f1abf527348fd9a199e6b91841f85ff3b130ec726"
+  },
+  "batch": {
+    "requested": 20,
+    "generated": 15,
+    "accepted": 15,
+    "observedItems": 959,
+    "failed": 5,
+    "failures": "Five DIGG HTTP 404s"
+  },
+  "interpretation": [
+    "The source returned different raw content across the two observations; the underlying cause remains unresolved.",
+    "The recovered source has identical visible line counts before and after hidden filtering; this cannot explain the earlier response.",
+    "The accepted 41-item minimum and 88 price lines measure different units. No full coverage or production release inferred."
+  ],
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

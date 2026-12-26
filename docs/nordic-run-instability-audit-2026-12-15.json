@@ -1,0 +1,168 @@
+{
+  "status": "completed-run-comparison-not-current-source-proof",
+  "reviewDate": "2026-12-15",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "runs": [
+    {
+      "run": 49560874804,
+      "job": 152599953723,
+      "head": "a9d1901e4ad1d740300fa5bfc1efef204811b8ab",
+      "legacy": 192,
+      "aggregate": 1917,
+      "isolated": 435,
+      "total": 2544,
+      "expected": 2767
+    },
+    {
+      "run": 49563763596,
+      "job": 152610255719,
+      "head": "ac5acaac993f22c9a5ba1c1a41922c18361c956d",
+      "legacy": 192,
+      "aggregate": 1632,
+      "isolated": 383,
+      "total": 2207,
+      "expected": 2767
+    }
+  ],
+  "net": -337,
+  "changes": [
+    {
+      "wave": 5,
+      "slug": "saeta-svinid-hafnarstraeti-reykjavik",
+      "expected": 45,
+      "before": 45,
+      "after": 0,
+      "delta": -45,
+      "reason": "No independently verified complete service: [{\"service\": \"dinner\", \"sourceUrl\": \"https://saetasvinid.is/en/food/kvold/\", \"offers\": 45, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 10,
+      "slug": "zinnkeller-meritullinkatu-helsinki",
+      "expected": 40,
+      "before": 40,
+      "after": 0,
+      "delta": -40,
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.zinnkeller.fi/our-menu/\", \"offers\": 40, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 24,
+      "slug": "fjallkonan-hafnarstraeti-reykjavik",
+      "expected": 39,
+      "before": 39,
+      "after": 0,
+      "delta": -39,
+      "reason": "No independently verified complete service: [{\"service\": \"lunch-and-dinner\", \"sourceUrl\": \"https://fjallkona.is/matsedill/\", \"offers\": 39, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 7,
+      "slug": "sea-horse-kapteeninkatu-helsinki",
+      "expected": 32,
+      "before": 32,
+      "after": 0,
+      "delta": -32,
+      "reason": "No independently verified complete service: [{\"service\": \"starters\", \"sourceUrl\": \"https://www.seahorse.fi/menu/\", \"offers\": 10, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"ordinary-main-courses\", \"sourceUrl\": \"https://www.seahorse.fi/menu/\", \"offers\": 11, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"side-dishes\", \"sourceUrl\": \"https://www.seahorse.fi/menu/\", \"offers\": 2, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"desserts\", \"sourceUrl\": \"https://www.seahorse.fi/menu/\", \"offers\": 7, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"set-menu\", \"sourceUrl\": \"https://www.seahorse.fi/menu/\", \"offers\": 2, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 10,
+      "slug": "islenski-barinn-ingolfsstraeti-reykjavik",
+      "expected": 48,
+      "before": 31,
+      "after": 0,
+      "delta": -31,
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://islenskibarinn.is/\", \"offers\": 48, \"reason\": \"Missing or ambiguous Islenski diagnostic\"}]"
+    },
+    {
+      "wave": 17,
+      "slug": "elite-etelainen-hesperiankatu-helsinki",
+      "expected": 31,
+      "before": 31,
+      "after": 0,
+      "delta": -31,
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://elite.fi/a-la-carte/\", \"offers\": 25, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"children\", \"sourceUrl\": \"https://elite.fi/a-la-carte/\", \"offers\": 6, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 20,
+      "slug": "laut-nordic-house-reykjavik",
+      "expected": 29,
+      "before": 29,
+      "after": 0,
+      "delta": -29,
+      "reason": "No independently verified complete service: [{\"service\": \"dinner-set-menu\", \"sourceUrl\": \"https://lautrestaurant.is/matur-vin/\", \"offers\": 2, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"bistro\", \"sourceUrl\": \"https://lautrestaurant.is/wp-content/uploads/2026/12/Laut_matsedlar_desember_2026-1.pdf\", \"offers\": 13, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"children\", \"sourceUrl\": \"https://lautrestaurant.is/wp-content/uploads/2026/12/Laut_matsedlar_desember_2026-1.pdf\", \"offers\": 2, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"dinner-a-la-carte\", \"sourceUrl\": \"https://lautrestaurant.is/wp-content/uploads/2026/12/Laut_matsedlar_desember_2026-1.pdf\", \"offers\": 12, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 23,
+      "slug": "vita-store-kongensgade-kobenhavn",
+      "expected": 29,
+      "before": 29,
+      "after": 0,
+      "delta": -29,
+      "reason": "No independently verified complete service: [{\"service\": \"lunch\", \"sourceUrl\": \"https://restaurantvita.dk/frokost/\", \"offers\": 29, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 9,
+      "slug": "knut-regeringsgatan-stockholm",
+      "expected": 27,
+      "before": 21,
+      "after": 0,
+      "delta": -21,
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://restaurangknut.se/regeringsgatan-meny/\", \"offers\": 20, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"brunch\", \"sourceUrl\": \"https://restaurangknut.se/regeringsgatan-meny/\", \"offers\": 1, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"lunch\", \"sourceUrl\": \"https://restaurangknut.se/regeringsgatan-meny/\", \"offers\": 6, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 15,
+      "slug": "nokka-kanavaranta-helsinki",
+      "expected": 21,
+      "before": 21,
+      "after": 0,
+      "delta": -21,
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://nokkahelsinki.fi/menu-nokka/\", \"offers\": 11, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"set-menu\", \"sourceUrl\": \"https://nokkahelsinki.fi/menu-nokka/\", \"offers\": 2, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"christmas-lunch\", \"sourceUrl\": \"https://nokkahelsinki.fi/erikoismenu/\", \"offers\": 8, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 16,
+      "slug": "lappi-annankatu-helsinki",
+      "expected": 19,
+      "before": 19,
+      "after": 0,
+      "delta": -19,
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://lappires.com/fi/a-la-carte/alkuruoat/\", \"offers\": 5, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"a-la-carte\", \"sourceUrl\": \"https://lappires.com/fi/keitto/\", \"offers\": 2, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"a-la-carte\", \"sourceUrl\": \"https://lappires.com/fi/paaruoka/\", \"offers\": 8, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"a-la-carte\", \"sourceUrl\": \"https://lappires.com/fi/a-la-carte/jalkiruoat/\", \"offers\": 4, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    }
+  ],
+  "sourceAnchorDiagnostics": [
+    {
+      "file": "diagnostic-wave-10-probe-2.json",
+      "restaurantSlug": "zinnkeller-meritullinkatu-helsinki",
+      "service": "a-la-carte",
+      "sourceUrl": "https://www.zinnkeller.fi/our-menu/",
+      "observedAt": "2026-12-15T14:35:32.392Z",
+      "rawSha256": "2b65aa38ed6e6abc5b97a59cf01a9e44d300ea1fa84585ed558268a29844089c",
+      "status": "source-anchor-check-held",
+      "sourceMatchesCandidate": false,
+      "counts": {
+        "lineCount": 1
+      },
+      "error": "{\"reason\":\"Restaurant or takeaway condition changed\",\"flags\":{\"address\":false,\"takeaway\":false,\"starters\":false,\"mainCourses\":false,\"desserts\":false},\"lineCount\":1,\"visibleCharacters\":51,\"accessPageHints\":[]}",
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    },
+    {
+      "file": "diagnostic-wave-5-probe-1.json",
+      "restaurantSlug": "saeta-svinid-hafnarstraeti-reykjavik",
+      "service": "dinner",
+      "sourceUrl": "https://saetasvinid.is/en/food/kvold/",
+      "observedAt": "2026-12-15T14:34:26.794Z",
+      "rawSha256": "76de67f18a8b25d43ec3839c2c6130307dfde33745fbb7901461e6b33d917caa",
+      "status": "source-anchor-check-held",
+      "sourceMatchesCandidate": false,
+      "counts": {
+        "lineCount": 1
+      },
+      "error": "{\"reason\":\"Dinner boundaries, service or identity missing\",\"flags\":{\"snacks\":false,\"smallCourses\":false,\"mainCourses\":false,\"desserts\":false,\"openingText\":false,\"dinnerTime\":false,\"address\":false},\"lineCount\":1,\"visibleCharacters\":51,\"accessPageHints\":[]}",
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    }
+  ],
+  "interpretation": "Both diagnostics record one visible line and 51 characters with every expected anchor absent. Similar response shape is not proof of same bytes or of common cause. No retry on parser failure or inferred source approval. Historical verification totals are run-specific and not additive."
+}

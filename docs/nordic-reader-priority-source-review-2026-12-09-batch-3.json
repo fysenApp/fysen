@@ -1,0 +1,1381 @@
+{
+  "status": "manual-web-text-and-pdf-visual-comparison-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "reviewed": 132,
+  "matchingAmounts": 132,
+  "groups": [
+    {
+      "slug": "cafe-oscar-bredgade-kobenhavn",
+      "baselinePath": "docs/nordic-wave-17-food-review-2026-12-03.json",
+      "baselineBlobSha": "63bd0ddadb525e0ab5f9eff252116d148442886a",
+      "currency": "DKK",
+      "reviewed": 45,
+      "matched": 45,
+      "menus": [
+        {
+          "service": "lunch-and-dinner",
+          "source": "https://www.cafeoscar.dk/frokost",
+          "corroboratingSource": "https://www.cafeoscar.dk/aften-menu",
+          "reviewed": 36,
+          "matched": 36,
+          "rows": [
+            {
+              "section": "Smørrebrød",
+              "name": "Roastbeef",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 11500,
+              "observedPriceMinor": 11500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Fiskefilet",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 11500,
+              "observedPriceMinor": 11500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Æg og rejer",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 11500,
+              "observedPriceMinor": 11500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Karrysild",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 11500,
+              "observedPriceMinor": 11500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Kartoffel",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 11500,
+              "observedPriceMinor": 11500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Avokado",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 11500,
+              "observedPriceMinor": 11500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Hønsesalat",
+              "priceMinor": 11500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 11500,
+              "observedPriceMinor": 11500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Smørrebrød",
+              "priceMinor": 21900,
+              "portion": "2 pcs",
+              "note": "Combined offer cannot be shared; no individual allocation",
+              "publishEligible": false,
+              "reviewedPriceMinor": 21900,
+              "observedPriceMinor": 21900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Smørrebrødsfad",
+              "priceMinor": 58500,
+              "portion": "6 pcs",
+              "note": "Combined sharing platter",
+              "publishEligible": false,
+              "reviewedPriceMinor": 58500,
+              "observedPriceMinor": 58500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Salater",
+              "name": "Gedeost salat",
+              "priceMinor": 17500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 17500,
+              "observedPriceMinor": 17500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Salater",
+              "name": "Cæsar salat",
+              "priceMinor": 17500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 17500,
+              "observedPriceMinor": 17500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Burgere",
+              "name": "Original Oscarburger",
+              "priceMinor": 18500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18500,
+              "observedPriceMinor": 18500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Burgere",
+              "name": "Oscars Crispy Fried Chicken Burger",
+              "priceMinor": 18900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18900,
+              "observedPriceMinor": 18900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Burgere",
+              "name": "Oscars Favoritburger",
+              "priceMinor": 18900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18900,
+              "observedPriceMinor": 18900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Burgere",
+              "name": "Oscars BBQ-Burger",
+              "priceMinor": 18900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18900,
+              "observedPriceMinor": 18900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Burgere",
+              "name": "Oscars Veggie-Burger",
+              "priceMinor": 18500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18500,
+              "observedPriceMinor": 18500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Favoritter",
+              "name": "Pariserbøf",
+              "priceMinor": 18900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18900,
+              "observedPriceMinor": 18900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Favoritter",
+              "name": "Fish and Chips",
+              "priceMinor": 18900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18900,
+              "observedPriceMinor": 18900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Favoritter",
+              "name": "Skaldyrshotdog",
+              "priceMinor": 18900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18900,
+              "observedPriceMinor": 18900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Favoritter",
+              "name": "Crepe Kylling",
+              "priceMinor": 18900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18900,
+              "observedPriceMinor": 18900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Favoritter",
+              "name": "Rørt Tartar",
+              "priceMinor": 14500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 14500,
+              "observedPriceMinor": 14500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Cremet hummus",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 7500,
+              "observedPriceMinor": 7500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Pommes frites",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 6500,
+              "observedPriceMinor": 6500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Sweet potato fries",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 7500,
+              "observedPriceMinor": 7500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Lille cæsarsalat",
+              "priceMinor": 8500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 8500,
+              "observedPriceMinor": 8500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Oliven",
+              "priceMinor": 5500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 5500,
+              "observedPriceMinor": 5500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Friskbagt landbrød",
+              "priceMinor": 3500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 3500,
+              "observedPriceMinor": 3500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Hjemmelavet falafel",
+              "priceMinor": 12500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 12500,
+              "observedPriceMinor": 12500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks og deleretter",
+              "name": "Burrata",
+              "priceMinor": 10500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 10500,
+              "observedPriceMinor": 10500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Børn",
+              "name": "Børneburger",
+              "priceMinor": 13500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 13500,
+              "observedPriceMinor": 13500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Børn",
+              "name": "Børnefiskefilet",
+              "priceMinor": 13500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 13500,
+              "observedPriceMinor": 13500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Desserter",
+              "name": "Pandekager",
+              "priceMinor": 7900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 7900,
+              "observedPriceMinor": 7900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Desserter",
+              "name": "Hjemmelavet æbletærte",
+              "priceMinor": 7900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 7900,
+              "observedPriceMinor": 7900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Desserter",
+              "name": "Lun rabarbercrumble",
+              "priceMinor": 8900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 8900,
+              "observedPriceMinor": 8900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Desserter",
+              "name": "Tiramisu",
+              "priceMinor": 8900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 8900,
+              "observedPriceMinor": 8900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Desserter",
+              "name": "Gateau Marcel",
+              "priceMinor": 8900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 8900,
+              "observedPriceMinor": 8900,
+              "status": "amount-matches"
+            }
+          ]
+        },
+        {
+          "service": "lunch",
+          "source": "https://www.cafeoscar.dk/frokost",
+          "reviewed": 4,
+          "matched": 4,
+          "rows": [
+            {
+              "section": "Focaccia Sandwich",
+              "name": "Mortadella",
+              "priceMinor": 13900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 13900,
+              "observedPriceMinor": 13900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Focaccia Sandwich",
+              "name": "Røget laks",
+              "priceMinor": 14500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 14500,
+              "observedPriceMinor": 14500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Favoritter",
+              "name": "Crepe Laks",
+              "priceMinor": 18900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18900,
+              "observedPriceMinor": 18900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Favoritter",
+              "name": "Oscars Suppe",
+              "priceMinor": 11000,
+              "publishEligible": false,
+              "reviewedPriceMinor": 11000,
+              "observedPriceMinor": 11000,
+              "status": "amount-matches"
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://www.cafeoscar.dk/aften-menu",
+          "reviewed": 5,
+          "matched": 5,
+          "rows": [
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Ribeye",
+              "priceMinor": 34900,
+              "portion": "200 g",
+              "publishEligible": false,
+              "reviewedPriceMinor": 34900,
+              "observedPriceMinor": 34900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Rigatoni Vodka Pasta",
+              "priceMinor": 18900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18900,
+              "observedPriceMinor": 18900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Oscar Gryde",
+              "priceMinor": 21000,
+              "publishEligible": false,
+              "reviewedPriceMinor": 21000,
+              "observedPriceMinor": 21000,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Grillet laks",
+              "priceMinor": 20900,
+              "publishEligible": false,
+              "reviewedPriceMinor": 20900,
+              "observedPriceMinor": 20900,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hovedretter og snacks",
+              "name": "Oksecarpaccio",
+              "priceMinor": 13500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 13500,
+              "observedPriceMinor": 13500,
+              "status": "amount-matches"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Both official lunch and dinner text views crawled today. Shared sandwich prices stated individually on lunch page and via common section price on dinner page, where Kartoffel has Vegetarian suffix. Two-piece package cannot be shared; six-piece platter can. Lunch from 12:00; dinner 16:00–22:00. No extras included."
+      ]
+    },
+    {
+      "slug": "trattorian-norr-malarstrand-stockholm",
+      "baselinePath": "docs/nordic-wave-22-food-review-2026-12-03.json",
+      "baselineBlobSha": "0d89a07bab5e705cb2df1f570bd284f6e621800a",
+      "currency": "SEK",
+      "reviewed": 45,
+      "matched": 45,
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://rzoojrkfcqrmvkvu.public.blob.vercel-storage.com/Trattorian_Huvudmeny%202026%20(2).pdf",
+          "sourcePage": "https://www.trattorian.se/en/meny",
+          "reviewed": 45,
+          "matched": 45,
+          "rows": [
+            {
+              "section": "Piccolo",
+              "name": "Pane al forno",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 7500,
+              "observedPriceMinor": 7500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Piccolo",
+              "name": "Oliver",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 6500,
+              "observedPriceMinor": 6500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Piccolo",
+              "name": "Mandlar",
+              "priceMinor": 5500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 5500,
+              "observedPriceMinor": 5500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Piccolo",
+              "name": "Salame al tartufo",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 6500,
+              "observedPriceMinor": 6500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Piccolo",
+              "name": "Crochette di salumi",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 7500,
+              "observedPriceMinor": 7500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Antipasti",
+              "name": "Affettati misti",
+              "priceMinor": 17500,
+              "note": "Per person",
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 17500,
+              "observedPriceMinor": 17500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Antipasti",
+              "name": "Mozzarella di bufala",
+              "priceMinor": 15500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 15500,
+              "observedPriceMinor": 15500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Antipasti",
+              "name": "Carciofi fritti",
+              "priceMinor": 15500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 15500,
+              "observedPriceMinor": 15500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Antipasti",
+              "name": "Calamari fritti",
+              "priceMinor": 16500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 16500,
+              "observedPriceMinor": 16500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Antipasti",
+              "name": "Crudo di tonno",
+              "priceMinor": 16500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 16500,
+              "observedPriceMinor": 16500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Antipasti",
+              "name": "Carpaccio",
+              "priceMinor": 17500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 17500,
+              "observedPriceMinor": 17500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Secondi",
+              "name": "Grigliata mista",
+              "priceMinor": 48500,
+              "note": "Per person minimum two",
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 48500,
+              "observedPriceMinor": 48500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Secondi",
+              "name": "Bistecca",
+              "priceMinor": 36500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 36500,
+              "observedPriceMinor": 36500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Secondi",
+              "name": "Vitello",
+              "priceMinor": 31500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 31500,
+              "observedPriceMinor": 31500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Secondi",
+              "name": "Pollo",
+              "priceMinor": 26500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 26500,
+              "observedPriceMinor": 26500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Secondi",
+              "name": "Maiale croccante",
+              "priceMinor": 25500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 25500,
+              "observedPriceMinor": 25500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Secondi",
+              "name": "Tonno",
+              "priceMinor": 29500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 29500,
+              "observedPriceMinor": 29500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Secondi",
+              "name": "Polpette alla milanese",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 24500,
+              "observedPriceMinor": 24500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Secondi",
+              "name": "Giardino",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 24500,
+              "observedPriceMinor": 24500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pizza",
+              "name": "Margherita",
+              "priceMinor": 18500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 18500,
+              "observedPriceMinor": 18500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pizza",
+              "name": "Vegetale",
+              "priceMinor": 19500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 19500,
+              "observedPriceMinor": 19500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pizza",
+              "name": "Mare",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 24500,
+              "observedPriceMinor": 24500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pizza",
+              "name": "Cotto",
+              "priceMinor": 19500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 19500,
+              "observedPriceMinor": 19500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pizza",
+              "name": "’Nduja",
+              "priceMinor": 21500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 21500,
+              "observedPriceMinor": 21500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pizza",
+              "name": "Crudo",
+              "priceMinor": 22500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 22500,
+              "observedPriceMinor": 22500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pizza",
+              "name": "Stracciatella",
+              "priceMinor": 19500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 19500,
+              "observedPriceMinor": 19500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Maccheroni al tartufo",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 24500,
+              "observedPriceMinor": 24500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Spaghetti ai gamberi",
+              "priceMinor": 26500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 26500,
+              "observedPriceMinor": 26500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Ravioli al limone",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 24500,
+              "observedPriceMinor": 24500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Fagiolini alla salsiccia",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 24500,
+              "observedPriceMinor": 24500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Spaghetti alla carbonara",
+              "priceMinor": 21500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 21500,
+              "observedPriceMinor": 21500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Tagliatelle al ragù",
+              "priceMinor": 26500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 26500,
+              "observedPriceMinor": 26500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Pasta & risotto",
+              "name": "Risotto al tartufo",
+              "priceMinor": 24500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 24500,
+              "observedPriceMinor": 24500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Contorni",
+              "name": "Rostad potatis",
+              "priceMinor": 5500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 5500,
+              "observedPriceMinor": 5500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Contorni",
+              "name": "Potatispuré",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 6500,
+              "observedPriceMinor": 6500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Contorni",
+              "name": "Bladsallad",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 6500,
+              "observedPriceMinor": 6500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Contorni",
+              "name": "Insalata per pizza / finstrimlad spetskål",
+              "priceMinor": 6500,
+              "note": "Same cabbage salad printed twice counted once",
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 6500,
+              "observedPriceMinor": 6500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Contorni",
+              "name": "Grillad broccolini",
+              "priceMinor": 8500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 8500,
+              "observedPriceMinor": 8500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Contorni",
+              "name": "Vildmixtomater",
+              "priceMinor": 6500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 6500,
+              "observedPriceMinor": 6500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Dolci",
+              "name": "Gelato",
+              "priceMinor": 9500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 9500,
+              "observedPriceMinor": 9500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Dolci",
+              "name": "Tiramisù",
+              "priceMinor": 11000,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 11000,
+              "observedPriceMinor": 11000,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Dolci",
+              "name": "Torta al cioccolato",
+              "priceMinor": 13500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 13500,
+              "observedPriceMinor": 13500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Dolci",
+              "name": "Pannacotta",
+              "priceMinor": 11000,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 11000,
+              "observedPriceMinor": 11000,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Dolci",
+              "name": "Tartufo al cioccolato",
+              "priceMinor": 4500,
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 4500,
+              "observedPriceMinor": 4500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Set menu",
+              "name": "Un giretto",
+              "priceMinor": 48500,
+              "note": "Per person sharing menu whole party",
+              "publishEligible": false,
+              "page": 1,
+              "reviewedPriceMinor": 48500,
+              "observedPriceMinor": 48500,
+              "status": "amount-matches"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Official landing page links exact reviewed PDF (same URL). Both pages visually inspected in current web view: page 1 food; page 2 beverages. Grigliata mista per person minimum two; Affettati misti per person; Un giretto per person whole table. Duplicate cabbage salad 65 counted once. Sgroppino and wine package excluded. No raw digest or same-byte reader verification."
+      ]
+    },
+    {
+      "slug": "zeleste-store-strandstraede-kobenhavn",
+      "baselinePath": "docs/nordic-wave-14-food-review-2026-12-03.json",
+      "baselineBlobSha": "e4f5004ec03042e1656863cabf75d4112da68973",
+      "currency": "DKK",
+      "reviewed": 42,
+      "matched": 42,
+      "menus": [
+        {
+          "service": "lunch-and-dinner",
+          "source": "https://tholstrup.dk/zeleste/",
+          "reviewed": 16,
+          "matched": 16,
+          "rows": [
+            {
+              "section": "Østers",
+              "name": "Amulette",
+              "priceMinor": 16500,
+              "portion": "3 pcs",
+              "publishEligible": false,
+              "reviewedPriceMinor": 16500,
+              "observedPriceMinor": 16500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Østers",
+              "name": "Amulette",
+              "priceMinor": 28500,
+              "portion": "6 pcs",
+              "publishEligible": false,
+              "reviewedPriceMinor": 28500,
+              "observedPriceMinor": 28500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Østers",
+              "name": "Fine de Clair",
+              "priceMinor": 13500,
+              "portion": "3 pcs",
+              "publishEligible": false,
+              "reviewedPriceMinor": 13500,
+              "observedPriceMinor": 13500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Østers",
+              "name": "Fine de Clair",
+              "priceMinor": 24500,
+              "portion": "6 pcs",
+              "publishEligible": false,
+              "reviewedPriceMinor": 24500,
+              "observedPriceMinor": 24500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Skaldyrsfad",
+              "name": "Klassisk skaldyrsfad",
+              "priceMinor": 45000,
+              "note": "Per person",
+              "publishEligible": false,
+              "reviewedPriceMinor": 45000,
+              "observedPriceMinor": 45000,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Skaldyrsfad",
+              "name": "Klassisk med hummer",
+              "priceMinor": 75000,
+              "note": "Per person",
+              "publishEligible": false,
+              "reviewedPriceMinor": 75000,
+              "observedPriceMinor": 75000,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hummer",
+              "name": "Halv hummer",
+              "priceMinor": 32500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 32500,
+              "observedPriceMinor": 32500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hummer",
+              "name": "Hel hummer",
+              "priceMinor": 59500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 59500,
+              "observedPriceMinor": 59500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks",
+              "name": "Kroketter",
+              "priceMinor": 9500,
+              "portion": "3 pcs",
+              "publishEligible": false,
+              "reviewedPriceMinor": 9500,
+              "observedPriceMinor": 9500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks",
+              "name": "Crustader",
+              "priceMinor": 8500,
+              "portion": "3 pcs",
+              "publishEligible": false,
+              "reviewedPriceMinor": 8500,
+              "observedPriceMinor": 8500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks",
+              "name": "Sojaristede mandler",
+              "priceMinor": 5500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 5500,
+              "observedPriceMinor": 5500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Snacks",
+              "name": "Grønne Lucques oliven",
+              "priceMinor": 5500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 5500,
+              "observedPriceMinor": 5500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Desserter",
+              "name": "Risalamande",
+              "priceMinor": 9500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 9500,
+              "observedPriceMinor": 9500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Desserter",
+              "name": "Cheesecake",
+              "priceMinor": 9500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 9500,
+              "observedPriceMinor": 9500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Desserter",
+              "name": "Ostetallerken",
+              "priceMinor": 11500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 11500,
+              "observedPriceMinor": 11500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Desserter",
+              "name": "Petit fours",
+              "priceMinor": 7500,
+              "portion": "3 pcs",
+              "publishEligible": false,
+              "reviewedPriceMinor": 7500,
+              "observedPriceMinor": 7500,
+              "status": "amount-matches"
+            }
+          ]
+        },
+        {
+          "service": "lunch",
+          "source": "https://tholstrup.dk/zeleste/",
+          "reviewed": 11,
+          "matched": 11,
+          "rows": [
+            {
+              "section": "Smørrebrød",
+              "name": "Brændt",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 12500,
+              "observedPriceMinor": 12500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Røget",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 12500,
+              "observedPriceMinor": 12500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Skagen",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 12500,
+              "observedPriceMinor": 12500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Sild",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 12500,
+              "observedPriceMinor": 12500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Roast",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 12500,
+              "observedPriceMinor": 12500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Okse",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 12500,
+              "observedPriceMinor": 12500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Svampe",
+              "priceMinor": 12500,
+              "portion": "1 pc",
+              "publishEligible": false,
+              "reviewedPriceMinor": 12500,
+              "observedPriceMinor": 12500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Smørrebrød – 3 stk.",
+              "priceMinor": 27500,
+              "portion": "3 pcs",
+              "note": "Combined price; do not assign to individual dishes",
+              "publishEligible": false,
+              "reviewedPriceMinor": 27500,
+              "observedPriceMinor": 27500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Varme retter",
+              "name": "Moules frites",
+              "priceMinor": 19500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 19500,
+              "observedPriceMinor": 19500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Varme retter",
+              "name": "Fish & chips",
+              "priceMinor": 18500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 18500,
+              "observedPriceMinor": 18500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Julefrokost",
+              "name": "Julefrokosttallerken",
+              "priceMinor": 39500,
+              "note": "Per person, two servings",
+              "publishEligible": false,
+              "reviewedPriceMinor": 39500,
+              "observedPriceMinor": 39500,
+              "status": "amount-matches"
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://tholstrup.dk/zeleste/",
+          "reviewed": 15,
+          "matched": 15,
+          "rows": [
+            {
+              "section": "Julemenu",
+              "name": "Julemenu",
+              "priceMinor": 67500,
+              "note": "Per person",
+              "publishEligible": false,
+              "reviewedPriceMinor": 67500,
+              "observedPriceMinor": 67500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Julemenu",
+              "name": "Vegetarmenu",
+              "priceMinor": 67500,
+              "note": "Per person",
+              "publishEligible": false,
+              "reviewedPriceMinor": 67500,
+              "observedPriceMinor": 67500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Forretter",
+              "name": "Brændt laks",
+              "priceMinor": 16500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 16500,
+              "observedPriceMinor": 16500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Forretter",
+              "name": "Løjrom",
+              "priceMinor": 19500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 19500,
+              "observedPriceMinor": 19500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Forretter",
+              "name": "Kammuslinger",
+              "priceMinor": 21500,
+              "portion": "6 pcs",
+              "publishEligible": false,
+              "reviewedPriceMinor": 21500,
+              "observedPriceMinor": 21500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Forretter",
+              "name": "Pil selv rejer",
+              "priceMinor": 14500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 14500,
+              "observedPriceMinor": 14500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Forretter",
+              "name": "Tatar",
+              "priceMinor": 15500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 15500,
+              "observedPriceMinor": 15500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Confiteret andelår",
+              "priceMinor": 36500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 36500,
+              "observedPriceMinor": 36500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Moules frites",
+              "priceMinor": 21500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 21500,
+              "observedPriceMinor": 21500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Linguini frutti di mare",
+              "priceMinor": 30500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 30500,
+              "observedPriceMinor": 30500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Hovedretter",
+              "name": "Gnocchi",
+              "priceMinor": 22500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 22500,
+              "observedPriceMinor": 22500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Salat verde",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 7500,
+              "observedPriceMinor": 7500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Kartoffelmos",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 7500,
+              "observedPriceMinor": 7500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Broccolini",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 7500,
+              "observedPriceMinor": 7500,
+              "status": "amount-matches"
+            },
+            {
+              "section": "Tilbehør",
+              "name": "Pommes frites",
+              "priceMinor": 7500,
+              "publishEligible": false,
+              "reviewedPriceMinor": 7500,
+              "observedPriceMinor": 7500,
+              "status": "amount-matches"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Official operator page crawled today. Shared shellfish panel; snacks and desserts repeated in lunch/dinner. Klassisk 450 and Klassisk med hummer 750 per person. Lunch Christmas platter 395 per person, two servings; dinner Christmas and vegetarian menus each 675 per person, four servings. Seasonal expiry and service override not established. Theatre three prices already reader-verified, excluded from this review."
+      ]
+    }
+  ],
+  "notes": [
+    "Amounts independently transcribed from official menu views and visually inspected PDF, compared with exact reviewed blobs. No raw HTTP hashes of web observations or successful reader runs asserted. No canonical price changes."
+  ]
+}
