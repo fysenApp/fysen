@@ -1,0 +1,281 @@
+{
+  "purpose": "Archive of all 25 newly generated food image originals supplied in this conversation.",
+  "catalogIntegration": "pending individual dish identity, duplicate and transparency review",
+  "images": [
+    {
+      "filename": "Brasert lammeskank med kremet belgfruktpuré.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Brasert lammeskank med kremet belgfruktpuré.png",
+      "bytes": 3215478,
+      "sha256": "b025ba0de257528c67764c562246046a5d16a916e0d5f428052b7ef394803a3b",
+      "git_blob_sha": "0ee3c9274bb3bdb937c8698dca8688c75c6cef18",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_c66d17a8f0108191ac4b4982781c072c"
+    },
+    {
+      "filename": "Fyldig middelhavsstuing med skalldyr.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Fyldig middelhavsstuing med skalldyr.png",
+      "bytes": 2763913,
+      "sha256": "5601974e03c8e07e4afc937a4db471b80e05f40beba761cf27eff7697a90a60b",
+      "git_blob_sha": "7bc8647e223b7342f32720273441ccc310924d0c",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_e79563ccf17c8191bb81ad315c3a9e05"
+    },
+    {
+      "filename": "Fylt aubergine med middelhavssalat.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Fylt aubergine med middelhavssalat.png",
+      "bytes": 3247914,
+      "sha256": "dea19b8a237b141f626fb38617963cf480ac18bfca35bde8bcc0c2f9b3a9e215",
+      "git_blob_sha": "d757a89bb7a7d12fc105e1c4406d269e20250eaf",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_6803876a36408191a666489bb05c79c1"
+    },
+    {
+      "filename": "Grillet babyblekksprut med kremete bønner.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Grillet babyblekksprut med kremete bønner.png",
+      "bytes": 3292324,
+      "sha256": "93aa85ff603114395191ecb1d83ea2e93eba7b184d984616eadbfb10969ea690",
+      "git_blob_sha": "dfd6ec5f5d946baf9e57b271230d10276b542733",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_4e7cd38534c48191828c25c7bc22cebe"
+    },
+    {
+      "filename": "Grillet blekksprut med hvitbønnegryte.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Grillet blekksprut med hvitbønnegryte.png",
+      "bytes": 2262082,
+      "sha256": "0ca5a3491539537e328a576a5fc4969b0856e81768c060b8fdfe13075546c8f3",
+      "git_blob_sha": "873df80a4693e0cc087b7741d5a79e4feb181ea1",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_00fd0a18fc6c819198f28b51e30b901f"
+    },
+    {
+      "filename": "Grillet blekksprut med kremet mos.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Grillet blekksprut med kremet mos.png",
+      "bytes": 3209777,
+      "sha256": "99e978774f0d44e529472839269808a67c4f054d2557e26eece5e04616770a18",
+      "git_blob_sha": "54c47434cc84b20b43a4e4899fd9d6d05a8a1b12",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_decee0b411508191a20b50c6a92344f7"
+    },
+    {
+      "filename": "Grillet blekksprut med kremet puré.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Grillet blekksprut med kremet puré.png",
+      "bytes": 2496437,
+      "sha256": "485569f120085aeed8bb099d40e60a0526f0b28e0e118b1facbe10e8aabf3e57",
+      "git_blob_sha": "312385ee05bc7dc219f8a5aa55dd715ada54f684",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_85d2fac31aac8191a346a6ccb1cbb90f"
+    },
+    {
+      "filename": "Grillet blekksprut med oveterte garnityr.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Grillet blekksprut med oveterte garnityr.png",
+      "bytes": 3155122,
+      "sha256": "48e90b7e705b7a008217d5b9a6abf70ff4333bb553921aaf936f4ecb4769a576",
+      "git_blob_sha": "f8b4c65584fc665a8d3ded3ae701550b6c1a510d",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_0a71de2a44dc8191bf90a211b6b09ba9"
+    },
+    {
+      "filename": "Grillet blekksprut med ovnsbakte poteter.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Grillet blekksprut med ovnsbakte poteter.png",
+      "bytes": 2563876,
+      "sha256": "81e133bad2dc8228b9bf1f5e133cbb618c4de8d2c834c96326d2b4d47fb3726d",
+      "git_blob_sha": "ff5d36ab73271b9bcd42a9026a8fd5e2c02f2111",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_e30dc3a486008191a141600d98359ae0"
+    },
+    {
+      "filename": "Grillet blekksprut med paprika og poteter.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Grillet blekksprut med paprika og poteter.png",
+      "bytes": 2740935,
+      "sha256": "a9ee7b13923a44f2d3a35c6f95a82d5ec944c769242d5190408954c9fdc88c35",
+      "git_blob_sha": "33208608b17bf0f4a35691a5c0fde89b64d1aa93",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_d4d8ffe51c588191a5eb7ef152fe9f24"
+    },
+    {
+      "filename": "Grillet blekksprut med poteter og oliven.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Grillet blekksprut med poteter og oliven.png",
+      "bytes": 2634441,
+      "sha256": "079b7ff575bfd0c8112e58d8796a45df1c2af6c3b74b43e747c8f40c2029890b",
+      "git_blob_sha": "81d21d417a0a233344878f9e811cd3a9ee21fb8a",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_8adc9feae67081918c3d513dcafca125"
+    },
+    {
+      "filename": "Grillet blekksprut med potetpuré.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Grillet blekksprut med potetpuré.png",
+      "bytes": 2699285,
+      "sha256": "534a82fb2ae3a67e3bd6c19fb964ad3473f88d538089f1191b4be209f84fdb48",
+      "git_blob_sha": "0613000d196b6079102a53bccd46b7df38ed89aa",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_8cfa2ed3cf7481919aafbf8471dcf235"
+    },
+    {
+      "filename": "Katalansk bønnesalat med torsk.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Katalansk bønnesalat med torsk.png",
+      "bytes": 2539858,
+      "sha256": "bd396b96f0c73a24d9b56121ab6161f4d7921159ffeca5101a5fa28b9a77f1ba",
+      "git_blob_sha": "a83c442bfce3409e70228138f3f96d929a05f8bd",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_6e34327f8f54819183a38e449fa4a969"
+    },
+    {
+      "filename": "Katalansk grillet blekksprut med kremet puré.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Katalansk grillet blekksprut med kremet puré.png",
+      "bytes": 3059722,
+      "sha256": "c1393b9b6b823a173becb2fa3b3d7543bc4fe8733f5c7749a1df439792be62ce",
+      "git_blob_sha": "fc3829d5925be8f98229a44bd17650b8e6969381",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_689ae4667ea8819190ac301007515484"
+    },
+    {
+      "filename": "Rustikk fylt paprika med torsk.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Rustikk fylt paprika med torsk.png",
+      "bytes": 2883957,
+      "sha256": "b83becdc2f78b485afef3a6b1ad3d72672d844052b0d2704c54bb63b81eb261e",
+      "git_blob_sha": "1442eb5d8a9e08452b7d9b09a3c9088495cac30b",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_b14614245ea08191926100134d24397c"
+    },
+    {
+      "filename": "Rustikk kylling med sjøkreps i tomatsaus.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Rustikk kylling med sjøkreps i tomatsaus.png",
+      "bytes": 2641239,
+      "sha256": "0bdc3d742950dc0152781323745a6682a7ba0e022abdcf4851fafb45dd8d8262",
+      "git_blob_sha": "858a1ed8da4025ec54db9517947d19088f73e411",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_00912b5a1b9481919ba3cd8af659f1ca"
+    },
+    {
+      "filename": "Rustikk sjømatgryte med brød.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Rustikk sjømatgryte med brød.png",
+      "bytes": 2709405,
+      "sha256": "304103131499cfabd6afb6fc8ff606bbfee8ac7f4ecf225528646fc880b66aa4",
+      "git_blob_sha": "bece1111f07557f52382822bf588ae7426704abc",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_909e8f728f888191bd5d64cd8e2e63cb"
+    },
+    {
+      "filename": "Rustikk sjømatgryte med reker og blåskjell.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Rustikk sjømatgryte med reker og blåskjell.png",
+      "bytes": 2554410,
+      "sha256": "993133e50da45e265a732a21fd263528165cfa93cbfb5ecdde22a08d45993660",
+      "git_blob_sha": "860d76ed89a6364a073b6f62b0dd0ad6ebe50f3d",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_b24a058fe41081919cba3396d17196d1"
+    },
+    {
+      "filename": "Rustikk sjømatris med hummer og sitron.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Rustikk sjømatris med hummer og sitron.png",
+      "bytes": 2956041,
+      "sha256": "0762b4d8a16c51008a75453f84bfad2c9afcae580e27f927c1c202f261f97c2a",
+      "git_blob_sha": "cd5ee610941b39cbf7b3e07199e16c3268c44bf7",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_a732adcab6c48191b96c5086a59c9aa7"
+    },
+    {
+      "filename": "Rustikk sjømatris med sitron.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Rustikk sjømatris med sitron.png",
+      "bytes": 2592978,
+      "sha256": "83c0e623b3aee1e99e0e7bf2b12c188489b6a543056acea12497193cbcbd08e7",
+      "git_blob_sha": "fe675c03fe0fd1a708ff0bc7949a3d6070d2c51e",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_1be17b49a5ec81919368a9336f86457e"
+    },
+    {
+      "filename": "Sjømatris med hummer og sitron.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Sjømatris med hummer og sitron.png",
+      "bytes": 2845355,
+      "sha256": "f8ebefbba806931b310b19ab4051c361d40dcb97b3b7d32603aa8befbf51129e",
+      "git_blob_sha": "5dacea52026297ffdff723c68bd70948dafdde37",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_e23ea91c3c54819190eb59493e51b731"
+    },
+    {
+      "filename": "Spansk kylling med oliven og artisjokk.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Spansk kylling med oliven og artisjokk.png",
+      "bytes": 3027297,
+      "sha256": "e335f043babc64c512a22581ad8bdf31667d7b84fda40c612d7e90a3f596e499",
+      "git_blob_sha": "dd449b5e1533b647bf97868288d33c9144febcf2",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_1807dcb8be8481919c57fb634bad089a"
+    },
+    {
+      "filename": "Spansk kylling med sjøkreps og grønnsaker.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Spansk kylling med sjøkreps og grønnsaker.png",
+      "bytes": 3004496,
+      "sha256": "3750f41b771c0cb3ebc6cb936173b1923015999ec6d1e8216410a6fe300836d6",
+      "git_blob_sha": "7db1ae8a45e9ba97c02db6c0ebfc6bc3e3fab654",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_bd5edbe559a48191a8503b28db019ff5"
+    },
+    {
+      "filename": "Sprøstekt fisk med bønner og grillet sitron.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Sprøstekt fisk med bønner og grillet sitron.png",
+      "bytes": 2388643,
+      "sha256": "5bcd5f7787d41420a5a9fd30089aac6fed7d46b400426ffbc72e0b36f664e08b",
+      "git_blob_sha": "86ef326b1e3a1c5f09166eb08ec1928dad02d25e",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "library_file_id": "libfile_efc6004c39c8819196144224bc335fed"
+    },
+    {
+      "filename": "Torsk med katalansk grønnsaksstuing.png",
+      "repository_path": "assets/fysen-dish-originals/archive/generated-25/Torsk med katalansk grønnsaksstuing.png",
+      "bytes": 2856574,
+      "sha256": "1f5876f2c9022b9a02a447ac3337f76a20d75e526195c651c469a000e831f538",
+      "git_blob_sha": "836803697ec21a3bfb9896202eae95fa17eef0d2",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "library_file_id": "libfile_6df5f81467308191907b74d0143ff28a"
+    }
+  ]
+}
