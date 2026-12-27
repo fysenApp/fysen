@@ -1,0 +1,84 @@
+{
+  "images": [
+    {
+      "id": "chili-cheese-bites",
+      "file": "chili-cheese-bites.png",
+      "sha256": "9f7de9c59e22d527d61bb961a0478d2e4264b0352678f2668f08a7fdd9cdbcf5",
+      "bytes": 2737320,
+      "generationFile": "exec-4f89d558-75ca-4bd0-9c1f-ccbf7d9f10ed.png",
+      "prompt": "Seven small golden round crispy breaded cheese and jalapeno bites. One broken open showing molten yellow-white cheese with finely chopped green jalapeno. On dark plate, no fries, nuggets, mozzarella sticks or sauce bowls."
+    },
+    {
+      "id": "gulrotkake",
+      "file": "gulrotkake.png",
+      "sha256": "2ce2d2a51ad9c2bb5b63325b609505c77b24c13abaa76122f8bd1d82ec08329e",
+      "bytes": 2356846,
+      "generationFile": "exec-4037bae2-ad63-4b70-ad74-e21d743dba53.png",
+      "prompt": "One triangular slice of moist carrot layer cake with visible fine orange carrot flecks and delicate walnut pieces in brown spiced crumb. Thick ivory cream cheese frosting on top and between two layers. One tiny walnut garnish. On dark dessert plate. No extra whole cake."
+    },
+    {
+      "id": "bananbrod",
+      "file": "bananbrod.png",
+      "sha256": "777b89df6b727595dc9df802bf088ee62e9eb07125dfed4b2622ee65a957d7fa",
+      "bytes": 2770348,
+      "generationFile": "exec-a11007ea-a49e-4431-89ad-25cad7c908ed.png",
+      "prompt": "Two thick overlapping slices of rustic banana loaf cake with tan moist dense crumb, natural banana flecks and brown baked crust. A small piece of unsliced loaf behind them on same dark plate. No cream frosting, no blueberries, no banana fruit beside plate."
+    },
+    {
+      "id": "lamb-korma",
+      "file": "lamb-korma.png",
+      "sha256": "a3aebc01d1ceb3d25c43bfa9fef3d6bc525e02d45b1e8f4b304988b270d9d8b9",
+      "bytes": 2608485,
+      "generationFile": "exec-016b44f5-d316-466a-a615-220b7d681721.png",
+      "prompt": "Tender cooked lamb cubes with visibly browned meat fibers in a mild pale golden creamy nut-based korma sauce. Small scatter of thin almond slivers, in dark shallow bowl. Meat is lamb, not pale chicken; no rice, naan or side dishes."
+    },
+    {
+      "id": "brownie",
+      "file": "brownie.png",
+      "sha256": "a90c8fcf47d323d880fb736ebd7447fe9a6d6ee0dfdc6c7485227cfa0bc115df",
+      "bytes": 2471354,
+      "generationFile": "exec-2139dead-d662-4615-9144-e3ff1c813d27.png",
+      "prompt": "Two compact thick square dark chocolate brownies, one slightly stacked on the other, glossy crackled tops, dense fudgy dark centers visible on cut edges. Minimal cocoa crumbs, on dark plate. No ice cream, frosting, fruit or nuts."
+    },
+    {
+      "id": "kanelbolle",
+      "file": "kanelbolle.png",
+      "sha256": "7c0a2533432f39ea13ec992b8b6a93e0f9d16594e2e5bcd034b2aad1c19ec32e",
+      "bytes": 2409385,
+      "generationFile": "exec-2b3cef70-252d-4d01-97ea-352ecb6b926b.png",
+      "prompt": "One classic Scandinavian cinnamon spiral bun, golden brown baked dough, clearly visible dark cinnamon-sugar spiral, light pearl sugar sprinkled on top. On dark dessert plate. No white icing or cream, no croissant."
+    },
+    {
+      "id": "sashimi",
+      "file": "sashimi.png",
+      "sha256": "5b84558b49e945be45720ccb76415aca2ec64529b6d7be3757a324df4206e273",
+      "bytes": 2548903,
+      "generationFile": "exec-acd248f3-aa9e-48e9-bd02-81304e8bcf20.png",
+      "prompt": "A small carefully arranged mixed sashimi platter: distinct thick raw orange salmon slices with white marbling, deep red tuna slices and ivory scallop slices. Very modest shredded daikon, small wasabi mound and pink pickled ginger, dark rectangular ceramic plate. No rice, sushi rolls or nigiri."
+    },
+    {
+      "id": "kyllingsnadder",
+      "file": "kyllingsnadder.png",
+      "sha256": "79e20a83b3fc6fd33149e2d12536ba658e029b2afbcea9907b122f9e205b1363",
+      "bytes": 2676991,
+      "generationFile": "exec-9d30c7e8-390b-43c5-9482-313086916055.png",
+      "prompt": "Norwegian chicken snadder platter: grilled golden chicken strips sauteed with onion, bell pepper and champignon mushrooms, golden french fries alongside and a small portion of pale yellow bearnaise sauce. Dark charcoal round plate. No beef, no whole roast chicken."
+    },
+    {
+      "id": "blabaermuffin",
+      "file": "blabaermuffin.png",
+      "sha256": "a20dd28d3c25d75998e43963fb527b887235897487cd3d9dc4ab18ef376859bd",
+      "bytes": 2696375,
+      "generationFile": "exec-f9ab72c2-e8d7-4660-aa27-dea0b6f93dea.png",
+      "prompt": "One large bakery blueberry muffin with a domed golden crumbly top, distinct natural blue-purple baked blueberries, brown pleated paper baking liner; a small broken piece beside it revealing soft cream crumb and blueberry pockets. On dark plate. No frosting or extra fruit."
+    },
+    {
+      "id": "club-sandwich",
+      "file": "club-sandwich.png",
+      "sha256": "74bffed308ba6f76018186743760b8dd86dc36a2a911cba4c910355197f78c5b",
+      "bytes": 2720479,
+      "generationFile": "exec-2fe4d8aa-05b7-4ca4-95a8-c58e4b24637b.png",
+      "prompt": "A classic toasted triple-decker chicken club sandwich cut into two triangular halves, with visibly separate toasted bread layers, grilled chicken, crispy bacon, lettuce, tomato and mayonnaise. On dark plate, two plain wooden picks holding sandwich halves. No cheese, fries or extra bowls."
+    }
+  ]
+}

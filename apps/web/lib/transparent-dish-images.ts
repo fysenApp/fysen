@@ -2477,6 +2477,66 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/gresk-salat.webp",
     "sourceSha256": "204258be43d5c4de10c864520804d2461aaa040fc75309ab50f73ba186b07ec5",
     "sha256": "b544b738a39a2bf553c969168b0f5f5b31654289db3a751fc9a6a38ed460a462"
+  },
+  "chili-cheese-bites": {
+    "source": "chili-cheese-bites-thumb-512.avif",
+    "file": "dish-cutouts/chili-cheese-bites.webp",
+    "sourceSha256": "55c29c30714618e92abb31fae226b38b652d2ada3a34eaf1ada97b3d41ece94f",
+    "sha256": "7098fa4eee53b3cab75607160dcdcd8d8e8e7ce2a433c6cd452bb456a9524b24"
+  },
+  "gulrotkake": {
+    "source": "gulrotkake-thumb-512.avif",
+    "file": "dish-cutouts/gulrotkake.webp",
+    "sourceSha256": "1afd1b33cb908c98ad924776a3829f1438674a4e3fcac71a39b92e173824ecba",
+    "sha256": "80bfd4bb2e7a6c836837ed1c2e8b26174facba48f77736d2d609b84070c62d93"
+  },
+  "bananbrod": {
+    "source": "bananbrod-thumb-512.avif",
+    "file": "dish-cutouts/bananbrod.webp",
+    "sourceSha256": "897a950a969ca692f913f354831f1a384b56dd7ba3a75b984710a83111077ac3",
+    "sha256": "44ab5939608160ccbabdbc46335d762eccb3c99d00f3c673340c51fbe6344f5b"
+  },
+  "lamb-korma": {
+    "source": "lamb-korma-thumb-512.avif",
+    "file": "dish-cutouts/lamb-korma.webp",
+    "sourceSha256": "be4aab01b58825ccf03c7e89177666016098e1ad5c5452140ab2ec26fd199e1f",
+    "sha256": "e5061e1630ddfb3fc2e51f35ff8fb0d256a4b23e75a50d8f698c6638c1343bed"
+  },
+  "brownie": {
+    "source": "brownie-thumb-512.avif",
+    "file": "dish-cutouts/brownie.webp",
+    "sourceSha256": "8a505b0a9f5928d974eb5592a578bc8c286f1c52786ed187401f8cc6bcbd8b1b",
+    "sha256": "6695901b1474c617a4bc21703a418ab37cdc44abce057d206511f79b78501d41"
+  },
+  "kanelbolle": {
+    "source": "kanelbolle-thumb-512.avif",
+    "file": "dish-cutouts/kanelbolle.webp",
+    "sourceSha256": "8b84e60d7d2a38e93c0363cbe5ba19f16d03798f739f254e04d38afc09afae64",
+    "sha256": "80166094b0d037baabe785653f8117a475e1655ade2aced998d72fe6d92f6db8"
+  },
+  "sashimi": {
+    "source": "sashimi-thumb-512.avif",
+    "file": "dish-cutouts/sashimi.webp",
+    "sourceSha256": "f8bc92b76099028d2cd931f2ee4c3aad767d956b980ac71908fd5a6442bc6d39",
+    "sha256": "bffe801e67e362746ece7a675b4d5985e99a794bc8fbe5ee0f9816cff792791c"
+  },
+  "kyllingsnadder": {
+    "source": "kyllingsnadder-thumb-512.avif",
+    "file": "dish-cutouts/kyllingsnadder.webp",
+    "sourceSha256": "6f4c8709fed3b182d7984d03911103433e17abc9def045b9cd77ca8274d66bee",
+    "sha256": "7bef5d6481a5b77ffb4c558455261b66e8da0850f92694bf75be0f0c8deda3af"
+  },
+  "blabaermuffin": {
+    "source": "blabaermuffin-thumb-512.avif",
+    "file": "dish-cutouts/blabaermuffin.webp",
+    "sourceSha256": "aa393f21bb70bf3bca54cd67a34e2efa440d151421b755e679898d4b902e7fcb",
+    "sha256": "dd8586f68e67d145820fb976bacfaa8b3fb279cfc85934f7ded1c9689eb4e791"
+  },
+  "club-sandwich": {
+    "source": "club-sandwich-thumb-512.avif",
+    "file": "dish-cutouts/club-sandwich.webp",
+    "sourceSha256": "675b8683550d81b2adb3d1dd1b6609164ecb529aa8b13e5fbdbf8764c52341f2",
+    "sha256": "bcfe2af0dfb2cb277d7711f1a1514a26eb4106df1b182769ff4abedc5e3dae8f"
   }
 };
 
@@ -2495,5 +2555,6 @@ export function transparentDishCovers<T extends { id: string; atlas: string }>(
     return cutout ? [{ ...image, cutout }] : [];
   });
 }
+
 
 
