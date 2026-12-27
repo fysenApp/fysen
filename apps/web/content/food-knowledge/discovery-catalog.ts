@@ -505,6 +505,17 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "fish-and-chips", name: "Fish and chips", query: "fish and chips", aliases: ["fish & chips"], cuisine: "Britisk", region: "Storbritannia", explorerPriority: 90 },
   { id: "chicken-korma", name: "Kylling korma", query: "kylling korma", aliases: ["chicken korma"], cuisine: "Indisk", region: "Sør-Asia", explorerPriority: 90 },
   { id: "biffsnadder", name: "Biffsnadder", query: "biffsnadder", aliases: [], cuisine: "Nordisk", region: "Norge", explorerPriority: 90 },
+  // Menu-priority batch 403–412. Qualified names avoid unrelated menu dishes.
+  { id: "pizza-kebab", name: "Kebabpizza", query: "kebabpizza", aliases: ["kebab pizza"], cuisine: "Italiensk", region: "Skandinavia", explorerPriority: 90 },
+  { id: "pizza-diavola", name: "Pizza diavola", query: "pizza diavola", aliases: [], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "pizza-quattro-formaggi", name: "Quattro formaggi", query: "pizza quattro formaggi", aliases: ["quattro formaggi"], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "vegetar-varruller", name: "Vegetariske vårruller", query: "vegetariske vårruller", aliases: ["vegetar vårruller", "vegetarian spring rolls"], cuisine: "Asiatisk", region: "Øst-Asia", explorerPriority: 90 },
+  { id: "onion-rings", name: "Løkringer", query: "løkringer", aliases: ["onion rings"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "calzone", name: "Calzone", query: "calzone", aliases: [], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "kyllingsalat", name: "Kyllingsalat", query: "kyllingsalat", aliases: ["chicken salad"], cuisine: "Nordisk", region: "Norge", explorerPriority: 90 },
+  { id: "mango-chicken-curry", name: "Kylling i mangosaus", query: "kylling i mangosaus", aliases: ["mango chicken curry"], cuisine: "Indisk", region: "Sør-Asia", explorerPriority: 90 },
+  { id: "mozzarella-sticks", name: "Mozzarellasticks", query: "mozzarellasticks", aliases: ["mozzarella sticks"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "gresk-salat", name: "Gresk salat", query: "gresk salat", aliases: ["greek salad", "horiatiki"], cuisine: "Gresk", region: "Hellas", explorerPriority: 90 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
@@ -519,4 +530,5 @@ export const foodDiscoveryCatalog: readonly FoodDishCatalogEntry[] = [
   ...foodDishCatalog,
   ...productionBackedMatlystDishes,
 ];
+
 

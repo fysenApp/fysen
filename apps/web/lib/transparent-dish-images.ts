@@ -2417,6 +2417,66 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/biffsnadder.webp",
     "sourceSha256": "dfaf4ef618ee0228ff95812728eb30332157c3acfd5b5bf9346b2c2f12a1b514",
     "sha256": "59d4123723819242ba5ab200696f6e8a0d00d4d485fc63a22e9c2f05386297d7"
+  },
+  "pizza-kebab": {
+    "source": "pizza-kebab-thumb-512.avif",
+    "file": "dish-cutouts/pizza-kebab.webp",
+    "sourceSha256": "886e7a5b24d56c01874ca6ef6643965329a67a0ac2a842498b0fe4a3aca02d5b",
+    "sha256": "18fd7dffc25322b2532db4f7e8f62a0bacb266bc136093fa2a8b2dd100c57f3b"
+  },
+  "pizza-diavola": {
+    "source": "pizza-diavola-thumb-512.avif",
+    "file": "dish-cutouts/pizza-diavola.webp",
+    "sourceSha256": "1b196434b36d71463c631073d9448c2cd4aa6096023a056ba2e43df8427c6f4b",
+    "sha256": "370aa37a413c8fe6ee6a1536cf22f963b68d27aca87434fca1a8fff71881b38d"
+  },
+  "pizza-quattro-formaggi": {
+    "source": "pizza-quattro-formaggi-thumb-512.avif",
+    "file": "dish-cutouts/pizza-quattro-formaggi.webp",
+    "sourceSha256": "250885f10378ff1cc8d573bd031871189e760aedbbe21fbdbb796b600cf86c46",
+    "sha256": "40b0637f8693f2e6fffd088dc78882e95b52ab2f0f5be44064ab5531b25f1544"
+  },
+  "vegetar-varruller": {
+    "source": "vegetar-varruller-thumb-512.avif",
+    "file": "dish-cutouts/vegetar-varruller.webp",
+    "sourceSha256": "ab2ddf76d7064340e08234361f3b53e409ca3b6dc54d82597c5422913a0dd268",
+    "sha256": "75c85b667982b3257b36780ae1c95d3baba09c8a94ab6b7eaedd53ff91241797"
+  },
+  "onion-rings": {
+    "source": "onion-rings-thumb-512.avif",
+    "file": "dish-cutouts/onion-rings.webp",
+    "sourceSha256": "166a996ad079919413cc16bc0190f6be332d8437e1685ec1de04b9ea5be5b16a",
+    "sha256": "f410da64e5214469d797bfa988f47799a2aa7dd1c540f7357a96433d3b9595a0"
+  },
+  "calzone": {
+    "source": "calzone-thumb-512.avif",
+    "file": "dish-cutouts/calzone.webp",
+    "sourceSha256": "2741f1d6774b9ac1ff4252886312c171d795411c6e905ba65222a4cc52228dce",
+    "sha256": "9adbeae57ba395fddae8b36ec22d45272617f57edf8c542b72d305e83693df86"
+  },
+  "kyllingsalat": {
+    "source": "kyllingsalat-thumb-512.avif",
+    "file": "dish-cutouts/kyllingsalat.webp",
+    "sourceSha256": "04843bcc7b30e1c91cc8cfb92d4b7d2a2a28fdb040ca433a0e80a048d88e1228",
+    "sha256": "09898977375a647a29b8ff04a2d6ee08de9e2e8cde28308cb5c0fca83d51dbda"
+  },
+  "mango-chicken-curry": {
+    "source": "mango-chicken-curry-thumb-512.avif",
+    "file": "dish-cutouts/mango-chicken-curry.webp",
+    "sourceSha256": "d6422f3cff1eb80394974c80ca588512f21b28c4e8d2bf9f7c57df22977b91f6",
+    "sha256": "283c6b2bbd949350294315f2952169182e679a516404bfae4c016bba0187b67c"
+  },
+  "mozzarella-sticks": {
+    "source": "mozzarella-sticks-thumb-512.avif",
+    "file": "dish-cutouts/mozzarella-sticks.webp",
+    "sourceSha256": "8a1edd83280d49aed44a727bd65efd23c0998533aba27b7cb5db07cd02ed865a",
+    "sha256": "eaf26968c4c5f7f370da17998dc8fe1a92493a9687c1d4001d41ca7a48297c60"
+  },
+  "gresk-salat": {
+    "source": "gresk-salat-thumb-512.avif",
+    "file": "dish-cutouts/gresk-salat.webp",
+    "sourceSha256": "204258be43d5c4de10c864520804d2461aaa040fc75309ab50f73ba186b07ec5",
+    "sha256": "b544b738a39a2bf553c969168b0f5f5b31654289db3a751fc9a6a38ed460a462"
   }
 };
 
@@ -2435,4 +2495,5 @@ export function transparentDishCovers<T extends { id: string; atlas: string }>(
     return cutout ? [{ ...image, cutout }] : [];
   });
 }
+
 

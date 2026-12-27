@@ -1,0 +1,84 @@
+{
+  "images": [
+    {
+      "id": "pizza-kebab",
+      "file": "pizza-kebab.png",
+      "sha256": "ecfb4e0d3f73f8deafea7692dd953674d85429691a5739b2fd7980de3d46de41",
+      "bytes": 3157099,
+      "generationFile": "exec-4594cc8c-eb61-49b9-94e6-be80ff73663b.png",
+      "prompt": "Whole round Scandinavian kebab pizza, tomato sauce and mozzarella topped with thin shaved browned beef doner meat, sliced onion, mild green pickled peppers and light drizzle of garlic kebab sauce. Not meat skewers. Entire pizza and dark plate."
+    },
+    {
+      "id": "pizza-diavola",
+      "file": "pizza-diavola.png",
+      "sha256": "b7a3bc562e93fd033e4a7fa71af8155063d6dd02ac50141f524fe01f12bd705f",
+      "bytes": 3144117,
+      "generationFile": "exec-ef47b215-66b6-470c-9b3f-4317895bde7c.png",
+      "prompt": "Whole round Italian diavola pizza, tomato sauce, mozzarella and spicy red salami slices with a few red chili slices, browned puffy crust. Not pasta, no ham or pineapple."
+    },
+    {
+      "id": "pizza-quattro-formaggi",
+      "file": "pizza-quattro-formaggi.png",
+      "sha256": "f7efd50d9388c7ac2a7d7778f3f94fc25fdcbb6f3d9147ad8b278c658aa01425",
+      "bytes": 3027823,
+      "generationFile": "exec-8391ac4f-9703-4d89-a474-caa9a6361617.png",
+      "prompt": "Whole round four-cheese white pizza: mozzarella, distinct small gorgonzola blue cheese areas, provolone and parmesan. Visibly melted mottled ivory and golden cheeses, browned crust, no tomato sauce, meat, mushrooms or vegetables."
+    },
+    {
+      "id": "vegetar-varruller",
+      "file": "vegetar-varruller.png",
+      "sha256": "b7d61e2d1220f310869074c7bc4b3b2ab0b554095ab48da1b72509cec56d8fab",
+      "bytes": 2748437,
+      "generationFile": "exec-652f2eb6-ad55-4c4a-9e07-b9c970529975.png",
+      "prompt": "Five golden deep fried crispy vegetable spring rolls on a dark plate, one cut diagonally to show fine cabbage and carrot vegetable filling. Small dark ramekin of sweet chili sauce. No meat or prawns. Opaque crisp wrappers, not translucent fresh summer rolls."
+    },
+    {
+      "id": "onion-rings",
+      "file": "onion-rings.png",
+      "sha256": "9d271844d597b709153970248f117a018c8d2e7a6c23044df7da5dc4dd7ed4e5",
+      "bytes": 2672706,
+      "generationFile": "exec-b5b91b27-576e-4bc8-a175-17c283bbfb7f.png",
+      "prompt": "A modest stack of golden crisp battered onion rings, one broken ring exposing white cooked onion layers. Dark plate, tiny dark ramekin of dip. No fries, nuggets or mozzarella sticks."
+    },
+    {
+      "id": "calzone",
+      "file": "calzone.png",
+      "sha256": "c768b49d6e8360fddd434df43fe75d58d1d8d35162fb2491cb1a07ad0e722fe8",
+      "bytes": 2868116,
+      "generationFile": "exec-96ca927c-c6d2-4463-94e8-772f6c96797d.png",
+      "prompt": "One golden oven-baked crescent shaped folded pizza with a crimped sealed edge on a dark plate. A cut end reveals cooked ham, tomato sauce and melted mozzarella. Not a flat pizza or pastry pie."
+    },
+    {
+      "id": "kyllingsalat",
+      "file": "kyllingsalat.png",
+      "sha256": "f2e2e68ddd2075edca53eb448d8530f85a28ba24f7206be486a8a0bcc73bae28",
+      "bytes": 2609044,
+      "generationFile": "exec-dbdc041b-3389-446a-8412-4f60a867401f.png",
+      "prompt": "Mixed fresh salad with recognizable grilled chicken strips, lettuce, cherry tomatoes, cucumber, bell pepper and a little sweetcorn, light dressing. Shallow dark bowl. No croutons, parmesan, pasta or Caesar style dressing."
+    },
+    {
+      "id": "mango-chicken-curry",
+      "file": "mango-chicken-curry.png",
+      "sha256": "59827a13db1cd49b51eae8c4fc39dde95974bc8e73cd827dbb0369a7d1f8de35",
+      "bytes": 2405851,
+      "generationFile": "exec-2b8f787f-c45a-4055-bb0c-b147f7c41020.png",
+      "prompt": "Indian mango chicken curry in shallow dark charcoal bowl. Visible chicken chunks in smooth rich pale yellow orange mango cream sauce, a few small golden mango pieces, very sparse almond slivers. No poke bowl, salad, rice or side dishes."
+    },
+    {
+      "id": "mozzarella-sticks",
+      "file": "mozzarella-sticks.png",
+      "sha256": "b1f489e37985ac824c7cecf3dc95f11929bc0fa1575183ea6ec4687c60c0cc04",
+      "bytes": 2836762,
+      "generationFile": "exec-86461e3c-4406-4d68-b4fd-7bd1a2ad824a.png",
+      "prompt": "Six golden breaded mozzarella sticks on dark charcoal plate, one split in two with short realistic melted white cheese stretch revealing cheese filling. Small dark ramekin of tomato dip. No chicken nuggets or onion rings."
+    },
+    {
+      "id": "gresk-salat",
+      "file": "gresk-salat.png",
+      "sha256": "9856964fb97afcd6d0569922df78110c24ba6aedeba7c4cdcecdb5d7af43a48b",
+      "bytes": 2594842,
+      "generationFile": "exec-2d8be206-b145-436c-862d-51f15bb721d7.png",
+      "prompt": "Traditional Greek horiatiki salad in shallow dark charcoal bowl: chunky ripe tomatoes, cucumber, green bell pepper, thin red onion, black kalamata olives and thick feta cheese slab with dried oregano and olive oil. No lettuce, chicken or pasta."
+    }
+  ]
+}
