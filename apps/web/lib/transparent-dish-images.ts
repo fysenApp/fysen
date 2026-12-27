@@ -2361,62 +2361,62 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
   "hamburger": {
     "source": "hamburger-thumb-512.avif",
     "file": "dish-cutouts/hamburger.webp",
-    "sourceSha256": "0cb810dbecb64461f1cf871e632744750548cd50e99dd6c068c74700f1176e27",
-    "sha256": "83887577655020949f2f511205b46ef8c9929d42168d74b75fe81ec913e9dec6"
+    "sourceSha256": "0ee61f3c671e2e246b7088b5d8b21a94ada85f75f358a945a6d4749d5e03a1b7",
+    "sha256": "758d1f12c8cca6b5beb17a0e60b52904046ceee65b31c6b907da1fe1407e47f8"
   },
   "kebabtallerken": {
     "source": "kebabtallerken-thumb-512.avif",
     "file": "dish-cutouts/kebabtallerken.webp",
-    "sourceSha256": "27e76dd8712011f7a70c46caf2d332fc4c3c050f95d7244e4d34ac36f055ec1c",
-    "sha256": "4cf68cb67bd7b038ad7dcf2bc4e2741679f5b30757c9d2349ede4cdc6021f46b"
+    "sourceSha256": "cd3752e07cc0c476ba32020c8766a023abb148f52166f37fe3429d8588531be1",
+    "sha256": "4965c53d8d30595e1ccd6c9a7b548f8a41f5e7a1672f2b97dbe15e48ba3cae97"
   },
   "pizza-pepperoni": {
     "source": "pizza-pepperoni-thumb-512.avif",
     "file": "dish-cutouts/pizza-pepperoni.webp",
-    "sourceSha256": "53ad4f19d1a63ba507bd2d55146d51bfdb882962451fcb861da997e0d2f73a67",
-    "sha256": "72d342b27959e4105e22771c570ac718c16ca2bd815289ff83b395aa94f28fcf"
+    "sourceSha256": "6c02c1310057884bd047e4100d8256da80de208d1a716768ffc703e8262197f2",
+    "sha256": "065e885f281d6fbd57bbe3154ec48c9c7c337508bc00594aecc573497280d4dc"
   },
   "pizza-capricciosa": {
     "source": "pizza-capricciosa-thumb-512.avif",
     "file": "dish-cutouts/pizza-capricciosa.webp",
-    "sourceSha256": "057427dd96167982646e8f8b36a3c905d44adb23b2056a87710f6e672ddbe2be",
-    "sha256": "e2c75eba5779a522abe52a09c1d5a2c02e961bec66b8b031c0cca74b8c9d45be"
+    "sourceSha256": "42e849ed35f7ab717a6cee2a1c33ce7d5f4e89a22a0527e00488df4e493767fb",
+    "sha256": "a99e1ea617e1c6cf9dca2a88d558386928266c9b4c0dd2104fcb3d83cd948b8c"
   },
   "chicken-nuggets": {
     "source": "chicken-nuggets-thumb-512.avif",
     "file": "dish-cutouts/chicken-nuggets.webp",
-    "sourceSha256": "c14f05569e94b628b617779f134bd6ab88473980cceb662213e3661728b48aa7",
-    "sha256": "91d8d59e270ac240800d0b0d809120afba36abc24b99b41cbf9388b7db1ff57c"
+    "sourceSha256": "50237ad4fe5d10dffb29fa4c987363a66a135292a5626fda44b2e113a85becbe",
+    "sha256": "853a932ffc99d02843beeaac0604dbd2bcae90b74b067d22deac1180ed7deb1e"
   },
   "pizza-hawaii": {
     "source": "pizza-hawaii-thumb-512.avif",
     "file": "dish-cutouts/pizza-hawaii.webp",
-    "sourceSha256": "d24a47759532d68783edf258de6aa8188e46f0ac91920638bc503ad58c950f71",
-    "sha256": "dcb5d87ea5027214b2fea4c3386aa5d3f915153440c2b48417fd01f6943536b8"
+    "sourceSha256": "094e3b4e33676fe63b40f31c27c871bea8880ea3505e33c08bddefbd928a56eb",
+    "sha256": "c81837e4dbcb5946f5e9e6d50f784f62ff4f5e166ff79946765cb208cca107ce"
   },
   "edamame": {
     "source": "edamame-thumb-512.avif",
     "file": "dish-cutouts/edamame.webp",
-    "sourceSha256": "12cc277510b0d375883cd8eb5b4aaa617b729e75402bb69f83eef8fa546cce26",
-    "sha256": "bbb2e93b5fdbdde4d5bb8bdaa8cac50972000f3467486844a6903b531e40a536"
+    "sourceSha256": "7b4d3091b8863ed3096f98b6a3e2a168b92d73caa5b457c4cfb6eea8de012a90",
+    "sha256": "da4a015c1b326cc5894be6d18069dc49fcbf31b549ea48f44365004141ea0856"
   },
   "fish-and-chips": {
     "source": "fish-and-chips-thumb-512.avif",
     "file": "dish-cutouts/fish-and-chips.webp",
-    "sourceSha256": "7a21b0f5e14310b1f6062ef31074a9f0a8d3bd020556977c4af430546459114a",
-    "sha256": "54d90c8100f4cd6c9c9236ce785f60eada3e995f626a5516a21c36e59acf5ba1"
+    "sourceSha256": "e6be60174cd01e3cef11d804646a3ce63d3e65d0ee2dfc308067f8a9517ad431",
+    "sha256": "d8c3afe164527afb5fec15ba25b11ba4b42f2f297a58079769baa479b8bdc5e6"
   },
   "chicken-korma": {
     "source": "chicken-korma-thumb-512.avif",
     "file": "dish-cutouts/chicken-korma.webp",
-    "sourceSha256": "6c1de10912a8f8d23babd3bbbceb8c58cee34e3f8d10fa71f4c7f525381b8890",
-    "sha256": "7c152370b5f1102ec804122344f153e54279aec980c1987af36bad30b8dd6cfa"
+    "sourceSha256": "eac9b04e65f39606b728b0589fd85dfc64eab73206f289b74ff1d5abd7584200",
+    "sha256": "4fe7b468103b293b0cb243d3b8c4c3a393923d7ea54625fe41b21003b2088d49"
   },
   "biffsnadder": {
     "source": "biffsnadder-thumb-512.avif",
     "file": "dish-cutouts/biffsnadder.webp",
-    "sourceSha256": "cb1c2d1e686d057caa0190f00d4b275a4bdce3428522f2b78c085ed80395aa00",
-    "sha256": "c7bfc5c9bc9d9c54fba0396e5e8e5d015860ff61fac8e035b141fb3ed7a81c0f"
+    "sourceSha256": "dfaf4ef618ee0228ff95812728eb30332157c3acfd5b5bf9346b2c2f12a1b514",
+    "sha256": "59d4123723819242ba5ab200696f6e8a0d00d4d485fc63a22e9c2f05386297d7"
   }
 };
 
