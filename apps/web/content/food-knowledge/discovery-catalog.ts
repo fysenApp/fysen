@@ -516,6 +516,17 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "mango-chicken-curry", name: "Kylling i mangosaus", query: "kylling i mangosaus", aliases: ["mango chicken curry"], cuisine: "Indisk", region: "Sør-Asia", explorerPriority: 90 },
   { id: "mozzarella-sticks", name: "Mozzarellasticks", query: "mozzarellasticks", aliases: ["mozzarella sticks"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
   { id: "gresk-salat", name: "Gresk salat", query: "gresk salat", aliases: ["greek salad", "horiatiki"], cuisine: "Gresk", region: "Hellas", explorerPriority: 90 },
+  // Menu-priority batch 413–422. Qualified names avoid unrelated menu dishes.
+  { id: "chili-cheese-bites", name: "Chili cheese-biter", query: "chili cheese bites", aliases: ["chili cheese-biter"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "gulrotkake", name: "Gulrotkake", query: "gulrotkake", aliases: ["carrot cake"], cuisine: "Nordisk", region: "Norden", explorerPriority: 90 },
+  { id: "bananbrod", name: "Bananbrød", query: "bananbrød", aliases: ["banana bread"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "lamb-korma", name: "Lam korma", query: "lam korma", aliases: ["lamb korma"], cuisine: "Indisk", region: "Sør-Asia", explorerPriority: 90 },
+  { id: "brownie", name: "Brownie", query: "brownie", aliases: ["brownies"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "kanelbolle", name: "Kanelbolle", query: "kanelbolle", aliases: ["cinnamon bun", "kanelbulle"], cuisine: "Nordisk", region: "Norden", explorerPriority: 90 },
+  { id: "sashimi", name: "Sashimi", query: "sashimi", aliases: [], cuisine: "Japansk", region: "Japan", explorerPriority: 90 },
+  { id: "kyllingsnadder", name: "Kyllingsnadder", query: "kyllingsnadder", aliases: [], cuisine: "Nordisk", region: "Norge", explorerPriority: 90 },
+  { id: "blabaermuffin", name: "Blåbærmuffin", query: "blåbærmuffin", aliases: ["blueberry muffin"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "club-sandwich", name: "Club sandwich", query: "club sandwich", aliases: [], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
@@ -530,5 +541,6 @@ export const foodDiscoveryCatalog: readonly FoodDishCatalogEntry[] = [
   ...foodDishCatalog,
   ...productionBackedMatlystDishes,
 ];
+
 
 
