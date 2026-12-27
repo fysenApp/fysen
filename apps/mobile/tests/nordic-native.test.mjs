@@ -34,3 +34,17 @@ test("Nordic native cards retain reviewed price conditions",()=>{
  assert.match(app,/\{dish\.priceNote\}/);
  assert.match(api,/priceNote\?: string/);
 });
+
+test("Nordic cities live only in the dismissible header selector",()=>{
+ const app=fs.readFileSync(new URL("../App.tsx",import.meta.url),"utf8");
+ assert.match(app,/const \[cityMenuOpen,setCityMenuOpen\] = useState\(false\)/);
+ assert.match(app,/<Pressable style=\{styles\.osloTag\}/);
+ assert.match(app,/accessibilityState=\{\{expanded:cityMenuOpen\}\}/);
+ const modal=app.slice(app.indexOf("<Modal visible={cityMenuOpen}"),app.indexOf("</Modal>",app.indexOf("<Modal visible={cityMenuOpen}")));
+ assert.match(modal,/nordicCities\.map/);
+ assert.match(modal,/onRequestClose=\{\(\)=>setCityMenuOpen\(false\)\}/);
+ assert.match(modal,/setCity\(name\)/);
+ assert.match(modal,/setSearchRequest\(n=>n\+1\)/);
+ assert.doesNotMatch(modal,/setTab\(/);
+ assert.equal(app.split("nordicCities.map").length,2);
+});
