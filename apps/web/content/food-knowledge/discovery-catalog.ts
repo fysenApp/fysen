@@ -494,6 +494,17 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "botifarra-de-perol", name: "Botifarra de perol", query: "botifarra de perol", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
   // https://www.3cat.cat/tv3/cuines/recepta/sopa-de-farigola/8600/
   { id: "sopa-de-farigola", name: "Sopa de farigola", query: "sopa de farigola", aliases: [], cuisine: "Spansk", region: "Catalonia, Spania", explorerPriority: 80 },
+  // Menu-priority batch 393–402: reviewed distinct motifs; originals retained in assets.
+  { id: "hamburger", name: "Hamburger", query: "hamburger", aliases: [], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "kebabtallerken", name: "Kebabtallerken", query: "kebabtallerken", aliases: ["kebab tallerken"], cuisine: "Midtøsten", region: "Norge", explorerPriority: 90 },
+  { id: "pizza-pepperoni", name: "Pepperonipizza", query: "pepperonipizza", aliases: ["pizza pepperoni"], cuisine: "Italiensk", region: "Italia / USA", explorerPriority: 90 },
+  { id: "pizza-capricciosa", name: "Capricciosa", query: "pizza capricciosa", aliases: ["capricciosa"], cuisine: "Italiensk", region: "Skandinavisk variant", explorerPriority: 90 },
+  { id: "chicken-nuggets", name: "Chicken nuggets", query: "chicken nuggets", aliases: ["kyllingnuggets"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "pizza-hawaii", name: "Hawaiipizza", query: "hawaiipizza", aliases: ["pizza hawaii"], cuisine: "Italiensk", region: "Canada", explorerPriority: 90 },
+  { id: "edamame", name: "Edamame", query: "edamame", aliases: [], cuisine: "Japansk", region: "Japan", explorerPriority: 90 },
+  { id: "fish-and-chips", name: "Fish and chips", query: "fish and chips", aliases: ["fish & chips"], cuisine: "Britisk", region: "Storbritannia", explorerPriority: 90 },
+  { id: "chicken-korma", name: "Kylling korma", query: "kylling korma", aliases: ["chicken korma"], cuisine: "Indisk", region: "Sør-Asia", explorerPriority: 90 },
+  { id: "biffsnadder", name: "Biffsnadder", query: "biffsnadder", aliases: [], cuisine: "Nordisk", region: "Norge", explorerPriority: 90 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
@@ -508,3 +519,4 @@ export const foodDiscoveryCatalog: readonly FoodDishCatalogEntry[] = [
   ...foodDishCatalog,
   ...productionBackedMatlystDishes,
 ];
+
