@@ -1,0 +1,31 @@
+name: Fysen Google Play store material (draft)
+on:
+  pull_request:
+    paths:
+      - 'native-pilot/store/**'
+      - 'apps/web/public/fysen-wordmark-icon-512.png'
+      - '.github/workflows/native-play-store-material.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  store-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.0.0
+      - run: python native-pilot/store/build-store-assets.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fysen-play-store-draft
+          path: |
+            native-pilot/store/generated/*.png
+            native-pilot/store/listing-nb-NO.json
+            native-pilot/store/*-nb-NO.md
+            native-pilot/store/data-safety-evidence.md
+            native-pilot/store/release-acceptance.md
+          if-no-files-found: error
+          retention-days: 14
