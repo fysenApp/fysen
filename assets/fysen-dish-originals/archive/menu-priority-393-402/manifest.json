@@ -1,0 +1,84 @@
+{
+  "images": [
+    {
+      "id": "hamburger",
+      "originalFilename": "Klassisk hamburger med sesambrød.png",
+      "file": "hamburger.png",
+      "sha256": "86170157e5d4e5ed1425d70801ff02d9f18aa024dadec6aa1a7bdc95b4a22088",
+      "bytes": 2713458,
+      "library_file_id": "libfile_84fe7c8c46c481918bceba6d8b90d456"
+    },
+    {
+      "id": "kebabtallerken",
+      "originalFilename": "Kebabtallerken med sprø pommes frites.png",
+      "file": "kebabtallerken.png",
+      "sha256": "739e278eb7c9b6d2c778942681165900ec3391d7bcbca2c21a28c46e2fc9b6b4",
+      "bytes": 2917231,
+      "library_file_id": "libfile_c3077fa331c08191aacfb286d49105fa"
+    },
+    {
+      "id": "pizza-pepperoni",
+      "originalFilename": "Pepperonipizza på mørkt keramikkfat.png",
+      "file": "pizza-pepperoni.png",
+      "sha256": "e3f9cd2dfa314a4b2fce227c9324ccf6f8e2f621b154a11afa88c2c92d66b4d5",
+      "bytes": 3099165,
+      "library_file_id": "libfile_595e7770e1cc8191b9d071f0fd453da5"
+    },
+    {
+      "id": "pizza-capricciosa",
+      "originalFilename": "Hel capricciosa-pizza på mørk tallerken.png",
+      "file": "pizza-capricciosa.png",
+      "sha256": "33daa73fe317e98d774c18c0bd5693d07472d6934826388c2b8ee84a5214483d",
+      "bytes": 3005263,
+      "library_file_id": "libfile_9cfe48f901d88191b13a78c5e3664f58"
+    },
+    {
+      "id": "chicken-nuggets",
+      "originalFilename": "Gyldne kyllingnuggets med dip.png",
+      "file": "chicken-nuggets.png",
+      "sha256": "2ed2f99c4e020b84c8ef7b83b7c6d5cf372320a7ea061905143aac681620b0b7",
+      "bytes": 3020084,
+      "library_file_id": "libfile_2b6c55474e2c8191b95ea2ca5eb9a94d"
+    },
+    {
+      "id": "pizza-hawaii",
+      "originalFilename": "Hel Hawaiipizza på kullgrå tallerken.png",
+      "file": "pizza-hawaii.png",
+      "sha256": "65c475defb9bde0eee85aee9ee8740afcd7826076a1d1608a3c596ffc2d46b5c",
+      "bytes": 2902482,
+      "library_file_id": "libfile_5853f186a8908191955801ce9e87a47e"
+    },
+    {
+      "id": "edamame",
+      "originalFilename": "Dampede edamame på mørk keramikk.png",
+      "file": "edamame.png",
+      "sha256": "01133ce0b0000d5b0970919607d5f79190c5cdebe7d5d00d75addca8c2b9369f",
+      "bytes": 2644183,
+      "library_file_id": "libfile_efa3e4026160819186b54f39042f89a8"
+    },
+    {
+      "id": "fish-and-chips",
+      "originalFilename": "Sprøstekt fisk med pommes frites og tartarsaus.png",
+      "file": "fish-and-chips.png",
+      "sha256": "76ab3b5b34928fe0c1615ef2bff22d3b8ea5d63a9a7a627ec675647919d4af24",
+      "bytes": 2731859,
+      "library_file_id": "libfile_e71cf34b19e481919ae498a9e436d5c4"
+    },
+    {
+      "id": "chicken-korma",
+      "originalFilename": "Kylling korma med kremet cashewsaus.png",
+      "file": "chicken-korma.png",
+      "sha256": "1731724822f031d2288be43317712adad0a553b44709298fe3971ca0782695ca",
+      "bytes": 2785502,
+      "library_file_id": "libfile_49feb9868a748191983bac2009186f8b"
+    },
+    {
+      "id": "biffsnadder",
+      "originalFilename": "Biffsnadder med pommes frites og bearnaisesaus.png",
+      "file": "biffsnadder.png",
+      "sha256": "751fba7fa03efd98d205a535f3a9eb93b751d15f233ff5f28d578a7a1e4963e7",
+      "bytes": 2945735,
+      "library_file_id": "libfile_2d6839e7a33881918f8200fc093d462a"
+    }
+  ]
+}
