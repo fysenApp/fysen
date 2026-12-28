@@ -2597,6 +2597,66 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/nachos.webp",
     "sourceSha256": "30ccdbfa01382c5a79964f6315c334fb4e5f1fecdeba37ad535744d651bbb900",
     "sha256": "59de377a37f09a316d24a436ac301c7c77511bf47215ced42d96f8baa494de77"
+  },
+  "pizza-vegetar": {
+    "source": "pizza-vegetar-thumb-512.avif",
+    "file": "dish-cutouts/pizza-vegetar.webp",
+    "sourceSha256": "bc9a1535a989988f3b7057d36fa1953e78826686330fa3e3fa5d1028945587a5",
+    "sha256": "ff077bcd5dd4bb5204edeac915ab86bd69385bfc6592de88924e3be561481426"
+  },
+  "pizza-chicken": {
+    "source": "pizza-chicken-thumb-512.avif",
+    "file": "dish-cutouts/pizza-chicken.webp",
+    "sourceSha256": "aee7c089570ec76fe827ee662bada7e2454630c61cc1ad5681e5de4bf368c4ef",
+    "sha256": "4a9b43bc466a53529e1ff977141157d2149b57376dfd6cf1470706fd70e21c6a"
+  },
+  "pizza-quattro-stagioni": {
+    "source": "pizza-quattro-stagioni-thumb-512.avif",
+    "file": "dish-cutouts/pizza-quattro-stagioni.webp",
+    "sourceSha256": "9c5ed23c0df177011ebae975910eae7631a3ba11027632dccc810a1342c6f57d",
+    "sha256": "353590ac77c01c3c355a9b5844ba64f4f18e62337e40d2a1b0f5ceb637ce0ee8"
+  },
+  "falafel-wrap": {
+    "source": "falafel-wrap-thumb-512.avif",
+    "file": "dish-cutouts/falafel-wrap.webp",
+    "sourceSha256": "cb1a30294c595eaa55d631edb3718ee1152ee83705a4afc9e32dbe8fc9015bc3",
+    "sha256": "a4f05a3930d0d31c255a1cd251f2bd6a9f176518d242e41099eeced4d0eaaaf9"
+  },
+  "chicken-karaage": {
+    "source": "chicken-karaage-thumb-512.avif",
+    "file": "dish-cutouts/chicken-karaage.webp",
+    "sourceSha256": "338241eafa4ae4dd5303317146c46a8f8859564db421f550b8288e1e9a119447",
+    "sha256": "a333930e1abcfb599adf583798486d0c9c4242b68d0d9a5ce49637ec504615b7"
+  },
+  "pecan-pie": {
+    "source": "pecan-pie-thumb-512.avif",
+    "file": "dish-cutouts/pecan-pie.webp",
+    "sourceSha256": "8f8f91847d5f13f649c018bec9abcdf99ca7503deb301564c0e4a39fa3b0ff68",
+    "sha256": "dff9232d77813cfe4b8c431e88e40c5e4b46dcac1a2ae28faf1a87a0308cb812"
+  },
+  "omelett": {
+    "source": "omelett-thumb-512.avif",
+    "file": "dish-cutouts/omelett.webp",
+    "sourceSha256": "1031bb68167ae3fe4a023604d34edbf4fd582043124860967d3cb47694520e44",
+    "sha256": "2cdf7a10e7aed988cc274ee5c6d92286dc0ed9be6fc92aea9838f4f54e32e01a"
+  },
+  "belgian-waffle": {
+    "source": "belgian-waffle-thumb-512.avif",
+    "file": "dish-cutouts/belgian-waffle.webp",
+    "sourceSha256": "d984e4285b61cd0809701dc58dda18c171f4f69bfcae8df1e9b1943eb9afab4a",
+    "sha256": "0f922b683a03f65918692b86d38fce16d89c20705fb604489999ac19719f355d"
+  },
+  "american-pancakes": {
+    "source": "american-pancakes-thumb-512.avif",
+    "file": "dish-cutouts/american-pancakes.webp",
+    "sourceSha256": "c8141244293fb56d9939ea3316bb475703741d811b6dffe2732f6d8edf5920fd",
+    "sha256": "80294164e05d741fe921590249622cdc58a33549490966476b840bcbc5798608"
+  },
+  "creamy-fish-soup": {
+    "source": "creamy-fish-soup-thumb-512.avif",
+    "file": "dish-cutouts/creamy-fish-soup.webp",
+    "sourceSha256": "1f2e801209af1d2fe0ecfd91b9def2465a2c37130e895e27297b19539374838b",
+    "sha256": "a60d5758e53d0a7b871102a9b3e548fe5cdf87dbea093ef8d7a3bd88bbf4de3d"
   }
 };
 
@@ -2615,6 +2675,7 @@ export function transparentDishCovers<T extends { id: string; atlas: string }>(
     return cutout ? [{ ...image, cutout }] : [];
   });
 }
+
 
 
 
