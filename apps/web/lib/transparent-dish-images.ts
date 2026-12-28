@@ -2657,6 +2657,66 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/creamy-fish-soup.webp",
     "sourceSha256": "1f2e801209af1d2fe0ecfd91b9def2465a2c37130e895e27297b19539374838b",
     "sha256": "a60d5758e53d0a7b871102a9b3e548fe5cdf87dbea093ef8d7a3bd88bbf4de3d"
+  },
+  "wiener-schnitzel": {
+    "source": "wiener-schnitzel-thumb-512.avif",
+    "file": "dish-cutouts/wiener-schnitzel.webp",
+    "sourceSha256": "3bd239bd6e987814d8003183d9c9db31f9969d02370c2875b39d95b5b27cced6",
+    "sha256": "871fc4f3c1810c62135420e7ffde63531583be1c4e7d641a55e0d383399981a1"
+  },
+  "new-york-cheesecake": {
+    "source": "new-york-cheesecake-thumb-512.avif",
+    "file": "dish-cutouts/new-york-cheesecake.webp",
+    "sourceSha256": "39a649a4842b21f792779000c21ec6d477bf5a7e6a89d06b0b32d5d21fb71993",
+    "sha256": "ad176e75d07f71c9856125e13ce1877288d4b48f8c682ac53e3b18ec3485741f"
+  },
+  "apple-pie": {
+    "source": "apple-pie-thumb-512.avif",
+    "file": "dish-cutouts/apple-pie.webp",
+    "sourceSha256": "e43641ad12abd635c253e698c252629696e9b3a450159f049384deb612bd318c",
+    "sha256": "b089ec2998f6ee77adafe0498c8c0c5b4212f46b809a52230d68dc187fc964b8"
+  },
+  "spaghetti-aglio-olio": {
+    "source": "spaghetti-aglio-olio-thumb-512.avif",
+    "file": "dish-cutouts/spaghetti-aglio-olio.webp",
+    "sourceSha256": "e4e4437a96cc8cf595b50b7ce974cf842a62ec67d3fe7ccaa83fe1e0f81aa3fa",
+    "sha256": "e3c0e9a74552f055597818ccb3d44b7d8f9dc8d4f982f7f91a0fe43d0b73878e"
+  },
+  "spaghetti-puttanesca": {
+    "source": "spaghetti-puttanesca-thumb-512.avif",
+    "file": "dish-cutouts/spaghetti-puttanesca.webp",
+    "sourceSha256": "5243a2cf5b859f2d4a0f2b68bc3c1dbbf60f1c6dde81f3ab91d08d8ea6471926",
+    "sha256": "4187d671022915bb5645ab2138cf8d32d043a0def7b69f0d5bfda0751bfadb77"
+  },
+  "onigiri": {
+    "source": "onigiri-thumb-512.avif",
+    "file": "dish-cutouts/onigiri.webp",
+    "sourceSha256": "5775dab4027be64c859176c7a7300b67751488c1617035b5c237857fcd586f33",
+    "sha256": "60ce2cf8df581026fce229d0436056f17b48f979f27b5601013f2cfb2f7471c5"
+  },
+  "chicken-chop-suey": {
+    "source": "chicken-chop-suey-thumb-512.avif",
+    "file": "dish-cutouts/chicken-chop-suey.webp",
+    "sourceSha256": "c781a0489a4b7d7b7beea19ef00be4bba3a09eee574e2478b49b0989dca16f2e",
+    "sha256": "ee49250ca3bf76817787ac981bcbf15558e056d8c71e045b227edfb8319c6bf0"
+  },
+  "beef-broccoli": {
+    "source": "beef-broccoli-thumb-512.avif",
+    "file": "dish-cutouts/beef-broccoli.webp",
+    "sourceSha256": "09b745cb6fbf320c87f930a4e12ffdc3115303108a21d00edd443f6dcedf08c0",
+    "sha256": "21a58f51411de11bee6cfa107eb05b43d4f5527a3870d11ed6f710315da43406"
+  },
+  "caprese": {
+    "source": "caprese-thumb-512.avif",
+    "file": "dish-cutouts/caprese.webp",
+    "sourceSha256": "b4d00f92d50c791c2b1803dec560be2f112a01796ff9a4ad0a18f7628b90d918",
+    "sha256": "a725857cb333672695a37ccd5b32efa0ec801cb2d6b7d36aa96f9bb709ff8c39"
+  },
+  "bruschetta": {
+    "source": "bruschetta-thumb-512.avif",
+    "file": "dish-cutouts/bruschetta.webp",
+    "sourceSha256": "a887fac829f5043f03261a834724229f8d749accba6fc3ae4b4133aaca30cacd",
+    "sha256": "a90aed2d3d2d46948bc4ec702984bec00dd0f87556fd0ac7e1b8d8cad91f88c9"
   }
 };
 
@@ -2675,6 +2735,7 @@ export function transparentDishCovers<T extends { id: string; atlas: string }>(
     return cutout ? [{ ...image, cutout }] : [];
   });
 }
+
 
 
 

@@ -1,0 +1,84 @@
+{
+  "images": [
+    {
+      "id": "wiener-schnitzel",
+      "file": "wiener-schnitzel.png",
+      "sha256": "79ae7a72add339971bfd6286267df427f3a024d9c07eb14a0d2b11adef0d128d",
+      "bytes": 2719449,
+      "generationFile": "exec-47ab6370-a1e9-44e6-baaa-8725b9bbf707.png",
+      "prompt": "One large thin irregular golden breaded veal schnitzel with airy rippled crisp crumb, lemon wedge and a small portion parsley boiled potatoes. Dark round plate. Not chicken, thick pork chop or breaded fish."
+    },
+    {
+      "id": "new-york-cheesecake",
+      "file": "new-york-cheesecake.png",
+      "sha256": "f89f0227e75b1f0eb63d8426852b47d295b0a60f92aab14ddf515f26bc1816d3",
+      "bytes": 2457791,
+      "generationFile": "exec-347cc54c-abf1-4000-bd25-a6221b438ec5.png",
+      "prompt": "One triangular slice classic baked New York cheesecake, dense ivory cream cheese filling, thin golden biscuit crumb base and lightly golden top, very small raspberry garnish beside slice. Dark dessert plate. No chocolate, whipped cream or jelly layer."
+    },
+    {
+      "id": "apple-pie",
+      "file": "apple-pie.png",
+      "sha256": "2e3dd4b8d9147408f708ae6441770092a98b3cffb53278a5caffb93452c237d3",
+      "bytes": 2621848,
+      "generationFile": "exec-9d57aead-ded5-4421-9225-f36550f13528.png",
+      "prompt": "One triangular slice classic American apple pie with flaky golden lattice pastry top, visible tender cinnamon apple slices inside and baked shortcrust base. Dark plate. No ice cream, cream or whole pie."
+    },
+    {
+      "id": "spaghetti-aglio-olio",
+      "file": "spaghetti-aglio-olio.png",
+      "sha256": "406a9a674c1d5cdce93fc1ba6e77f1841125c1d5cf4bebd7aae04c64cb393c1b",
+      "bytes": 2466933,
+      "generationFile": "exec-82050032-f850-4372-9a23-589a5c35f170.png",
+      "prompt": "Modest nest of spaghetti glistening with olive oil, thin golden toasted garlic slices, a few red chili flakes and finely chopped parsley. Dark shallow bowl. No tomato sauce, cheese, meat or cream."
+    },
+    {
+      "id": "spaghetti-puttanesca",
+      "file": "spaghetti-puttanesca.png",
+      "sha256": "77976d01ae5f58f235637658c1a782d0939ebaefea1cfdf61e4297b79b4f5c02",
+      "bytes": 2658438,
+      "generationFile": "exec-71ca4ce4-f67c-46a9-8453-3b149b18d6c2.png",
+      "prompt": "A modest serving spaghetti in red tomato sauce with clearly visible black olives, capers, tiny anchovy pieces and parsley. Dark shallow bowl. No meatballs, minced meat, cream or cheese blanket."
+    },
+    {
+      "id": "onigiri",
+      "file": "onigiri.png",
+      "sha256": "371b3b97eb40e8fb7652b037c42055f9f5d80b9b440482bf080db96226b6ef17",
+      "bytes": 2352698,
+      "generationFile": "exec-2c9af1cb-f079-4d22-81ac-6df6ea39ac95.png",
+      "prompt": "Three Japanese triangular white rice onigiri, clear individual glossy rice grains, each with a neat dark nori strip wrapping base, one broken edge reveals small cooked salmon filling. Dark rectangular plate. No sushi rolls, nigiri or raw fish topping."
+    },
+    {
+      "id": "chicken-chop-suey",
+      "file": "chicken-chop-suey.png",
+      "sha256": "6cef295f283465f4fbeab7e9f7ee8a6fc1cb27abbaccf1ca75a34de77520c970",
+      "bytes": 2649676,
+      "generationFile": "exec-b3ae4fea-42a9-4ce5-9060-e9a1afe7dc5d.png",
+      "prompt": "Chinese style chicken chop suey: sliced cooked chicken breast stir fried with bean sprouts, cabbage, carrot, celery and snow peas in light glossy brown sauce. Dark shallow bowl. No noodles, rice or battered chicken."
+    },
+    {
+      "id": "beef-broccoli",
+      "file": "beef-broccoli.png",
+      "sha256": "8e339256c2876fad68bc6704e01162514ac991d804e29891507319d9ba32cb88",
+      "bytes": 2670633,
+      "generationFile": "exec-e6281066-399f-4323-928f-a79ae7eb5555.png",
+      "prompt": "Chinese style stir fried thin beef slices and bright green broccoli florets coated in glossy dark brown savory sauce, a few thin garlic slices. Dark shallow bowl. No noodles, rice, bell peppers or cream."
+    },
+    {
+      "id": "caprese",
+      "file": "caprese.png",
+      "sha256": "3a1a3c845a75f27c7ca082cce9f9c537f0b3d336eaae3b67372211c7cf14e5d1",
+      "bytes": 2399832,
+      "generationFile": "exec-b7f37226-decd-4518-93c6-fc061e40e4b9.png",
+      "prompt": "Italian caprese salad: alternating thick ripe red tomato slices and ivory fresh mozzarella slices, fresh green basil leaves and small olive oil drizzle. Dark plate. No lettuce, chicken, pasta or balsamic glaze blanket."
+    },
+    {
+      "id": "bruschetta",
+      "file": "bruschetta.png",
+      "sha256": "a64b1130efa88a3df2ced988c8130db1d84c785381de2bc1edb9371ae612d024",
+      "bytes": 2608606,
+      "generationFile": "exec-2a317764-8dff-4d92-8d87-3faa36b4df00.png",
+      "prompt": "Three toasted rustic bread slices topped with finely diced ripe tomatoes, a little minced garlic, olive oil and fresh basil. Dark plate. No melted cheese, meat, avocado or extra bowls."
+    }
+  ]
+}

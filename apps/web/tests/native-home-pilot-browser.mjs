@@ -35,7 +35,7 @@ try {
     await page.route("https://fysen.vercel.app/api/native/home**", async route => {
       calls++;
       if (offline) return route.abort();
-      return route.fulfill({ json: { version:1, city:new URL(route.request().url()).searchParams.get("city")??"Oslo", browseData:null, archiveCoverage:{ archiveDate:"2026-12-01", byDish:{} } },
+      return route.fulfill({ json: { version:1, city:new URL(route.request().url()).searchParams.get("city")??"Oslo", browseData:null, archiveCoverage:{ archiveDate:"2026-12-01", lastRefreshAt:"2026-12-02", byDish:{} } },
         headers:{ "Access-Control-Allow-Origin":"*", "Cache-Control":"no-store" } });
     });
     await page.route("https://fysen.vercel.app/api/native/search?**",async route=>{
@@ -56,6 +56,15 @@ try {
     await page.getByRole("button", { name:"Prøv igjen", exact:true }).click();
     await page.getByText("Datagrunnlag mottatt.", { exact:false }).waitFor();
     assert.ok(calls >= 2);
+    const menu=page.locator("details.siteMenu");
+    await menu.locator("summary").click();
+    await menu.locator('a[href="/om#menydata"]').click();
+    await page.getByRole("heading",{name:"Om menydata"}).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("screen"),"about");
+    assert.equal(new URL(page.url()).hash,"#menydata");
+    await page.locator(".aboutArchiveDates").waitFor();
+    await page.goBack();
+    await page.getByRole("heading",{name:"Hva har du lyst på?"}).waitFor();
     const picker=page.locator("details.cityMenu");
     await picker.locator("summary").click();
     assert.equal(await picker.getByRole("link").count(),5);
@@ -107,6 +116,14 @@ try {
     await page.getByRole("link",{name:"Bytt til Oslo-kartet"}).click();
     await page.getByRole("heading",{name:"Kart · Oslo"}).waitFor();
     assert.equal(await page.locator("details.cityMenu summary").innerText(),"Oslo");
+    const shared= "https://fysen.vercel.app/kart/#fysen-list="+encodeURIComponent(JSON.stringify({v:1,name:"QA restaurantliste",slugs:["lorry-restaurant-oslo"]}));
+    const importPanel=page.getByRole("region",{name:"Delt restaurantliste"});
+    await importPanel.getByLabel("Delingslenke").fill(shared);
+    await importPanel.getByRole("button",{name:"Importer delt liste"}).click();
+    await importPanel.getByText("QA restaurantliste",{exact:true}).waitFor();
+    await importPanel.getByRole("button",{name:"Lagre liste"}).click();
+    await page.getByRole("button",{name:"Del liste"}).click();
+    assert.equal(await page.locator('input[readonly][value^="https://fysen.vercel.app/kart/"]').inputValue(),shared);
     await page.goto(base+"/?screen=restaurants&city=Oslo&restaurant=lorry-restaurant-oslo");
     await page.locator("#restaurant-page-title").waitFor();
     await page.getByText("QA menyrett",{exact:true}).waitFor();

@@ -7,11 +7,12 @@ import { HomeSurface } from "./home-surface";
 import { NativeSearchPilot } from "./native-search-pilot";
 import { NativeMapPilot } from "./native-map-pilot";
 import { LocalFoodPilot } from "./local-food-pilot";
-import { openDeviceBrowser,registerDeviceBack } from "../lib/platform-actions";
+import { AboutSurface } from "./about-surface";
+import { openDeviceBrowser,openDeviceContact,registerDeviceBack } from "../lib/platform-actions";
 import { NativeBottomNav,type NativeTab } from "./native-bottom-nav";
 import { canonicalCity,restoreCity,homeCityHref,nativeCityKey } from "../lib/native-city";
 import { homeTab,backTarget,nextPilotState } from "../lib/native-shell-navigation";
-import { nativeExternalUrl } from "../lib/native-external-url";
+import { nativeExternalUrl,nativeContactUrl } from "../lib/native-external-url";
 import { parseNativeMapRoute,nativeMapParams,type NativeMapRoute } from "../lib/native-map-navigation";
 import { parseNativeSearchQuery, nativeSearchParams, type NativeSearchQuery } from "../lib/native-search-client";
 
@@ -36,6 +37,7 @@ export function NativeHomePilot() {
   const [search,setSearch]=useState<NativeSearchQuery|null>(null);
   const [mapRoute,setMapRoute]=useState<NativeMapRoute|null>(null);
   const [minMat,setMinMat]=useState(false);
+  const [about,setAbout]=useState<string|null>(null);
   const [homeSection,setHomeSection]=useState<NativeTab>("search");
   const [city,setCity]=useState("Oslo");
   const [dataCity,setDataCity]=useState("Oslo");
@@ -48,6 +50,7 @@ export function NativeHomePilot() {
       if(!params.has("city"))params.set("city",restoreCity(params,stored));
       setSearch(params.get("screen")==="search"?parseNativeSearchQuery(params):null);
       setMapRoute(parseNativeMapRoute(params));setMinMat(params.get("screen")==="min-mat");
+      setAbout(params.get("screen")==="about"?window.location.hash:null);
       setHomeSection(homeTab(window.location.hash));setNotice(false);
     }
     restore();window.addEventListener("popstate",restore);window.addEventListener("hashchange",restore);
@@ -62,21 +65,26 @@ export function NativeHomePilot() {
     if(target==="home"){window.history.replaceState({fysenPilotDepth:0},"",homeCityHref(restoreCity(new URLSearchParams(window.location.search),null)));window.dispatchEvent(new PopStateEvent("popstate"));window.scrollTo(0,0);}
   }),[]);
   useEffect(()=>{
-    if(search||mapRoute||minMat||homeSection==="search")return;
+    if(search||mapRoute||minMat||about!==null||homeSection==="search")return;
     const frame=window.requestAnimationFrame(()=>revealHomeSection(homeSection));
     return()=>window.cancelAnimationFrame(frame);
-  },[search,mapRoute,minMat,homeSection]);
+  },[search,mapRoute,minMat,about,homeSection]);
+  useEffect(()=>{
+    if(about!=="#menydata")return;
+    const frame=window.requestAnimationFrame(()=>document.getElementById("menydata")?.scrollIntoView({block:"start"}));
+    return()=>window.cancelAnimationFrame(frame);
+  },[about]);
   function navigate(query:NativeSearchQuery|null,hash=""){
     const params=query?nativeSearchParams(query):null;
     if(params)params.set("screen","search");
     window.history.pushState(nextPilotState(window.history.state),"",params?"?"+params.toString():homeCityHref(city,hash));
     if(query)selectCity(query.city);
-    setSearch(query);setMapRoute(null);setMinMat(false);setHomeSection(homeTab(hash));setNotice(false);window.scrollTo(0,0);
+    setSearch(query);setMapRoute(null);setMinMat(false);setAbout(null);setHomeSection(homeTab(hash));setNotice(false);window.scrollTo(0,0);
   }
   function navigateMap(route:NativeMapRoute,selectedCity=city){
     selectCity(selectedCity);
     window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({...Object.fromEntries(nativeMapParams(route)),city:selectedCity}).toString());
-    setMapRoute(route);setSearch(null);setMinMat(false);setNotice(false);window.scrollTo(0,0);
+    setMapRoute(route);setSearch(null);setMinMat(false);setAbout(null);setNotice(false);window.scrollTo(0,0);
   }
   useEffect(() => {
     const controller = new AbortController();
@@ -102,13 +110,20 @@ export function NativeHomePilot() {
     const url = new URL(anchor.href, window.location.href);
     if(url.origin===window.location.origin&&url.pathname.replace(/\/$/,"")==="/matlyst"){
       event.preventDefault();
-      const alreadyOnGallery = homeSection === "matlyst" && !search && !mapRoute && !minMat;
+      const alreadyOnGallery = homeSection === "matlyst" && !search && !mapRoute && !minMat && about===null;
       navigate(null,"#matlyst");
       if (alreadyOnGallery) window.requestAnimationFrame(() => revealHomeSection("matlyst"));
       return;
     }
+    if(url.origin===window.location.origin&&url.pathname.replace(/\/$/,"")==="/om"){
+      event.preventDefault();const hash=url.hash==="#menydata"?url.hash:"";
+      window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({screen:"about",city}).toString()+hash);
+      setAbout(hash);setMinMat(false);setMapRoute(null);setSearch(null);setNotice(false);window.scrollTo(0,0);
+      if(hash==="#menydata"&&about===hash)window.requestAnimationFrame(()=>document.getElementById("menydata")?.scrollIntoView({block:"start"}));
+      return;
+    }
     if(url.origin===window.location.origin&&url.pathname==="/min-mat"){
-      event.preventDefault();window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({screen:"min-mat",city}).toString());setMinMat(true);setMapRoute(null);setSearch(null);setNotice(false);window.scrollTo(0,0);return;
+      event.preventDefault();window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({screen:"min-mat",city}).toString());setMinMat(true);setAbout(null);setMapRoute(null);setSearch(null);setNotice(false);window.scrollTo(0,0);return;
     }
     if(url.origin===window.location.origin&&(url.pathname==="/kart"||url.pathname==="/restauranter")){
       event.preventDefault();const params=new URLSearchParams(url.searchParams);params.set("screen",url.pathname==="/kart"?"map":"restaurants");
@@ -121,10 +136,12 @@ export function NativeHomePilot() {
       navigate(query);return;
     }
     if(url.origin===window.location.origin&&url.pathname==="/"&&(!url.search||canonicalCity(url.searchParams.get("city"))!==null)){
-      if(!search&&!mapRoute&&!minMat&&url.hash.startsWith("#learn-")){event.preventDefault();window.location.hash=url.hash;return;}
+      if(!search&&!mapRoute&&!minMat&&about===null&&url.hash.startsWith("#learn-")){event.preventDefault();window.location.hash=url.hash;return;}
       event.preventDefault();navigate(null,url.hash);return;
     }
     event.preventDefault();
+    const contact=nativeContactUrl(anchor.getAttribute("href")??"");
+    if(contact){void openDeviceContact(contact).then(opened=>{if(!opened)setNotice(true);}).catch(()=>setNotice(true));return;}
     const external=nativeExternalUrl(anchor.href,window.location.origin);
     if(external){void openDeviceBrowser(external).then(opened=>{if(!opened)setNotice(true);}).catch(()=>setNotice(true));return;}
     setNotice(true);
@@ -155,8 +172,8 @@ export function NativeHomePilot() {
         <p>Posisjon er valgfri. Kartbakgrunn hentes fra en ekstern karttjeneste. Du kan endre posisjonstillatelsen og slette lokale appdata i enhetens innstillinger. Ta vare på sikkerhetskopien før sletting.</p>
         {process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL ? <a href={process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL}>Personvernerklæring</a> : <p>Fullstendig personvernerklæring er ikke publiseringsgodkjent for denne kandidaten.</p>}
       </details>
-      {minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} />}
-      <NativeBottomNav active={minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={city}/>
+      {about!==null?<AboutSurface city={city} archiveDate={dataCity===city?data.archiveCoverage?.archiveDate??null:null} lastRefreshAt={dataCity===city?data.archiveCoverage?.lastRefreshAt??null:null}/>:minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} />}
+      <NativeBottomNav active={about!==null?undefined:minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={city}/>
     </div>
   );
 }

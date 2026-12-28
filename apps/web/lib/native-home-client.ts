@@ -13,6 +13,7 @@ function safeSourceUrl(value: unknown): boolean {
 }
 function coverage(value: unknown): value is ArchivedMatlystCoverage {
   if (!record(value) || typeof value.archiveDate !== "string" || !Number.isFinite(Date.parse(value.archiveDate)) || !record(value.byDish)) return false;
+  if (value.lastRefreshAt !== undefined && (typeof value.lastRefreshAt !== "string" || !Number.isFinite(Date.parse(value.lastRefreshAt)))) return false;
   return Object.values(value.byDish).every((entry) => {
     if (!record(entry) || typeof entry.restaurantCount !== "number" || !Number.isSafeInteger(entry.restaurantCount) ||
         entry.restaurantCount < 0 || !Array.isArray(entry.restaurantExamples) || entry.restaurantCount !== entry.restaurantExamples.length) return false;

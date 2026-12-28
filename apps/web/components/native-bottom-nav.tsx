@@ -8,7 +8,7 @@ const tabs:readonly {id:NativeTab;label:string;href:string;glyph:ReactNode}[]=[
   {id:"map",label:"Kart",href:"/kart",glyph:<><path d="M12 22s7-6 7-13a7 7 0 0 0-14 0c0 7 7 13 7 13Z"/><circle cx="12" cy="9" r="2.5"/></>},
   {id:"min-mat",label:"Min mat",href:"/min-mat",glyph:<path d="m12 3 2.8 5.8 6.4 1-4.6 4.5 1.1 6.4-5.7-3-5.7 3 1.1-6.4-4.6-4.5 6.4-1Z"/>}
 ];
-export function NativeBottomNav({active,city="Oslo"}:{active:NativeTab;city?:string}){
+export function NativeBottomNav({active,city="Oslo"}:{active?:NativeTab;city?:string}){
   return <nav className="nativeBottomNav" aria-label="Appnavigasjon">
     {tabs.map(tab=><a key={tab.id} href={tab.id==="search"?homeCityHref(city):tab.href} aria-current={active===tab.id?"page":undefined}>
       <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{tab.glyph}</svg><span>{tab.label}</span>

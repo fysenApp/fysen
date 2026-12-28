@@ -1,0 +1,16 @@
+# Fysen full-app acceptance – first implementation batch
+
+Goal: retain the existing active user-facing web functionality in Android, iPhone and iPad. No silent dead links, no unsupported feature presented as complete, no unapproved AHA activation. Current branch is still a release candidate.
+
+| Area | Implementation / verification status |
+|---|---|
+| Home, Matlyst, lexicon, search, five-city selection | Existing shared components and browser fixture coverage; repeat all on current main with latest images |
+| About Fysen / menu-data explanation | Shared AboutSurface rendered locally, same web content, actual archive and optional refresh dates; local navigation/history regression added |
+| Restaurant contact | User-click tel/email validation and OS app launcher, exact v8 plugin pinned; no CALL_PHONE/SEND_SMS privileges; physical device dialer/composer still untested |
+| Restaurant lists | Public canonical share links instead of localhost; explicit local paste/import with preview, no remote retrieval; browser regression added; real device clipboard/persistence still untested |
+| Maps and restaurant profiles | Oslo only per existing data; do not invent coverage; compare all filters, favorites, profile actions and source evidence next |
+| Min mat | Local favorites/diary and explicit export/import; AHA is paused in web and native; migration of map favorites/lists and actual update remains unresolved |
+| Notifications, permissions, offline, orientation, font scale, OS back | Actual physical device acceptance still required |
+| Business/account routes, all local links, menu listing completeness | Inventory and review remaining active web routes and account/claim functions before declaring total parity |
+
+The build is not an App Store or Play approval. Work remains. Do not mark Android fully complete solely from bundle and screenshot checks.
