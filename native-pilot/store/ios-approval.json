@@ -1,0 +1,18 @@
+{
+  "status": "pending",
+  "bundleIdentifier": "no.fysen.app",
+  "approvedSourceSha": null,
+  "appleTeamId": null,
+  "appStoreConnectAppId": null,
+  "privacyPolicyUrl": null,
+  "accountOwnershipEvidence": null,
+  "versionHistoryEvidence": null,
+  "iosPrivacyReviewEvidence": null,
+  "migrationRehearsalEvidence": null,
+  "distributionReviewEvidence": null,
+  "priorBuildStatus": null,
+  "highestPriorBuild": null,
+  "highestPriorVersion": null,
+  "approvedVersion": null,
+  "approvedBuild": null
+}

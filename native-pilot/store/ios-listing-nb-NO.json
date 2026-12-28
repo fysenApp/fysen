@@ -1,0 +1,16 @@
+{
+  "status": "draft-not-submitted",
+  "locale": "nb-NO",
+  "appName": "Fysen",
+  "subtitle": "Finn maten du har lyst på",
+  "description": "Hva har du lyst på?\n\nFysen hjelper deg med å finne retter og restauranter med utgangspunkt i tilgjengelige menyer. Utforsk Matlyst, matleksikonet, restaurantkartet for Oslo og Min mat.\n\n• Søk etter retter i fem nordiske byer.\n• Få inspirasjon fra Matlyst og lær om forskjellige matretter.\n• Utforsk spisesteder i Oslo på kartet, med valgfri posisjon.\n• Lagre favoritter og måltider lokalt, og eksporter en privat sikkerhetskopi.\n\nMenyinformasjon og priser kan endres. Sjekk opplysningene hos restauranten før du bestiller.",
+  "testFlightBetaDescription": "Denne kandidaten samler Fysens lokale mobilapp med samme Matlyst og søk som nettversjonen.",
+  "whatToTest": "Kontroller Søk, Matlyst, matleksikon, kart, byvalg, Min mat, eksport/import, posisjonstillatelser, nettverksfeil, tilbakeknapp og iPad-rotasjon. Bruk syntetiske måltidsdata, ikke personopplysninger. Ikke avinstaller tidligere app.",
+  "feedbackEmail": null,
+  "supportUrl": null,
+  "privacyPolicyUrl": null,
+  "categoryCandidate": "Food & Drink",
+  "priceDecision": null,
+  "appPrivacyAnswers": null,
+  "exportComplianceAnswer": null
+}
