@@ -3,11 +3,11 @@
   "archiveDate": "2026-11-02",
   "restaurants": 986,
   "sources": 1001,
-  "dishes": 47780,
-  "bytes": 1278722,
-  "sha256": "8613e9e5bac80c1328da7ac6a026e67bc3baae1f133401a3deba1bc29680be46",
+  "dishes": 47779,
+  "bytes": 1278811,
+  "sha256": "bdb172c6c55cc5ef6e92f9fdb9f9c8b3af93e80390059ef23b345668598259bf",
   "disclaimer": "Historiske, sist verifiserte menyer. Ikke sanntid. Sjekk restauranten for dagens pris og tilgjengelighet.",
-  "lastRefreshAt": "2026-12-28T17:18:47.831Z",
+  "lastRefreshAt": "2026-12-28T21:09:08.064Z",
   "refreshedSourceIndices": [
     0,
     1,
@@ -1054,18 +1054,18 @@
     "102": "2026-12-28T17:18:41.774Z",
     "103": "2026-12-19T20:58:06.031Z",
     "104": "2026-12-28T17:18:46.204Z",
-    "105": "2026-12-15T02:13:31.295Z",
-    "106": "2026-12-15T02:13:33.239Z",
+    "105": "2026-12-28T21:08:46.365Z",
+    "106": "2026-12-28T21:08:47.822Z",
     "107": "2026-12-18T17:01:59.392Z",
-    "108": "2026-12-15T06:12:52.273Z",
-    "109": "2026-12-15T06:12:54.158Z",
-    "110": "2026-12-15T06:12:56.026Z",
-    "111": "2026-12-15T06:12:58.070Z",
-    "112": "2026-12-15T06:12:59.779Z",
-    "113": "2026-12-15T06:13:01.203Z",
-    "114": "2026-12-15T06:13:03.241Z",
-    "115": "2026-12-15T06:13:06.107Z",
-    "116": "2026-12-15T06:13:07.519Z",
+    "108": "2026-12-28T21:08:49.812Z",
+    "109": "2026-12-28T21:08:51.812Z",
+    "110": "2026-12-28T21:08:53.842Z",
+    "111": "2026-12-28T21:08:55.840Z",
+    "112": "2026-12-28T21:08:57.267Z",
+    "113": "2026-12-28T21:08:58.473Z",
+    "114": "2026-12-28T21:09:00.472Z",
+    "115": "2026-12-28T21:09:04.651Z",
+    "116": "2026-12-28T21:09:05.894Z",
     "117": "2026-12-15T06:13:09.531Z",
     "118": "2026-12-15T06:13:11.515Z",
     "119": "2026-12-15T10:20:27.526Z",
@@ -1735,7 +1735,7 @@
     "783": "2026-12-25T05:24:32.991Z",
     "784": "2026-12-28T13:39:11.452Z",
     "785": "2026-12-28T17:18:21.825Z",
-    "786": "2026-12-15T17:56:14.116Z",
+    "786": "2026-12-28T21:08:42.971Z",
     "787": "2026-12-25T13:25:35.428Z",
     "788": "2026-12-25T17:07:08.652Z",
     "789": "2026-12-25T21:02:49.822Z",
@@ -2059,17 +2059,71 @@
       "lastFailedAt": "2026-12-19T20:58:06.031Z",
       "sourceProofHash": "04d0b861f90296995d2d0f114080c2bbc19cd028530157a00edffa6e93ac25a1"
     },
+    "105": {
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:08:46.365Z",
+      "sourceProofHash": "3c59844eae4861095f3aa7baa8ea54ed51f73d4cde66fe3ea12c9bb9a8412933"
+    },
+    "106": {
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:08:47.822Z",
+      "sourceProofHash": "13f023c9e9d0b8d27e971b1e8f901d2e17242592791158a071539f43b6ed587c"
+    },
     "107": {
       "code": "quality",
       "consecutive": 3,
       "lastFailedAt": "2026-12-18T17:01:59.392Z",
       "sourceProofHash": "30f767bfd2d48c7e3609107925a4d0c7f928702a52177f7bd6859a58d821e6df"
     },
+    "108": {
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:08:49.812Z",
+      "sourceProofHash": "0e4ab968f0830a17d3b3a68b3cd3ce5961ec3adb8e9236ff1ca0b7257ab9d8c3"
+    },
+    "109": {
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:08:51.812Z",
+      "sourceProofHash": "ad78d2667fde997c71577448b9a857060a25d6f1289622cdd06ad9e6aa4429e8"
+    },
+    "110": {
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:08:53.842Z",
+      "sourceProofHash": "efd82219120ae5d4ab2a98e3298b25f7d44ae3916a57862befb4d026982abe87"
+    },
     "111": {
-      "code": "currency",
-      "consecutive": 2,
-      "lastFailedAt": "2026-12-15T06:12:58.070Z",
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:08:55.840Z",
       "sourceProofHash": "96ac55789e8b504aad569cddc192ef37c69706cfc347b5d0d128113611fbb523"
+    },
+    "112": {
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:08:57.267Z",
+      "sourceProofHash": "45f6ac3eab77704a50718eba15242147a76eb0edbeca64e347d2121e9cb3d278"
+    },
+    "113": {
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:08:58.473Z",
+      "sourceProofHash": "ec1ab4a8512614bc15575f87e00e67b1310da3a0f3489984b0ad124970d5f3de"
+    },
+    "115": {
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:09:04.651Z",
+      "sourceProofHash": "b8f1cc1dab6f1538d90c99b23919c2342a0bfbc864c0a3be431218520a89bc46"
+    },
+    "116": {
+      "code": "quality",
+      "consecutive": 1,
+      "lastFailedAt": "2026-12-28T21:09:05.894Z",
+      "sourceProofHash": "1450725b5e7c3547f09d164102ff314aa26722ecb07da5188fcb3983f7fde4ba"
     },
     "117": {
       "code": "currency",
@@ -2919,8 +2973,8 @@
     },
     "786": {
       "code": "quality",
-      "consecutive": 3,
-      "lastFailedAt": "2026-12-15T17:56:14.116Z",
+      "consecutive": 4,
+      "lastFailedAt": "2026-12-28T21:08:42.971Z",
       "sourceProofHash": "5cc498b47229622adf2af5262a8049a0599101393bf1b50acf9408e2057c5ec6"
     },
     "791": {
