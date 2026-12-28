@@ -17,6 +17,17 @@ import { parseNativeSearchQuery, nativeSearchParams, type NativeSearchQuery } fr
 
 const empty: HomeData = { browseData: null, archiveCoverage: null };
 
+function revealHomeSection(section: NativeTab) {
+  const target = document.getElementById(section === "matlyst" ? "matlyst" : "matleksikon");
+  if (!target) return;
+  // pushState does not perform native fragment navigation into a closed disclosure.
+  if (section === "matlyst") {
+    const gallery = target.closest("details");
+    if (gallery) gallery.open = true;
+  }
+  target.scrollIntoView({ block: "start" });
+}
+
 export function NativeHomePilot() {
   const [data, setData] = useState<HomeData>(empty);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -52,7 +63,7 @@ export function NativeHomePilot() {
   }),[]);
   useEffect(()=>{
     if(search||mapRoute||minMat||homeSection==="search")return;
-    const frame=window.requestAnimationFrame(()=>document.getElementById(homeSection==="matlyst"?"matlyst":"matleksikon")?.scrollIntoView({block:"start"}));
+    const frame=window.requestAnimationFrame(()=>revealHomeSection(homeSection));
     return()=>window.cancelAnimationFrame(frame);
   },[search,mapRoute,minMat,homeSection]);
   function navigate(query:NativeSearchQuery|null,hash=""){
@@ -90,7 +101,11 @@ export function NativeHomePilot() {
     if (!(anchor instanceof HTMLAnchorElement)) return;
     const url = new URL(anchor.href, window.location.href);
     if(url.origin===window.location.origin&&url.pathname.replace(/\/$/,"")==="/matlyst"){
-      event.preventDefault();navigate(null,"#matlyst");return;
+      event.preventDefault();
+      const alreadyOnGallery = homeSection === "matlyst" && !search && !mapRoute && !minMat;
+      navigate(null,"#matlyst");
+      if (alreadyOnGallery) window.requestAnimationFrame(() => revealHomeSection("matlyst"));
+      return;
     }
     if(url.origin===window.location.origin&&url.pathname==="/min-mat"){
       event.preventDefault();window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({screen:"min-mat",city}).toString());setMinMat(true);setMapRoute(null);setSearch(null);setNotice(false);window.scrollTo(0,0);return;

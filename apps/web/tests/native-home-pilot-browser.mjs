@@ -73,7 +73,15 @@ try {
     assert.equal(await tabs.getByRole("link",{name:"Matlyst",exact:true}).getAttribute("aria-current"),"page");
     assert.equal(new URL(page.url()).hash,"#matlyst");
     assert.equal(new URL(page.url()).searchParams.get("city"),"København");
-    await page.locator("#matlyst").waitFor({state:"visible"});
+    assert.equal(await page.locator("#matlyst").count(),1,"Matlyst fragment must identify exactly one element");
+    const gallery=page.locator("details.dishPhotos");
+    await page.locator("#matlyst .dishPhotoCard").first().waitFor({state:"visible"});
+    assert.equal(await gallery.evaluate(el=>el.open),true);
+    await gallery.locator("summary").click();
+    assert.equal(await gallery.evaluate(el=>el.open),false);
+    await tabs.getByRole("link",{name:"Matlyst",exact:true}).click();
+    await page.locator("#matlyst .dishPhotoCard").first().waitFor({state:"visible"});
+    assert.equal(await gallery.evaluate(el=>el.open),true);
     await tabs.getByRole("link",{name:"Matleksikon",exact:true}).click();
     assert.equal(await tabs.getByRole("link",{name:"Matleksikon",exact:true}).getAttribute("aria-current"),"page");
     await tabs.getByRole("link",{name:"Søk",exact:true}).click();
