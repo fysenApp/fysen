@@ -1,8 +1,9 @@
 "use client";
-import {useEffect,useState,type FormEvent} from "react";
+import {useEffect,useState,useRef,type ChangeEvent,type FormEvent} from "react";
 import {favoriteKey,normalizeFavorites,localMealDate,validateMealInput,sortedMeals,MAX_FAVORITES,MAX_MEALS,type LocalFoodBackup} from "@fysen/contracts/local-food";
 import {emptyLocalFood} from "../lib/local-food-store";
 import {deviceLocalFood} from "../lib/device-local-food";
+import {MAX_BACKUP_BYTES,previewBackup,readBackupFile} from "../lib/local-food-backup";
 import {GlobalHeader} from "./global-header";
 import {dishSearchHref} from "../lib/public-path";
 
@@ -12,6 +13,19 @@ export function LocalFoodPilot({city="Oslo"}:{city?:string} = {}){
   const [busy,setBusy]=useState(false);
   const [notice,setNotice]=useState("");
   const [backup,setBackup]=useState("");
+  const fileInput=useRef<HTMLInputElement>(null);
+  let preview:ReturnType<typeof previewBackup>|null=null;
+  let invalidBackup=false;
+  if(ready&&backup.trim()){try{preview=previewBackup(data,backup);}catch{invalidBackup=true;}}
+  async function chooseBackup(event:ChangeEvent<HTMLInputElement>){
+    const input=event.currentTarget;
+    const file=input.files?.[0];
+    if(!file||busy)return;
+    setBusy(true);
+    try{const raw=await readBackupFile(file);previewBackup(await deviceLocalFood.read(),raw);setBackup(raw);setNotice("Filen er lest lokalt. Kontroller forhåndsvisningen før import.");}
+    catch{setNotice("Filen kunne ikke importeres. Samlingen og tidligere tekst er beholdt.");}
+    finally{input.value="";setBusy(false);}
+  }
   useEffect(()=>{let active=true;void deviceLocalFood.read().then(next=>{if(active){setData(next);setReady(true);}}).catch(()=>{if(active)setNotice("Kunne ikke lese samlingen. Ingen data er overskrevet.");});return()=>{active=false;};},[]);
   async function change(update:(current:LocalFoodBackup)=>LocalFoodBackup){
     if(!ready||busy)return false;
@@ -42,7 +56,7 @@ export function LocalFoodPilot({city="Oslo"}:{city?:string} = {}){
   }
   async function exportBackup(){try{setBackup(JSON.stringify(await deviceLocalFood.read(),null,2));setNotice("Kopier sikkerhetskopien til et privat sted.");}catch{setNotice("Kunne ikke lese sikkerhetskopien.");}}
   async function importBackup(){
-    if(!ready||busy||!window.confirm("Slå sammen sikkerhetskopien med den lokale samlingen?"))return;
+    if(!ready||busy||!preview||!window.confirm("Slå sammen sikkerhetskopien med den lokale samlingen?"))return;
     setBusy(true);
     try{setData(await deviceLocalFood.import(backup));setBackup("");setNotice("Sikkerhetskopien er importert.");}
     catch{setNotice("Import avvist. Ingen data er overskrevet.");}finally{setBusy(false);}
@@ -66,8 +80,11 @@ export function LocalFoodPilot({city="Oslo"}:{city?:string} = {}){
     </section>
     <section className="minMatPanel"><h2>Sikkerhetskopi</h2><p>Eksporter eller lim inn en sikkerhetskopi fra Fysen. Data sendes ikke til en server. Ikke del matdagboken offentlig.</p>
       <button type="button" className="minMatPrimary" disabled={!ready||busy} onClick={exportBackup}>Vis sikkerhetskopi</button>
-      <label className="localFoodForm">Sikkerhetskopi<textarea rows={5} value={backup} onChange={e=>setBackup(e.target.value)} maxLength={2000000}/></label>
-      <button type="button" className="minMatPrimary" disabled={!ready||busy||!backup.trim()} onClick={importBackup}>Importer og slå sammen</button>
+      <label className="localFoodForm">Sikkerhetskopi<textarea rows={5} value={backup} onChange={e=>setBackup(e.target.value)} maxLength={MAX_BACKUP_BYTES}/></label>
+      <label className="localFoodForm">Velg sikkerhetskopifil<input ref={fileInput} type="file" accept=".json,.txt,application/json,text/plain" disabled={!ready||busy} onChange={chooseBackup}/></label>
+      {preview?<p role="status">Forhåndsvisning: {preview.favorites} favoritter og {preview.meals} måltider. Nye: {preview.newFavorites} favoritter og {preview.newMeals} måltider.</p>:null}
+      {invalidBackup?<p role="status">Ugyldig eller konfliktfylt sikkerhetskopi. Ingenting er importert.</p>:null}
+      <button type="button" className="minMatPrimary" disabled={!ready||busy||!preview} onClick={importBackup}>Importer og slå sammen</button>
     </section>
   </main></div>;
 }
