@@ -549,6 +549,17 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "belgian-waffle", name: "Belgisk vaffel", query: "belgisk vaffel", aliases: ["belgian waffle"], cuisine: "Belgisk", region: "Belgia", explorerPriority: 90 },
   { id: "american-pancakes", name: "Amerikanske pannekaker", query: "amerikanske pannekaker", aliases: ["american pancakes"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
   { id: "creamy-fish-soup", name: "Kremet fiskesuppe", query: "kremet fiskesuppe", aliases: ["norwegian creamy fish soup"], cuisine: "Nordisk", region: "Norge", explorerPriority: 90 },
+  // Reviewed menu-priority batch 443–452.
+  { id: "wiener-schnitzel", name: "Wienerschnitzel", query: "wienerschnitzel", aliases: ["wiener schnitzel"], cuisine: "Østerriksk", region: "Østerrike", explorerPriority: 90 },
+  { id: "new-york-cheesecake", name: "New York-ostekake", query: "new york ostekake", aliases: ["new york cheesecake"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "apple-pie", name: "Eplepai", query: "eplepai", aliases: ["apple pie"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "spaghetti-aglio-olio", name: "Spaghetti aglio e olio", query: "spaghetti aglio e olio", aliases: ["aglio e olio"], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "spaghetti-puttanesca", name: "Spaghetti puttanesca", query: "spaghetti puttanesca", aliases: [], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "onigiri", name: "Onigiri", query: "onigiri", aliases: [], cuisine: "Japansk", region: "Japan", explorerPriority: 90 },
+  { id: "chicken-chop-suey", name: "Kylling chop suey", query: "kylling chop suey", aliases: ["chicken chop suey"], cuisine: "Kinesisk", region: "Kina", explorerPriority: 90 },
+  { id: "beef-broccoli", name: "Biff med brokkoli", query: "biff med brokkoli", aliases: ["beef broccoli", "beef with broccoli"], cuisine: "Kinesisk", region: "Kina", explorerPriority: 90 },
+  { id: "caprese", name: "Caprese", query: "caprese", aliases: ["insalata caprese"], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "bruschetta", name: "Bruschetta", query: "bruschetta", aliases: [], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
@@ -563,6 +574,7 @@ export const foodDiscoveryCatalog: readonly FoodDishCatalogEntry[] = [
   ...foodDishCatalog,
   ...productionBackedMatlystDishes,
 ];
+
 
 
 
