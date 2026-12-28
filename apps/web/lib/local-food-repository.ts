@@ -1,5 +1,6 @@
 import {parseLocalFoodBackup,mergeLocalFood,type LocalFoodBackup} from "@fysen/contracts/local-food";
 import {emptyLocalFood} from "./local-food-store.ts";
+import {parseBackupText} from "./local-food-backup.ts";
 export type FoodStorage={read:()=>Promise<string|null>;write:(raw:string)=>Promise<void>;legacyRead?:()=>Promise<string|null>};
 export function createLocalFoodRepository(storage:FoodStorage){
   let queue:Promise<unknown>=Promise.resolve();
@@ -23,8 +24,7 @@ export function createLocalFoodRepository(storage:FoodStorage){
       await storage.write(JSON.stringify(next));return next;
     }),
     import:(raw:string)=>serialize(async()=>{
-      if(raw.length>2_000_000)throw Error("Sikkerhetskopien er for stor");
-      const incoming=parseLocalFoodBackup(JSON.parse(raw));
+      const incoming=parseBackupText(raw);
       const merged=mergeLocalFood(await load(),incoming);
       await storage.write(JSON.stringify(merged));return merged;
     }),

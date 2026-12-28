@@ -1,0 +1,5 @@
+# Resumed full Fysen mobile candidate
+
+Main baseline: 49b9c3d0c3fb5edf86eafe2af68c7c1c6be23c4e. Previous candidate: 47a5e18855a9229be7626e1da4ae6e6509b910b7 (#1680, includes #1682). All 28 changed paths were compared against the old merge-base and current main by blob SHA; none changed on main. Carry them forward without reverting shared web changes. The web HomeSurface, Matlyst gallery, dish images, lexicon, and shared CSS remain current. The app navigation now handles the canonical /matlyst link locally (no WebView server or second static route). Browser proof checks the route, city, gallery, and current black palette at phone and tablet sizes.
+
+Previous head: Android candidate and emulator succeeded; Capacitor Android pilot succeeded; both iOS jobs were cancelled. A retry has been requested, but only new-head CI counts for integration. Physical Android and iOS testing, signed upgrade, account and legal approvals remain open. No merge, signing, upload, deployment, or approval metadata changes. This remains a local-export candidate with documented feature gaps rather than proof of complete web/native parity.
