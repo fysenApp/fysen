@@ -1,0 +1,210 @@
+{
+  "source_commit": "49b9c3d0c3fb5edf86eafe2af68c7c1c6be23c4e",
+  "attempted": 10,
+  "visual_approved": 10,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "All ten food motifs visually reviewed. Complete dark vessels, real alpha. AVIF and WebP decoded pixels match. Original PNG bytes retained.",
+  "images": [
+    {
+      "id": "pizza-vegetar",
+      "label": "Vegetarpizza",
+      "source": "pizza-vegetar-thumb-512.avif",
+      "source_sha256": "bc9a1535a989988f3b7057d36fa1953e78826686330fa3e3fa5d1028945587a5",
+      "file": "pizza-vegetar.webp",
+      "sha256": "ff077bcd5dd4bb5204edeac915ab86bd69385bfc6592de88924e3be561481426",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/pizza-vegetar.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "pizza-chicken",
+      "label": "Kyllingpizza",
+      "source": "pizza-chicken-thumb-512.avif",
+      "source_sha256": "aee7c089570ec76fe827ee662bada7e2454630c61cc1ad5681e5de4bf368c4ef",
+      "file": "pizza-chicken.webp",
+      "sha256": "4a9b43bc466a53529e1ff977141157d2149b57376dfd6cf1470706fd70e21c6a",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/pizza-chicken.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "pizza-quattro-stagioni",
+      "label": "Quattro stagioni",
+      "source": "pizza-quattro-stagioni-thumb-512.avif",
+      "source_sha256": "9c5ed23c0df177011ebae975910eae7631a3ba11027632dccc810a1342c6f57d",
+      "file": "pizza-quattro-stagioni.webp",
+      "sha256": "353590ac77c01c3c355a9b5844ba64f4f18e62337e40d2a1b0f5ceb637ce0ee8",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/pizza-quattro-stagioni.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "falafel-wrap",
+      "label": "Falafelrull",
+      "source": "falafel-wrap-thumb-512.avif",
+      "source_sha256": "cb1a30294c595eaa55d631edb3718ee1152ee83705a4afc9e32dbe8fc9015bc3",
+      "file": "falafel-wrap.webp",
+      "sha256": "a4f05a3930d0d31c255a1cd251f2bd6a9f176518d242e41099eeced4d0eaaaf9",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/falafel-wrap.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "chicken-karaage",
+      "label": "Chicken karaage",
+      "source": "chicken-karaage-thumb-512.avif",
+      "source_sha256": "338241eafa4ae4dd5303317146c46a8f8859564db421f550b8288e1e9a119447",
+      "file": "chicken-karaage.webp",
+      "sha256": "a333930e1abcfb599adf583798486d0c9c4242b68d0d9a5ce49637ec504615b7",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/chicken-karaage.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "pecan-pie",
+      "label": "Pecanpai",
+      "source": "pecan-pie-thumb-512.avif",
+      "source_sha256": "8f8f91847d5f13f649c018bec9abcdf99ca7503deb301564c0e4a39fa3b0ff68",
+      "file": "pecan-pie.webp",
+      "sha256": "dff9232d77813cfe4b8c431e88e40c5e4b46dcac1a2ae28faf1a87a0308cb812",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/pecan-pie.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "omelett",
+      "label": "Omelett",
+      "source": "omelett-thumb-512.avif",
+      "source_sha256": "1031bb68167ae3fe4a023604d34edbf4fd582043124860967d3cb47694520e44",
+      "file": "omelett.webp",
+      "sha256": "2cdf7a10e7aed988cc274ee5c6d92286dc0ed9be6fc92aea9838f4f54e32e01a",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/omelett.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "belgian-waffle",
+      "label": "Belgisk vaffel",
+      "source": "belgian-waffle-thumb-512.avif",
+      "source_sha256": "d984e4285b61cd0809701dc58dda18c171f4f69bfcae8df1e9b1943eb9afab4a",
+      "file": "belgian-waffle.webp",
+      "sha256": "0f922b683a03f65918692b86d38fce16d89c20705fb604489999ac19719f355d",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/belgian-waffle.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "american-pancakes",
+      "label": "Amerikanske pannekaker",
+      "source": "american-pancakes-thumb-512.avif",
+      "source_sha256": "c8141244293fb56d9939ea3316bb475703741d811b6dffe2732f6d8edf5920fd",
+      "file": "american-pancakes.webp",
+      "sha256": "80294164e05d741fe921590249622cdc58a33549490966476b840bcbc5798608",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/american-pancakes.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "creamy-fish-soup",
+      "label": "Kremet fiskesuppe",
+      "source": "creamy-fish-soup-thumb-512.avif",
+      "source_sha256": "1f2e801209af1d2fe0ecfd91b9def2465a2c37130e895e27297b19539374838b",
+      "file": "creamy-fish-soup.webp",
+      "sha256": "a60d5758e53d0a7b871102a9b3e548fe5cdf87dbea093ef8d7a3bd88bbf4de3d",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/creamy-fish-soup.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    }
+  ]
+}
