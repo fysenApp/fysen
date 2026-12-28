@@ -2537,6 +2537,66 @@ export const transparentDishImages: Readonly<Record<string, Readonly<{
     "file": "dish-cutouts/club-sandwich.webp",
     "sourceSha256": "675b8683550d81b2adb3d1dd1b6609164ecb529aa8b13e5fbdbf8764c52341f2",
     "sha256": "bcfe2af0dfb2cb277d7711f1a1514a26eb4106df1b182769ff4abedc5e3dae8f"
+  },
+  "caesar-salad": {
+    "source": "caesar-salad-thumb-512.avif",
+    "file": "dish-cutouts/caesar-salad.webp",
+    "sourceSha256": "4d2cd91e6ec809c89ad8f03210e6e755cbfb2ebd810e91b8bfa7be376efdd1e2",
+    "sha256": "1b540a3ee957133176478a171a023e07966a4028d9ac5efe9c8a48aeb30e4485"
+  },
+  "pizza-taco": {
+    "source": "pizza-taco-thumb-512.avif",
+    "file": "dish-cutouts/pizza-taco.webp",
+    "sourceSha256": "b474682d7f48eec923f95bc5c0f7e1568e6ef07df8a1d81b0075eb09a471bd4a",
+    "sha256": "df711383788fcebef084d27acb65cd6e902b936a2195a34d1370dbdfa44bf8a8"
+  },
+  "fish-burger": {
+    "source": "fish-burger-thumb-512.avif",
+    "file": "dish-cutouts/fish-burger.webp",
+    "sourceSha256": "1630ce18abf07e56e035e972a769459032cca3b439a70770ae42a703676cdfda",
+    "sha256": "3ed03ef64099c9c245077de6d21bcb3f2fc8041b44353c83badfa85494016876"
+  },
+  "chocolate-cookie": {
+    "source": "chocolate-cookie-thumb-512.avif",
+    "file": "dish-cutouts/chocolate-cookie.webp",
+    "sourceSha256": "2d114ee01ed5c26c107f2951cedebfc14871f99ed43b226a7d87e711ff274079",
+    "sha256": "c52c285f9b8cc173388e64a0783829e9d1e202a4c34bf02671b24f425a4ba3da"
+  },
+  "garlic-bread": {
+    "source": "garlic-bread-thumb-512.avif",
+    "file": "dish-cutouts/garlic-bread.webp",
+    "sourceSha256": "165177798f80b01aad1ee3e4c5ae8030311005e3b5158dcef366d5ebb3e73c33",
+    "sha256": "8f580afdf14bda45836394b820d31215715d761af0edefb79852f27b1eaa3a0d"
+  },
+  "lamb-tikka-masala": {
+    "source": "lamb-tikka-masala-thumb-512.avif",
+    "file": "dish-cutouts/lamb-tikka-masala.webp",
+    "sourceSha256": "cbc4cde75a3dd5ebc2fef65bb7b453811c7595f0768b0cde98690e17a536bd0f",
+    "sha256": "96b327f2783953d6554dc11824cdad1bf9696df4b88891077b166c0d526cf659"
+  },
+  "pizza-parmigiana": {
+    "source": "pizza-parmigiana-thumb-512.avif",
+    "file": "dish-cutouts/pizza-parmigiana.webp",
+    "sourceSha256": "eae7d66119d3ea034a15c7fa0ad38050d3a415022ccdfbe40ddaae5ac45b415f",
+    "sha256": "04a30eb8e0c1618f7d0ba1c13792eb9c82302d23b5b2e94c2154a790703d52cf"
+  },
+  "panna-cotta": {
+    "source": "panna-cotta-thumb-512.avif",
+    "file": "dish-cutouts/panna-cotta.webp",
+    "sourceSha256": "fc77bcb6be437629f56937fd48489853e2cc45c2f900a68dc4b0b59f641c29a0",
+    "sha256": "49cb9c1a05956b9ba77d56f1f573cefa027ee567100cfa888b8029c24e2326a8"
+  },
+  "croissant": {
+    "source": "croissant-thumb-512.avif",
+    "file": "dish-cutouts/croissant.webp",
+    "sourceSha256": "2d1ea9fc5748eddc75894106dad8887bc7e5bcccb293abbb817419bcb8ba2d34",
+    "sha256": "e0fc97fcb79a16703a0dbd6077c48ac9b1eca75e47b3db4a3991c792b1f18788"
+  },
+  "nachos": {
+    "source": "nachos-thumb-512.avif",
+    "file": "dish-cutouts/nachos.webp",
+    "sourceSha256": "30ccdbfa01382c5a79964f6315c334fb4e5f1fecdeba37ad535744d651bbb900",
+    "sha256": "59de377a37f09a316d24a436ac301c7c77511bf47215ced42d96f8baa494de77"
   }
 };
 
@@ -2555,6 +2615,7 @@ export function transparentDishCovers<T extends { id: string; atlas: string }>(
     return cutout ? [{ ...image, cutout }] : [];
   });
 }
+
 
 
 
