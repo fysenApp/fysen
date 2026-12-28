@@ -1,0 +1,84 @@
+{
+  "images": [
+    {
+      "id": "pizza-vegetar",
+      "file": "pizza-vegetar.png",
+      "sha256": "e4837128e3cd298b856165b6256ff5d340ea13fa34e9e3d7e098323e31c60c6a",
+      "bytes": 2927443,
+      "generationFile": "exec-aa5afed3-6a4a-4053-9cba-e65efc607311.png",
+      "prompt": "Whole round pizza with tomato sauce, mozzarella, bell pepper, mushrooms, red onion, courgette and black olives. No meat, complete circular pizza on dark plate."
+    },
+    {
+      "id": "pizza-chicken",
+      "file": "pizza-chicken.png",
+      "sha256": "34ccaf4cff1d51a915f507fcd2eb05bed5c98d6ee47d0836f7f3236e16ae2db7",
+      "bytes": 3140431,
+      "generationFile": "exec-7d9fddff-5156-4373-9842-70fafb1cc80c.png",
+      "prompt": "Whole round pizza with tomato sauce, mozzarella, distinct grilled chicken strips, sliced red onion and bell pepper. No ground beef or kebab, whole pizza on dark plate."
+    },
+    {
+      "id": "pizza-quattro-stagioni",
+      "file": "pizza-quattro-stagioni.png",
+      "sha256": "3628b5e9497af08becfe97043c79319eccd40da00fce76937c5df7446062513e",
+      "bytes": 2863916,
+      "generationFile": "exec-6e8e4416-02b7-4b5f-a265-792dbc2ff8b8.png",
+      "prompt": "Whole round four-seasons Italian pizza, tomato and mozzarella, four clearly separate topping quadrants: cooked ham, sliced mushrooms, artichoke hearts, black olives. Complete pizza, no divided plate."
+    },
+    {
+      "id": "falafel-wrap",
+      "file": "falafel-wrap.png",
+      "sha256": "9e5c8f7ed38be8ee6f976828173e10be6fa9fe69f5871ff3232e85bf1fe4913d",
+      "bytes": 2435728,
+      "generationFile": "exec-d542a45a-9234-4167-a0f8-93425b2690d5.png",
+      "prompt": "One rolled thin flatbread falafel wrap cut diagonally into two halves, showing green herb chickpea falafel balls, lettuce, tomato, pickled red cabbage and pale tahini sauce. Dark plate. No fries or loose falafel platter."
+    },
+    {
+      "id": "chicken-karaage",
+      "file": "chicken-karaage.png",
+      "sha256": "57214a079c84c2fecf3a728cbd00a2c91a4398ee0ea47b43a6f71b7d6ba56f15",
+      "bytes": 2712784,
+      "generationFile": "exec-0803a457-3797-40e7-8f17-f89b7fdfcd0a.png",
+      "prompt": "Seven irregular bite-size Japanese fried boneless chicken thigh pieces, thin craggy golden brown potato starch crust, one split piece showing juicy chicken, lemon wedge and small dab Japanese mayonnaise on dark plate. Not uniform breaded nuggets."
+    },
+    {
+      "id": "pecan-pie",
+      "file": "pecan-pie.png",
+      "sha256": "27342ffb7e717a4bd88e911f70167502093159281cc465b814dd50bca58965a9",
+      "bytes": 2496932,
+      "generationFile": "exec-87af9e39-7ffd-464c-990a-f41e62577cff.png",
+      "prompt": "One triangular slice of pecan pie with crisp shortcrust pastry, glossy amber caramel filling and clearly recognizable toasted pecan halves on top. Dark dessert plate. No ice cream, cream or extra pie."
+    },
+    {
+      "id": "omelett",
+      "file": "omelett.png",
+      "sha256": "7823ce70d97a701e53edd3e6c096d3c5eab7ad9033606da16c750550c80a355e",
+      "bytes": 2438289,
+      "generationFile": "exec-f4493ace-a72d-413d-a310-1a0c7d2bb4b0.png",
+      "prompt": "One classic folded French style three egg omelette, smooth tender golden yellow surface, tiny chive garnish, dark plate. No bread, beans, potatoes or side dishes. Not scrambled eggs or Spanish tortilla."
+    },
+    {
+      "id": "belgian-waffle",
+      "file": "belgian-waffle.png",
+      "sha256": "e93f62e75740bf88002f8a6231e249c03c4f2bf7408b5575dd7d55502bc45676",
+      "bytes": 2481598,
+      "generationFile": "exec-e008bfba-fa6c-44b3-b3a3-769a60cdb4aa.png",
+      "prompt": "One thick golden rectangular Belgian waffle with deep square pockets, a modest dusting icing sugar and two fresh strawberry halves beside it. Dark plate. No heart shaped thin waffle, ice cream or excessive toppings."
+    },
+    {
+      "id": "american-pancakes",
+      "file": "american-pancakes.png",
+      "sha256": "e0b181c8a204b6a0d04e1b49789d2a318060ae4749b48eb70140bd5f6a092211",
+      "bytes": 2106113,
+      "generationFile": "exec-1071c4eb-2552-40a1-b7ff-002683eff6d1.png",
+      "prompt": "Three thick fluffy round American pancakes stacked, small butter pat and modest amber maple syrup drizzle, three blueberries. Dark plate. No crepes, waffles or extra bowls."
+    },
+    {
+      "id": "creamy-fish-soup",
+      "file": "creamy-fish-soup.png",
+      "sha256": "c33f3d243e7e51af288fb5c977ab76e66d458558c68f0ef0b65241547daf095a",
+      "bytes": 2242428,
+      "generationFile": "exec-984f1766-6b4d-4756-8586-35e5abaf8561.png",
+      "prompt": "Norwegian creamy fish soup in dark shallow bowl: pale cream broth with distinct salmon and white cod chunks, thin carrot strips and leek rings, sparse dill. No tomato broth, rice, whole shellfish or bread."
+    }
+  ]
+}

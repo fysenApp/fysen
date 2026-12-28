@@ -538,6 +538,17 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "panna-cotta", name: "Panna cotta", query: "panna cotta", aliases: [], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
   { id: "croissant", name: "Croissant", query: "croissant", aliases: [], cuisine: "Fransk", region: "Frankrike", explorerPriority: 90 },
   { id: "nachos", name: "Nachos", query: "nachos", aliases: [], cuisine: "Mexicansk", region: "Mexico", explorerPriority: 90 },
+  // Reviewed menu-priority batch 433–442.
+  { id: "pizza-vegetar", name: "Vegetarpizza", query: "vegetarpizza", aliases: ["vegetar pizza", "vegetarian pizza"], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "pizza-chicken", name: "Kyllingpizza", query: "kyllingpizza", aliases: ["kylling pizza", "chicken pizza"], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "pizza-quattro-stagioni", name: "Quattro stagioni", query: "pizza quattro stagioni", aliases: ["quattro stagioni"], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "falafel-wrap", name: "Falafelrull", query: "falafelrull", aliases: ["falafel i rull", "falafel wrap"], cuisine: "Midtøsten", region: "Midtøsten", explorerPriority: 90 },
+  { id: "chicken-karaage", name: "Chicken karaage", query: "chicken karaage", aliases: ["kylling karaage"], cuisine: "Japansk", region: "Japan", explorerPriority: 90 },
+  { id: "pecan-pie", name: "Pecanpai", query: "pecanpai", aliases: ["pecan pie"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "omelett", name: "Omelett", query: "omelett", aliases: ["omelette"], cuisine: "Fransk", region: "Frankrike", explorerPriority: 90 },
+  { id: "belgian-waffle", name: "Belgisk vaffel", query: "belgisk vaffel", aliases: ["belgian waffle"], cuisine: "Belgisk", region: "Belgia", explorerPriority: 90 },
+  { id: "american-pancakes", name: "Amerikanske pannekaker", query: "amerikanske pannekaker", aliases: ["american pancakes"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "creamy-fish-soup", name: "Kremet fiskesuppe", query: "kremet fiskesuppe", aliases: ["norwegian creamy fish soup"], cuisine: "Nordisk", region: "Norge", explorerPriority: 90 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
@@ -552,6 +563,7 @@ export const foodDiscoveryCatalog: readonly FoodDishCatalogEntry[] = [
   ...foodDishCatalog,
   ...productionBackedMatlystDishes,
 ];
+
 
 
 

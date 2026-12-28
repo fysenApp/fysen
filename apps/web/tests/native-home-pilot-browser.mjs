@@ -1,7 +1,7 @@
 import console from "node:console";
 import { Buffer } from "node:buffer";
 import assert from "node:assert/strict";
-import { chromium } from "playwright-core";
+import { chromium, webkit } from "playwright-core";
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
@@ -22,7 +22,11 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
 const base = "http://127.0.0.1:"+server.address().port;
-const browser = await chromium.launch({ channel:"chrome", headless:true });
+const engine = process.env.FYSEN_QA_ENGINE ?? "chromium";
+assert.ok(engine === "chromium" || engine === "webkit", "Unsupported QA browser engine");
+const browser = engine === "webkit"
+  ? await webkit.launch({ headless:true })
+  : await chromium.launch({ channel:"chrome", headless:true });
 try {
   for (const viewport of [{ width:390, height:844 }, { width:820, height:1180 }]) {
     const page = await browser.newPage({ viewport, isMobile:true, hasTouch:true });

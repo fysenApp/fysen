@@ -87,6 +87,37 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  webkit:
+    name: WebKit phone and tablet browser proof
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-pnpm
+      - name: Install Playwright WebKit and system dependencies
+        run: pnpm --filter @fysen/web exec playwright-core install --with-deps webkit
+      - name: Install native plugin dependencies
+        working-directory: native-pilot
+        run: npm install --no-audit --no-fund
+      - name: Export shared local Next.js assets
+        run: |
+          pnpm --filter @fysen/contracts build
+          pnpm --filter @fysen/web exec node scripts/build-native-home-pilot.mjs
+      - name: Exercise the same app regression suite in WebKit
+        env:
+          FYSEN_QA_ENGINE: webkit
+          FYSEN_QA_OUTPUT_DIR: ${{ runner.temp }}/capacitor-webkit
+        run: |
+          mkdir -p "$FYSEN_QA_OUTPUT_DIR"
+          pnpm --filter @fysen/web exec node tests/native-home-pilot-browser.mjs
+          echo "Linux Playwright WebKit browser proof at phone and tablet viewports; not iOS simulator or physical-device evidence." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fysen-capacitor-webkit-browser-proof
+          path: ${{ runner.temp }}/capacitor-webkit/*.png
+          if-no-files-found: error
+          retention-days: 7
+
   ios:
     runs-on: macos-26
     timeout-minutes: 55
