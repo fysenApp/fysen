@@ -39,17 +39,17 @@ try {
   await writeFile(path.join(stage, "next.config.mjs"),
     'export default { output: "export", trailingSlash: true, images: { unoptimized: true }, reactStrictMode: true };\n');
   const result = spawnSync(process.execPath, [path.join(web, "node_modules/next/dist/bin/next"), "build", "--webpack"], {
-    cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_FYSEN_BASE_PATH: "", NEXT_PUBLIC_FYSEN_API_BASE_URL: "", NEXT_PUBLIC_FYSEN_ENABLE_AHA_MIN_MAT: "false", NEXT_PUBLIC_DISABLE_FUNNEL_TRACKING: "1", NEXT_PUBLIC_FYSEN_NATIVE_PILOT: "1", NEXT_TELEMETRY_DISABLED: "1" },
+    cwd: stage, stdio: "inherit", env: { ...process.env, NEXT_PUBLIC_FYSEN_BASE_PATH: "", NEXT_PUBLIC_FYSEN_API_BASE_URL: "", NEXT_PUBLIC_FYSEN_ENABLE_AHA_MIN_MAT: "false", NEXT_PUBLIC_DISABLE_FUNNEL_TRACKING: "1", NEXT_PUBLIC_FYSEN_NATIVE_PILOT: "1", NEXT_PUBLIC_FYSEN_NATIVE_STORE_BUILD: process.env.FYSEN_NATIVE_STORE_BUILD === "1" ? "1" : "0", NEXT_TELEMETRY_DISABLED: "1" },
   });
   if (result.status !== 0) throw new Error("Local Next.js export failed");
   const out = path.join(stage, "out");
   const html = await readFile(path.join(out, "index.html"), "utf8");
   assert.match(html, /Hva har du lyst på\?/u);
-  assert.match(html, /Fysen QA/u);
+  if(process.env.FYSEN_NATIVE_STORE_BUILD === "1") { assert.doesNotMatch(html, /Fysen QA/u); assert.match(html, /Fysen/u); } else assert.match(html, /Fysen QA/u);
   assert.match(html, /\/_next\/static\//u);
   await rm(output, { recursive: true, force: true });
   await rename(out, output);
-  console.log("Exported local Next.js home to native-pilot/www (QA only).");
+  console.log("Exported local Next.js home to native-pilot/www.");
 } finally {
   await rm(stage, { recursive: true, force: true });
 }

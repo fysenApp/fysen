@@ -128,9 +128,9 @@ export function NativeHomePilot() {
   return (
     <div className="nativeAppShell" onClickCapture={onClick} onSubmitCapture={onSubmit}>
       <aside className="nativeQaStatus" role="status">
-        Fysen QA · lokal forside, søk og restaurantkart. {status === "loading" ? "Henter data …" : status === "error" ? "Menydata er utilgjengelige." : "Datagrunnlag mottatt."}
+        {process.env.NEXT_PUBLIC_FYSEN_NATIVE_STORE_BUILD==="1"?"Fysen · ":"Fysen QA · lokal forside, søk og restaurantkart. "}{status === "loading" ? "Henter data …" : status === "error" ? "Menydata er utilgjengelige." : "Datagrunnlag mottatt."}
         {status === "error" ? <button type="button" onClick={retry}>Prøv igjen</button> : null}
-        {notice ? <span> · Denne navigasjonen er ikke flyttet til pilotappen ennå.</span> : null}
+        {notice ? <span> · Denne funksjonen er ikke tilgjengelig i appen ennå.</span> : null}
       </aside>
       {minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} />}
       <NativeBottomNav active={minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={city}/>
