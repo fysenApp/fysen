@@ -1,0 +1,210 @@
+{
+  "source_commit": "f26f51ef62f965afecf7edfe08470b35fc07d931",
+  "attempted": 10,
+  "visual_approved": 10,
+  "visual_holds": 0,
+  "visual_review_completed": true,
+  "review_scope": "All ten original food motifs and complete vessels visually reviewed. Transparent 512px AVIF and WebP decoded pixels match. Original PNG bytes retained unchanged.",
+  "images": [
+    {
+      "id": "caesar-salad",
+      "label": "Cæsarsalat",
+      "source": "caesar-salad-thumb-512.avif",
+      "source_sha256": "4d2cd91e6ec809c89ad8f03210e6e755cbfb2ebd810e91b8bfa7be376efdd1e2",
+      "file": "caesar-salad.webp",
+      "sha256": "1b540a3ee957133176478a171a023e07966a4028d9ac5efe9c8a48aeb30e4485",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/caesar-salad.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "pizza-taco",
+      "label": "Tacopizza",
+      "source": "pizza-taco-thumb-512.avif",
+      "source_sha256": "b474682d7f48eec923f95bc5c0f7e1568e6ef07df8a1d81b0075eb09a471bd4a",
+      "file": "pizza-taco.webp",
+      "sha256": "df711383788fcebef084d27acb65cd6e902b936a2195a34d1370dbdfa44bf8a8",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/pizza-taco.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "fish-burger",
+      "label": "Fiskeburger",
+      "source": "fish-burger-thumb-512.avif",
+      "source_sha256": "1630ce18abf07e56e035e972a769459032cca3b439a70770ae42a703676cdfda",
+      "file": "fish-burger.webp",
+      "sha256": "3ed03ef64099c9c245077de6d21bcb3f2fc8041b44353c83badfa85494016876",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/fish-burger.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "chocolate-cookie",
+      "label": "Sjokoladecookies",
+      "source": "chocolate-cookie-thumb-512.avif",
+      "source_sha256": "2d114ee01ed5c26c107f2951cedebfc14871f99ed43b226a7d87e711ff274079",
+      "file": "chocolate-cookie.webp",
+      "sha256": "c52c285f9b8cc173388e64a0783829e9d1e202a4c34bf02671b24f425a4ba3da",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/chocolate-cookie.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "garlic-bread",
+      "label": "Hvitløksbrød",
+      "source": "garlic-bread-thumb-512.avif",
+      "source_sha256": "165177798f80b01aad1ee3e4c5ae8030311005e3b5158dcef366d5ebb3e73c33",
+      "file": "garlic-bread.webp",
+      "sha256": "8f580afdf14bda45836394b820d31215715d761af0edefb79852f27b1eaa3a0d",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/garlic-bread.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "lamb-tikka-masala",
+      "label": "Lam tikka masala",
+      "source": "lamb-tikka-masala-thumb-512.avif",
+      "source_sha256": "cbc4cde75a3dd5ebc2fef65bb7b453811c7595f0768b0cde98690e17a536bd0f",
+      "file": "lamb-tikka-masala.webp",
+      "sha256": "96b327f2783953d6554dc11824cdad1bf9696df4b88891077b166c0d526cf659",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/lamb-tikka-masala.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "pizza-parmigiana",
+      "label": "Pizza parmigiana",
+      "source": "pizza-parmigiana-thumb-512.avif",
+      "source_sha256": "eae7d66119d3ea034a15c7fa0ad38050d3a415022ccdfbe40ddaae5ac45b415f",
+      "file": "pizza-parmigiana.webp",
+      "sha256": "04a30eb8e0c1618f7d0ba1c13792eb9c82302d23b5b2e94c2154a790703d52cf",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/pizza-parmigiana.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "panna-cotta",
+      "label": "Panna cotta",
+      "source": "panna-cotta-thumb-512.avif",
+      "source_sha256": "fc77bcb6be437629f56937fd48489853e2cc45c2f900a68dc4b0b59f641c29a0",
+      "file": "panna-cotta.webp",
+      "sha256": "49cb9c1a05956b9ba77d56f1f573cefa027ee567100cfa888b8029c24e2326a8",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/panna-cotta.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "croissant",
+      "label": "Croissant",
+      "source": "croissant-thumb-512.avif",
+      "source_sha256": "2d1ea9fc5748eddc75894106dad8887bc7e5bcccb293abbb817419bcb8ba2d34",
+      "file": "croissant.webp",
+      "sha256": "e0fc97fcb79a16703a0dbd6077c48ac9b1eca75e47b3db4a3991c792b1f18788",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/croissant.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    },
+    {
+      "id": "nachos",
+      "label": "Nachos",
+      "source": "nachos-thumb-512.avif",
+      "source_sha256": "30ccdbfa01382c5a79964f6315c334fb4e5f1fecdeba37ad535744d651bbb900",
+      "file": "nachos.webp",
+      "sha256": "59de377a37f09a316d24a436ac301c7c77511bf47215ced42d96f8baa494de77",
+      "corners": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "visual_review_completed": true,
+      "visual_status": "approved",
+      "public_file": "dish-cutouts/nachos.webp",
+      "method": "existing-alpha",
+      "status": "approved",
+      "approved_for_production": true
+    }
+  ]
+}

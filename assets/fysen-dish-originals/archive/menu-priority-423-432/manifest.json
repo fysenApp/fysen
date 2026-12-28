@@ -1,0 +1,84 @@
+{
+  "images": [
+    {
+      "id": "caesar-salad",
+      "file": "caesar-salad.png",
+      "sha256": "aa6cda81de582a5f425f91429d64bdf1dcb4f2ba013ccd6988fa1977078a8875",
+      "bytes": 2806966,
+      "generationFile": "exec-733dc16b-056a-404e-832f-a466dae6d70f.png",
+      "prompt": "Crisp romaine lettuce Caesar salad with sliced grilled chicken, coarse parmesan shavings, golden bread croutons and creamy pale Caesar dressing; a few crisp bacon pieces. Dark shallow bowl. No cucumber, bell pepper or corn. Chicken Caesar variant."
+    },
+    {
+      "id": "pizza-taco",
+      "file": "pizza-taco.png",
+      "sha256": "c7708afd214ce8cf0020ab869d0b10238e74ea5cdbd46dd3989746448a5388c7",
+      "bytes": 2891089,
+      "generationFile": "exec-3d9d040e-bd4b-45c7-b746-759a8cf369bb.png",
+      "prompt": "Whole round Scandinavian taco pizza with tomato sauce, melted mozzarella, browned taco-spiced ground beef, sweetcorn, red onion, sliced green jalapeno and a few triangular tortilla chips. Entire circular pizza and dark charcoal plate. No kebab meat."
+    },
+    {
+      "id": "fish-burger",
+      "file": "fish-burger.png",
+      "sha256": "235a56bc38c41e11443e63fe28e3456d1f14d32b7e3ebae500c243537153b9ca",
+      "bytes": 2586587,
+      "generationFile": "exec-26b93a28-5b97-47d1-b87f-98dda83ef039.png",
+      "prompt": "One burger in a soft golden sesame bun with a visibly crisp golden battered white fish fillet, lettuce, sliced tomato, a little onion and creamy tartar sauce. Fillet reveals flaky white fish at the edge. Entire dark plate. No beef, chicken, cheese or fries."
+    },
+    {
+      "id": "chocolate-cookie",
+      "file": "chocolate-cookie.png",
+      "sha256": "b8f27800a4a9f1b5c157d8c58aab56131acaae3fdf102298a71403dff02583bb",
+      "bytes": 2728700,
+      "generationFile": "exec-74f4f2ba-2667-4a87-bc93-bdaf69938120.png",
+      "prompt": "Two thick round bakery double-chocolate cookies on dark dessert plate, dark brown cocoa cookie dough with visible chocolate chunks and crackled soft-baked surface. One small broken edge showing chocolate interior. No brownies, icing, ice cream or cream."
+    },
+    {
+      "id": "garlic-bread",
+      "file": "garlic-bread.png",
+      "sha256": "a8c1cdd6864ba08a06d884aa3530395fb282e5af145bc56360d3f6ebe1c837f5",
+      "bytes": 2936202,
+      "generationFile": "exec-bb8a2ec4-5468-4d88-9130-4889d144329b.png",
+      "prompt": "Four chunky slices of toasted rustic ciabatta garlic bread on dark plate, visible airy irregular bread holes, melted garlic herb butter, crisp golden toasted tops, tiny parsley flecks. Not naan, not cheesy pizza bread, no cheese or side bowls."
+    },
+    {
+      "id": "lamb-tikka-masala",
+      "file": "lamb-tikka-masala.png",
+      "sha256": "612b8370b90aa6e566c0fb79e7edd0852f908ef765ad112a6d2a0f255ead16ed",
+      "bytes": 2624598,
+      "generationFile": "exec-42c3a2b4-546c-478b-895e-fc74c34242e6.png",
+      "prompt": "Chargrilled boneless lamb chunks in thick rich orange-red tomato and cream masala sauce, lightly charred dark lamb edges showing meat fibers, very sparse coriander garnish. Shallow dark bowl. No rice, bread or other dishes. Not pale korma, no chicken."
+    },
+    {
+      "id": "pizza-parmigiana",
+      "file": "pizza-parmigiana.png",
+      "sha256": "0b73a87dc34e877a0c6cb79733487fac648f4bcbd83a8a0e7b17661e6138aa2c",
+      "bytes": 2760697,
+      "generationFile": "exec-0bd3ffa2-661b-4e54-8a32-ce4e42875094.png",
+      "prompt": "One whole round Italian pizza: red tomato sauce, mozzarella, visible slices of roasted aubergine with purple skins, grated parmesan and three small basil leaves, browned crust. Entire pizza and dark plate. Not a casserole or lasagna, no meat."
+    },
+    {
+      "id": "panna-cotta",
+      "file": "panna-cotta.png",
+      "sha256": "9ae17ce6fb2ab1d6b2ac327a29bc4805821195efc2fb492b3752a0c0594cc84f",
+      "bytes": 2169766,
+      "generationFile": "exec-ad56e221-6ef2-4fa6-82ed-59bcfd2343ac.png",
+      "prompt": "One small unmolded ivory vanilla panna cotta, smooth softly rounded cylinder, tiny natural vanilla specks, thin pool of red raspberry coulis beside it and three raspberries. Dark dessert plate. Not cheesecake, flan, custard tart or ice cream."
+    },
+    {
+      "id": "croissant",
+      "file": "croissant.png",
+      "sha256": "e0fe348aaa6bf847a057dce2599941d63a2dbb00200bf31ce670b153349a4270",
+      "bytes": 2503477,
+      "generationFile": "exec-bb0f6bdc-4eaf-4243-90dc-bdacd794c5d0.png",
+      "prompt": "One classic plain French butter croissant with curved crescent shape, crisp golden brown laminated flaky exterior and delicate baked layers. A small broken end reveals airy honeycomb crumb. Dark dessert plate. No icing, filling, chocolate or extra pastries."
+    },
+    {
+      "id": "nachos",
+      "file": "nachos.png",
+      "sha256": "6ab82eade6f1b160f9096e7c74a76338fdcb26486bfd200676f3f347ffb5af86",
+      "bytes": 2373469,
+      "generationFile": "exec-8a780421-a39e-4943-9dd9-991f9ab26cbc.png",
+      "prompt": "Modest platter of crisp triangular yellow corn tortilla chips with melted cheddar, browned taco-spiced ground beef, fresh tomato salsa, green jalapeno rounds, scallion and a small dollop of sour cream. Dark shallow plate. No pizza, burrito, lettuce pile or extra bowls."
+    }
+  ]
+}

@@ -527,6 +527,17 @@ const productionBackedMatlystDishes: readonly FoodDishCatalogEntry[] = [
   { id: "kyllingsnadder", name: "Kyllingsnadder", query: "kyllingsnadder", aliases: [], cuisine: "Nordisk", region: "Norge", explorerPriority: 90 },
   { id: "blabaermuffin", name: "Blåbærmuffin", query: "blåbærmuffin", aliases: ["blueberry muffin"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
   { id: "club-sandwich", name: "Club sandwich", query: "club sandwich", aliases: [], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  // Menu-priority batch 423–432. Qualified names avoid unrelated menu dishes.
+  { id: "caesar-salad", name: "Cæsarsalat", query: "cæsarsalat", aliases: ["caesar salad", "caesarsalat"], cuisine: "Amerikansk", region: "Mexico / USA", explorerPriority: 90 },
+  { id: "pizza-taco", name: "Tacopizza", query: "tacopizza", aliases: ["taco pizza"], cuisine: "Italiensk", region: "Skandinavia", explorerPriority: 90 },
+  { id: "fish-burger", name: "Fiskeburger", query: "fiskeburger", aliases: ["fish burger"], cuisine: "Nordisk", region: "Norden", explorerPriority: 90 },
+  { id: "chocolate-cookie", name: "Sjokoladecookies", query: "sjokoladecookies", aliases: ["chocolate cookie", "chocolate cookies"], cuisine: "Amerikansk", region: "USA", explorerPriority: 90 },
+  { id: "garlic-bread", name: "Hvitløksbrød", query: "hvitløksbrød", aliases: ["garlic bread"], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "lamb-tikka-masala", name: "Lam tikka masala", query: "lam tikka masala", aliases: ["lamb tikka masala"], cuisine: "Indisk", region: "Sør-Asia", explorerPriority: 90 },
+  { id: "pizza-parmigiana", name: "Pizza parmigiana", query: "pizza parmigiana", aliases: [], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "panna-cotta", name: "Panna cotta", query: "panna cotta", aliases: [], cuisine: "Italiensk", region: "Italia", explorerPriority: 90 },
+  { id: "croissant", name: "Croissant", query: "croissant", aliases: [], cuisine: "Fransk", region: "Frankrike", explorerPriority: 90 },
+  { id: "nachos", name: "Nachos", query: "nachos", aliases: [], cuisine: "Mexicansk", region: "Mexico", explorerPriority: 90 },
 ];
 
 const existingIds = new Set(foodDishCatalog.map((dish) => dish.id));
@@ -541,6 +552,7 @@ export const foodDiscoveryCatalog: readonly FoodDishCatalogEntry[] = [
   ...foodDishCatalog,
   ...productionBackedMatlystDishes,
 ];
+
 
 
 
