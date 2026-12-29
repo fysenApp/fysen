@@ -41,8 +41,9 @@ try {
     await page.route("https://fysen.vercel.app/api/native/search?**",async route=>{
       const url=new URL(route.request().url());
       const city=url.searchParams.get("city"),q=url.searchParams.get("q");
-      assert.equal(city,"København");
-      const archiveMatches=q?[{name:"Ramen",restaurantName:"QA restaurant",restaurantSlug:"qa",address:"QA gate",priceMinor:12900,priceMaxMinor:null,priceKind:"exact",currency:"DKK",sourceUrl:"https://example.com/menu",observedAt:"2026-12-01T10:00:00Z"}]:[];
+      assert.ok(city==="København"||city==="Oslo");
+      const item={name:"Ramen",restaurantName:"QA restaurant",restaurantSlug:"qa",address:"QA gate",priceMinor:12900,priceMaxMinor:null,priceKind:"exact",currency:city==="Oslo"?"NOK":"DKK",sourceUrl:"https://example.com/menu",observedAt:"2026-12-01T10:00:00Z"};
+      const archiveMatches=q?(city==="Oslo"?[item,{...item,restaurantName:"Lorry QA",restaurantSlug:"lorry-restaurant-oslo"}]:[item]):[];
       return route.fulfill({json:{version:1,city,q,browseData:null,browseError:null,searchData:null,error:null,searchLimitReached:false,hasArchive:true,archiveMatches,archivedDishes:[],liveDishes:[]},headers:{"Access-Control-Allow-Origin":"*","Cache-Control":"no-store"}});
     });
     await page.goto(base);
@@ -128,6 +129,21 @@ try {
     await page.getByRole("link",{name:"Bytt til Oslo-kartet"}).click();
     await page.getByRole("heading",{name:"Kart · Oslo"}).waitFor();
     assert.equal(await page.locator("details.cityMenu summary").innerText(),"Oslo");
+    // Search list/map navigation matches the website, including unknown coordinates.
+    await page.goto(base+"/?screen=search&city=Oslo&q=ramen");
+    await page.getByText("Lorry QA",{exact:true}).waitFor();
+    await page.getByRole("link",{name:"Vis menytreff på kartet"}).click();
+    await page.getByRole("link",{name:"Tilbake til rettslisten"}).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get("view"),"map");
+    await page.getByText(/1 spisesteder med menytreff mangler katalogposisjon/).waitFor();
+    assert.equal(await page.locator('.globalHeaderSearch input[name="view"][value="map"]').count(),1);
+    await page.getByRole("link",{name:"Tilbake til rettslisten"}).click();
+    await page.getByRole("link",{name:"Vis menytreff på kartet"}).waitFor();
+    assert.notEqual(new URL(page.url()).searchParams.get("view"),"map");
+    await page.goBack();
+    await page.getByRole("link",{name:"Tilbake til rettslisten"}).waitFor();
+    await page.goto(base+"/?screen=map&city=Oslo");
+    await page.getByRole("heading",{name:"Kart · Oslo"}).waitFor();
     const shared= "https://fysen.vercel.app/kart/#fysen-list="+encodeURIComponent(JSON.stringify({v:1,name:"QA restaurantliste",slugs:["lorry-restaurant-oslo"]}));
     const exploreToggle=page.locator('button[aria-controls="fysen-map-explore"]');
     if(await exploreToggle.getAttribute("aria-expanded")==="false") await exploreToggle.click();

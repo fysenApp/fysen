@@ -17,4 +17,6 @@ Second CI round: local exports compiled; browser tests exposed native list impor
 
 Visual parity: public production candidate uses the same HomeSurface, shared header, black palette, Matlyst and lexicon as the web. No production diagnostic ribbon above the header. Privacy stays one tap from the header menu and renders in About; data failure is shown inline near search. The five-tab native navigation stays for device ergonomics. Browser and Android screen proof now check the revised flow. Visual comparison on physical iPhone/iPad still required.
 
+Search visual and navigation parity: use shared PageText/MapText messages, loading skeletons, shared SearchState and the same list/map links as web. The map route remains in history, reports missing catalogue positions, retains the search form's map mode and permits filtered live-result map controls. Native distance sorting remains a separate open feature, not a claimed parity result.
+
 The build is not an App Store or Play approval. Work remains. Do not mark Android fully complete solely from bundle and screenshot checks.
