@@ -9,7 +9,7 @@ Goal: retain the existing active user-facing web functionality in Android, iPhon
 | Restaurant contact | User-click tel/email validation and OS app launcher, exact v8 plugin pinned; no CALL_PHONE/SEND_SMS privileges; physical device dialer/composer still untested |
 | Restaurant lists | Public canonical share links instead of localhost; explicit local paste/import with preview, no remote retrieval; browser regression added; real device clipboard/persistence still untested |
 | Maps and restaurant profiles | Oslo only per existing data; do not invent coverage; compare all filters, favorites, profile actions and source evidence next |
-| Min mat | Local favorites/diary and explicit export/import; AHA is paused in web and native; migration of map favorites/lists and actual update remains unresolved |
+| Min mat | Local favorites/diary and explicit export/import; AHA is paused in web and native; native restaurant collection now has a separate strict backup/import; physical upgrade remains unresolved |
 | Notifications, permissions, offline, orientation, font scale, OS back | Actual physical device acceptance still required |
 | Business/account routes, all local links, menu listing completeness | Inventory and review remaining active web routes and account/claim functions before declaring total parity |
 

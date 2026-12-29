@@ -186,15 +186,15 @@ try {
       const proto = Object.getPrototypeOf(storage);
       const original = proto.setItem;
       proto.setItem = function(key,value) {
-        if(key==="fysen:restaurant-lists:v1"){proto.setItem=original;throw new Error("QA storage write failure");}
+        if(key==="fysen:restaurant-collection:v1"){proto.setItem=original;throw new Error("QA storage write failure");}
         return original.call(this,key,value);
       };
     });
     await importPanel.getByRole("button",{name:"Lagre liste"}).click();
     await importPanel.getByText(/Listen kunne ikke lagres/).waitFor();
-    assert.equal(await page.evaluate(()=>globalThis.localStorage.getItem("fysen:restaurant-lists:v1")),null);
+    assert.equal(await page.evaluate(()=>globalThis.localStorage.getItem("fysen:restaurant-collection:v1")),null);
     await importPanel.getByRole("button",{name:"Lagre liste"}).click();
-    assert.deepEqual(await page.evaluate(()=>JSON.parse(globalThis.localStorage.getItem("fysen:restaurant-lists:v1"))),[{name:"QA restaurantliste",slugs:["lorry-restaurant-oslo"]}]);
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(globalThis.localStorage.getItem("fysen:restaurant-collection:v1")).lists),[{name:"QA restaurantliste",slugs:["lorry-restaurant-oslo"]}]);
     await page.getByRole("button",{name:"Del liste"}).click();
     assert.equal(await page.locator('input[readonly][value^="https://fysen.vercel.app/kart/"]').inputValue(),shared);
     await page.goto(base+"/?screen=restaurants&city=Oslo&restaurant=lorry-restaurant-oslo");
@@ -208,6 +208,17 @@ try {
     await page.getByRole("heading",{name:"Restauranter i Oslo"}).waitFor();
     await page.getByRole("navigation",{name:"Appnavigasjon"}).getByRole("link",{name:"Min mat"}).click();
     await page.getByRole("heading",{name:"Min mat",exact:true}).waitFor();
+    const restaurantBackup=page.getByRole("region",{name:"Restaurantkopi"});
+    await restaurantBackup.getByRole("button",{name:"Vis restaurantkopi"}).click();
+    const restaurantCopy=JSON.parse(await restaurantBackup.getByLabel("Restaurantkopi",{exact:true}).inputValue());
+    assert.equal(restaurantCopy.lists[0].name,"QA restaurantliste");
+    const incomingRestaurants={...restaurantCopy,favorites:["lorry-restaurant-oslo"],lists:[{name:"qa restaurantliste",slugs:["lorry-restaurant-oslo","unknown-qa-restaurant"]}]};
+    await restaurantBackup.getByLabel("Velg restaurantkopifil").setInputFiles({name:"restaurants.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(incomingRestaurants))});
+    await restaurantBackup.getByText(/Etter sammenslåing: 1 restaurantfavoritter og 1 lister/).waitFor();
+    page.once("dialog",dialog=>dialog.accept());
+    await restaurantBackup.getByRole("button",{name:"Importer restaurantkopi"}).click();
+    await restaurantBackup.getByText("Restaurantkopien er importert.",{exact:true}).waitFor();
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(globalThis.localStorage.getItem("fysen:restaurant-collection:v1"))),{version:1,kind:"fysen-restaurant-collection",favorites:["lorry-restaurant-oslo"],lists:[{name:"QA restaurantliste",slugs:["lorry-restaurant-oslo","unknown-qa-restaurant"]}]});
     const theme=await page.locator(".minMatPage").evaluate(root=>{
       const style=(element)=>root.ownerDocument.defaultView.getComputedStyle(element);
       const get=(sel)=>style(root.querySelector(sel));
@@ -230,7 +241,7 @@ try {
     await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
     await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
     await page.getByRole("button",{name:"Vis sikkerhetskopi"}).click();
-    const backup=JSON.parse(await page.locator("textarea").inputValue());
+    const backup=JSON.parse(await page.getByLabel("Sikkerhetskopi",{exact:true}).inputValue());
     assert.equal(backup.meals[0].dish,"Ramen");
     page.once("dialog",dialog=>dialog.accept());
     await page.getByRole("button",{name:"Importer og slå sammen"}).click();

@@ -6,6 +6,7 @@ import {deviceLocalFood} from "../lib/device-local-food";
 import {MAX_BACKUP_BYTES,previewBackup,readBackupFile} from "../lib/local-food-backup";
 import {GlobalHeader} from "./global-header";
 import {dishSearchHref} from "../lib/public-path";
+import {NativeRestaurantBackup} from "./native-restaurant-backup";
 
 export function LocalFoodPilot({city="Oslo"}:{city?:string} = {}){
   const [data,setData]=useState<LocalFoodBackup>(emptyLocalFood);
@@ -86,5 +87,6 @@ export function LocalFoodPilot({city="Oslo"}:{city?:string} = {}){
       {invalidBackup?<p role="status">Ugyldig eller konfliktfylt sikkerhetskopi. Ingenting er importert.</p>:null}
       <button type="button" className="minMatPrimary" disabled={!ready||busy||!preview} onClick={importBackup}>Importer og slå sammen</button>
     </section>
+    <NativeRestaurantBackup/>
   </main></div>;
 }

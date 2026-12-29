@@ -26,6 +26,7 @@ import { ShareRestaurantList, ImportRestaurantList } from "./share-restaurant-li
 import { MapRestaurantLists } from "./map-restaurant-lists";
 import { restaurantListsKey, parseRestaurantLists, removeRestaurantList, importSharedRestaurantList, type RestaurantList } from "../lib/map-restaurant-lists.mjs";
 import { restaurantFavoritesKey, parseRestaurantFavorites, toggleRestaurantFavorite } from "../lib/map-favorites.mjs";
+import { readRestaurantCollection, updateRestaurantCollection } from "../lib/native-restaurant-collection";
 
 const profileBySlug = new Map(restaurantProfiles);
 
@@ -111,8 +112,12 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = emptyEvidence, 
   const [selectedList, setSelectedList] = useState("");
   const [listsNotice, setListsNotice] = useState("");
   useEffect(() => {
-    try { setPersonalLists(parseRestaurantLists(window.localStorage.getItem(restaurantListsKey))); }
-    catch { setListsNotice("Lister kan ikke lagres på denne enheten."); }
+    try {
+      if(process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT==="1"){
+        const collection=readRestaurantCollection(window.localStorage);
+        setPersonalLists(collection.lists);setFavorites(collection.favorites);
+      }else setPersonalLists(parseRestaurantLists(window.localStorage.getItem(restaurantListsKey)));
+    }catch {setListsNotice("Samlingen kunne ikke leses. Ingen data er overskrevet.");}
   }, []);
   function importList(incoming: RestaurantList) {
     const known = new Set(all.features.map(feature => feature.id));
@@ -125,21 +130,38 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = emptyEvidence, 
   }
   function saveLists(next: RestaurantList[], requirePersistent = false) {
     let persisted = true;
-    try { window.localStorage.setItem(restaurantListsKey, JSON.stringify(next)); setListsNotice(""); }
+    try {
+      if(process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT==="1"){
+        const updated=updateRestaurantCollection(window.localStorage,current=>{
+          if(JSON.stringify(current.lists)!==JSON.stringify(personalLists))throw Error("Collection changed");
+          return {...current,lists:next};
+        });
+        setFavorites(updated.favorites);
+      }else window.localStorage.setItem(restaurantListsKey, JSON.stringify(next));
+      setListsNotice("");
+    }
     catch {
       persisted = false;
-      setListsNotice(requirePersistent ? "Listen kunne ikke lagres på denne enheten. Prøv igjen." : "Listene er bare tilgjengelige i denne økten.");
-      if (requirePersistent) return false;
+      setListsNotice(requirePersistent || process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT==="1" ? "Listen kunne ikke lagres på denne enheten. Prøv igjen." : "Listene er bare tilgjengelige i denne økten.");
+      if (requirePersistent||process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT==="1") return false;
     }
     setPersonalLists(next);
     if (selectedList && !next.some(list => list.name === selectedList)) setSelectedList("");
     return persisted;
   }
   useEffect(() => {
+    if(process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT==="1")return;
     try { setFavorites(parseRestaurantFavorites(window.localStorage.getItem(restaurantFavoritesKey))); }
     catch { setFavoritesNotice("Favoritter kan ikke lagres på denne enheten."); }
   }, []);
   function toggleFavorite(slug: string) {
+    if(process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT==="1"){
+      try{
+        const updated=updateRestaurantCollection(window.localStorage,current=>({...current,favorites:toggleRestaurantFavorite(current.favorites,slug)}));
+        setFavorites(updated.favorites);setPersonalLists(updated.lists);setFavoritesNotice("");
+      }catch{setFavoritesNotice("Favoritten kunne ikke lagres. Tidligere data er beholdt.");}
+      return;
+    }
     const next = toggleRestaurantFavorite(favorites, slug);
     setFavorites(next);
     try { window.localStorage.setItem(restaurantFavoritesKey, JSON.stringify(next)); setFavoritesNotice(""); }
