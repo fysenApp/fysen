@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {URL} from "node:url";
 import {nativeRestaurantShareUrl,parseNativeRestaurantShareInput} from "../lib/native-restaurant-share.mjs";
 const list={name:"QA liste",slugs:["lorry-restaurant-oslo"]};
 test("native sharing creates public Fysen URL, never localhost",()=>{
