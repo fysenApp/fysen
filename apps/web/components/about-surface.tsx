@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { PageText, PageDate } from "./page-text";
 import { GlobalHeader } from "./global-header";
 import { withPublicBasePath } from "../lib/public-path";
 
-export function AboutSurface({archiveDate,lastRefreshAt,city="Oslo"}:{archiveDate:string|null;lastRefreshAt:string|null;city?:string}) {
+export function AboutSurface({archiveDate,lastRefreshAt,city="Oslo",children}:{archiveDate:string|null;lastRefreshAt:string|null;city?:string;children?:ReactNode}) {
   return (
     <div className="aboutPage">
       <GlobalHeader city={city} />
@@ -29,6 +30,7 @@ export function AboutSurface({archiveDate,lastRefreshAt,city="Oslo"}:{archiveDat
           ) : null}
         </section>
 
+        {children}
         <a className="aboutHomeLink" href={withPublicBasePath("/")}><PageText message="home" /></a>
       </main>
     </div>

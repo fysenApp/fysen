@@ -15,4 +15,6 @@ Goal: retain the existing active user-facing web functionality in Android, iPhon
 
 Second CI round: local exports compiled; browser tests exposed native list import overlay covering the restaurant back button; move native import inside Explore rather than over the profile. Web shared-link prompt stays unchanged. The About source test now checks the shared AboutSurface and its page wiring. Re-run browser and quality jobs before acceptance.
 
+Visual parity: public production candidate uses the same HomeSurface, shared header, black palette, Matlyst and lexicon as the web. No production diagnostic ribbon above the header. Privacy stays one tap from the header menu and renders in About; data failure is shown inline near search. The five-tab native navigation stays for device ergonomics. Browser and Android screen proof now check the revised flow. Visual comparison on physical iPhone/iPad still required.
+
 The build is not an App Store or Play approval. Work remains. Do not mark Android fully complete solely from bundle and screenshot checks.

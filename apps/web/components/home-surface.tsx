@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { CuisineExplorer } from "./cuisine-explorer";
 import { DishLearningSection } from "./dish-learning-section";
 import { DishSearch } from "./dish-search";
@@ -7,7 +8,7 @@ import { dishBrowseHref, withPublicBasePath } from "../lib/public-path";
 
 import type { HomeData } from "../lib/home-data";
 
-export function HomeSurface({ browseData, archiveCoverage, allowPreviewFetch = true, city = "Oslo" }: HomeData & { readonly allowPreviewFetch?: boolean; readonly city?: string }) {
+export function HomeSurface({ browseData, archiveCoverage, allowPreviewFetch = true, city = "Oslo", statusNote }: HomeData & { readonly allowPreviewFetch?: boolean; readonly city?: string; readonly statusNote?: ReactNode }) {
   return (
     <div className="homePage">
       <GlobalHeader city={city} />
@@ -23,6 +24,7 @@ export function HomeSurface({ browseData, archiveCoverage, allowPreviewFetch = t
               <LocalizedText message="proof" />
             </p>
             <DishSearch city={city} />
+            {statusNote}
             {city === "Oslo" ? <a className="homeDishBrowseLink" href={withPublicBasePath("/restauranter")}>Finn restaurant <span aria-hidden="true">→</span></a> : null}
             <nav aria-label="Finn retter i en by">
               <a className="homeDishBrowseLink" href={dishBrowseHref(city)}>

@@ -88,11 +88,11 @@ PY
   echo "PASS $1" >> "$out/passed-screens.txt"
 }
 capture 01-home "Hva har du lyst på?"
+wait_text "Meny"
+tap_label "Meny"
 wait_text "Personvern og lokale data"
 tap_label "Personvern og lokale data"
 capture 02-privacy "Posisjon er valgfri"
-wait_text "Personvern og lokale data"
-tap_label "Personvern og lokale data"
 wait_text "Min mat"
 tap_label "Min mat"
 capture 03-min-mat "Favoritter (0)"

@@ -58,7 +58,7 @@ export function NativeHomePilot() {
   },[]);
   useEffect(()=>registerDeviceBack(()=>{
     const dialog=document.querySelector<HTMLDialogElement>("dialog[open]");
-    const disclosure=document.querySelector<HTMLDetailsElement>("details.cityMenu[open],details.siteMenu[open],details.nativePrivacy[open]");
+    const disclosure=document.querySelector<HTMLDetailsElement>("details.cityMenu[open],details.siteMenu[open]");
     const target=backTarget(window.history.state,Boolean(dialog||disclosure),window.location.pathname==="/"&&!new URLSearchParams(window.location.search).has("screen")&&!window.location.hash);
     if(target==="overlay"){if(dialog){const allowed=dialog.dispatchEvent(new Event("cancel",{cancelable:true}));if(allowed&&dialog.open)dialog.close();}else if(disclosure)disclosure.open=false;return;}
     if(target==="history"){window.history.back();return;}
@@ -70,8 +70,8 @@ export function NativeHomePilot() {
     return()=>window.cancelAnimationFrame(frame);
   },[search,mapRoute,minMat,about,homeSection]);
   useEffect(()=>{
-    if(about!=="#menydata")return;
-    const frame=window.requestAnimationFrame(()=>document.getElementById("menydata")?.scrollIntoView({block:"start"}));
+    if(about!=="#menydata"&&about!=="#personvern")return;
+    const frame=window.requestAnimationFrame(()=>document.getElementById(about.slice(1))?.scrollIntoView({block:"start"}));
     return()=>window.cancelAnimationFrame(frame);
   },[about]);
   function navigate(query:NativeSearchQuery|null,hash=""){
@@ -116,10 +116,10 @@ export function NativeHomePilot() {
       return;
     }
     if(url.origin===window.location.origin&&url.pathname.replace(/\/$/,"")==="/om"){
-      event.preventDefault();const hash=url.hash==="#menydata"?url.hash:"";
+      event.preventDefault();const hash=["#menydata","#personvern"].includes(url.hash)?url.hash:"";
       window.history.pushState(nextPilotState(window.history.state),"","/?"+new URLSearchParams({screen:"about",city}).toString()+hash);
       setAbout(hash);setMinMat(false);setMapRoute(null);setSearch(null);setNotice(false);window.scrollTo(0,0);
-      if(hash==="#menydata"&&about===hash)window.requestAnimationFrame(()=>document.getElementById("menydata")?.scrollIntoView({block:"start"}));
+      if(hash&&about===hash)window.requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({block:"start"}));
       return;
     }
     if(url.origin===window.location.origin&&url.pathname==="/min-mat"){
@@ -162,17 +162,16 @@ export function NativeHomePilot() {
 
   return (
     <div className="nativeAppShell" onClickCapture={onClick} onSubmitCapture={onSubmit}>
-      <aside className="nativeQaStatus" role="status">
-        {process.env.NEXT_PUBLIC_FYSEN_NATIVE_STORE_BUILD==="1"?"Fysen · ":"Fysen QA · lokal forside, søk og restaurantkart. "}{status === "loading" ? "Henter data …" : status === "error" ? "Menydata er utilgjengelige." : "Datagrunnlag mottatt."}
-        {status === "error" ? <button type="button" onClick={retry}>Prøv igjen</button> : null}
-        {notice ? <span> · Denne funksjonen er ikke tilgjengelig i appen ennå.</span> : null}
-      </aside>
-      <details className="nativeQaStatus nativePrivacy"><summary>Personvern og lokale data</summary>
-        <p>By og søkeord sendes til Fysens tjeneste for å finne menyer. Min mat lagres på enheten. Sikkerhetskopier kan inneholde personlige måltidsopplysninger.</p>
-        <p>Posisjon er valgfri. Kartbakgrunn hentes fra en ekstern karttjeneste. Du kan endre posisjonstillatelsen og slette lokale appdata i enhetens innstillinger. Ta vare på sikkerhetskopien før sletting.</p>
-        {process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL ? <a href={process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL}>Personvernerklæring</a> : <p>Fullstendig personvernerklæring er ikke publiseringsgodkjent for denne kandidaten.</p>}
-      </details>
-      {about!==null?<AboutSurface city={city} archiveDate={dataCity===city?data.archiveCoverage?.archiveDate??null:null} lastRefreshAt={dataCity===city?data.archiveCoverage?.lastRefreshAt??null:null}/>:minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} />}
+      {about!==null?<AboutSurface city={city} archiveDate={dataCity===city?data.archiveCoverage?.archiveDate??null:null} lastRefreshAt={dataCity===city?data.archiveCoverage?.lastRefreshAt??null:null}>
+        <section className="aboutSection nativePrivacy" id="personvern">
+          <h2>Personvern og lokale data</h2>
+          <p>By og søkeord sendes til Fysens tjeneste for å finne menyer. Min mat lagres på enheten. Sikkerhetskopier kan inneholde personlige måltidsopplysninger.</p>
+          <p>Posisjon er valgfri. Kartbakgrunn hentes fra en ekstern karttjeneste. Du kan endre posisjonstillatelsen og slette lokale appdata i enhetens innstillinger. Ta vare på sikkerhetskopien før sletting.</p>
+          {process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL ? <a href={process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL}>Personvernerklæring</a> : <p>Fullstendig personvernerklæring er ikke publiseringsgodkjent for denne kandidaten.</p>}
+        </section>
+      </AboutSurface>:minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} statusNote={status==="error"?<div className="nativeHomeError" role="status">Menydata er utilgjengelige. <button type="button" onClick={retry}>Prøv igjen</button></div>:null} />}
+      {process.env.NEXT_PUBLIC_FYSEN_NATIVE_STORE_BUILD!=="1" ? <aside className="nativeQaStatus" role="status">Fysen QA · {status==="loading"?"Henter data …":status==="ready"?"Datagrunnlag mottatt.":"Datagrunnlag utilgjengelig."}</aside> : null}
+      {notice ? <aside className="nativeActionNotice" role="status">Denne funksjonen er ikke tilgjengelig i appen ennå. <button type="button" onClick={()=>setNotice(false)}>Lukk</button></aside> : null}
       <NativeBottomNav active={about!==null?undefined:minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={city}/>
     </div>
   );
