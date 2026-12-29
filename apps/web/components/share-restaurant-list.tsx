@@ -42,7 +42,7 @@ export function ImportRestaurantList({onImport}:{onImport:(list:RestaurantList)=
     setIncoming(null);setPaste("");setNotice("");
   }
   if(!incoming&&!native)return null;
-  return <section className={styles.sharedListPrompt} aria-label="Delt restaurantliste">
+  return <section className={native ? styles.inlineListImport : styles.sharedListPrompt} aria-label="Delt restaurantliste">
     {native&&!incoming&&<div className={styles.listCreate}>
       <label>Delingslenke<input value={paste} maxLength={8000} onChange={event=>setPaste(event.target.value)} /></label>
       <button type="button" className={styles.more} disabled={!paste.trim()} onClick={()=>{
@@ -52,7 +52,7 @@ export function ImportRestaurantList({onImport}:{onImport:(list:RestaurantList)=
     {incoming&&<><strong>{incoming.name}</strong>
     <p>{incoming.slugs.length} restaurant-ID-er i den delte listen. Lagre kjente steder på denne enheten?</p>
     <div className={styles.exploreActions}>
-      <button type="button" className={styles.more} onClick={()=>{if(onImport(incoming))close();else setNotice("Listen kunne ikke lagres. Ingen kjente steder, eller listegrensen er nådd.");}}>Lagre liste</button>
+      <button type="button" className={styles.more} onClick={()=>{if(onImport(incoming))close();else setNotice("Listen kunne ikke lagres. Kontroller lagring, kjente steder og listegrensen, og prøv igjen.");}}>Lagre liste</button>
       <button type="button" className={styles.more} onClick={close}>Avvis</button>
     </div></>}
     {notice && <p role="status">{notice}</p>}

@@ -11,7 +11,9 @@ function read(relative) {
 
 test("the site menu offers an About Fysen page", () => {
   const header = read("../components/global-header.tsx");
-  const about = read("../app/om/page.tsx");
+  const aboutPage = read("../app/om/page.tsx");
+  const about = read("../components/about-surface.tsx");
+  assert.match(aboutPage, /<AboutSurface archiveDate=\{archiveDate\} lastRefreshAt=\{lastRefreshAt\}/u);
   assert.match(header, /<details className="siteMenu" name="fysen-header-disclosure" lang=\{locale\}>/u);
   const mainMenu = header.match(/<nav className="siteMenuPanel" aria-label=\{t\("mainMenu"\)\}>([\s\S]*?)<\/nav>/u)?.[1];
   const cityMenu = header.match(/<nav className="siteMenuPanel cityMenuPanel" aria-label=\{t\("chooseCity"\)\}>([\s\S]*?)<\/nav>/u)?.[1];

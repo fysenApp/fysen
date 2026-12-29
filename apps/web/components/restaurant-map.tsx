@@ -114,11 +114,26 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = emptyEvidence, 
     try { setPersonalLists(parseRestaurantLists(window.localStorage.getItem(restaurantListsKey))); }
     catch { setListsNotice("Lister kan ikke lagres på denne enheten."); }
   }, []);
-  function saveLists(next: RestaurantList[]) {
+  function importList(incoming: RestaurantList) {
+    const known = new Set(all.features.map(feature => feature.id));
+    const accepted = {...incoming, slugs: incoming.slugs.filter(slug => known.has(slug))};
+    const result = importSharedRestaurantList(personalLists, accepted);
+    if (!result) return false;
+    if (!saveLists(result.lists, true)) return false;
+    setSelectedList(result.name); setSelected(null); setExploreOpen(true); setLimit(30);
+    return true;
+  }
+  function saveLists(next: RestaurantList[], requirePersistent = false) {
+    let persisted = true;
+    try { window.localStorage.setItem(restaurantListsKey, JSON.stringify(next)); setListsNotice(""); }
+    catch {
+      persisted = false;
+      setListsNotice(requirePersistent ? "Listen kunne ikke lagres på denne enheten. Prøv igjen." : "Listene er bare tilgjengelige i denne økten.");
+      if (requirePersistent) return false;
+    }
     setPersonalLists(next);
     if (selectedList && !next.some(list => list.name === selectedList)) setSelectedList("");
-    try { window.localStorage.setItem(restaurantListsKey, JSON.stringify(next)); setListsNotice(""); }
-    catch { setListsNotice("Listene er bare tilgjengelige i denne økten."); }
+    return persisted;
   }
   useEffect(() => {
     try { setFavorites(parseRestaurantFavorites(window.localStorage.getItem(restaurantFavoritesKey))); }
@@ -426,16 +441,10 @@ export function RestaurantMap({ rows, dishQuery = "", evidence = emptyEvidence, 
           {listsNotice && <p role="status">{listsNotice}</p>}
         </article>}
       </div>
-      {standalone && <ImportRestaurantList onImport={incoming => {
-        const known = new Set(all.features.map(feature => feature.id));
-        const accepted = {...incoming, slugs: incoming.slugs.filter(slug => known.has(slug))};
-        const result = importSharedRestaurantList(personalLists, accepted);
-        if (!result) return false;
-        saveLists(result.lists); setSelectedList(result.name); setSelected(null); setExploreOpen(true); setLimit(30);
-        return true;
-      }} />}
+      {standalone && process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT !== "1" && <ImportRestaurantList onImport={importList} />}
       <aside id="fysen-map-explore" className={styles.explore} hidden={!exploreOpen && mode !== "list"} aria-label="Utforsk spisesteder">
         <div className={styles.exploreHeading}><h2>Utforsk</h2>{mode === "map" && <button className={styles.more} type="button" onClick={() => setExploreOpen(false)}>Lukk</button>}</div>
+        {standalone && process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" && <ImportRestaurantList onImport={importList} /> }
         {mode === "map" && <section aria-label="Utforsk områder i Oslo">
           <h3>Bydeler og områder</h3>
           <div className={styles.exploreActions}>

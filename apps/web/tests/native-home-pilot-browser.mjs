@@ -117,17 +117,36 @@ try {
     await page.getByRole("heading",{name:"Kart · Oslo"}).waitFor();
     assert.equal(await page.locator("details.cityMenu summary").innerText(),"Oslo");
     const shared= "https://fysen.vercel.app/kart/#fysen-list="+encodeURIComponent(JSON.stringify({v:1,name:"QA restaurantliste",slugs:["lorry-restaurant-oslo"]}));
+    const exploreToggle=page.locator('button[aria-controls="fysen-map-explore"]');
+    if(await exploreToggle.getAttribute("aria-expanded")==="false") await exploreToggle.click();
     const importPanel=page.getByRole("region",{name:"Delt restaurantliste"});
+    await importPanel.waitFor({state:"visible"});
+    assert.equal(await importPanel.evaluate(el=>el.ownerDocument.defaultView.getComputedStyle(el).position),"static");
     await importPanel.getByLabel("Delingslenke").fill(shared);
     await importPanel.getByRole("button",{name:"Importer delt liste"}).click();
     await importPanel.getByText("QA restaurantliste",{exact:true}).waitFor();
+    // Failed persistent import must keep the preview available and not create a session-only list.
+    await page.evaluate(()=>{
+      const storage = globalThis.localStorage;
+      const proto = Object.getPrototypeOf(storage);
+      const original = proto.setItem;
+      proto.setItem = function(key,value) {
+        if(key==="fysen:restaurant-lists:v1"){proto.setItem=original;throw new Error("QA storage write failure");}
+        return original.call(this,key,value);
+      };
+    });
     await importPanel.getByRole("button",{name:"Lagre liste"}).click();
+    await importPanel.getByText(/Listen kunne ikke lagres/).waitFor();
+    assert.equal(await page.evaluate(()=>globalThis.localStorage.getItem("fysen:restaurant-lists:v1")),null);
+    await importPanel.getByRole("button",{name:"Lagre liste"}).click();
+    assert.deepEqual(await page.evaluate(()=>JSON.parse(globalThis.localStorage.getItem("fysen:restaurant-lists:v1"))),[{name:"QA restaurantliste",slugs:["lorry-restaurant-oslo"]}]);
     await page.getByRole("button",{name:"Del liste"}).click();
     assert.equal(await page.locator('input[readonly][value^="https://fysen.vercel.app/kart/"]').inputValue(),shared);
     await page.goto(base+"/?screen=restaurants&city=Oslo&restaurant=lorry-restaurant-oslo");
     await page.locator("#restaurant-page-title").waitFor();
     await page.getByText("QA menyrett",{exact:true}).waitFor();
     assert.match(await page.locator("#restaurant-page-title").innerText(),/Lorry/i);
+    assert.equal(await page.getByRole("region",{name:"Delt restaurantliste"}).isVisible(),false);
     await page.getByRole("button",{name:"Til alle restauranter"}).click();
     assert.equal(new URL(page.url()).searchParams.get("screen"),"restaurants");
     assert.equal(new URL(page.url()).searchParams.get("restaurant"),null);

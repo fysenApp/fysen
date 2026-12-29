@@ -13,4 +13,6 @@ Goal: retain the existing active user-facing web functionality in Android, iPhon
 | Notifications, permissions, offline, orientation, font scale, OS back | Actual physical device acceptance still required |
 | Business/account routes, all local links, menu listing completeness | Inventory and review remaining active web routes and account/claim functions before declaring total parity |
 
+Second CI round: local exports compiled; browser tests exposed native list import overlay covering the restaurant back button; move native import inside Explore rather than over the profile. Web shared-link prompt stays unchanged. The About source test now checks the shared AboutSurface and its page wiring. Re-run browser and quality jobs before acceptance.
+
 The build is not an App Store or Play approval. Work remains. Do not mark Android fully complete solely from bundle and screenshot checks.
