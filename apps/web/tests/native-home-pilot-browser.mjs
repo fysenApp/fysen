@@ -30,6 +30,16 @@ const browser = engine === "webkit"
 try {
   for (const viewport of [{ width:390, height:844 }, { width:820, height:1180 }]) {
     const page = await browser.newPage({ viewport, isMobile:true, hasTouch:true });
+    // Only synthetic positions; the browser fixture never requests a real device position.
+    await page.addInitScript(()=>{
+      let attempts=0;
+      Object.defineProperty(globalThis.navigator,"geolocation",{configurable:true,value:{
+        getCurrentPosition(success,failure){
+          if(++attempts===1){failure({code:1});return;}
+          success({coords:{latitude:59.92,longitude:10.73}});
+        }
+      }});
+    });
     let offline = true;
     let calls = 0;
     await page.route("https://fysen.vercel.app/api/native/home**", async route => {
@@ -42,6 +52,7 @@ try {
       const url=new URL(route.request().url());
       const city=url.searchParams.get("city"),q=url.searchParams.get("q");
       assert.ok(city==="København"||city==="Oslo");
+      for(const key of ["lat","lon","latitude","longitude","sort"])assert.equal(url.searchParams.has(key),false,"Search must not transmit device location or sort");
       const item={name:"Ramen",restaurantName:"QA restaurant",restaurantSlug:"qa",address:"QA gate",priceMinor:12900,priceMaxMinor:null,priceKind:"exact",currency:city==="Oslo"?"NOK":"DKK",sourceUrl:"https://example.com/menu",observedAt:"2026-12-01T10:00:00Z"};
       const archiveMatches=q?(city==="Oslo"?[item,{...item,restaurantName:"Lorry QA",restaurantSlug:"lorry-restaurant-oslo"}]:[item]):[];
       return route.fulfill({json:{version:1,city,q,browseData:null,browseError:null,searchData:null,error:null,searchLimitReached:false,hasArchive:true,archiveMatches,archivedDishes:[],liveDishes:[]},headers:{"Access-Control-Allow-Origin":"*","Cache-Control":"no-store"}});
@@ -132,8 +143,24 @@ try {
     // Search list/map navigation matches the website, including unknown coordinates.
     await page.goto(base+"/?screen=search&city=Oslo&q=ramen");
     await page.getByText("Lorry QA",{exact:true}).waitFor();
+    const usePosition=page.getByRole("button",{name:"Bruk min posisjon"});
+    await usePosition.click();
+    await page.getByText("Vi fikk ikke hentet posisjonen din akkurat nå.").waitFor();
+    await usePosition.click();
+    await page.getByRole("button",{name:"Nærmest"}).waitFor();
+    assert.equal(await page.getByRole("button",{name:"Nærmest"}).getAttribute("aria-pressed"),"true");
+    const archiveRegion=page.getByRole("region",{name:"Menytreff",exact:true});
+    assert.match(await archiveRegion.getByRole("article").first().innerText(),/Lorry QA/);
+    assert.equal(new URL(page.url()).searchParams.has("lat"),false);
+    assert.equal(new URL(page.url()).searchParams.has("lon"),false);
+    await page.getByRole("button",{name:"Beste treff"}).click();
+    assert.match(await archiveRegion.getByRole("article").first().innerText(),/QA restaurant/);
+    await page.getByRole("button",{name:"Nærmest"}).click();
     await page.getByRole("link",{name:"Vis menytreff på kartet"}).click();
     await page.getByRole("link",{name:"Tilbake til rettslisten"}).waitFor();
+    assert.equal(await page.getByRole("button",{name:"Nærmest"}).getAttribute("aria-pressed"),"true");
+    await page.getByRole("button",{name:"Fjern posisjon"}).click();
+    await page.getByRole("button",{name:"Bruk min posisjon"}).waitFor();
     assert.equal(new URL(page.url()).searchParams.get("view"),"map");
     await page.getByText(/1 spisesteder med menytreff mangler katalogposisjon/).waitFor();
     assert.equal(await page.locator('.globalHeaderSearch input[name="view"][value="map"]').count(),1);

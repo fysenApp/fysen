@@ -15,11 +15,12 @@ import { regionalFlagUrl } from "./cuisine-explorer-taxonomy";
 import { foodTypesForCuisine, matchingCuisineFoodType } from "./cuisine-food-type-data";
 
 export function ArchivedMenuResults({
-  results, query, city,
+  results, query, city, distanceBySlug,
 }: {
   readonly results: readonly ArchivedMenuMatch[];
   readonly query: string;
   readonly city: string;
+  readonly distanceBySlug?: ReadonlyMap<string, number>;
 }) {
   return (
     <section className={styles.surface} aria-label="Menytreff">
@@ -42,7 +43,7 @@ export function ArchivedMenuResults({
               {result.priceNote ? <p>{result.priceNote}</p> : null}
               <p className={styles.restaurant}>{result.restaurantName}</p>
               <MenuOrderingNotice slug={result.restaurantSlug} />
-              <p>{result.address}, {city}</p>
+              <p>{result.address}, {city}{distanceBySlug?.has(result.restaurantSlug)?` · ca. ${Math.round(distanceBySlug.get(result.restaurantSlug)!/100)/10} km`:""}</p>
               <p><ArchiveResultText kind="recorded" /> <time dateTime={result.observedAt}>{result.observedAt.slice(0, 10)}</time></p>
               <a href={result.sourceUrl} target="_blank" rel="noopener noreferrer">
                 <ArchiveResultText kind="menu" /> <span aria-hidden="true">↗</span>

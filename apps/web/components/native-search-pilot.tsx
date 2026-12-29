@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { fetchNativeSearchData, nativeSearchParams, type NativeSearchQuery, type NativeSearchData } from "../lib/native-search-client";
 import { GlobalHeader } from "./global-header";
 import { DishSearch } from "./dish-search";
@@ -18,8 +18,30 @@ import { archivedMenuPriceLabel } from "../lib/archived-menu-price";
 import { PageText } from "./page-text";
 import { MapText } from "./map-text";
 import { withPublicBasePath } from "../lib/public-path";
+import { LocationControlsView } from "./location-controls";
+import { requestDevicePosition } from "../lib/platform-actions";
+import { localDistanceMeters, nearestFirst, validSearchPosition, type NativeSearchLocation } from "../lib/native-search-distance";
+import type { PageKey } from "../lib/page-messages";
 
-export function NativeSearchPilot({ query }: { readonly query:NativeSearchQuery }) {
+const catalogPositions=new Map(restaurantCoordinateRows.map(row=>[row[0],{latitude:row[3],longitude:row[4]}] as const));
+
+export function NativeSearchPilot({ query, location, onLocation }: { readonly query:NativeSearchQuery; readonly location:NativeSearchLocation|null; readonly onLocation:(value:NativeSearchLocation|null)=>void }) {
+  const [locating,setLocating]=useState(false);
+  const [locationStatus,setLocationStatus]=useState<PageKey|null>(null);
+  const mounted=useRef(false);
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
+  const position=location?.city===query.city?location:null;
+  function locate(){
+    if(locating)return;
+    setLocating(true);setLocationStatus(null);
+    const fail=()=>{if(mounted.current){setLocating(false);setLocationStatus("unavailable");}};
+    requestDevicePosition(({coords})=>{
+      if(!mounted.current)return;
+      if(!validSearchPosition(coords)){fail();return;}
+      onLocation({city:query.city,sort:"distance",latitude:Number(coords.latitude.toFixed(4)),longitude:Number(coords.longitude.toFixed(4))});
+      setLocating(false);
+    },fail,{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
+  }
   const [data,setData]=useState<NativeSearchData|null>(null);
   const [status,setStatus]=useState<"loading"|"error"|"ready">("loading");
   useEffect(()=>{
@@ -33,8 +55,17 @@ export function NativeSearchPilot({ query }: { readonly query:NativeSearchQuery 
     }).catch(()=>{if(active)setStatus("error");}).finally(()=>window.clearTimeout(timer));
     return()=>{active=false;controller.abort();window.clearTimeout(timer);};
   },[query]);
-  const primary=data?.searchData?.results.filter(result=>result.match.type!=="fuzzy")??[];
-  const near=data?.searchData?.results.filter(result=>result.match.type==="fuzzy")??[];
+  const live=(data?.searchData?.results??[]).map(result=>({...result,distanceMeters:position?localDistanceMeters(position,result.restaurant):null}));
+  const orderedLive=position?.sort==="distance"?nearestFirst(live,result=>result.distanceMeters):live;
+  const primary=orderedLive.filter(result=>result.match.type!=="fuzzy");
+  const near=orderedLive.filter(result=>result.match.type==="fuzzy");
+  const archiveDistances=new Map<string,number>();
+  if(position&&query.city==="Oslo")for(const result of data?.archiveMatches??[]){
+    const coords=catalogPositions.get(result.restaurantSlug);
+    const distance=coords?localDistanceMeters(position,coords):null;
+    if(distance!==null)archiveDistances.set(result.restaurantSlug,distance);
+  }
+  const archiveMatches=position?.sort==="distance"?nearestFirst(data?.archiveMatches??[],result=>archiveDistances.get(result.restaurantSlug)??null):data?.archiveMatches??[];
   const supportsMap=query.city==="Oslo"&&query.q.length>=2;
   const mapView=supportsMap&&query.view==="map";
   const searchHref=(view= query.view)=>withPublicBasePath("/search")+"?"+nativeSearchParams({...query,view}).toString();
@@ -64,7 +95,9 @@ export function NativeSearchPilot({ query }: { readonly query:NativeSearchQuery 
         <DishBrowse city={query.city} data={data.browseData} error={data.browseError} initialCuisineName={query.cuisine} initialFoodTypeName={query.mat} initialAreaName={query.region}/>) : null}
       {data && query.q ? <>
         <div className="resultsIntro"><p className="eyebrow">{query.city}</p><h1>{query.q}</h1>
-          <p className="resultsCount">{countLabel}</p></div>
+          <p className="resultsCount">{countLabel}</p>
+          {query.q.length>=2?<LocationControlsView hasLocation={!!position} sort={position?.sort??"relevance"} locating={locating} status={locationStatus} onUseLocation={locate} onSort={sort=>{if(position)onLocation({...position,sort});}} onClear={()=>{onLocation(null);setLocationStatus(null);}}/>:null}
+          {position?<p className="resultsCount">Avstand beregnes på enheten for hentede treff med kjent posisjon. Treff uten posisjon beholdes.</p>:null}</div>
         {supportsMap?<p><a href={searchHref(mapView?"":"map")}><MapText message={mapView?"backToList":"showMatches"}/></a></p>:null}
         {mapView?<>{data.error&&!data.hasArchive?<p role="status"><MapText message="unavailable"/></p>:null}
           {missingMapCount>0?<p><MapText message="missingPosition" values={{count:missingMapCount}}/></p>:null}
@@ -72,10 +105,10 @@ export function NativeSearchPilot({ query }: { readonly query:NativeSearchQuery 
         </>:null}
         <NativeFavoriteButton name={query.q} query={query.q}/>
         <DishKnowledgeNote query={query.q}/>
-        {data.hasArchive&&(data.archiveMatches.length>0||primary.length+near.length===0)?<ArchivedMenuResults results={data.archiveMatches} query={query.q} city={query.city}/>:null}
+        {data.hasArchive&&(data.archiveMatches.length>0||primary.length+near.length===0)?<ArchivedMenuResults results={archiveMatches} query={query.q} city={query.city} distanceBySlug={archiveDistances}/>:null}
         {data.error&&!data.hasArchive?<SearchState title={<PageText message="searchError"/>} body={<PageText message="retryLater"/>} actionHref={searchHref()} actionLabel={<PageText message="retry"/>}/>:null}
         {!data.error&&!data.hasArchive&&primary.length+near.length===0?<SearchState title={<PageText message="noQueryMatches" values={{query:query.q}}/>} body={<PageText message="tryOther"/>}/>:null}
-        {primary.length+near.length>0?<SearchResults primaryResults={primary} nearResults={near} hasLocation={false} searchLimitReached={data.searchLimitReached} city={query.city} query={query.q} mapAlreadyVisible={mapView}/>:null}
+        {primary.length+near.length>0?<SearchResults primaryResults={primary} nearResults={near} hasLocation={!!position} searchLimitReached={data.searchLimitReached} city={query.city} query={query.q} mapAlreadyVisible={mapView}/>:null}
       </>:null}
     </section></main>
   </div>;

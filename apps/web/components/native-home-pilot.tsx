@@ -5,6 +5,7 @@ import type { HomeData } from "../lib/home-data";
 import { fetchNativeHomeData } from "../lib/native-home-client";
 import { HomeSurface } from "./home-surface";
 import { NativeSearchPilot } from "./native-search-pilot";
+import type { NativeSearchLocation } from "../lib/native-search-distance";
 import { NativeMapPilot } from "./native-map-pilot";
 import { LocalFoodPilot } from "./local-food-pilot";
 import { AboutSurface } from "./about-surface";
@@ -40,8 +41,9 @@ export function NativeHomePilot() {
   const [about,setAbout]=useState<string|null>(null);
   const [homeSection,setHomeSection]=useState<NativeTab>("search");
   const [city,setCity]=useState("Oslo");
+  const [searchLocation,setSearchLocation]=useState<NativeSearchLocation|null>(null);
   const [dataCity,setDataCity]=useState("Oslo");
-  function selectCity(value:string){const valid=canonicalCity(value);if(!valid)return;setCity(valid);try{window.localStorage.setItem(nativeCityKey,valid);}catch{/* optional preference */}}
+  function selectCity(value:string){const valid=canonicalCity(value);if(!valid)return;setCity(valid);setSearchLocation(value=>value?.city===valid?value:null);try{window.localStorage.setItem(nativeCityKey,valid);}catch{/* optional preference */}}
   useEffect(()=>{
     function restore(){
       const params=new URLSearchParams(window.location.search);
@@ -166,10 +168,10 @@ export function NativeHomePilot() {
         <section className="aboutSection nativePrivacy" id="personvern">
           <h2>Personvern og lokale data</h2>
           <p>By og søkeord sendes til Fysens tjeneste for å finne menyer. Min mat lagres på enheten. Sikkerhetskopier kan inneholde personlige måltidsopplysninger.</p>
-          <p>Posisjon er valgfri. Kartbakgrunn hentes fra en ekstern karttjeneste. Du kan endre posisjonstillatelsen og slette lokale appdata i enhetens innstillinger. Ta vare på sikkerhetskopien før sletting.</p>
+          <p>Posisjon er valgfri. Søkeavstander beregnes lokalt; søkeposisjonen lagres bare i appens aktive økt og fjernes ved bybytte. Kartbakgrunn hentes fra en ekstern karttjeneste. Du kan endre posisjonstillatelsen og slette lokale appdata i enhetens innstillinger. Ta vare på sikkerhetskopien før sletting.</p>
           {process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL ? <a href={process.env.NEXT_PUBLIC_FYSEN_PRIVACY_URL}>Personvernerklæring</a> : <p>Fullstendig personvernerklæring er ikke publiseringsgodkjent for denne kandidaten.</p>}
         </section>
-      </AboutSurface>:minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} statusNote={status==="error"?<div className="nativeHomeError" role="status">Menydata er utilgjengelige. <button type="button" onClick={retry}>Prøv igjen</button></div>:null} />}
+      </AboutSurface>:minMat?<LocalFoodPilot key={city} city={city}/>:mapRoute?<NativeMapPilot key={nativeMapParams(mapRoute).toString()} directory={mapRoute.screen==="restaurants"} city={city}/>:search?<NativeSearchPilot key={nativeSearchParams(search).toString()} query={search} location={searchLocation} onLocation={setSearchLocation}/>:<HomeSurface key={city} {...(dataCity===city?data:empty)} allowPreviewFetch={false} city={city} statusNote={status==="error"?<div className="nativeHomeError" role="status">Menydata er utilgjengelige. <button type="button" onClick={retry}>Prøv igjen</button></div>:null} />}
       {process.env.NEXT_PUBLIC_FYSEN_NATIVE_STORE_BUILD!=="1" ? <aside className="nativeQaStatus" role="status">Fysen QA · {status==="loading"?"Henter data …":status==="ready"?"Datagrunnlag mottatt.":"Datagrunnlag utilgjengelig."}</aside> : null}
       {notice ? <aside className="nativeActionNotice" role="status">Denne funksjonen er ikke tilgjengelig i appen ennå. <button type="button" onClick={()=>setNotice(false)}>Lukk</button></aside> : null}
       <NativeBottomNav active={about!==null?undefined:minMat?"min-mat":mapRoute?"map":search?"search":homeSection} city={city}/>
