@@ -81,8 +81,8 @@ export function LocalFoodPilot({city="Oslo"}:{city?:string} = {}){
     </section>
     <section className="minMatPanel"><h2>Sikkerhetskopi</h2><p>Eksporter eller lim inn en sikkerhetskopi fra Fysen. Data sendes ikke til en server. Ikke del matdagboken offentlig.</p>
       <button type="button" className="minMatPrimary" disabled={!ready||busy} onClick={exportBackup}>Vis sikkerhetskopi</button>
-      <label className="localFoodForm">Sikkerhetskopi<textarea rows={5} value={backup} onChange={e=>setBackup(e.target.value)} maxLength={MAX_BACKUP_BYTES}/></label>
-      <label className="localFoodForm">Velg sikkerhetskopifil<input ref={fileInput} type="file" accept=".json,.txt,application/json,text/plain" disabled={!ready||busy} onChange={chooseBackup}/></label>
+      <label className="localFoodForm">Sikkerhetskopi<textarea aria-label="Sikkerhetskopi" rows={5} value={backup} onChange={e=>setBackup(e.target.value)} maxLength={MAX_BACKUP_BYTES}/></label>
+      <label className="localFoodForm">Velg sikkerhetskopifil<input aria-label="Velg sikkerhetskopifil" ref={fileInput} type="file" accept=".json,.txt,application/json,text/plain" disabled={!ready||busy} onChange={chooseBackup}/></label>
       {preview?<p role="status">Forhåndsvisning: {preview.favorites} favoritter og {preview.meals} måltider. Nye: {preview.newFavorites} favoritter og {preview.newMeals} måltider.</p>:null}
       {invalidBackup?<p role="status">Ugyldig eller konfliktfylt sikkerhetskopi. Ingenting er importert.</p>:null}
       <button type="button" className="minMatPrimary" disabled={!ready||busy||!preview} onClick={importBackup}>Importer og slå sammen</button>

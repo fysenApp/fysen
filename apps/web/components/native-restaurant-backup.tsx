@@ -39,8 +39,8 @@ export function NativeRestaurantBackup(){
     <h2>Restaurantfavoritter og lister</h2>
     <p>{current?current.favorites.length+" restaurantfavoritter · "+current.lists.length+" lister":"Lagring utilgjengelig"}. Ta denne kopien i tillegg til matdagboken.</p>
     <button className="minMatPrimary" type="button" onClick={exportCollection} disabled={!current||busy}>Vis restaurantkopi</button>
-    <label className="localFoodForm">Restaurantkopi<textarea rows={5} value={raw} onChange={e=>setRaw(e.target.value)} maxLength={MAX_RESTAURANT_BACKUP_BYTES}/></label>
-    <label className="localFoodForm">Velg restaurantkopifil<input type="file" accept=".json,.txt,application/json,text/plain" disabled={!current||busy} onChange={chooseFile}/></label>
+    <label className="localFoodForm">Restaurantkopi<textarea aria-label="Restaurantkopi" rows={5} value={raw} onChange={e=>setRaw(e.target.value)} maxLength={MAX_RESTAURANT_BACKUP_BYTES}/></label>
+    <label className="localFoodForm">Velg restaurantkopifil<input aria-label="Velg restaurantkopifil" type="file" accept=".json,.txt,application/json,text/plain" disabled={!current||busy} onChange={chooseFile}/></label>
     {preview?<p role="status">Etter sammenslåing: {preview.favorites.length} restaurantfavoritter og {preview.lists.length} lister. Lister med samme navn slås sammen.</p>:null}
     {invalid?<p role="status">Ugyldig eller for stor restaurantkopi. Ingenting er importert.</p>:null}
     <button className="minMatPrimary" type="button" disabled={!preview||busy} onClick={restore}>Importer restaurantkopi</button>

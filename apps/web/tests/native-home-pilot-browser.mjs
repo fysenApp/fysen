@@ -209,8 +209,12 @@ try {
     await page.getByRole("navigation",{name:"Appnavigasjon"}).getByRole("link",{name:"Min mat"}).click();
     await page.getByRole("heading",{name:"Min mat",exact:true}).waitFor();
     const restaurantBackup=page.getByRole("region",{name:"Restaurantkopi"});
+    const restaurantCopyField=restaurantBackup.getByRole("textbox",{name:"Restaurantkopi",exact:true});
+    await restaurantCopyField.waitFor();
+    assert.equal(await restaurantCopyField.inputValue(),"");
     await restaurantBackup.getByRole("button",{name:"Vis restaurantkopi"}).click();
-    const restaurantCopy=JSON.parse(await restaurantBackup.getByLabel("Restaurantkopi",{exact:true}).inputValue());
+    // The accessible name must stay the same after the JSON value is populated.
+    const restaurantCopy=JSON.parse(await restaurantCopyField.inputValue());
     assert.equal(restaurantCopy.lists[0].name,"QA restaurantliste");
     const incomingRestaurants={...restaurantCopy,favorites:["lorry-restaurant-oslo"],lists:[{name:"qa restaurantliste",slugs:["lorry-restaurant-oslo","unknown-qa-restaurant"]}]};
     await restaurantBackup.getByLabel("Velg restaurantkopifil").setInputFiles({name:"restaurants.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(incomingRestaurants))});
@@ -240,8 +244,11 @@ try {
     await page.reload();
     await page.getByRole("heading",{name:"Matdagbok (1)"}).waitFor();
     await page.getByRole("heading",{name:"Favoritter (1)"}).waitFor();
+    const foodCopyField=page.getByRole("textbox",{name:"Sikkerhetskopi",exact:true});
+    await foodCopyField.waitFor();
+    assert.equal(await foodCopyField.inputValue(),"");
     await page.getByRole("button",{name:"Vis sikkerhetskopi"}).click();
-    const backup=JSON.parse(await page.getByLabel("Sikkerhetskopi",{exact:true}).inputValue());
+    const backup=JSON.parse(await foodCopyField.inputValue());
     assert.equal(backup.meals[0].dish,"Ramen");
     page.once("dialog",dialog=>dialog.accept());
     await page.getByRole("button",{name:"Importer og slå sammen"}).click();
