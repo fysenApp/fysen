@@ -19,8 +19,6 @@ function roundedCoordinate(value: number): string {
 }
 
 export function LocationControls({ hasLocation, sort }: LocationControlsProps) {
-  const locale = usePreviewLocale();
-  const t = (key: PageKey) => pageText(locale,key);
   const router = useRouter();
   const searchParams = useSearchParams();
   const [status, setStatus] = useState<PageKey | null>(null);
@@ -78,6 +76,18 @@ export function LocationControls({ hasLocation, sort }: LocationControlsProps) {
     setStatus(null);
   }
 
+  return <LocationControlsView hasLocation={hasLocation} sort={sort} locating={locating} status={status} onUseLocation={useLocation} onSort={setSort} onClear={clearLocation} />;
+}
+
+export function LocationControlsView({hasLocation,sort,locating,status,onUseLocation,onSort,onClear}: LocationControlsProps & {
+  readonly locating:boolean;
+  readonly status:PageKey|null;
+  readonly onUseLocation:()=>void;
+  readonly onSort:(sort:DishSearchSort)=>void;
+  readonly onClear:()=>void;
+}) {
+  const locale=usePreviewLocale();
+  const t=(key:PageKey)=>pageText(locale,key);
   const controlsClassName = styles.controls ?? "";
   const primaryClassName = styles.primary ?? "";
   const sortGroupClassName = styles.sortGroup ?? "";
@@ -89,7 +99,7 @@ export function LocationControls({ hasLocation, sort }: LocationControlsProps) {
   return (
     <div className={controlsClassName} aria-label={t("distanceSort")}>
       {!hasLocation ? (
-        <button className={primaryClassName} type="button" onClick={useLocation} disabled={locating}>
+        <button className={primaryClassName} type="button" onClick={onUseLocation} disabled={locating}>
           {locating ? t("locating") : t("useLocation")}
         </button>
       ) : (
@@ -99,7 +109,7 @@ export function LocationControls({ hasLocation, sort }: LocationControlsProps) {
             <button
               className={`${sortClassName} ${sort === "relevance" ? sortActiveClassName : ""}`.trim()}
               type="button"
-              onClick={() => setSort("relevance")}
+              onClick={() => onSort("relevance")}
               aria-pressed={sort === "relevance"}
             >
               {t("best")}
@@ -107,13 +117,13 @@ export function LocationControls({ hasLocation, sort }: LocationControlsProps) {
             <button
               className={`${sortClassName} ${sort === "distance" ? sortActiveClassName : ""}`.trim()}
               type="button"
-              onClick={() => setSort("distance")}
+              onClick={() => onSort("distance")}
               aria-pressed={sort === "distance"}
             >
               {t("nearest")}
             </button>
           </div>
-          <button className={clearClassName} type="button" onClick={clearLocation}>
+          <button className={clearClassName} type="button" onClick={onClear}>
             {t("clear")}
           </button>
         </>

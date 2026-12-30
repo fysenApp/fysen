@@ -62,6 +62,7 @@ export function GlobalHeader({
                   {(ahaMinMatPilotEnabled || process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1") ? <a href={withPublicBasePath("/min-mat")}>{t("myFood")}</a> : null}
                   <a href={withPublicBasePath("/om")}>{t("about")}</a>
                   <a href={withPublicBasePath("/om") + "#menydata"}>{t("aboutMenus")}</a>
+                  {process.env.NEXT_PUBLIC_FYSEN_NATIVE_PILOT === "1" ? <a href={withPublicBasePath("/om") + "#personvern"}>Personvern og lokale data</a> : null}
                   <LanguagePreviewSelector />
                 </nav>
               </details>

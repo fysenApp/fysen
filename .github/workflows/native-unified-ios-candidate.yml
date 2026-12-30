@@ -1,0 +1,88 @@
+name: Fysen unified iOS device candidate (unsigned)
+on:
+  pull_request:
+    paths:
+      - 'native-pilot/**'
+      - 'apps/web/**'
+      - 'packages/contracts/**'
+      - '.github/workflows/native-unified-ios-candidate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fysen-unified-ios-candidate-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # Synthetic candidate versions only; never reservation of App Store build numbers.
+  FYSEN_IOS_VERSION: '0.1.0'
+  FYSEN_IOS_BUILD: '1'
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test native-pilot/scripts/configure-ios-candidate.test.mjs
+      - run: python native-pilot/scripts/test_verify_ios_candidate.py
+  device:
+    needs: preflight
+    runs-on: macos-26
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-node-pnpm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==12.0.0
+      - name: Export the same local full app UI as Android
+        env:
+          FYSEN_NATIVE_STORE_BUILD: '1'
+        run: |
+          pnpm --filter @fysen/contracts build
+          pnpm --filter @fysen/web exec node scripts/build-native-home-pilot.mjs
+      - name: Generate production-identity iOS project in CI checkout
+        working-directory: native-pilot
+        run: |
+          npm install --no-audit --no-fund
+          node scripts/configure-ios-candidate.mjs
+          npm exec -- cap add ios
+          node scripts/configure-permissions.mjs ios
+          ruby -e 'gem "xcodeproj", "1.27.0"; require "xcodeproj"' || gem install xcodeproj -v 1.27.0 --no-document
+          ruby -e 'gem "xcodeproj", "1.27.0"; load "scripts/install-privacy-manifest.rb"'
+          python scripts/brand-assets.py ios
+          npm exec -- cap sync ios
+          cmp www/index.html ios/App/App/public/index.html
+      - name: Compile actual iPhoneOS release binary without signing
+        working-directory: native-pilot/ios/App
+        run: |
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/fysen-ios-device" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO "MARKETING_VERSION=$FYSEN_IOS_VERSION" "CURRENT_PROJECT_VERSION=$FYSEN_IOS_BUILD" "TARGETED_DEVICE_FAMILY=1,2" build
+      - name: Verify app and record unsigned candidate provenance
+        env:
+          FYSEN_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/fysen-ios-device/Build/Products/Release-iphoneos/App.app"
+          out="$RUNNER_TEMP/fysen-ios-device-proof"
+          mkdir -p "$out"
+          python native-pilot/scripts/verify-ios-candidate.py "$app" native-pilot/www/index.html "$out/bundle-proof.json" "$FYSEN_IOS_VERSION" "$FYSEN_IOS_BUILD"
+          python native-pilot/scripts/verify-privacy-manifest.py "$app/PrivacyInfo.xcprivacy"
+          executable="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Info.plist")"
+          xcrun lipo -archs "$app/$executable" | grep -w arm64
+          ditto -c -k --keepParent "$app" "$out/Fysen-unsigned-device-app.zip"
+          (cd "$out" && shasum -a 256 Fysen-unsigned-device-app.zip > SHA256SUMS)
+          printf 'source=%s\ncheckout=%s\nrun=%s\n' "$FYSEN_SOURCE_SHA" "$(git rev-parse HEAD)" "$GITHUB_RUN_ID" > "$out/provenance.txt"
+          echo "Unsigned iPhoneOS candidate. Not installable, not an IPA, no Apple credentials or upload." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fysen-unified-ios-unsigned-device-candidate
+          path: ${{ runner.temp }}/fysen-ios-device-proof/
+          if-no-files-found: error
+          retention-days: 7

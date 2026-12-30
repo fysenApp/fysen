@@ -2,6 +2,8 @@ import {Capacitor} from "@capacitor/core";
 import {Geolocation} from "@capacitor/geolocation";
 import {Browser} from "@capacitor/browser";
 import {App} from "@capacitor/app";
+import {AppLauncher} from "@capacitor/app-launcher";
+import {nativeContactUrl} from "./native-external-url";
 import {Preferences} from "@capacitor/preferences";
 export type PositionCallback=(position:{coords:{latitude:number;longitude:number}})=>void;
 export function requestDevicePosition(success:PositionCallback,failure:()=>void,options:PositionOptions):void{
@@ -39,4 +41,11 @@ export function registerDeviceBack(handler:()=>void):()=>void{
 export function nativePreferenceStorage(key:string):{read:()=>Promise<string|null>;write:(raw:string)=>Promise<void>}|null{
   if(!Capacitor.isNativePlatform())return null;
   return {read:async()=>(await Preferences.get({key})).value,write:async(value)=>{await Preferences.set({key,value});}};
+}
+
+export async function openDeviceContact(raw:string):Promise<boolean>{
+  const safe=nativeContactUrl(raw);
+  if(!safe||!Capacitor.isNativePlatform())return false;
+  // Delegates to the OS dialer or composer; no direct call or mail sending.
+  return (await AppLauncher.openUrl({url:safe})).completed;
 }

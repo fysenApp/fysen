@@ -232,7 +232,8 @@
 .personalLists .exploreActions button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
 
 .sharedListPrompt { position:absolute; z-index:6; top:12px; left:12px; right:12px; max-width:390px; padding:12px; border:1px solid var(--map-border); border-radius:10px; background:#111611; color:#f5f4ed; overflow-wrap:anywhere; box-shadow:0 8px 28px #0009; }
-.sharedListPrompt p { font-size:.85rem; line-height:1.4; margin:8px 0; }
+.inlineListImport { min-width:0; padding:8px 0; overflow-wrap:anywhere; }
+.inlineListImport p, .sharedListPrompt p { font-size:.85rem; line-height:1.4; margin:8px 0; }
 .sharedListPrompt .exploreActions { margin:0; }
 
 /* Restaurant pages fill the map, leaving a quiet, narrow map frame. */

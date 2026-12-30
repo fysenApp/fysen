@@ -1,0 +1,3 @@
+# Integrated V7 candidate
+
+Built on V4 b8f19a166468cfbd59bb9861b0cae7dc850ebd0d and the four nonoverlapping V5 files from fc140e100bd5d25e794503f293ea691d0cd86147. No main change, no store submission. Includes synthetic tests for the signing gate: pending metadata, all evidence fields, unsuitable URLs, invalid responses and a synthetic positive control. No real approval has been asserted. V4 emulator recovery remains unverified pending CI. Main merges may trigger web production release; review combined CI before deciding to merge. Physical migration, real Play account, legal review, and external data handling remain unresolved.

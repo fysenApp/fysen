@@ -10,7 +10,13 @@ if(platform==="android"){
   for(const permission of ["ACCESS_COARSE_LOCATION","ACCESS_FINE_LOCATION"]){
     if(!xml.includes("android.permission."+permission))xml=xml.replace("</manifest>",'    <uses-permission android:name="android.permission.'+permission+'" />\n</manifest>');
   }
-  assert.doesNotMatch(xml,/ACCESS_BACKGROUND_LOCATION/);
+  for(const scheme of ["tel","mailto"]){
+    if(xml.includes(`android:scheme="${scheme}"`))continue;
+    const intent=`    <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="${scheme}" /></intent>\n`;
+    if(xml.includes("</queries>"))xml=xml.replace("</queries>",intent+"  </queries>");
+    else xml=xml.replace("</manifest>","  <queries>\n"+intent+"  </queries>\n</manifest>");
+  }
+  assert.doesNotMatch(xml,/ACCESS_BACKGROUND_LOCATION|android.permission.CALL_PHONE|android.permission.SEND_SMS/);
   await writeFile(path,xml);
 }else if(platform==="ios"){
   const path="ios/App/App/Info.plist";

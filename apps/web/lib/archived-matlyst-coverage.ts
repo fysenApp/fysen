@@ -25,6 +25,7 @@ export interface ArchivedMatlystDishCoverage {
 
 export interface ArchivedMatlystCoverage {
   readonly archiveDate: string;
+  readonly lastRefreshAt?: string;
   readonly byDish: Readonly<Record<string, ArchivedMatlystDishCoverage>>;
 }
 
@@ -117,5 +118,5 @@ export function summarizeArchivedMatlyst(
       restaurantExamples: restaurants ? [...restaurants.values()] : [],
     };
   }
-  return { archiveDate: archive.archiveDate, byDish };
+  return { archiveDate: archive.archiveDate, ...(archive.lastRefreshAt ? {lastRefreshAt:archive.lastRefreshAt} : {}), byDish };
 }
