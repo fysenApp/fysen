@@ -1,0 +1,345 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-16",
+  "supersedes": "docs/nordic-wave-10-food-review-2026-12-01.json",
+  "revisionCandidate": "docs/nordic-source-revision-candidates-2026-12-10-islenski.json",
+  "historicalEvidence": {
+    "run": 49768644507,
+    "job": 153321432094,
+    "observedAt": "2026-12-16T09:55:55.842Z",
+    "rawSha256": "27855c485104532acdbc553b233fa618cabc0baa67f4ae4ac34d51076ce8b0a6",
+    "sourceMatchesCandidate": true
+  },
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "islenski-barinn-ingolfsstraeti-reykjavik",
+      "name": "Íslenski Barinn",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Ingólfsstræti 1a, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://islenskibarinn.is/",
+          "items": [
+            {
+              "section": "Minni réttir",
+              "name": "Tartalettur með hangikjöti",
+              "priceMinor": 295000,
+              "publishEligible": false
+            },
+            {
+              "section": "Minni réttir",
+              "name": "Lundi",
+              "priceMinor": 345000,
+              "publishEligible": false
+            },
+            {
+              "section": "Minni réttir",
+              "name": "Skonsa með langreyði",
+              "priceMinor": 295000,
+              "publishEligible": false
+            },
+            {
+              "section": "Minni réttir",
+              "name": "Rúgbrauð með taðreyktum laxi",
+              "priceMinor": 295000,
+              "publishEligible": false
+            },
+            {
+              "section": "Minni réttir",
+              "name": "Súpuskál",
+              "priceMinor": 265000,
+              "note": "Daily soup; ask staff",
+              "publishEligible": false
+            },
+            {
+              "section": "Minni réttir",
+              "name": "Rjómalöguð sveppasúpa",
+              "priceMinor": 285000,
+              "publishEligible": false
+            },
+            {
+              "section": "Minni réttir",
+              "name": "Sjávarréttasúpa",
+              "priceMinor": 365000,
+              "publishEligible": false
+            },
+            {
+              "section": "Minni réttir",
+              "name": "Íslensk kjötsúpa",
+              "priceMinor": 355000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pylsur",
+              "name": "Lambapylsa",
+              "priceMinor": 255000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pylsur",
+              "name": "Humarpylsa",
+              "priceMinor": 315000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pylsur",
+              "name": "Hreindýrapylsa",
+              "priceMinor": 295000,
+              "publishEligible": false
+            },
+            {
+              "section": "Salöt",
+              "name": "Kjúklingasalat",
+              "priceMinor": 445000,
+              "note": "Vegan alternative available",
+              "publishEligible": false
+            },
+            {
+              "section": "Salöt",
+              "name": "Humar- og ostasalat",
+              "priceMinor": 495000,
+              "publishEligible": false
+            },
+            {
+              "section": "Salöt",
+              "name": "Laxasalat",
+              "priceMinor": 455000,
+              "publishEligible": false
+            },
+            {
+              "section": "Borgarar",
+              "name": "Íslandsborgari",
+              "priceMinor": 395000,
+              "publishEligible": false
+            },
+            {
+              "section": "Borgarar",
+              "name": "Lambaborgari",
+              "priceMinor": 425000,
+              "publishEligible": false
+            },
+            {
+              "section": "Borgarar",
+              "name": "Sigguborgari",
+              "priceMinor": 405000,
+              "publishEligible": false
+            },
+            {
+              "section": "Borgarar",
+              "name": "Kjúklingaborgari",
+              "priceMinor": 405000,
+              "publishEligible": false
+            },
+            {
+              "section": "Borgarar",
+              "name": "Hreindýraborgari",
+              "priceMinor": 495000,
+              "publishEligible": false
+            },
+            {
+              "section": "Borgarar",
+              "name": "Veganborgari",
+              "priceMinor": 385000,
+              "publishEligible": false
+            },
+            {
+              "section": "Borgarar",
+              "name": "Haf og hagi",
+              "priceMinor": 495000,
+              "publishEligible": false
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Fiskur dagsins",
+              "priceMinor": 485000,
+              "note": "Daily catch; ask staff",
+              "publishEligible": false
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Fiskur og franskar",
+              "priceMinor": 435000,
+              "publishEligible": false
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Gratineraður plokkfiskur",
+              "priceMinor": 425000,
+              "publishEligible": false
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Grilluð langreyðarsteik",
+              "priceMinor": 565000,
+              "publishEligible": false
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Hægeldaður lambaskanki",
+              "priceMinor": 595000,
+              "publishEligible": false
+            },
+            {
+              "section": "Aðalréttir",
+              "name": "Sviðakjammi",
+              "priceMinor": 455000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meðlæti og snarl",
+              "name": "Gratineraðir laukhringir með eldpiparostasósu og Feyki osti",
+              "priceMinor": 165000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meðlæti og snarl",
+              "name": "Poppað þorskroð",
+              "priceMinor": 165000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meðlæti og snarl",
+              "name": "BBQ kjúklingavængir",
+              "priceMinor": 245000,
+              "portion": "8 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Meðlæti og snarl",
+              "name": "Laukhringir",
+              "priceMinor": 135000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meðlæti og snarl",
+              "name": "Brauðkarfa & smjör",
+              "priceMinor": 105000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meðlæti og snarl",
+              "name": "Hliðarsalat",
+              "priceMinor": 135000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meðlæti og snarl",
+              "name": "Vöfflufranskar",
+              "priceMinor": 125000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meðlæti og snarl",
+              "name": "Sætkartöflufranskar",
+              "priceMinor": 145000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Piparostasósa",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Tartarsósa",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Hvítlauksmæjónes",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Sterkt Gunnars mæjónes",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Vegan mæjónes",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Eldpiparostasósa",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Kokteilsósa",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Béarnaisesósa",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Norðlensk sjoppusósa",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sauces",
+              "name": "Gunnars majónes",
+              "priceMinor": 45000,
+              "publishEligible": false
+            },
+            {
+              "section": "Lítið og sætt",
+              "name": "Íslenskar pönnukökur",
+              "priceMinor": 255000,
+              "publishEligible": false
+            },
+            {
+              "section": "Lítið og sætt",
+              "name": "Þristamús",
+              "priceMinor": 255000,
+              "publishEligible": false
+            },
+            {
+              "section": "Lítið og sætt",
+              "name": "Skyr",
+              "priceMinor": 255000,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Hákarl & harðfiskur",
+          "conflictingPriceMinor": [
+            265000,
+            225000
+          ]
+        },
+        {
+          "name": "Íslenskur sælkeraplatti",
+          "conflictingPriceMinor": [
+            599000,
+            495000
+          ]
+        }
+      ],
+      "notes": [
+        "Bilingual headings are single offers. Conflicting repeated prices held rather than choosing a version. Small plates taster-sized. Burger modifications, alcohol add-ons and separate Christmas menu excluded. No availability guarantee.",
+        "48-row candidate reconciled against the live source in the cited historical worker observation. 31 unchanged, 15 price-only changes of +100 ISK, two title/identity replacements. Current public retrieval encountered an access interstitial; this review does not establish current availability or grant reader credit. Fresh strict row reconciliation required at batch final review. Previously held offers remain excluded."
+      ]
+    }
+  ],
+  "publication": "none",
+  "activationAllowed": false
+}

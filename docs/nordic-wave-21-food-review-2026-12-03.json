@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "public-house-laugavegur-reykjavik",
+      "name": "Public House",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Laugavegur 24, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "thursday-food-package",
+          "source": "https://www.publichouse.is/en-gb/bottomless-sticks-sushi",
+          "sourceFreshness": "crawl two weeks old",
+          "localService": "Thursday 16:00–23:00",
+          "items": [
+            {
+              "section": "Bottomless sticks & sushi",
+              "name": "Bottomless sticks & sushi",
+              "priceMinor": 899000,
+              "note": "Whole food offer; not individual dish prices",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "heldSources": [
+        {
+          "source": "https://www.publichouse.is/en-gb/take-away",
+          "reason": "Direct page exposes no prices; indexed prices not imported."
+        }
+      ],
+      "notes": [
+        "Alcohol-inclusive brunch excluded. Confirm Christmas service and current Thursday package before import."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "oiva-kallio-helsinki",
+      "name": "Ravintola Oiva",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.ravintolaoiva.fi/a-la-carte",
+          "sourceFreshness": "crawl two days old",
+          "localService": "Tuesday–Thursday 15:00–21:00; Friday–Saturday 15:00–22:00",
+          "items": [
+            {
+              "section": "Alkuruoat",
+              "name": "Chili-valkosipuliravut",
+              "priceMinor": 1350,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruoat",
+              "name": "Paahdettua kukkakaalia",
+              "priceMinor": 1150,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikkoleivät & burgerit",
+              "name": "Oivan smash burger",
+              "priceMinor": 2200,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikkoleivät & burgerit",
+              "name": "Vegeburger",
+              "priceMinor": 2200,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Lohikeitto",
+              "priceMinor": 2200,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Lihapullat ja Jallukastiketta",
+              "priceMinor": 2200,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Punajuuri-Wallenberg",
+              "priceMinor": 2700,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Nieriää beurre blanc",
+              "priceMinor": 3100,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Poronkäristys",
+              "priceMinor": 3000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Lehtipihvi",
+              "priceMinor": 3000,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruoat",
+              "name": "Härän flank steak",
+              "priceMinor": 3100,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Suklaafondant",
+              "priceMinor": 1200,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Crème brûlée",
+              "priceMinor": 1200,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Vanhan ajan vaniljajäätelöä ja vadelmamelbaa",
+              "priceMinor": 1200,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Juustot",
+              "priceMinor": 1200,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "children",
+          "source": "https://www.ravintolaoiva.fi/a-la-carte",
+          "scope": "Up to 12 years old",
+          "items": [
+            {
+              "section": "Lasten annokset",
+              "name": "Burgeri ja ranskalaiset",
+              "priceMinor": 1080,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten annokset",
+              "name": "Lohikeitto",
+              "priceMinor": 1000,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten annokset",
+              "name": "Lihapullat",
+              "priceMinor": 1000,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten annokset",
+              "name": "Lasten jäätelöannos",
+              "priceMinor": 400,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "seasonal-set-menu",
+          "source": "https://www.ravintolaoiva.fi/a-la-carte",
+          "items": [
+            {
+              "section": "Kausimenu",
+              "name": "Kausimenu – liha tai kala",
+              "priceMinor": 4950,
+              "note": "Three-course total",
+              "publishEligible": false
+            },
+            {
+              "section": "Kausimenu",
+              "name": "Kausimenu – kasvis",
+              "priceMinor": 4500,
+              "note": "Three-course total",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "autumn-theatre-menu",
+          "source": "https://www.ravintolaoiva.fi/a-la-carte",
+          "items": [
+            {
+              "section": "Syysmenu / teatterimenu",
+              "name": "Syysmenu / teatterimenu",
+              "priceMinor": 3900,
+              "note": "Three-course total; end date unknown, confirm current applicability",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "The makkaraperunat",
+          "priceMinorOptions": [
+            1950,
+            2000
+          ],
+          "reason": "Finnish and English versions differ"
+        },
+        {
+          "name": "The vegemakkaraperunat",
+          "priceMinorOptions": [
+            1950,
+            2000
+          ],
+          "reason": "Finnish and English versions differ"
+        },
+        {
+          "name": "Croque Oiva",
+          "priceMinorOptions": [
+            1850,
+            1800
+          ],
+          "reason": "Finnish and English versions differ"
+        },
+        {
+          "name": "Syyssalaatti",
+          "priceMinorOptions": [
+            850,
+            1950
+          ],
+          "reason": "Unlabeled variants"
+        },
+        {
+          "name": "Toast Skagen",
+          "priceMinorOptions": [
+            1350,
+            2200
+          ],
+          "reason": "Unlabeled variants"
+        },
+        {
+          "name": "French fries & dip",
+          "priceMinorOptions": [
+            700
+          ],
+          "reason": "Only English section lists this; reconcile scope"
+        }
+      ],
+      "notes": [
+        "Finnish and English sections on same page compared. Common unambiguous food prices retained. Confirm canonical address, seasonal expiry and current source. No drink prices.",
+        "2026-12-04 address candidate confirmed on official contact page; fresh hashed identity proof and archive deduplication required."
+      ],
+      "address": "Porthaninkatu 5, 00530 Helsinki, Finland",
+      "addressSource": "https://www.ravintolaoiva.fi/yhteystiedot"
+    },
+    {
+      "restaurantSlugCandidate": "barr-strandgade-kobenhavn",
+      "name": "Restaurant Barr",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Strandgade 93, 1401 København, Denmark",
+      "menus": [
+        {
+          "service": "christmas-lunch",
+          "source": "https://restaurantbarr.com/holiday-menu/",
+          "validFrom": "2026-11-16",
+          "validUntil": "2026-12-23",
+          "localService": "Friday–Sunday from 12:00",
+          "items": [
+            {
+              "section": "Christmas feast",
+              "name": "Christmas feast",
+              "priceMinor": 69500,
+              "note": "Per person; whole menu",
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas feast",
+              "name": "Æbleskiver & bleak roe",
+              "priceMinor": 10500,
+              "note": "Per person, package add-on only",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas-dinner",
+          "source": "https://restaurantbarr.com/holiday-menu/",
+          "validFrom": "2026-11-16",
+          "validUntil": "2026-12-23",
+          "localService": "Daily from 17:00",
+          "items": [
+            {
+              "section": "Christmas feast",
+              "name": "Christmas feast",
+              "priceMinor": 89500,
+              "note": "Per person; whole menu",
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas feast",
+              "name": "Æbleskiver & bleak roe",
+              "priceMinor": 10500,
+              "note": "Per person, package add-on only",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "holiday-a-la-carte",
+          "source": "https://restaurantbarr.com/holiday-menu/",
+          "validFrom": "2026-11-16",
+          "validUntil": "2026-12-23",
+          "items": [
+            {
+              "section": "Christmas beginnings",
+              "name": "Bread & Butter",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas beginnings",
+              "name": "Pickled herring two ways",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas beginnings",
+              "name": "Æbleskiver",
+              "priceMinor": 10500,
+              "note": "2 pieces",
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas beginnings",
+              "name": "Brussel sprouts Christmas tree",
+              "priceMinor": 17000,
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas beginnings",
+              "name": "Pig Head Terrine",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Barr’s Wiener Art Schnitzel",
+              "priceMinor": 32500,
+              "note": "Vegetarian option available",
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Duck",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas sweets",
+              "name": "Risalamande",
+              "priceMinor": 14000,
+              "publishEligible": false
+            },
+            {
+              "section": "Christmas sweets",
+              "name": "Selection of northern cheeses",
+              "priceMinor": 15500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Current holiday page crawled today. Date year inferred from observation context; corroborate before import. Separate add-ons, individual dishes and package prices. Exclude beverage pairings."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "hermans-stockholm",
+      "name": "Hermans",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "menus": [
+        {
+          "service": "weekday-lunch-buffet",
+          "source": "https://hermans.se/",
+          "corroboratingSource": "https://hermans.se/100-vegetarisk-lunchbuffe/",
+          "items": [
+            {
+              "section": "Vegansk buffé",
+              "name": "Lunchbuffé",
+              "priceMinor": 19500,
+              "note": "Whole buffet; no individual dish prices",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner-and-weekend-buffet",
+          "source": "https://hermans.se/",
+          "items": [
+            {
+              "section": "Vegansk buffé",
+              "name": "Middag/helgbuffé",
+              "priceMinor": 28500,
+              "note": "Whole buffet; no individual dish prices",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas-buffet",
+          "source": "https://hermans.se/julbordsbuffe/",
+          "validFrom": "2026-12-18",
+          "validUntil": "2026-12-20",
+          "items": [
+            {
+              "section": "Julbord",
+              "name": "Julbord – fredag lunch",
+              "priceMinor": 55000,
+              "note": "December 18 lunch only",
+              "publishEligible": false
+            },
+            {
+              "section": "Julbord",
+              "name": "Julbord – övriga tider",
+              "priceMinor": 69500,
+              "note": "Other sittings during Dec 18–20",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "desserts",
+          "source": "https://hermans.se/en/drinks-desserts/",
+          "sourceFreshness": "crawl last month",
+          "items": [
+            {
+              "section": "Desserts",
+              "name": "Belgian chocolate cake",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Apple & walnut cake",
+              "priceMinor": 7000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Seasonal fruit/crumble pie",
+              "priceMinor": 6500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Raw treats",
+          "priceMinorOptions": [
+            4500,
+            7500
+          ],
+          "reason": "Range; no fixed individual product prices"
+        },
+        {
+          "name": "Julbord headline",
+          "reason": "Headline from 545 SEK conflicts with detailed Friday lunch 550 SEK; confirm before promotion"
+        }
+      ],
+      "notes": [
+        "Standard adult prices only; student/child discounts excluded. Check whether ordinary buffet is served during Christmas event. Holiday dates confirmed from page. Exclude catering and drinks. Confirm canonical address and dessert price freshness.",
+        "2026-12-04 address candidate confirmed on official contact page; fresh hashed identity proof and archive deduplication required."
+      ],
+      "address": "Fjällgatan 23B, 116 28 Stockholm, Sweden",
+      "addressSource": "https://hermans.se/kontakt/"
+    }
+  ]
+}

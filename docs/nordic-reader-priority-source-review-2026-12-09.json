@@ -1,0 +1,1622 @@
+{
+  "status": "manual-web-text-comparison-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "reviewed": 168,
+  "matchingAmounts": 167,
+  "groups": [
+    {
+      "slug": "grodan-grev-ture-stockholm",
+      "source": "https://www.grodan.se/grevture/menyer",
+      "baselinePath": "docs/nordic-wave-10-grodan-review-2026-12-07.json",
+      "baselineBlobSha": "42f6e29a2242969991b354f26c06168c04dba5d1",
+      "currency": "SEK",
+      "reviewed": 61,
+      "matched": 61,
+      "changed": [],
+      "observations": [
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "Kalix Löjrom",
+          "portion": "30 g",
+          "reviewedPriceMinor": 33500,
+          "observedPriceMinor": 33500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "Kalix Löjrom",
+          "portion": "50 g",
+          "reviewedPriceMinor": 42500,
+          "observedPriceMinor": 42500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "Svensk störkaviar",
+          "portion": "20 g",
+          "reviewedPriceMinor": 45500,
+          "observedPriceMinor": 45500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "Gratinerade sniglar",
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "Burrata",
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "Klassisk Biff Tartar",
+          "portion": "without fries",
+          "reviewedPriceMinor": 21500,
+          "observedPriceMinor": 21500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "Klassisk Biff Tartar",
+          "portion": "with fries",
+          "reviewedPriceMinor": 31500,
+          "observedPriceMinor": 31500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "S.O.S",
+          "reviewedPriceMinor": 21500,
+          "observedPriceMinor": 21500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "Färska räkor",
+          "reviewedPriceMinor": 22500,
+          "observedPriceMinor": 22500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Förrätter",
+          "name": "Tonfisk crudo",
+          "reviewedPriceMinor": 21500,
+          "observedPriceMinor": 21500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Ostron",
+          "name": "Chironfils nr 4",
+          "portion": "1 pc",
+          "reviewedPriceMinor": 3500,
+          "observedPriceMinor": 3500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Ostron",
+          "name": "Chironfils nr 4",
+          "portion": "6 pcs",
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Ostron",
+          "name": "Super Chironfils nr 3",
+          "portion": "1 pc",
+          "reviewedPriceMinor": 5000,
+          "observedPriceMinor": 5000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Ostron",
+          "name": "Super Chironfils nr 3",
+          "portion": "6 pcs",
+          "reviewedPriceMinor": 28500,
+          "observedPriceMinor": 28500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Hors d'œuvre",
+          "name": "Marconamandlar",
+          "reviewedPriceMinor": 7500,
+          "observedPriceMinor": 7500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Hors d'œuvre",
+          "name": "Pimiento de Padron",
+          "reviewedPriceMinor": 9500,
+          "observedPriceMinor": 9500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Hors d'œuvre",
+          "name": "Txistorra",
+          "reviewedPriceMinor": 9500,
+          "observedPriceMinor": 9500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Hors d'œuvre",
+          "name": "Oliver",
+          "reviewedPriceMinor": 6500,
+          "observedPriceMinor": 6500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Hors d'œuvre",
+          "name": "Chips med Kalix löjrom",
+          "reviewedPriceMinor": 15500,
+          "observedPriceMinor": 15500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Kött",
+          "name": "Biff Rydberg",
+          "reviewedPriceMinor": 47500,
+          "observedPriceMinor": 47500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Kött",
+          "name": "Entrecôte",
+          "reviewedPriceMinor": 54500,
+          "observedPriceMinor": 54500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Kött",
+          "name": "Kryddstekt hjortytterfilé",
+          "reviewedPriceMinor": 44500,
+          "observedPriceMinor": 44500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Kött",
+          "name": "Köttbullar",
+          "reviewedPriceMinor": 28500,
+          "observedPriceMinor": 28500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Alltid på Grodan",
+          "name": "Klassisk raggmunk",
+          "reviewedPriceMinor": 22500,
+          "observedPriceMinor": 22500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Alltid på Grodan",
+          "name": "Lövbiff",
+          "reviewedPriceMinor": 27500,
+          "observedPriceMinor": 27500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Alltid på Grodan",
+          "name": "Kalvlever",
+          "reviewedPriceMinor": 29500,
+          "observedPriceMinor": 29500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Alltid på Grodan",
+          "name": "Fiskgryta",
+          "reviewedPriceMinor": 30500,
+          "observedPriceMinor": 30500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Fisk",
+          "name": "Hjälmargös",
+          "reviewedPriceMinor": 42500,
+          "observedPriceMinor": 42500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Fisk",
+          "name": "Bakad fjällröding",
+          "reviewedPriceMinor": 34500,
+          "observedPriceMinor": 34500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Fisk",
+          "name": "Raggmunk med Kalix löjrom",
+          "portion": "30 g roe",
+          "reviewedPriceMinor": 36500,
+          "observedPriceMinor": 36500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Fisk",
+          "name": "Raggmunk med Kalix löjrom",
+          "portion": "50 g roe",
+          "reviewedPriceMinor": 43500,
+          "observedPriceMinor": 43500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Fisk",
+          "name": "Grodans skaldjurspasta",
+          "reviewedPriceMinor": 29500,
+          "observedPriceMinor": 29500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Fisk",
+          "name": "Moules marinière",
+          "portion": "without fries",
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Fisk",
+          "name": "Moules marinière",
+          "portion": "with fries",
+          "reviewedPriceMinor": 28500,
+          "observedPriceMinor": 28500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Sallad & Vego",
+          "name": "Caesarsallad",
+          "portion": "chicken",
+          "reviewedPriceMinor": 25500,
+          "observedPriceMinor": 25500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Sallad & Vego",
+          "name": "Caesarsallad",
+          "portion": "shrimp",
+          "reviewedPriceMinor": 27500,
+          "observedPriceMinor": 27500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Sallad & Vego",
+          "name": "Gröna raggmunken",
+          "reviewedPriceMinor": 26500,
+          "observedPriceMinor": 26500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Sallad & Vego",
+          "name": "Kroppkakor",
+          "reviewedPriceMinor": 29500,
+          "observedPriceMinor": 29500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Dessert",
+          "name": "Pavlova",
+          "reviewedPriceMinor": 14500,
+          "observedPriceMinor": 14500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Dessert",
+          "name": "Crème brûlée",
+          "reviewedPriceMinor": 12500,
+          "observedPriceMinor": 12500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Dessert",
+          "name": "Glass coupe",
+          "portion": "2 scoops",
+          "reviewedPriceMinor": 9000,
+          "observedPriceMinor": 9000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Dessert",
+          "name": "Glass",
+          "portion": "per scoop",
+          "reviewedPriceMinor": 5000,
+          "observedPriceMinor": 5000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Dessert",
+          "name": "Rårörda hjortron",
+          "reviewedPriceMinor": 15500,
+          "observedPriceMinor": 15500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Dessert",
+          "name": "Osttallrik",
+          "reviewedPriceMinor": 18000,
+          "observedPriceMinor": 18000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Garnityr",
+          "name": "Tomat- och löksallad",
+          "reviewedPriceMinor": 7500,
+          "observedPriceMinor": 7500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Garnityr",
+          "name": "Grönsallad",
+          "reviewedPriceMinor": 5500,
+          "observedPriceMinor": 5500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Garnityr",
+          "name": "Mixsallad",
+          "reviewedPriceMinor": 6500,
+          "observedPriceMinor": 6500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Garnityr",
+          "name": "Caesarsallad",
+          "portion": "side",
+          "reviewedPriceMinor": 7500,
+          "observedPriceMinor": 7500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Garnityr",
+          "name": "Ångade grönsaker",
+          "reviewedPriceMinor": 7500,
+          "observedPriceMinor": 7500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Garnityr",
+          "name": "Pommes frites",
+          "reviewedPriceMinor": 5500,
+          "observedPriceMinor": 5500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Garnityr",
+          "name": "Vitlöksbröd",
+          "reviewedPriceMinor": 5500,
+          "observedPriceMinor": 5500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Garnityr",
+          "name": "Bearnaisesås",
+          "reviewedPriceMinor": 5000,
+          "observedPriceMinor": 5000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "a-la-carte",
+          "section": "Garnityr",
+          "name": "Rödvinssås",
+          "reviewedPriceMinor": 6500,
+          "observedPriceMinor": 6500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Lunch v. 50",
+          "name": "Kryddbakad kycklingfilé",
+          "portion": "Monday",
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Lunch v. 50",
+          "name": "Urbenad fläskkotlett",
+          "portion": "Tuesday",
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Lunch v. 50",
+          "name": "Friterad sej",
+          "portion": "Wednesday",
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Lunch v. 50",
+          "name": "Kalvjärpar",
+          "portion": "Thursday",
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Lunch v. 50",
+          "name": "Boeuf Bourguignon",
+          "portion": "Friday",
+          "reviewedPriceMinor": 22500,
+          "observedPriceMinor": 22500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Lunch v. 50",
+          "name": "Gnocchi",
+          "reviewedPriceMinor": 22500,
+          "observedPriceMinor": 22500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Lunch v. 50",
+          "name": "Ångad kolja",
+          "reviewedPriceMinor": 26500,
+          "observedPriceMinor": 26500,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "lunch",
+          "section": "Lunch v. 50",
+          "name": "Räksallad",
+          "reviewedPriceMinor": 29500,
+          "observedPriceMinor": 29500,
+          "amountMatches": true,
+          "publishEligible": false
+        }
+      ],
+      "notes": [
+        "Week 50 explicitly displayed; 7–11 December 2026 inferred from current ISO week, weekday lunch 11:00–14:00.",
+        "Toast Skagen and truffle variants remain outside the reviewed scope. Source display matches refreshed 7 December snapshot; historical failure is not current executable verification."
+      ]
+    },
+    {
+      "slug": "grillmarkadurinn-laekjargata-reykjavik",
+      "source": "https://www.grillmarkadurinn.is/en/dinner-menu/",
+      "baselinePath": "docs/nordic-wave-6-food-review-2026-12-01.json",
+      "baselineBlobSha": "98dd00d56dde8eb8ac92844c8c297cd386f6d8af",
+      "currency": "ISK",
+      "reviewed": 55,
+      "matched": 55,
+      "changed": [],
+      "observations": [
+        {
+          "service": "dinner",
+          "section": "Snacks",
+          "name": "Marinated olives",
+          "reviewedPriceMinor": 198000,
+          "observedPriceMinor": 198000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Snacks",
+          "name": "Honey milk bread",
+          "reviewedPriceMinor": 229000,
+          "observedPriceMinor": 229000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Small plates",
+          "name": "Chicken skewers",
+          "reviewedPriceMinor": 349000,
+          "observedPriceMinor": 349000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Small plates",
+          "name": "Vegetable skewers",
+          "reviewedPriceMinor": 219000,
+          "observedPriceMinor": 219000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Small plates",
+          "name": "Lamb skewers",
+          "reviewedPriceMinor": 399000,
+          "observedPriceMinor": 399000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Small plates",
+          "name": "Deep fried vegetables",
+          "reviewedPriceMinor": 399000,
+          "observedPriceMinor": 399000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Small plates",
+          "name": "Tiger shrimp tempura",
+          "reviewedPriceMinor": 399000,
+          "observedPriceMinor": 399000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Small plates",
+          "name": "Grilled puffin",
+          "reviewedPriceMinor": 549000,
+          "observedPriceMinor": 549000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters",
+          "name": "Grilled minke whale steak",
+          "reviewedPriceMinor": 539000,
+          "observedPriceMinor": 539000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters",
+          "name": "Goose and chicken liver parfait",
+          "reviewedPriceMinor": 489000,
+          "observedPriceMinor": 489000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters",
+          "name": "Langoustine lava rocks",
+          "reviewedPriceMinor": 689000,
+          "observedPriceMinor": 689000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters",
+          "name": "Honey-glazed smoked duck breast",
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters",
+          "name": "Beef tataki",
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters",
+          "name": "Reindeer mini burgers",
+          "portion": "2 pcs",
+          "reviewedPriceMinor": 599000,
+          "observedPriceMinor": 599000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters",
+          "name": "Crispy duck salad",
+          "reviewedPriceMinor": 459000,
+          "observedPriceMinor": 459000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters",
+          "name": "Lightly smoked Arctic char",
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Grillmarkaðurinn plates",
+          "name": "Lightly salted cod",
+          "reviewedPriceMinor": 739000,
+          "observedPriceMinor": 739000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Grillmarkaðurinn plates",
+          "name": "Peanut steak",
+          "reviewedPriceMinor": 749000,
+          "observedPriceMinor": 749000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Grillmarkaðurinn plates",
+          "name": "Grilled cauliflower steak",
+          "reviewedPriceMinor": 629000,
+          "observedPriceMinor": 629000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Grillmarkaðurinn plates",
+          "name": "Beef Wellington",
+          "reviewedPriceMinor": 1099000,
+          "observedPriceMinor": 1099000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Grillmarkaðurinn plates",
+          "name": "Icelandic wild duck",
+          "reviewedPriceMinor": 1299000,
+          "observedPriceMinor": 1299000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "The charcoal grill",
+          "name": "Robata grilled salmon",
+          "reviewedPriceMinor": 759000,
+          "observedPriceMinor": 759000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "The charcoal grill",
+          "name": "Grilled lamb chops",
+          "reviewedPriceMinor": 989000,
+          "observedPriceMinor": 989000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "The charcoal grill",
+          "name": "Grilled langoustine",
+          "reviewedPriceMinor": 1499000,
+          "observedPriceMinor": 1499000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "The charcoal grill",
+          "name": "Grilled reindeer",
+          "reviewedPriceMinor": 1499000,
+          "observedPriceMinor": 1499000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Steaks",
+          "name": "Beef tenderloin",
+          "portion": "220 g",
+          "reviewedPriceMinor": 1059000,
+          "observedPriceMinor": 1059000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Steaks",
+          "name": "Ribeye",
+          "portion": "270 g",
+          "reviewedPriceMinor": 1099000,
+          "observedPriceMinor": 1099000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Steaks",
+          "name": "Butcher's steak",
+          "portion": "250 g",
+          "reviewedPriceMinor": 899000,
+          "observedPriceMinor": 899000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Selected steaks",
+          "name": "Horse tenderloin",
+          "portion": "220 g",
+          "reviewedPriceMinor": 1389000,
+          "observedPriceMinor": 1389000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Large steaks",
+          "name": "Steak platter",
+          "reviewedPriceMinor": 2980000,
+          "observedPriceMinor": 2980000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Large steaks",
+          "name": "GM steak",
+          "portion": "1000 g",
+          "reviewedPriceMinor": 1999000,
+          "observedPriceMinor": 1999000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Large steaks",
+          "name": "Tomahawk steak",
+          "portion": "1000 g",
+          "reviewedPriceMinor": 1899000,
+          "observedPriceMinor": 1899000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Large steaks",
+          "name": "Icelandic platter",
+          "reviewedPriceMinor": 3270000,
+          "observedPriceMinor": 3270000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Garlic potatoes",
+          "reviewedPriceMinor": 169000,
+          "observedPriceMinor": 169000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Grillmarket fries",
+          "reviewedPriceMinor": 179000,
+          "observedPriceMinor": 179000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Potato purée",
+          "reviewedPriceMinor": 169000,
+          "observedPriceMinor": 169000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Grilled corn",
+          "reviewedPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Green salad",
+          "reviewedPriceMinor": 169000,
+          "observedPriceMinor": 169000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Pan-fried vegetables",
+          "reviewedPriceMinor": 199000,
+          "observedPriceMinor": 199000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Fried mushrooms",
+          "reviewedPriceMinor": 219000,
+          "observedPriceMinor": 219000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Grilled asparagus and broccolini",
+          "reviewedPriceMinor": 329000,
+          "observedPriceMinor": 329000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Sweet potato",
+          "reviewedPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sides",
+          "name": "Smoked bone marrow",
+          "reviewedPriceMinor": 269000,
+          "observedPriceMinor": 269000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sauces",
+          "name": "Garlic sauce",
+          "reviewedPriceMinor": 79000,
+          "observedPriceMinor": 79000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sauces",
+          "name": "Mushroom glaze",
+          "reviewedPriceMinor": 79000,
+          "observedPriceMinor": 79000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sauces",
+          "name": "Chili mayonnaise",
+          "reviewedPriceMinor": 79000,
+          "observedPriceMinor": 79000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sauces",
+          "name": "Chimichurri",
+          "reviewedPriceMinor": 79000,
+          "observedPriceMinor": 79000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sauces",
+          "name": "Béarnaise",
+          "reviewedPriceMinor": 119000,
+          "observedPriceMinor": 119000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sauces",
+          "name": "Three sauces",
+          "reviewedPriceMinor": 229000,
+          "observedPriceMinor": 229000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "Grillmarket chocolate",
+          "reviewedPriceMinor": 379000,
+          "observedPriceMinor": 379000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "Dessert platter",
+          "reviewedPriceMinor": 1099000,
+          "observedPriceMinor": 1099000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "Sticky toffee cake",
+          "reviewedPriceMinor": 279000,
+          "observedPriceMinor": 279000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "Ice cream and sorbet",
+          "reviewedPriceMinor": 329000,
+          "observedPriceMinor": 329000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "Crispy ástarpungar",
+          "reviewedPriceMinor": 369000,
+          "observedPriceMinor": 369000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "White chocolate cheesecake",
+          "reviewedPriceMinor": 289000,
+          "observedPriceMinor": 289000,
+          "amountMatches": true,
+          "publishEligible": false
+        }
+      ],
+      "notes": [
+        "Public extracted text lists sauces after sides; previous worker failure saw sauces before snacks. Raw HTML worker rendering remains unverified.",
+        "Ordinary evening menu; source states grill starts 17:30; no Christmas applicability inferred."
+      ]
+    },
+    {
+      "slug": "fiskmarkadurinn-adalstraeti-reykjavik",
+      "source": "https://www.fiskmarkadurinn.is/menu",
+      "baselinePath": "docs/nordic-wave-9-fiskmarkadurinn-review-2026-12-04.json",
+      "baselineBlobSha": "02d1e3b65ebdfb37aef06ded2147cfd0d2e934e3",
+      "currency": "ISK",
+      "reviewed": 52,
+      "matched": 51,
+      "changed": [
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Redfish crudo",
+          "reviewedPriceMinor": 469000,
+          "observedPriceMinor": 529000,
+          "amountMatches": false,
+          "publishEligible": false
+        }
+      ],
+      "observations": [
+        {
+          "service": "dinner",
+          "section": "Set menus",
+          "name": "The Journey",
+          "reviewedPriceMinor": 1690000,
+          "observedPriceMinor": 1690000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Set menus",
+          "name": "The Experience",
+          "reviewedPriceMinor": 1990000,
+          "observedPriceMinor": 1990000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Set menus",
+          "name": "Starters and steak",
+          "reviewedPriceMinor": 1490000,
+          "observedPriceMinor": 1490000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Set menus",
+          "name": "Starter platter",
+          "reviewedPriceMinor": 819000,
+          "observedPriceMinor": 819000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Individual starters",
+          "name": "Salmon tataki",
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Individual starters",
+          "name": "Miso eggplant",
+          "reviewedPriceMinor": 529000,
+          "observedPriceMinor": 529000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters, soup and sides",
+          "name": "Grilled oyster mushrooms",
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters, soup and sides",
+          "name": "Seafood soup",
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters, soup and sides",
+          "name": "Beef tataki",
+          "reviewedPriceMinor": 599000,
+          "observedPriceMinor": 599000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters, soup and sides",
+          "name": "Edamame",
+          "reviewedPriceMinor": 199000,
+          "observedPriceMinor": 199000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Starters, soup and sides",
+          "name": "Shishito pepper",
+          "reviewedPriceMinor": 279000,
+          "observedPriceMinor": 279000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Tempura",
+          "name": "Squid tempura",
+          "reviewedPriceMinor": 479000,
+          "observedPriceMinor": 479000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Tempura",
+          "name": "Mackerel tempura",
+          "reviewedPriceMinor": 479000,
+          "observedPriceMinor": 479000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Tempura",
+          "name": "Soft-shell crab",
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Tempura",
+          "name": "King prawn tempura",
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Mixed sashimi",
+          "reviewedPriceMinor": 679000,
+          "observedPriceMinor": 679000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Smoked salmon sashimi",
+          "reviewedPriceMinor": 399000,
+          "observedPriceMinor": 399000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Arctic char sashimi",
+          "reviewedPriceMinor": 549000,
+          "observedPriceMinor": 549000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Yellowtail sashimi",
+          "reviewedPriceMinor": 549000,
+          "observedPriceMinor": 549000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Arctic char tartare",
+          "reviewedPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Tuna tartare",
+          "reviewedPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Yellowtail tartare",
+          "reviewedPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Tartare platter",
+          "reviewedPriceMinor": 879000,
+          "observedPriceMinor": 879000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Redfish crudo",
+          "reviewedPriceMinor": 469000,
+          "observedPriceMinor": 529000,
+          "amountMatches": false,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Sashimi tartar",
+          "name": "Sourdough bread",
+          "reviewedPriceMinor": 169000,
+          "observedPriceMinor": 169000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Maki",
+          "name": "Langoustine maki",
+          "reviewedPriceMinor": 599000,
+          "observedPriceMinor": 599000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Maki",
+          "name": "Vegetable maki",
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Maki",
+          "name": "Soft-shell crab maki",
+          "reviewedPriceMinor": 589000,
+          "observedPriceMinor": 589000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Maki",
+          "name": "Spicy tuna maki",
+          "reviewedPriceMinor": 589000,
+          "observedPriceMinor": 589000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Maki",
+          "name": "Prawn maki",
+          "reviewedPriceMinor": 559000,
+          "observedPriceMinor": 559000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Nigiri",
+          "name": "Fatty salmon nigiri",
+          "portion": "2 pieces",
+          "reviewedPriceMinor": 129000,
+          "observedPriceMinor": 129000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Nigiri",
+          "name": "Teriyaki salmon nigiri",
+          "portion": "2 pieces",
+          "reviewedPriceMinor": 139000,
+          "observedPriceMinor": 139000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Nigiri",
+          "name": "Flounder nigiri",
+          "portion": "2 pieces",
+          "reviewedPriceMinor": 149000,
+          "observedPriceMinor": 149000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Nigiri",
+          "name": "Arctic char nigiri",
+          "portion": "2 pieces",
+          "reviewedPriceMinor": 139000,
+          "observedPriceMinor": 139000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Nigiri",
+          "name": "Yellowtail nigiri",
+          "portion": "2 pieces",
+          "reviewedPriceMinor": 149000,
+          "observedPriceMinor": 149000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Nigiri",
+          "name": "Tuna nigiri",
+          "portion": "2 pieces",
+          "reviewedPriceMinor": 139000,
+          "observedPriceMinor": 139000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Nigiri",
+          "name": "Redfish nigiri",
+          "portion": "2 pieces",
+          "reviewedPriceMinor": 149000,
+          "observedPriceMinor": 149000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Nigiri",
+          "name": "Mixed nigiri",
+          "portion": "12 pieces",
+          "reviewedPriceMinor": 839000,
+          "observedPriceMinor": 839000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Specials",
+          "name": "Lightly salted cod",
+          "reviewedPriceMinor": 789000,
+          "observedPriceMinor": 789000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Specials",
+          "name": "Vegetable spring rolls",
+          "reviewedPriceMinor": 759000,
+          "observedPriceMinor": 759000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Specials",
+          "name": "Miso black cod",
+          "reviewedPriceMinor": 929000,
+          "observedPriceMinor": 929000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Specials",
+          "name": "Mixed fish plate",
+          "reviewedPriceMinor": 959000,
+          "observedPriceMinor": 959000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Robata grill",
+          "name": "Halibut steak",
+          "reviewedPriceMinor": 799000,
+          "observedPriceMinor": 799000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Robata grill",
+          "name": "Beef ribeye",
+          "reviewedPriceMinor": 1299000,
+          "observedPriceMinor": 1299000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Robata grill",
+          "name": "Iberico pork",
+          "reviewedPriceMinor": 1199000,
+          "observedPriceMinor": 1199000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Robata grill",
+          "name": "Salmon",
+          "reviewedPriceMinor": 799000,
+          "observedPriceMinor": 799000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Robata grill",
+          "name": "Wagyu Angus ribeye",
+          "reviewedPriceMinor": 1790000,
+          "observedPriceMinor": 1790000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "Chocolate cake",
+          "reviewedPriceMinor": 380000,
+          "observedPriceMinor": 380000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "White chocolate cheesecake",
+          "reviewedPriceMinor": 380000,
+          "observedPriceMinor": 380000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "Sorbet selection",
+          "reviewedPriceMinor": 350000,
+          "observedPriceMinor": 350000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "Yuzu chawan muchi",
+          "reviewedPriceMinor": 380000,
+          "observedPriceMinor": 380000,
+          "amountMatches": true,
+          "publishEligible": false
+        },
+        {
+          "service": "dinner",
+          "section": "Desserts",
+          "name": "Dessert selection",
+          "reviewedPriceMinor": 680000,
+          "observedPriceMinor": 680000,
+          "amountMatches": true,
+          "publishEligible": false
+        }
+      ],
+      "notes": [
+        "Red Fish Crudo now 5290 ISK, baseline 4690. Candidate change only; retain original review until validated.",
+        "Scallop placement remains ambiguous; do not add standalone scallop offer. Set-menu repeats and beverage prices excluded."
+      ]
+    }
+  ],
+  "notes": [
+    "Manually transcribed source amounts mapped to reviewed dish identities and compared programmatically. Public text views were crawled today, yesterday or two days ago; no raw HTTP SHA or reader proof asserted.",
+    "No canonical menu edits, no production price changes, no change to reader coverage."
+  ]
+}

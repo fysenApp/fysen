@@ -1,0 +1,775 @@
+{
+  "status": "manual-web-text-and-pdf-visual-comparison-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "reviewed": 76,
+  "matchingAmounts": 76,
+  "groups": [
+    {
+      "slug": "kopar-geirsgata-reykjavik",
+      "service": "a-la-carte-and-set-menus",
+      "source": "https://koparrestaurant.is/en/menus",
+      "baselinePath": "docs/nordic-wave-8-food-review-2026-12-01.json",
+      "baselineBlobSha": "d651e395f8a201f604e7359d945800e75726f327",
+      "currency": "ISK",
+      "reviewed": 27,
+      "matched": 27,
+      "rows": [
+        {
+          "section": "Set menus",
+          "name": "Adventure menu",
+          "priceMinor": 1299000,
+          "portion": "6 courses",
+          "note": "Per person; whole table and at least one hour before closing",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1299000,
+          "observedPriceMinor": 1299000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Set menus",
+          "name": "Vegan adventure menu",
+          "priceMinor": 1139000,
+          "portion": "6 courses",
+          "note": "Per person; whole table and at least one hour before closing",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1139000,
+          "observedPriceMinor": 1139000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Set menus",
+          "name": "Seafood adventure",
+          "priceMinor": 1079000,
+          "portion": "3 courses",
+          "note": "Per person",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1079000,
+          "observedPriceMinor": 1079000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Rock crab soup",
+          "priceMinor": 389000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 389000,
+          "observedPriceMinor": 389000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Butternut pumpkin soup",
+          "priceMinor": 359000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 359000,
+          "observedPriceMinor": 359000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Smoked arctic char",
+          "priceMinor": 379000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 379000,
+          "observedPriceMinor": 379000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Tuna tiradito",
+          "priceMinor": 419000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 419000,
+          "observedPriceMinor": 419000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Coconut shrimp",
+          "priceMinor": 389000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 389000,
+          "observedPriceMinor": 389000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Winter salad",
+          "priceMinor": 339000,
+          "note": "Vegan option available",
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Broccolini tempura",
+          "priceMinor": 349000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 349000,
+          "observedPriceMinor": 349000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Crab cakes",
+          "priceMinor": 419000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 419000,
+          "observedPriceMinor": 419000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Lobster wontons",
+          "priceMinor": 389000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 389000,
+          "observedPriceMinor": 389000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Charred scallops",
+          "priceMinor": 379000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 379000,
+          "observedPriceMinor": 379000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Deep fried camembert",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Waffle fries",
+          "priceMinor": 189000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Starters",
+          "name": "Focaccia bread",
+          "priceMinor": 189000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Catch of the day",
+          "priceMinor": 599000,
+          "note": "Daily catch",
+          "publishEligible": false,
+          "reviewedPriceMinor": 599000,
+          "observedPriceMinor": 599000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Lightly salted cod",
+          "priceMinor": 679000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 679000,
+          "observedPriceMinor": 679000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Shellfish risotto",
+          "priceMinor": 719000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 719000,
+          "observedPriceMinor": 719000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Black garlic beef tenderloin",
+          "priceMinor": 929000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 929000,
+          "observedPriceMinor": 929000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Rack of lamb",
+          "priceMinor": 899000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 899000,
+          "observedPriceMinor": 899000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Mushroom Wellington",
+          "priceMinor": 599000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 599000,
+          "observedPriceMinor": 599000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Caramel skyr mousse",
+          "priceMinor": 329000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 329000,
+          "observedPriceMinor": 329000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Orange brownie",
+          "priceMinor": 319000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 319000,
+          "observedPriceMinor": 319000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Blueberry tart",
+          "priceMinor": 369000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 369000,
+          "observedPriceMinor": 369000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Chef's ice cream selection",
+          "priceMinor": 329000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 329000,
+          "observedPriceMinor": 329000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Dessert delight",
+          "priceMinor": 659000,
+          "note": "Serves 2–3; total listed price",
+          "publishEligible": false,
+          "reviewedPriceMinor": 659000,
+          "observedPriceMinor": 659000,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Official English menu web view crawled yesterday. Whole-table and one-hour-before-kitchen-close conditions appear after vegan six-course menu; preserve existing conditions, clarify scope before release. Seafood adventure three courses per person; separate wine-inclusive seafood tasting menu excluded. Dessert delight serves 2–3. No holiday applicability inferred."
+    },
+    {
+      "slug": "palaegade-kobenhavn",
+      "service": "lunch",
+      "source": "https://palaegade.dk/lunch",
+      "baselinePath": "docs/nordic-wave-11-food-review-2026-12-03.json",
+      "baselineBlobSha": "f128e873d17ac3b6df8fa16cfde0d64459109c20",
+      "currency": "DKK",
+      "reviewed": 27,
+      "matched": 27,
+      "rows": [
+        {
+          "section": "Herring",
+          "name": "Curry marinated herring",
+          "priceMinor": 13000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 13000,
+          "observedPriceMinor": 13000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Herring",
+          "name": "Red pickled herring",
+          "priceMinor": 13000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 13000,
+          "observedPriceMinor": 13000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Herring",
+          "name": "Mustard herring",
+          "priceMinor": 14000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 14000,
+          "observedPriceMinor": 14000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Herring",
+          "name": "Warm fried herring",
+          "priceMinor": 14000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 14000,
+          "observedPriceMinor": 14000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Herring",
+          "name": "Fried herring",
+          "priceMinor": 14000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 14000,
+          "observedPriceMinor": 14000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sea & Coast",
+          "name": "Fried filet of plaice",
+          "priceMinor": 16500,
+          "portion": "remoulade",
+          "publishEligible": false,
+          "reviewedPriceMinor": 16500,
+          "observedPriceMinor": 16500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sea & Coast",
+          "name": "Fried filet of plaice",
+          "priceMinor": 18500,
+          "portion": "shrimp",
+          "publishEligible": false,
+          "reviewedPriceMinor": 18500,
+          "observedPriceMinor": 18500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sea & Coast",
+          "name": "Hand-peeled shrimps on toast",
+          "priceMinor": 18500,
+          "portion": "mayonnaise",
+          "publishEligible": false,
+          "reviewedPriceMinor": 18500,
+          "observedPriceMinor": 18500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sea & Coast",
+          "name": "Hand-peeled shrimps on toast",
+          "priceMinor": 27500,
+          "portion": "egg and caviar",
+          "publishEligible": false,
+          "reviewedPriceMinor": 27500,
+          "observedPriceMinor": 27500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sea & Coast",
+          "name": "Smoked salmon",
+          "priceMinor": 18500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18500,
+          "observedPriceMinor": 18500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Sea & Coast",
+          "name": "Smoked mackerel",
+          "priceMinor": 18000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18000,
+          "observedPriceMinor": 18000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Potatoes",
+          "priceMinor": 15000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15000,
+          "observedPriceMinor": 15000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Chicken mayonnaise salad",
+          "priceMinor": 16000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16000,
+          "observedPriceMinor": 16000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Organic beef tartare",
+          "priceMinor": 16000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16000,
+          "observedPriceMinor": 16000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Roastbeef",
+          "priceMinor": 16000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16000,
+          "observedPriceMinor": 16000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Cured veal brisket",
+          "priceMinor": 17000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 17000,
+          "observedPriceMinor": 17000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Warm liver paté",
+          "priceMinor": 16000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16000,
+          "observedPriceMinor": 16000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Danish dry aged pork roast",
+          "priceMinor": 18000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18000,
+          "observedPriceMinor": 18000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Pork sausage",
+          "priceMinor": 21000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 21000,
+          "observedPriceMinor": 21000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Puff pastry",
+          "priceMinor": 19500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Forest & Farm",
+          "name": "Steak of organic minced beef",
+          "priceMinor": 19500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Cheese & Dessert",
+          "name": "Matured cheese",
+          "priceMinor": 12000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 12000,
+          "observedPriceMinor": 12000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Cheese & Dessert",
+          "name": "Selection cheeses",
+          "priceMinor": 13000,
+          "portion": "3 pieces",
+          "publishEligible": false,
+          "reviewedPriceMinor": 13000,
+          "observedPriceMinor": 13000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Cheese & Dessert",
+          "name": "Breaded and fried Camembert",
+          "priceMinor": 12000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 12000,
+          "observedPriceMinor": 12000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Cheese & Dessert",
+          "name": "Rice pudding",
+          "priceMinor": 10000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 10000,
+          "observedPriceMinor": 10000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Cheese & Dessert",
+          "name": "Petit four",
+          "priceMinor": 3500,
+          "portion": "per piece",
+          "publishEligible": false,
+          "reviewedPriceMinor": 3500,
+          "observedPriceMinor": 3500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Cheese & Dessert",
+          "name": "Christmas biscuits",
+          "priceMinor": 4500,
+          "portion": "3 pieces",
+          "publishEligible": false,
+          "reviewedPriceMinor": 4500,
+          "observedPriceMinor": 4500,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Official English menu crawled today; each price shown twice around dish title, not two offers. Plaice and shrimp toast variants explicitly differentiated. Cakes & Tarts 85/120 DKK held because individual cake association unspecified. Lunch 11:30–17:00, last arrival 14:45; Christmas expiry not confirmed."
+    },
+    {
+      "slug": "messinn-laekjargata-reykjavik",
+      "service": "a-la-carte",
+      "source": "https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf",
+      "sourcePage": "https://www.messinn.com/en",
+      "baselinePath": "docs/nordic-wave-7-food-review-2026-12-01.json",
+      "baselineBlobSha": "46d3815f88c8ce9b75c96410a28626e9dcad4acd",
+      "currency": "ISK",
+      "reviewed": 22,
+      "matched": 22,
+      "rows": [
+        {
+          "section": "Appetizers",
+          "name": "Creamy Cognac Lobster Soup",
+          "priceMinor": 399000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 399000,
+          "observedPriceMinor": 399000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Appetizers",
+          "name": "Salat à la Messinn",
+          "priceMinor": 329000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 329000,
+          "observedPriceMinor": 329000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Appetizers",
+          "name": "Giant shrimps and scallops",
+          "priceMinor": 376000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 376000,
+          "observedPriceMinor": 376000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Appetizers",
+          "name": "Smoked Arctic Char",
+          "priceMinor": 410000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 410000,
+          "observedPriceMinor": 410000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Appetizers",
+          "name": "Grilled Shrimp",
+          "priceMinor": 395000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 395000,
+          "observedPriceMinor": 395000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Appetizers",
+          "name": "Oven Baked Lobster",
+          "priceMinor": 525000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 525000,
+          "observedPriceMinor": 525000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Appetizers",
+          "name": "Bread Basket",
+          "priceMinor": 155000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 155000,
+          "observedPriceMinor": 155000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Course",
+          "name": "Chickpea and Carrot Fritters",
+          "priceMinor": 485000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 485000,
+          "observedPriceMinor": 485000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Course",
+          "name": "Fish Burger",
+          "priceMinor": 490000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 490000,
+          "observedPriceMinor": 490000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Course",
+          "name": "Seafood Pasta",
+          "priceMinor": 555000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 555000,
+          "observedPriceMinor": 555000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Fish pans",
+          "name": "Icelandic Plokkfiskur",
+          "priceMinor": 545000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 545000,
+          "observedPriceMinor": 545000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Fish pans",
+          "name": "Cod Tongue",
+          "priceMinor": 550000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 550000,
+          "observedPriceMinor": 550000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Fish pans",
+          "name": "Plaice",
+          "priceMinor": 575000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 575000,
+          "observedPriceMinor": 575000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Fish pans",
+          "name": "Ling",
+          "priceMinor": 580000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 580000,
+          "observedPriceMinor": 580000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Fish pans",
+          "name": "Atlantic Wolffish",
+          "priceMinor": 580000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 580000,
+          "observedPriceMinor": 580000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Fish pans",
+          "name": "Fillet of Cod",
+          "priceMinor": 590000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 590000,
+          "observedPriceMinor": 590000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Fish pans",
+          "name": "Arctic Char",
+          "priceMinor": 590000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 590000,
+          "observedPriceMinor": 590000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Fish pans",
+          "name": "Salmon",
+          "priceMinor": 590000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 590000,
+          "observedPriceMinor": 590000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Fish pans",
+          "name": "Luxury pan",
+          "priceMinor": 795000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 795000,
+          "observedPriceMinor": 795000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Warm Chocolate Cake",
+          "priceMinor": 290000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 290000,
+          "observedPriceMinor": 290000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Apple Crumble",
+          "priceMinor": 290000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 290000,
+          "observedPriceMinor": 290000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Skyr Vanilla Custard",
+          "priceMinor": 290000,
+          "page": 1,
+          "publishEligible": false,
+          "reviewedPriceMinor": 290000,
+          "observedPriceMinor": 290000,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Official homepage crawled today links exact reviewed PDF. One page inspected visually and compared to extracted text. 7 appetizers, 3 main courses, 9 fish pans, 3 desserts. Source text order differs from visual column order; matched by title and section. Homepage states lunch and dinner daily; no exact menu-specific availability inferred. No raw PDF digest."
+    }
+  ],
+  "notes": [
+    "Official web text and PDF visual observations manually matched by dish and compared programmatically to reviewed blobs. No raw HTTP digest or successful reader run asserted. No canonical price changes or scope additions."
+  ]
+}

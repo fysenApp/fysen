@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "rioni-erottaja-helsinki",
+      "name": "Rioni Erottaja",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.rioni.fi/helsinki/rionierottajamenu",
+          "sourceFreshness": "directly opened today",
+          "items": [
+            {
+              "section": "KYLMÄT PIENET ANNOKSET",
+              "name": "PKHALI",
+              "priceMinor": 1300,
+              "publishEligible": false
+            },
+            {
+              "section": "KYLMÄT PIENET ANNOKSET",
+              "name": "NIGVZIANI BADRIJANI",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "KYLMÄT PIENET ANNOKSET",
+              "name": "GEORGIALAINEN SALAATTI",
+              "priceMinor": 900,
+              "publishEligible": false
+            },
+            {
+              "section": "KYLMÄT PIENET ANNOKSET",
+              "name": "TBILISIN SALAATTI",
+              "priceMinor": 1100,
+              "publishEligible": false
+            },
+            {
+              "section": "PIENET LÄMPIMÄT ANNOKSET",
+              "name": "KHINKALI KALAKURI",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "PIENET LÄMPIMÄT ANNOKSET",
+              "name": "KHINKALI MUSHROOM",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "PIENET LÄMPIMÄT ANNOKSET",
+              "name": "SOKO KECE",
+              "priceMinor": 1300,
+              "publishEligible": false
+            },
+            {
+              "section": "LEIVÄT",
+              "name": "IMERULI KHACHAPURI",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "LEIVÄT",
+              "name": "ADJARULI KHACHAPURI",
+              "priceMinor": 1600,
+              "publishEligible": false
+            },
+            {
+              "section": "LEIVÄT",
+              "name": "PKHLOVANA",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "LEIVÄT",
+              "name": "LOBIANI",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "LEIVÄT",
+              "name": "TCHVISHTARI",
+              "priceMinor": 1100,
+              "publishEligible": false
+            },
+            {
+              "section": "LEIVÄT",
+              "name": "MCHADI",
+              "priceMinor": 800,
+              "publishEligible": false
+            },
+            {
+              "section": "TALON KASTIKKEET",
+              "name": "ADJIKA",
+              "priceMinor": 300,
+              "publishEligible": false
+            },
+            {
+              "section": "TALON KASTIKKEET",
+              "name": "TKEMALI",
+              "priceMinor": 300,
+              "publishEligible": false
+            },
+            {
+              "section": "TALON KASTIKKEET",
+              "name": "SATSEBELI",
+              "priceMinor": 300,
+              "publishEligible": false
+            },
+            {
+              "section": "PADAT",
+              "name": "CHASHUSHULI",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "PADAT",
+              "name": "SHKHMERULI",
+              "priceMinor": 2500,
+              "publishEligible": false
+            },
+            {
+              "section": "PADAT",
+              "name": "LOBIO",
+              "priceMinor": 2100,
+              "publishEligible": false
+            },
+            {
+              "section": "PADAT",
+              "name": "AJAPSANDALI",
+              "priceMinor": 2400,
+              "publishEligible": false
+            },
+            {
+              "section": "HIILIGRILLISTÄ",
+              "name": "POSSU MTSVADI",
+              "priceMinor": 2700,
+              "publishEligible": false
+            },
+            {
+              "section": "HIILIGRILLISTÄ",
+              "name": "KANA MTSVADI",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "HIILIGRILLISTÄ",
+              "name": "QABABI",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "LISUKKEET",
+              "name": "RIONIN OJAKHURI",
+              "priceMinor": 800,
+              "publishEligible": false
+            },
+            {
+              "section": "LISUKKEET",
+              "name": "GRILLATUT KASVIKSET",
+              "priceMinor": 800,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "SUKLAAKAKKU",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "TALON OMENAKAKKU",
+              "priceMinor": 1100,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "MINI CREME BRULÉE",
+              "priceMinor": 650,
+              "publishEligible": false
+            },
+            {
+              "section": "JÄLKIRUOAT",
+              "name": "PÄIVÄN SORBETTI",
+              "priceMinor": 600,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "set-menu",
+          "source": "https://www.rioni.fi/helsinki/rionierottajamenu",
+          "items": [
+            {
+              "section": "SUPRA",
+              "name": "GEORGIALAINEN SUPRA",
+              "priceMinor": 6100,
+              "note": "Per person; minimum three",
+              "publishEligible": false
+            },
+            {
+              "section": "SUPRA",
+              "name": "KASVIS SUPRA",
+              "priceMinor": 5100,
+              "note": "Per person; minimum three",
+              "publishEligible": false
+            },
+            {
+              "section": "SUPRA",
+              "name": "SUPRA KAHDELLE HENGELLE",
+              "priceMinor": 9800,
+              "note": "Total for two",
+              "publishEligible": false
+            },
+            {
+              "section": "SUPRA",
+              "name": "MAKUMATKA YHDELLE",
+              "priceMinor": 5000,
+              "note": "Total for one",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Only Erottaja-specific Finnish menu used. Generic English Helsinki page contains differing menu blocks and prices; do not combine them. Address and canonical archive identity still require verification. No inferred individual package component prices.",
+        "Official branch page confirms Erottajankatu 2; postcode omitted pending reconciliation. 2026-12-04 branch-specific Finnish menu agrees with all 33 prior prices. Archive duplicate check still required."
+      ],
+      "address": "Erottajankatu 2, Helsinki, Finland",
+      "addressSource": "https://www.rioni.fi/ravintolaErottaja",
+      "addressReviewDate": "2026-12-04"
+    }
+  ],
+  "heldSources": [
+    {
+      "name": "mother City",
+      "city": "København",
+      "source": "https://city.mother.dk/menu/",
+      "reason": "No prices in directly retrieved search text; not imported."
+    },
+    {
+      "name": "Flatey",
+      "city": "Reykjavík",
+      "reason": "Multiple indexed PDFs disagree on prices and include outdated menus. Current official branch-specific link not established; no prices recorded."
+    }
+  ]
+}

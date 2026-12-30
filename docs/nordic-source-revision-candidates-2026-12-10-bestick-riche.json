@@ -1,0 +1,279 @@
+{
+  "status": "manual-revision-candidates-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-10",
+  "historicalRun": 48488189875,
+  "groups": [
+    {
+      "slug": "bistro-bestick-bryggargatan-stockholm",
+      "currency": "SEK",
+      "source": "https://bistrobestick.se/a-la-carte",
+      "service": "a-la-carte",
+      "baselinePath": "docs/nordic-wave-12-bestick-review-2026-12-07.json",
+      "baselineBlobSha": "bf323d6c3ea47faa15eff77d83c9878d5a15f1ee",
+      "rows": [
+        {
+          "section": "Tilltugg",
+          "name": "Nocellara oliver",
+          "priceMinor": 6500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 6500,
+          "observedName": "Nocellara oliver",
+          "observedPriceMinor": 6500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Tilltugg",
+          "name": "Maraconamandlar",
+          "priceMinor": 6500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 6500,
+          "observedName": "Maraconamandlar",
+          "observedPriceMinor": 6500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Tilltugg",
+          "name": "Prosciutto",
+          "priceMinor": 13500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 13500,
+          "observedName": "Prosciutto",
+          "observedPriceMinor": 13500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Sotad lax",
+          "priceMinor": 17500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 17500,
+          "observedName": "Sotad lax",
+          "observedPriceMinor": 17500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Bistrons kantarelltoast",
+          "priceMinor": 18000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18000,
+          "observedName": "Bistrons svamptoast",
+          "observedPriceMinor": 18000,
+          "status": "identity-or-title-review-required"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Råskuren tonfisk",
+          "priceMinor": 18500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18500,
+          "observedName": "Råskuren tonfisk",
+          "observedPriceMinor": 18500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Tartar på oxe",
+          "priceMinor": 16500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16500,
+          "observedName": "Tartar på oxe",
+          "observedPriceMinor": 16500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Eldad röding",
+          "priceMinor": 36500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 36500,
+          "observedName": "Eldad röding",
+          "observedPriceMinor": 36500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Torskrygg",
+          "priceMinor": 36500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 36500,
+          "observedName": "Torskrygg",
+          "observedPriceMinor": 36500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Hängmörad ryggbiff",
+          "priceMinor": 36500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 36500,
+          "observedName": "Hängmörad ryggbiff",
+          "observedPriceMinor": 36500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Lammrostbiff",
+          "priceMinor": 35500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 35500,
+          "observedName": "Lammrostbiff",
+          "observedPriceMinor": 35500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Kryddstekt Iberico-kotlett",
+          "priceMinor": 33500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 33500,
+          "observedName": "Kryddstekt Iberico-kotlett",
+          "observedPriceMinor": 33500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Bistrons handrullade köttbullar",
+          "priceMinor": 31500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 31500,
+          "observedName": "Bistrons handrullade köttbullar",
+          "observedPriceMinor": 31500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Råstekt broccoli",
+          "priceMinor": 27500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 27500,
+          "observedName": "Råstekt broccoli",
+          "observedPriceMinor": 27500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Variation på hallon",
+          "priceMinor": 16000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16000,
+          "observedName": "Variation på hallon",
+          "observedPriceMinor": 16000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Choklad-romkaka",
+          "priceMinor": 16500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16500,
+          "observedName": "Choklad-romkaka",
+          "observedPriceMinor": 16500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Crème brûlée",
+          "priceMinor": 12500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 12500,
+          "observedName": "Crème brûlée",
+          "observedPriceMinor": 12500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Crème brûlée med parmesan och tryffel",
+          "priceMinor": 15500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15500,
+          "observedName": "Crème brûlée med parmesan och tryffel",
+          "observedPriceMinor": 15500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Bistrons chokladtryffel",
+          "priceMinor": 5500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 5500,
+          "observedName": "Bistrons chokladtryffel",
+          "observedPriceMinor": 5500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menyer",
+          "name": "3-rätters",
+          "priceMinor": 62000,
+          "note": "Per person",
+          "publishEligible": false,
+          "reviewedPriceMinor": 62000,
+          "observedName": "3-rätters",
+          "observedPriceMinor": 62000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menyer",
+          "name": "5-rätters",
+          "priceMinor": 89500,
+          "note": "Per person",
+          "publishEligible": false,
+          "reviewedPriceMinor": 89500,
+          "observedName": "5-rätters",
+          "observedPriceMinor": 89500,
+          "status": "amount-matches"
+        }
+      ],
+      "reviewed": 21,
+      "matching": 20,
+      "priceChanged": 0,
+      "identityReview": 1,
+      "notes": [
+        "Official menu indexed today and direct worker failure Changed Bistro offer: bistrons svamptoast. Other twenty prices and named portions agree with the visible menu; identity of the mushroom toast is separate. Exclude wine packages. The original baseline is retained."
+      ]
+    },
+    {
+      "slug": "riche-birger-jarlsgatan-stockholm",
+      "currency": "SEK",
+      "source": "https://riche.se/meny/",
+      "service": "weekday-lunch-special",
+      "baselinePath": "docs/nordic-wave-16-riche-review-2026-12-07.json",
+      "baselineBlobSha": "b6e2d69f0f8ef245c23b815296b04f9c2bc23b28",
+      "rows": [
+        {
+          "section": "Plat du jour",
+          "name": "Pannbiff",
+          "priceMinor": 25000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 25000,
+          "observedName": "Viltwallenbergare på kronhjort",
+          "observedPriceMinor": 26000,
+          "status": "identity-or-title-review-required"
+        },
+        {
+          "section": "Plat du jour",
+          "name": "Roslagslåda",
+          "priceMinor": 31500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 31500,
+          "observedName": "Roslagslåda",
+          "observedPriceMinor": 31500,
+          "status": "amount-matches"
+        }
+      ],
+      "reviewed": 2,
+      "matching": 1,
+      "priceChanged": 0,
+      "identityReview": 1,
+      "notes": [
+        "Official menu indexed today shows Viltwallenbergare on red deer, 260 SEK, and Roslagslåda 315 SEK, within Plat du jour Monday–Friday 11:30–14:00. The prior Pannbiff and previous observed pork belly are not equivalent dishes. Date-specific applicability must be freshly reverified; not an ordinary permanent offer."
+      ]
+    }
+  ],
+  "reviewed": 23,
+  "matching": 21,
+  "priceChanged": 0,
+  "identityReview": 2
+}

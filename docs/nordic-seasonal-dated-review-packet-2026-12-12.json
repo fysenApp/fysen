@@ -1,0 +1,399 @@
+{
+  "status": "seasonal-and-dated-revision-review-packet-not-published",
+  "reviewDate": "2026-12-12",
+  "evidenceCommit": "c5cc11a0456fce4c209ef3980167c60a6c051f6b",
+  "evidenceRun": 48963726936,
+  "evidenceJob": 150598630474,
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "groups": [
+    {
+      "restaurantSlug": "kopar-geirsgata-reykjavik",
+      "currency": "ISK",
+      "service": "a-la-carte-and-set-menus",
+      "sourceUrl": "https://koparrestaurant.is/en/menus",
+      "baselinePath": "docs/nordic-wave-8-food-review-2026-12-01.json",
+      "baselineBlobSha": "d651e395f8a201f604e7359d945800e75726f327",
+      "candidatePath": "docs/nordic-kopar-seasonal-revision-2026-12-10.json",
+      "candidateBlobSha": "df3b3eb8120cb1fc4b746f984ef48b93d984a6f2",
+      "conflictingVersionsPath": "docs/nordic-kopar-conflicting-source-versions-2026-12-10.json",
+      "conflictingVersionsBlobSha": "b853406f83168dbef40897fc1ecfeee5e350be58",
+      "observedAt": "2026-12-12T10:35:32.101Z",
+      "rawSha256": "5a7955d60d66560ae00d07e4bf6619a859f277d931ddd6f8bdfaba8d849cadea",
+      "diagnosticFile": "diagnostic-wave-8-probe-3.json",
+      "historicalOffers": 27,
+      "currentCandidates": 28,
+      "matchingHistoricalOffers": 13,
+      "absentOffers": 14,
+      "newOffers": 15,
+      "matched": [
+        {
+          "section": "Set menus",
+          "name": "Seafood adventure",
+          "priceMinor": 1079000,
+          "portion": "3 courses",
+          "publishEligible": false
+        },
+        {
+          "section": "Starters",
+          "name": "Rock crab soup",
+          "priceMinor": 389000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters",
+          "name": "Butternut pumpkin soup",
+          "priceMinor": 359000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters",
+          "name": "Crab cakes",
+          "priceMinor": 419000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters",
+          "name": "Lobster wontons",
+          "priceMinor": 389000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters",
+          "name": "Deep fried Camembert",
+          "priceMinor": 339000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Starters",
+          "name": "Waffle fries",
+          "priceMinor": 189000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Main Courses",
+          "name": "Catch of the day",
+          "priceMinor": 599000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Main Courses",
+          "name": "Lightly salted cod",
+          "priceMinor": 679000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Main Courses",
+          "name": "Shellfish risotto",
+          "priceMinor": 719000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Main Courses",
+          "name": "Black garlic beef tenderloin",
+          "priceMinor": 929000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserts",
+          "name": "Chef’s ice cream selection",
+          "priceMinor": 329000,
+          "portion": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Desserts",
+          "name": "Dessert delight",
+          "priceMinor": 659000,
+          "portion": null,
+          "publishEligible": false
+        }
+      ],
+      "newSeasonalOffers": [
+        {
+          "section": "Set menus",
+          "name": "Christmas adventure menu",
+          "priceMinor": 1399000,
+          "portion": "6 courses",
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Set menus",
+          "name": "Vegan Christmas adventure menu",
+          "priceMinor": 1239000,
+          "portion": "6 courses",
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Starters",
+          "name": "Beef roll",
+          "priceMinor": 389000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Starters",
+          "name": "Cured arctic char",
+          "priceMinor": 379000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Starters",
+          "name": "Tuna Tataki",
+          "priceMinor": 419000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Starters",
+          "name": "Christmas salad",
+          "priceMinor": 339000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Starters",
+          "name": "Spring roll",
+          "priceMinor": 349000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Starters",
+          "name": "Smoked goose",
+          "priceMinor": 379000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Starters",
+          "name": "Japanese Milkbun",
+          "priceMinor": 189000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Smoked rack of lamb",
+          "priceMinor": 899000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Duck breast",
+          "priceMinor": 719000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Beetroot Wellington",
+          "priceMinor": 599000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Desserts",
+          "name": "Skyr mousse",
+          "priceMinor": 329000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Desserts",
+          "name": "Avocado chocolate mousse",
+          "priceMinor": 319000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        },
+        {
+          "section": "Desserts",
+          "name": "White chocolate brownie",
+          "priceMinor": 369000,
+          "portion": null,
+          "publishEligible": false,
+          "reviewDecision": "pending"
+        }
+      ],
+      "historicalAbsent": [
+        {
+          "section": "Set menus",
+          "name": "Adventure menu",
+          "priceMinor": 1299000,
+          "portion": "6 courses",
+          "note": "Per person; whole table and at least one hour before closing",
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Set menus",
+          "name": "Vegan adventure menu",
+          "priceMinor": 1139000,
+          "portion": "6 courses",
+          "note": "Per person; whole table and at least one hour before closing",
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Starters",
+          "name": "Smoked arctic char",
+          "priceMinor": 379000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Starters",
+          "name": "Tuna tiradito",
+          "priceMinor": 419000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Starters",
+          "name": "Coconut shrimp",
+          "priceMinor": 389000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Starters",
+          "name": "Winter salad",
+          "priceMinor": 339000,
+          "note": "Vegan option available",
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Starters",
+          "name": "Broccolini tempura",
+          "priceMinor": 349000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Starters",
+          "name": "Charred scallops",
+          "priceMinor": 379000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Starters",
+          "name": "Focaccia bread",
+          "priceMinor": 189000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Rack of lamb",
+          "priceMinor": 899000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Mushroom Wellington",
+          "priceMinor": 599000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Desserts",
+          "name": "Caramel skyr mousse",
+          "priceMinor": 329000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Desserts",
+          "name": "Orange brownie",
+          "priceMinor": 319000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        },
+        {
+          "section": "Desserts",
+          "name": "Blueberry tart",
+          "priceMinor": 369000,
+          "publishEligible": false,
+          "archiveTreatment": "retain-historical"
+        }
+      ],
+      "excluded": [
+        {
+          "name": "Christmas tasting adventure",
+          "priceMinor": 719000,
+          "reason": "Includes apéritif and glass of red wine; mixed alcohol/food package not ordinary food price"
+        },
+        {
+          "name": "Christmas adventure menu with wine pairing",
+          "priceMinor": 2169000,
+          "reason": "Wine pairing"
+        },
+        {
+          "name": "Vegan Christmas adventure menu with wine pairing",
+          "priceMinor": 2009000,
+          "reason": "Wine pairing"
+        }
+      ],
+      "reviewDecision": "pending-seasonal-service-and-conflicting-version-review",
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    },
+    {
+      "restaurantSlug": "sturehof-stureplan-stockholm",
+      "currency": "SEK",
+      "service": "a-la-carte",
+      "sourceUrl": "https://sturehof.com/meny/",
+      "baselinePath": "docs/nordic-wave-6-sturehof-review-2026-12-07.json",
+      "baselineBlobSha": "c02c9f2430fc5ef0ecbc7ec995b30d83c09706cd",
+      "previousRevisionPath": "docs/nordic-sturehof-daily-revision-2026-12-10.json",
+      "previousRevisionBlobSha": "f6a6cf177fdbda56dbdaac4dc5c31b6997a0fb4d",
+      "observedAt": "2026-12-12T10:35:09.843Z",
+      "rawSha256": "0f4296917e85a65b81d43397aa4baae4e642e767203d977398b39d1baf7c93d2",
+      "diagnosticFile": "diagnostic-wave-6-probe-3.json",
+      "historicalOffers": 51,
+      "sourceFoodLines": 50,
+      "currentCandidates": null,
+      "reviewDecision": "hold-fresh-dated-row-review-required",
+      "reason": "Existing 10 December candidate expired. Raw diagnostic contains food lines, but summary alone does not establish offer count or identity.",
+      "publication": "none",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0
+    }
+  ],
+  "requirements": [
+    "Do not pair new and absent titles solely by equal price.",
+    "Do not treat dated food lines as a count of priced offers.",
+    "No activation until an independently approved revision, fresh source reconciliation and service conditions are verified."
+  ]
+}

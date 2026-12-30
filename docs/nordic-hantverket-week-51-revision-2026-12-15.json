@@ -1,0 +1,134 @@
+{
+  "status": "dated-weekly-revision-candidate-not-reader-proof",
+  "reviewDate": "2026-12-15",
+  "restaurantSlug": "hantverket-sturegatan-stockholm",
+  "city": "Stockholm",
+  "currency": "SEK",
+  "source": "https://restauranghantverket.se/lunch/",
+  "service": "lunch",
+  "baselinePath": "docs/nordic-wave-8-hantverket-review-2026-12-07.json",
+  "baselineBlobSha": "a139f6767c8f754f117ebaa8f145d4d81481d27c",
+  "previousWeek": 50,
+  "sourceDeclaredWeek": 51,
+  "validFrom": "2026-12-14",
+  "validUntil": "2026-12-20",
+  "historicalRows": 16,
+  "currentRows": 16,
+  "matchingHistoricalIdentitiesAndAmounts": 15,
+  "identityChanges": 1,
+  "priceChanges": 0,
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "sourceObservation": "Indexed official Swedish lunch page, crawl reported yesterday; not same-byte worker proof.",
+  "holidayClosure": {
+    "from": "2026-12-23",
+    "through": "2027-01-04",
+    "sourceDeclaredText": "23/12–4/1: Stängt",
+    "yearInference": "December 2026–January 2027 from explicitly labeled week 51 and holiday context",
+    "activationAllowed": false
+  },
+  "items": [
+    {
+      "section": "Snacks",
+      "name": "Friterad potatisterrine",
+      "priceMinor": 9500,
+      "publishEligible": false
+    },
+    {
+      "section": "Snacks",
+      "name": "Potatischips med gruyereostkräm",
+      "priceMinor": 7500,
+      "publishEligible": false
+    },
+    {
+      "section": "Snacks",
+      "name": "Toast med boquerones",
+      "priceMinor": 8500,
+      "publishEligible": false
+    },
+    {
+      "section": "Snacks",
+      "name": "Liten sallad",
+      "priceMinor": 5500,
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "name": "Pepparrotspannacotta",
+      "priceMinor": 13000,
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "name": "Friterad kalvbräss",
+      "priceMinor": 16500,
+      "publishEligible": false
+    },
+    {
+      "section": "Förrätter",
+      "name": "Råbiff",
+      "priceMinor": 15500,
+      "portion": "starter",
+      "publishEligible": false
+    },
+    {
+      "section": "Varmrätter",
+      "name": "Västerbottensostgratinerad torsk",
+      "priceMinor": 25500,
+      "publishEligible": false
+    },
+    {
+      "section": "Varmrätter",
+      "name": "Grillad fläskkotlett",
+      "priceMinor": 24000,
+      "publishEligible": false
+    },
+    {
+      "section": "Varmrätter",
+      "name": "Rödvinsbrässerad oxkind",
+      "priceMinor": 23500,
+      "publishEligible": false
+    },
+    {
+      "section": "Varmrätter",
+      "name": "Saffransrisotto",
+      "priceMinor": 19500,
+      "publishEligible": false
+    },
+    {
+      "section": "Varmrätter",
+      "name": "Råbiff med pommes frites",
+      "priceMinor": 23000,
+      "portion": "main",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter",
+      "name": "Mandelkaka",
+      "priceMinor": 7500,
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter",
+      "name": "Brödpudding på kanelbullar",
+      "priceMinor": 3500,
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter",
+      "name": "Apelsin- och cointreautryffel",
+      "priceMinor": 4000,
+      "publishEligible": false
+    },
+    {
+      "section": "Desserter",
+      "name": "Småkaka",
+      "priceMinor": 2500,
+      "publishEligible": false
+    }
+  ],
+  "notes": [
+    "Canonical shortened names correspond to the visible Swedish titles; the replacement is not an alias. Råbiff starter and main remain separate; main served with fries. Calendar bounds are ISO week, not proof of daily availability. Historical week 50 is expired and cannot receive new historical-reader credit from week 51."
+  ]
+}

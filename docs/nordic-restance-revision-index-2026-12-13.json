@@ -1,0 +1,285 @@
+{
+  "status": "manual-revision-index-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "prNumber": 1554,
+  "evidenceHead": "1515e2ce834031e3287660c7e13ffa2fd4478d12",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "historicalUnresolvedOffers": 328,
+  "groupCount": 15,
+  "groups": [
+    {
+      "path": "docs/nordic-fishmarket-current-revision-2026-12-10.json",
+      "blobSha": "2b61fd56df6b7964fdf4d01e3b62ac49b269b866",
+      "sourceStatus": "manual-web-text-comparison-not-reader-proof",
+      "restaurantSlug": "fiskmarkadurinn-adalstraeti-reykjavik",
+      "historicalUnresolvedOffers": 52,
+      "blocker": "price revision; fresh reader proof required",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": null
+    },
+    {
+      "path": "docs/nordic-sturehof-daily-revision-2026-12-13.json",
+      "blobSha": "ec7bc18ee08a50127174a54ae3fc2de9c6308b8b",
+      "sourceStatus": "dated-menu-revision-candidate-not-reader-proof",
+      "restaurantSlug": "sturehof-stureplan-stockholm",
+      "historicalUnresolvedOffers": 51,
+      "blocker": "dated daily menu; no carryover",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": null
+    },
+    {
+      "path": "docs/nordic-islenski-barinn-recheck-2026-12-13.json",
+      "blobSha": "2b0703d25d01949a1b343405ef302a32512bf386",
+      "sourceStatus": "manual-web-text-recheck-not-reader-proof",
+      "restaurantSlug": "islenski-barinn-ingolfsstraeti-reykjavik",
+      "historicalUnresolvedOffers": 48,
+      "blocker": "price and identity revisions",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "total": 48,
+        "matchingCandidate": 48,
+        "unchangedHistorical": 31,
+        "priceOnly": 15,
+        "identityReview": 2
+      }
+    },
+    {
+      "path": "docs/nordic-source-revision-candidates-2026-12-10-bastard.json",
+      "blobSha": "287b845617b552af80897920c489b0760a92667e",
+      "sourceStatus": "manual-revision-candidates-not-reader-proof",
+      "restaurantSlug": "bastard-brew-food-reykjavik",
+      "historicalUnresolvedOffers": 29,
+      "blocker": "browser tab capture and reconciliation pending",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": null
+    },
+    {
+      "path": "docs/nordic-kopar-seasonal-recheck-2026-12-13.json",
+      "blobSha": "321fc3cfcd12686bc0131a86296df3ae9d4d0ef8",
+      "sourceStatus": "seasonal-web-text-recheck-not-reader-proof",
+      "restaurantSlug": "kopar-geirsgata-reykjavik",
+      "historicalUnresolvedOffers": 27,
+      "blocker": "seasonal scope; distinct menu versions",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "historical": 27,
+        "current": 28,
+        "matchingCandidate": 28,
+        "matchingHistorical": 13,
+        "absentHistorical": 14,
+        "newTitles": 15
+      }
+    },
+    {
+      "path": "docs/nordic-bestick-menu-recheck-2026-12-13.json",
+      "blobSha": "c815ba5da44cc67e41042db2aa5b1e983c116f87",
+      "sourceStatus": "manual-web-text-recheck-not-reader-proof",
+      "restaurantSlug": "bistro-bestick-bryggargatan-stockholm",
+      "historicalUnresolvedOffers": 24,
+      "blocker": "ordinary identity revision and dated weekly menu",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "currentOffers": 36,
+        "ordinary": 21,
+        "ordinaryCandidateMatches": 21,
+        "ordinaryHistoricalIdentityMatches": 20,
+        "ordinaryIdentityRevisions": 1,
+        "classics": 12,
+        "classicsHistoricalMatches": 12,
+        "weeklyNew": 3,
+        "weeklyExpired": 3
+      }
+    },
+    {
+      "path": "docs/nordic-messinn-localized-pdf-recheck-2026-12-13.json",
+      "blobSha": "3bb2729120da7ea28f8c558867dad82d787e075c",
+      "sourceStatus": "localized-pdf-conflict-visual-recheck-not-reader-proof",
+      "restaurantSlug": "messinn-laekjargata-reykjavik",
+      "historicalUnresolvedOffers": 22,
+      "blocker": "conflicting localized prices",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "englishOffers": 22,
+        "icelandicOffers": 19,
+        "historicalPreserved": 22,
+        "possibleCrossLanguageComparisons": 13
+      }
+    },
+    {
+      "path": "docs/nordic-borgmastarn-bilingual-recheck-2026-12-13.json",
+      "blobSha": "d757e97e0a733212a7f4e5dafa3ae4cec3bf4d24",
+      "sourceStatus": "manual-bilingual-source-migration-recheck-not-reader-proof",
+      "restaurantSlug": "borgmastarn-stora-nygatan-stockholm",
+      "historicalUnresolvedOffers": 20,
+      "blocker": "source migration; separate unresolved portions",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "historical": 24,
+        "observed": 22,
+        "bilingualPriceMatches": 22,
+        "ordinaryHistoricalMatches": 20,
+        "unresolvedHistoricalUnits": 2,
+        "absentSecondAmounts": 2,
+        "lunchCandidates": 15
+      }
+    },
+    {
+      "path": "docs/nordic-hommage-menu-calendar-recheck-2026-12-13.json",
+      "blobSha": "67c47e326722daa26aaf761239ede791d2f4c5f3",
+      "sourceStatus": "manual-web-text-recheck-not-reader-proof",
+      "restaurantSlug": "hommage-stockholm",
+      "historicalUnresolvedOffers": 20,
+      "blocker": "identity revision and holiday closure",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "current": 20,
+        "amountMatchesCandidate": 20,
+        "unchangedHistoricalIdentities": 19,
+        "identityRevisions": 1
+      }
+    },
+    {
+      "path": "docs/nordic-montergade-bilingual-dinner-recheck-2026-12-13.json",
+      "blobSha": "6baa99a9653dc0b3250a1d09573ca4e070c2041a",
+      "sourceStatus": "bilingual-dinner-web-review-not-reader-proof",
+      "restaurantSlug": "montergade-kobenhavn",
+      "historicalUnresolvedOffers": 10,
+      "blocker": "localized price and identity differences",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "historical": 10,
+        "currentPerLanguage": 10,
+        "englishHistoricalIdentityMatches": 8,
+        "englishHistoricalPriceMatches": 10,
+        "bilingualPriceMatches": 9,
+        "identityRevisions": 2,
+        "localizedPriceConflicts": 1
+      }
+    },
+    {
+      "path": "docs/nordic-grodan-week-51-source-hold-2026-12-13.json",
+      "blobSha": "d907ba09e04fdda5e0e74941c1945a91dc64aff1",
+      "sourceStatus": "expired-weekly-menu-web-recheck-not-reader-proof",
+      "restaurantSlug": "grodan-grev-ture-stockholm",
+      "historicalUnresolvedOffers": 8,
+      "blocker": "expired week 50; new week unavailable",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "expiredHistoricalMatches": 8,
+        "newWeekConfirmed": 0
+      }
+    },
+    {
+      "path": "docs/nordic-luzette-weekly-menu-conflict-2026-12-13.json",
+      "blobSha": "77ecd6cc800ad47031ef8e9881b079ef5c44aa41",
+      "sourceStatus": "conflicting-weekly-menu-versions-not-reader-proof",
+      "restaurantSlug": "luzette-centralplan-stockholm",
+      "historicalUnresolvedOffers": 8,
+      "blocker": "conflicting weekly dates",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "historicalOffers": 8,
+        "observedOffersPerVersion": 8,
+        "priceMatches": 8,
+        "identityRevisions": 5,
+        "unchangedIdentities": 3,
+        "week51Confirmed": 0
+      }
+    },
+    {
+      "path": "docs/nordic-knut-week-51-recheck-2026-12-13.json",
+      "blobSha": "4e580b5621236185477d329f4aedf9e354d740f9",
+      "sourceStatus": "manual-weekly-web-recheck-not-reader-proof",
+      "restaurantSlug": "knut-regeringsgatan-stockholm",
+      "historicalUnresolvedOffers": 6,
+      "blocker": "week 51; service days unresolved",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "weeklyCurrent": 6,
+        "weeklyPriceMatches": 6,
+        "newTitles": 3,
+        "ordinaryPriceMatches": 20,
+        "brunchPriceMatches": 1,
+        "separateSeasonalOffers": 1
+      }
+    },
+    {
+      "path": "docs/nordic-riche-lunch-recheck-2026-12-13.json",
+      "blobSha": "62de650ad61f7908e0ac2eb1d67c972bb58845c8",
+      "sourceStatus": "undated-weekday-lunch-web-recheck-not-reader-proof",
+      "restaurantSlug": "riche-birger-jarlsgatan-stockholm",
+      "historicalUnresolvedOffers": 2,
+      "blocker": "undated lunch revision",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "current": 2,
+        "unchangedHistoricalTitleAndPrice": 1,
+        "newIdentity": 1,
+        "otherHistoricalOffersPreserved": 101
+      }
+    },
+    {
+      "path": "docs/nordic-kb-lunch-calendar-recheck-2026-12-13.json",
+      "blobSha": "ba2be19063e33c67f4084be347c5f02a68d3ada0",
+      "sourceStatus": "manual-web-text-recheck-not-reader-proof",
+      "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+      "historicalUnresolvedOffers": 1,
+      "blocker": "expired dated lunch",
+      "activationAllowed": false,
+      "readerVerifiedAdded": 0,
+      "publication": "none",
+      "sourceReportedCounts": {
+        "ordinaryMatches": 14,
+        "weeklyMatches": 4,
+        "sundayMatches": 1,
+        "priorDatedOfferRetained": 1,
+        "newDatedOffer": 1,
+        "ambiguousPricePairs": 1
+      }
+    }
+  ],
+  "ciObservation": {
+    "commit": "1515e2ce834031e3287660c7e13ffa2fd4478d12",
+    "passed": 6,
+    "failed": 1,
+    "running": 1,
+    "failedRun": 49167745537,
+    "consolidatedRun": 49167745541,
+    "exampleIntakeError": "Sumo Hegdehaugsveien 92/97 items; missing Takeout Combo for 3/4 at 94900; do not lower assertions without source review"
+  },
+  "notes": [
+    "All 15 referenced files fetched directly by commit; blob SHAs captured. Counts of historical unresolved offers are inherited from earlier queue, not a fresh reader result.",
+    "13 reports dated December 13 and two existing revision candidates. No new reader credit from document indexing. Do not sum sourceReportedCounts across groups: they include already verified, alternate-language, expired and seasonal offers.",
+    "The Sumo intake error is one observed blocker, not necessarily the only failure. Technical mergeability is not production approval."
+  ]
+}

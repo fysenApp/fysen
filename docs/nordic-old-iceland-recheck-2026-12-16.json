@@ -1,0 +1,34 @@
+{
+  "status": "manual-source-recheck-not-reader-proof",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "old-iceland-laugavegur-reykjavik",
+  "source": "https://www.oldiceland.is/menu",
+  "workerRun": 49733136949,
+  "workerObservation": {
+    "error": "Changed replacement price evidence: Ceviche",
+    "nextAmountToken": "3.290",
+    "nextKind": "other-priced-line",
+    "expectedHitsInRemainingSection": 0
+  },
+  "manualSource": {
+    "codCheeksHeadingMinor": 379000,
+    "codCheeksDisplayedMinor": 339000,
+    "nextDish": "Mussels’ salad (GF)",
+    "nextDishPriceMinor": 329000,
+    "otherReplacementOffers": [
+      {
+        "name": "Cured Icelandic wild goose",
+        "priceMinor": 379000
+      },
+      {
+        "name": "Chocolate and marengie",
+        "priceMinor": 299000
+      }
+    ],
+    "unchangedHistoricalOffers": 13
+  },
+  "decision": "retain three historical replacements held; isolate only exact missing conflicting duplicate followed by reviewed next heading; reconcile all 13 other offers independently; no new price acceptance",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

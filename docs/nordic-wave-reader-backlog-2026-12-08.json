@@ -1,0 +1,505 @@
+{
+  "status": "historical-control-report-not-publication",
+  "publication": "none",
+  "activationAllowed": false,
+  "workflowRun": 48050939860,
+  "job": 147424167497,
+  "headSha": "caa0ae877dc2a8da371f48c78686f1265cc1c34b",
+  "inventory": {
+    "reviewed": 2898,
+    "plannedRestaurant": 2767,
+    "calendarOnly": 33,
+    "orderChannelOnly": 50,
+    "outsidePlans": 48
+  },
+  "reader": {
+    "legacyVerified": 208,
+    "aggregateExpandedVerified": 1485,
+    "isolatedExpandedVerified": 255,
+    "restaurantVerified": 1948,
+    "unresolvedPlannedRestaurant": 819,
+    "unresolvedRestaurantGroups": 27
+  },
+  "priorityQueue": [
+    {
+      "wave": 10,
+      "restaurantSlug": "grodan-grev-ture-stockholm",
+      "services": [
+        "a-la-carte",
+        "lunch"
+      ],
+      "expectedOffers": 61,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 61,
+      "sourceErrors": [
+        "grodan-grev-ture-stockholm / a-la-carte: Changed SEK price: kalix löjrom",
+        "grodan-grev-ture-stockholm / lunch: Lunch price/service changed"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.grodan.se/grevture/menyer\", \"offers\": 53, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"lunch\", \"sourceUrl\": \"https://www.grodan.se/grevture/menyer\", \"offers\": 8, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 6,
+      "restaurantSlug": "grillmarkadurinn-laekjargata-reykjavik",
+      "services": [
+        "dinner"
+      ],
+      "expectedOffers": 55,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 55,
+      "sourceErrors": [
+        "grillmarkadurinn-laekjargata-reykjavik / all: Unrecognized price scope at 0: sauces / garlic sauce790 kr. / expected Snacks"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"dinner\", \"sourceUrl\": \"https://www.grillmarkadurinn.is/en/dinner-menu/\", \"offers\": 55, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 9,
+      "restaurantSlug": "fiskmarkadurinn-adalstraeti-reykjavik",
+      "services": [
+        "dinner"
+      ],
+      "expectedOffers": 52,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 52,
+      "sourceErrors": [
+        "fiskmarkadurinn-adalstraeti-reykjavik / dinner: Individual starters boundary changed"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"dinner\", \"sourceUrl\": \"https://www.fiskmarkadurinn.is/menu\", \"offers\": 52, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 6,
+      "restaurantSlug": "sturehof-stureplan-stockholm",
+      "services": [
+        "a-la-carte"
+      ],
+      "expectedOffers": 51,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 51,
+      "sourceErrors": [],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://sturehof.com/meny/\", \"offers\": 51, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 13,
+      "restaurantSlug": "krua-thai-skolavordustigur-reykjavik",
+      "services": [
+        "children",
+        "a-la-carte"
+      ],
+      "expectedOffers": 53,
+      "readerVerifiedOffers": 4,
+      "unresolvedReaderOffers": 49,
+      "sourceErrors": [
+        "krua-thai-skolavordustigur-reykjavik / a-la-carte: Unexpected numbered offer: 24b"
+      ],
+      "omittedServices": [
+        {
+          "service": "a-la-carte",
+          "sourceUrl": "https://kruathai.is/en/menu",
+          "offers": 49,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 5,
+      "restaurantSlug": "saeta-svinid-hafnarstraeti-reykjavik",
+      "services": [
+        "dinner"
+      ],
+      "expectedOffers": 45,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 45,
+      "sourceErrors": [
+        "Wave 5 src/nordic-wave-5-is-fi-probe.ts: Error: Missing independently successful source reports: [{\"restaurantSlug\":\"saeta-svinid-hafnarstraeti-reykjavik\",\"error\":\"Changed portion: Cod tacos\"},{\"restaurantSlug\":\"salve-hietalahdenranta-helsinki\",\"error\":\"Changed set menu\"}]"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"dinner\", \"sourceUrl\": \"https://saetasvinid.is/en/food/kvold/\", \"offers\": 45, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 17,
+      "restaurantSlug": "cafe-oscar-bredgade-kobenhavn",
+      "services": [
+        "lunch-and-dinner",
+        "lunch",
+        "dinner"
+      ],
+      "expectedOffers": 45,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 45,
+      "sourceErrors": [
+        "cafe-oscar-bredgade-kobenhavn / all: Missing or ambiguous source: Kartoffel"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"lunch-and-dinner\", \"sourceUrl\": \"https://www.cafeoscar.dk/frokost\", \"offers\": 36, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"lunch\", \"sourceUrl\": \"https://www.cafeoscar.dk/frokost\", \"offers\": 4, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"dinner\", \"sourceUrl\": \"https://www.cafeoscar.dk/aften-menu\", \"offers\": 5, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 22,
+      "restaurantSlug": "trattorian-norr-malarstrand-stockholm",
+      "services": [
+        "a-la-carte"
+      ],
+      "expectedOffers": 45,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 45,
+      "sourceErrors": [],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://rzoojrkfcqrmvkvu.public.blob.vercel-storage.com/Trattorian_Huvudmeny%202026%20(2).pdf\", \"offers\": 45, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 14,
+      "restaurantSlug": "zeleste-store-strandstraede-kobenhavn",
+      "services": [
+        "lunch-and-dinner",
+        "theatre",
+        "lunch",
+        "dinner"
+      ],
+      "expectedOffers": 45,
+      "readerVerifiedOffers": 3,
+      "unresolvedReaderOffers": 42,
+      "sourceErrors": [
+        "zeleste-store-strandstraede-kobenhavn / lunch-and-dinner: Missing or changed dish: Klassisk",
+        "zeleste-store-strandstraede-kobenhavn / lunch: Missing or changed dish: Julefrokosttallerken",
+        "zeleste-store-strandstraede-kobenhavn / dinner: Missing or changed dish: Julemenu"
+      ],
+      "omittedServices": [
+        {
+          "service": "lunch-and-dinner",
+          "sourceUrl": "https://tholstrup.dk/zeleste/",
+          "offers": 16,
+          "reason": "Missing or ambiguous successful source proof"
+        },
+        {
+          "service": "lunch",
+          "sourceUrl": "https://tholstrup.dk/zeleste/",
+          "offers": 11,
+          "reason": "Missing or ambiguous successful source proof"
+        },
+        {
+          "service": "dinner",
+          "sourceUrl": "https://tholstrup.dk/zeleste/",
+          "offers": 15,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 11,
+      "restaurantSlug": "kol-skolavordustigur-reykjavik",
+      "services": [
+        "dinner"
+      ],
+      "expectedOffers": 41,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 41,
+      "sourceErrors": [],
+      "stageReason": "No independently verified complete service: [{\"service\": \"dinner\", \"sourceUrl\": \"https://www.kolrestaurant.is/en/menu\", \"offers\": 41, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 10,
+      "restaurantSlug": "zinnkeller-meritullinkatu-helsinki",
+      "services": [
+        "a-la-carte"
+      ],
+      "expectedOffers": 40,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 40,
+      "sourceErrors": [
+        "zinnkeller-meritullinkatu-helsinki / a-la-carte: Changed title, price or layout: €4,50"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.zinnkeller.fi/our-menu/\", \"offers\": 40, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 5,
+      "restaurantSlug": "salve-hietalahdenranta-helsinki",
+      "services": [
+        "a-la-carte"
+      ],
+      "expectedOffers": 30,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 30,
+      "sourceErrors": [
+        "Wave 5 src/nordic-wave-5-is-fi-probe.ts: Error: Missing independently successful source reports: [{\"restaurantSlug\":\"saeta-svinid-hafnarstraeti-reykjavik\",\"error\":\"Changed portion: Cod tacos\"},{\"restaurantSlug\":\"salve-hietalahdenranta-helsinki\",\"error\":\"Changed set menu\"}]"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.raflaamo.fi/fi/ravintola/helsinki/salve/menu/10965/ruokalista\", \"offers\": 30, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 12,
+      "restaurantSlug": "bastard-brew-food-reykjavik",
+      "services": [
+        "a-la-carte"
+      ],
+      "expectedOffers": 29,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 29,
+      "sourceErrors": [
+        "bastard-brew-food-reykjavik / all: Ambiguous boundary: fysenheading2 cocktails on draft"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.bastard.is/en/menu\", \"offers\": 29, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 14,
+      "restaurantSlug": "snaps-bistro-thorsgata-reykjavik",
+      "services": [
+        "dinner",
+        "brunch"
+      ],
+      "expectedOffers": 45,
+      "readerVerifiedOffers": 16,
+      "unresolvedReaderOffers": 29,
+      "sourceErrors": [
+        "snaps-bistro-thorsgata-reykjavik / dinner: Missing or ambiguous menu heading"
+      ],
+      "omittedServices": [
+        {
+          "service": "dinner",
+          "sourceUrl": "https://www.snaps.is/en/dinner",
+          "offers": 29,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 23,
+      "restaurantSlug": "vita-store-kongensgade-kobenhavn",
+      "services": [
+        "lunch"
+      ],
+      "expectedOffers": 29,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 29,
+      "sourceErrors": [
+        "vita-store-kongensgade-kobenhavn / all: Missing Vita food boundaries"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"lunch\", \"sourceUrl\": \"https://restaurantvita.dk/frokost/\", \"offers\": 29, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 8,
+      "restaurantSlug": "kopar-geirsgata-reykjavik",
+      "services": [
+        "a-la-carte-and-set-menus"
+      ],
+      "expectedOffers": 27,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 27,
+      "sourceErrors": [
+        "kopar-geirsgata-reykjavik / all: Changed section boundaries: Adventure menu"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte-and-set-menus\", \"sourceUrl\": \"https://koparrestaurant.is/en/menus\", \"offers\": 27, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 11,
+      "restaurantSlug": "palaegade-kobenhavn",
+      "services": [
+        "lunch"
+      ],
+      "expectedOffers": 27,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 27,
+      "sourceErrors": [
+        "palaegade-kobenhavn / all: Unpaired Palægade price"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"lunch\", \"sourceUrl\": \"https://palaegade.dk/lunch\", \"offers\": 27, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 7,
+      "restaurantSlug": "messinn-laekjargata-reykjavik",
+      "services": [
+        "a-la-carte"
+      ],
+      "expectedOffers": 22,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 22,
+      "sourceErrors": [],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf\", \"offers\": 22, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 12,
+      "restaurantSlug": "bistro-bestick-bryggargatan-stockholm",
+      "services": [
+        "a-la-carte",
+        "lunch-classics",
+        "weekday-lunch"
+      ],
+      "expectedOffers": 36,
+      "readerVerifiedOffers": 15,
+      "unresolvedReaderOffers": 21,
+      "sourceErrors": [
+        "bistro-bestick-bryggargatan-stockholm / a-la-carte: Changed Bistro offer: bistrons svamptoast"
+      ],
+      "omittedServices": [
+        {
+          "service": "a-la-carte",
+          "sourceUrl": "https://bistrobestick.se/a-la-carte",
+          "offers": 21,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 24,
+      "restaurantSlug": "hommage-stockholm",
+      "services": [
+        "a-la-carte"
+      ],
+      "expectedOffers": 20,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 20,
+      "sourceErrors": [],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://hommage.se/meny/\", \"offers\": 20, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 22,
+      "restaurantSlug": "bistro-ego-korkeavuorenkatu-helsinki",
+      "services": [
+        "a-la-carte",
+        "dinner-set-menu"
+      ],
+      "expectedOffers": 17,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 17,
+      "sourceErrors": [
+        "bistro-ego-korkeavuorenkatu-helsinki / all: Missing evidence: Ti-La 17-24"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://ego-ravintola.fi/menu/\", \"offers\": 14, \"reason\": \"Missing or ambiguous successful source proof\"}, {\"service\": \"dinner-set-menu\", \"sourceUrl\": \"https://ego-ravintola.fi/menu/\", \"offers\": 3, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 14,
+      "restaurantSlug": "manala-dagmarinkatu-helsinki",
+      "services": [
+        "a-la-carte",
+        "a-la-carte",
+        "pizza",
+        "dessert",
+        "children",
+        "set-menu"
+      ],
+      "expectedOffers": 55,
+      "readerVerifiedOffers": 42,
+      "unresolvedReaderOffers": 13,
+      "sourceErrors": [
+        "manala-dagmarinkatu-helsinki / a-la-carte: Missing or ambiguous menu heading"
+      ],
+      "omittedServices": [
+        {
+          "service": "a-la-carte",
+          "sourceUrl": "https://www.manala.fi/menu/main-courses/",
+          "offers": 13,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 15,
+      "restaurantSlug": "kajsas-fisk-hotorgshallen-stockholm",
+      "services": [
+        "a-la-carte"
+      ],
+      "expectedOffers": 13,
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 13,
+      "sourceErrors": [
+        "kajsas-fisk-hotorgshallen-stockholm / a-la-carte: Missing or ambiguous source title"
+      ],
+      "stageReason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://kajsasfisk.se/meny/\", \"offers\": 13, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 15,
+      "restaurantSlug": "nokka-kanavaranta-helsinki",
+      "services": [
+        "a-la-carte",
+        "set-menu",
+        "christmas-lunch"
+      ],
+      "expectedOffers": 21,
+      "readerVerifiedOffers": 10,
+      "unresolvedReaderOffers": 11,
+      "sourceErrors": [
+        "nokka-kanavaranta-helsinki / a-la-carte: Missing source evidence: Hampunsiemenfinancier"
+      ],
+      "omittedServices": [
+        {
+          "service": "a-la-carte",
+          "sourceUrl": "https://nokkahelsinki.fi/menu-nokka/",
+          "offers": 11,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 7,
+      "restaurantSlug": "sea-horse-kapteeninkatu-helsinki",
+      "services": [
+        "starters",
+        "ordinary-main-courses",
+        "side-dishes",
+        "desserts",
+        "set-menu"
+      ],
+      "expectedOffers": 32,
+      "readerVerifiedOffers": 30,
+      "unresolvedReaderOffers": 2,
+      "sourceErrors": [
+        "sea-horse-kapteeninkatu-helsinki / set-menu: Set menu changed"
+      ],
+      "omittedServices": [
+        {
+          "service": "set-menu",
+          "sourceUrl": "https://www.seahorse.fi/menu/",
+          "offers": 2,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 16,
+      "restaurantSlug": "riche-birger-jarlsgatan-stockholm",
+      "services": [
+        "a-la-carte",
+        "weekday-lunch-special",
+        "weekend-brunch"
+      ],
+      "expectedOffers": 103,
+      "readerVerifiedOffers": 101,
+      "unresolvedReaderOffers": 2,
+      "sourceErrors": [
+        "riche-birger-jarlsgatan-stockholm / weekday-lunch-special: Changed dish heading: Pannbiff"
+      ],
+      "omittedServices": [
+        {
+          "service": "weekday-lunch-special",
+          "sourceUrl": "https://riche.se/meny/",
+          "offers": 2,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "restaurantSlug": "nyhavns-faergekro-kobenhavn",
+      "services": [
+        "lunch",
+        "lunch-buffet",
+        "dinner",
+        "christmas-lunch-package",
+        "christmas-weekend",
+        "theatre"
+      ],
+      "expectedOffers": 35,
+      "readerVerifiedOffers": 34,
+      "unresolvedReaderOffers": 1,
+      "sourceErrors": [
+        "nyhavns-faergekro-kobenhavn / lunch-buffet: Missing or ambiguous Sildebord title; observed"
+      ],
+      "omittedServices": [
+        {
+          "service": "lunch-buffet",
+          "sourceUrl": "https://tholstrup.dk/nyhavns-faergekro/",
+          "offers": 1,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Historical report, not a current source observation or release authorization.",
+    "Failed source probes that emitted no restaurant-specific log are represented by the staging reason; no guessed prices or causes.",
+    "Unresolved planned restaurant rows exclude calendar-only, order-only and outside-plan rows."
+  ]
+}

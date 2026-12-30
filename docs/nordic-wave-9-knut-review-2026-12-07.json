@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-07",
+  "supersedesReview": "docs/nordic-wave-9-food-review-2026-12-01.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "knut-regeringsgatan-stockholm",
+      "name": "Knut Regeringsgatan",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Regeringsgatan 77, Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://restaurangknut.se/regeringsgatan-meny/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Sotad kronhjortscarpaccio",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Langos med blåbärsgravad regnbåge",
+              "priceMinor": 20500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Norrlandstallrik",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Karl Johan-svampsoppa",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Älgwallenbergare",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Lättrökt rödingfilé",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kryddgrillat renkalvinnanlår",
+              "priceMinor": 38500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Hjortskav",
+              "priceMinor": 27000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Pumpagnocchi",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Hälge",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Kalixälven",
+              "priceMinor": 27000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Tryffelsvinet",
+              "priceMinor": 24000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Palten",
+              "priceMinor": 24000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tunnbrödspizzor",
+              "name": "Tunnbrödstacos – Vedträet",
+              "priceMinor": 25500,
+              "note": "Three tacos, one combined price",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Choklad- och nougatganache",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Mandel- och apelsinkaka",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Hjortron",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Lingonsorbet",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Tryfflar",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Norrländska ostar",
+              "priceMinor": 15000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "lunch",
+          "source": "https://restaurangknut.se/regeringsgatan-meny/",
+          "sourceDeclaredWeek": 50,
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-13",
+          "items": [
+            {
+              "section": "Lunch v. 50",
+              "name": "Högrevsgryta",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Rimmad sej",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Falafel",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Tunnbrödspizza",
+              "priceMinor": 23500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Norrlandstallrik",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 50",
+              "name": "Hjortköttbullar",
+              "priceMinor": 26000,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "brunch",
+          "source": "https://restaurangknut.se/regeringsgatan-meny/",
+          "items": [
+            {
+              "section": "Brunch",
+              "name": "Brunchbuffé",
+              "priceMinor": 36500,
+              "note": "Per person; includes coffee/tea; component dishes not separately priced",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "2026-12-07: refreshed from official menu https://restaurangknut.se/regeringsgatan-meny/; all 20 ordinary prices and six week-50 lunch prices and brunch total checked by exact dish identity and section. Norrskenet and Kantarellen removed; Hälge and Palten are new dish identities, not renamed old dishes. Original week-49 snapshot remains unchanged in docs/nordic-wave-9-food-review-2026-12-01.json. Week 50 dates inferred from ISO week, not confirmation of every service day; all weekly offers held for activation. Brunch 365 SEK per person includes coffee/tea."
+      ]
+    }
+  ]
+}

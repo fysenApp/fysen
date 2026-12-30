@@ -1,0 +1,123 @@
+{
+  "status": "diagnostic-only-not-publication",
+  "observedDate": "2026-12-07",
+  "activationAllowed": false,
+  "publication": "none",
+  "restaurantSlug": "reykjavik-rost-old-harbour-reykjavik",
+  "priorReview": "docs/nordic-wave-15-food-review-2026-12-03.json",
+  "menuSource": "https://reykjavikrost.is/food/",
+  "currency": "ISK",
+  "manualRenderedSourceMatches": 11,
+  "workerProof": "not-run-in-this-review",
+  "identity": {
+    "locationSource": "https://reykjavikrost.is/location/",
+    "location": "Old Harbour, Reykjavík",
+    "tourismSource": "https://visitreykjavik.is/best-breakfast-in-reykjavik",
+    "tourismAddress": "Geirsgata 5, 101 Reykjavík",
+    "conflictingUnitListing": {
+      "source": "https://guidetoiceland.is/travel-iceland/drive/reykjavik-rost",
+      "address": "Geirsgata 5c, 101 Reykjavík"
+    },
+    "streetUnit": "unresolved",
+    "officialHours": [
+      {
+        "source": "https://reykjavikrost.is/location/",
+        "start": "08:00",
+        "end": "18:00"
+      },
+      {
+        "source": "https://reykjavikrost.is/",
+        "start": "10:00",
+        "end": "18:00"
+      }
+    ],
+    "foodServiceHours": "unverified"
+  },
+  "items": [
+    {
+      "section": "Sourdough Sandwiches",
+      "name": "Surf & Turf",
+      "priceMinor": 429000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Sourdough Sandwiches",
+      "name": "Icelandic Smoked Salmon",
+      "priceMinor": 419000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Sourdough Sandwiches",
+      "name": "Serrano",
+      "priceMinor": 379000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Sourdough Sandwiches",
+      "name": "Grilled Ham & Cheese",
+      "priceMinor": 229000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Our Specials",
+      "name": "Icelandic Skyr",
+      "priceMinor": 199000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Our Specials",
+      "name": "Icelandic Pancake",
+      "priceMinor": 189000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Soup",
+      "name": "Soup of the day",
+      "priceMinor": 339000,
+      "note": "Daily soup; ask staff",
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Baked Goods",
+      "name": "Cake of the day",
+      "priceMinor": 189000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Baked Goods",
+      "name": "Muffin",
+      "priceMinor": 89000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Baked Goods",
+      "name": "Icelandic Rhubarb Cake (Hjónabandasæla)",
+      "priceMinor": 129000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    },
+    {
+      "section": "Baked Goods",
+      "name": "Pastry",
+      "priceMinor": 89000,
+      "publishEligible": false,
+      "activationBlocked": "exact-address-and-service-review-required"
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Soup & Beer Offer",
+      "reason": "mixed food and beverage offer, not in original food-only scope"
+    }
+  ],
+  "decision": "Keep the original 11 rows outside the ordinary staging plan. Do not infer a street unit or opening time from conflicting pages."
+}

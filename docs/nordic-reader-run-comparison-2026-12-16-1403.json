@@ -1,0 +1,96 @@
+{
+  "status": "reader-run-comparison-not-publication-proof",
+  "previous": {
+    "run": 49811404152,
+    "job": 153469132751,
+    "head": "903fa2ecd47724181fb3bfe38486a7d94e095acb",
+    "verified": 2656
+  },
+  "latest": {
+    "run": 49814271018,
+    "job": 153479247140,
+    "head": "74fc5474f7ae3d41ccbe092af8b2cbba94c7bc02",
+    "verified": 2326,
+    "expected": 2767,
+    "unresolved": 441
+  },
+  "gained": [
+    [
+      "sturehof",
+      42
+    ],
+    [
+      "muru",
+      1
+    ]
+  ],
+  "lost": [
+    [
+      "knut",
+      27
+    ],
+    [
+      "islenski",
+      48
+    ],
+    [
+      "zinnkeller",
+      40
+    ],
+    [
+      "nokka",
+      21
+    ],
+    [
+      "lappi",
+      19
+    ],
+    [
+      "elite",
+      31
+    ],
+    [
+      "laut",
+      29
+    ],
+    [
+      "vita",
+      29
+    ],
+    [
+      "fjallkonan",
+      39
+    ],
+    [
+      "saeta-svinid",
+      45
+    ],
+    [
+      "sea-horse",
+      32
+    ],
+    [
+      "hommage",
+      13
+    ]
+  ],
+  "sourceEvidence": {
+    "sameVisibleTextSha256": "e8b26a39fb6b164f7702a72e89a0cf06a417f9a3775b05cc8b0b975d846e0534",
+    "visibleCharacters": 51,
+    "saeta": {
+      "observedAt": "2026-12-16T14:03:59.087Z",
+      "rawSha256": "5eec1a46adb5d3ca2a9e5027d527dec81c13fdedc6f211de36b508a9d12e20a7",
+      "status": 200,
+      "byteCount": 12214
+    },
+    "zinnkeller": {
+      "observedAt": "2026-12-16T14:05:01.913Z",
+      "rawSha256": "ce9c769ef7b81912ee523ce4103e41541b17b838dec0217490df631824ad0f52",
+      "status": 200,
+      "byteCount": 11887
+    },
+    "observation": "Both contained access-page hint, no menu anchors. Other failures do not establish the same cause."
+  },
+  "publication": "none",
+  "activationAllowed": false
+}

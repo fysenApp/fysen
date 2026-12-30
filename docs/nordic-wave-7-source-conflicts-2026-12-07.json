@@ -1,0 +1,67 @@
+{
+  "status": "diagnostic-only-not-publication",
+  "observedDate": "2026-12-07",
+  "publication": "none",
+  "activationAllowed": false,
+  "restaurants": [
+    {
+      "restaurantSlug": "lisa-elmqvist-nybrogatan-stockholm",
+      "source": "https://www.lisaelmqvist.se/files/restaurang/matochvinmeny.pdf",
+      "priorReview": "docs/nordic-wave-7-food-review-2026-12-01.json",
+      "heldReviewedRows": 74,
+      "observations": [
+        {
+          "page": 2,
+          "name": "Silltallrik",
+          "portions": [
+            "3 varieties",
+            "5 varieties"
+          ],
+          "textExtractionMinor": [
+            16500,
+            24500
+          ],
+          "renderedPageMinor": [
+            14500,
+            22500
+          ],
+          "decision": "conflicting PDF representations; require one byte-identical PDF and rendered pages from those bytes"
+        }
+      ],
+      "decision": "Do not replace or promote the prior review."
+    },
+    {
+      "restaurantSlug": "sea-horse-kapteeninkatu-helsinki",
+      "source": "https://www.seahorse.fi/menu/",
+      "priorReview": "docs/nordic-wave-7-food-review-2026-12-01.json",
+      "heldReviewedRows": 34,
+      "observations": [
+        {
+          "name": "Kermainen lohikeitto",
+          "starterSectionMainPriceMinor": 2400,
+          "mainSectionPriceMinor": 2500,
+          "decision": "conflicting main-course prices"
+        },
+        {
+          "name": "Vorschmack",
+          "starterSectionMainPriceMinor": 2500,
+          "mainSectionPriceMinor": 2400,
+          "decision": "conflicting main-course prices"
+        },
+        {
+          "name": "Perunagnoccheja",
+          "explicitFoodPricePresent": false
+        },
+        {
+          "name": "Hiillostettua nieriää",
+          "explicitFoodPricePresent": false
+        }
+      ],
+      "seasonalService": {
+        "sourceStatement": "Christmas lunch 7–23 December, weekdays 12:00–16:00",
+        "activationBlocked": "ordinary-service-scope-unverified"
+      },
+      "decision": "Current rendered page accessible again; price conflicts and service override prevent replacing expired ordinary snapshot. Do not infer dish prices from wine pairings."
+    }
+  ]
+}

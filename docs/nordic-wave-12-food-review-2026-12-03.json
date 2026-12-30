@@ -1,0 +1,1015 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "bastard-brew-food-reykjavik",
+      "name": "Bastard Brew & Food",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Vegamótastígur 4, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.bastard.is/en/menu",
+          "items": [
+            {
+              "section": "Main Courses",
+              "name": "The Bastard of Louisiana",
+              "priceMinor": 429000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "The Bastard Steak Sandwich",
+              "priceMinor": 509000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Fat Bastard Burger",
+              "priceMinor": 429000,
+              "portion": "150 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Double Bastard Burger",
+              "priceMinor": 409000,
+              "portion": "2 × 80 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Skinny Bastard",
+              "priceMinor": 409000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Reindeer burger",
+              "priceMinor": 459000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Fish and chips",
+              "priceMinor": 479000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Steak and Fries",
+              "priceMinor": 799000,
+              "portion": "200 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Fish of the day",
+              "priceMinor": 479000,
+              "note": "Daily catch",
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Swap fries for salad",
+              "priceMinor": 69000,
+              "note": "Substitution surcharge only",
+              "publishEligible": false
+            },
+            {
+              "section": "Grilled Flatbreads",
+              "name": "Goat Cheese and Pears",
+              "priceMinor": 375000,
+              "publishEligible": false
+            },
+            {
+              "section": "Grilled Flatbreads",
+              "name": "Beef Carpaccio",
+              "priceMinor": 375000,
+              "publishEligible": false
+            },
+            {
+              "section": "Grilled Flatbreads",
+              "name": "Chicken",
+              "priceMinor": 375000,
+              "publishEligible": false
+            },
+            {
+              "section": "Grilled Flatbreads",
+              "name": "Grilled Beef",
+              "priceMinor": 375000,
+              "publishEligible": false
+            },
+            {
+              "section": "Grilled Flatbreads",
+              "name": "Chorizo and Cheese",
+              "priceMinor": 375000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tacos",
+              "name": "Tacos",
+              "priceMinor": 339000,
+              "portion": "2 pcs",
+              "note": "Combined price for taco serving; selection rules not stated",
+              "publishEligible": false
+            },
+            {
+              "section": "Tacos",
+              "name": "Tacos",
+              "priceMinor": 405000,
+              "portion": "3 pcs",
+              "note": "Combined price for taco serving; selection rules not stated",
+              "publishEligible": false
+            },
+            {
+              "section": "Sharing",
+              "name": "Wings — Korean BBQ",
+              "priceMinor": 309000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sharing",
+              "name": "Deep Fried Cauliflower",
+              "priceMinor": 309000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sharing",
+              "name": "Pretzel",
+              "priceMinor": 309000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sharing",
+              "name": "Nachos",
+              "priceMinor": 309000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sharing",
+              "name": "Garlic Tiger Prawns",
+              "priceMinor": 309000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sharing",
+              "name": "Baked Camembert",
+              "priceMinor": 329000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Fries",
+              "priceMinor": 159000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Small Salad",
+              "priceMinor": 159000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Extra Sauce",
+              "priceMinor": 39000,
+              "note": "Choice of sauces; supplement",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Hot Caramel Cinnamon Roll",
+              "priceMinor": 229000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Cinnamon Churros",
+              "priceMinor": 229000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Chocolate Brownie with Vanilla Ice Cream",
+              "priceMinor": 225000,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Today's directly opened menu. Taco prices are for 2/3-piece servings, not individual fillings. Seven fillings are listed but selection rules unclear. Keep supplements separate. Brunch not reviewed."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "cella-helsinki",
+      "name": "Cella",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://www.ravintolacella.fi/menu/",
+          "items": [
+            {
+              "section": "Alkuruokia ja keittoja",
+              "name": "Suolakurkut, smetanaa & hunajaa",
+              "priceMinor": 790,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia ja keittoja",
+              "name": "Vihreä salaatti & krutonkeja",
+              "priceMinor": 590,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia ja keittoja",
+              "name": "Katkarapu Skagen",
+              "priceMinor": 1590,
+              "publishEligible": false
+            },
+            {
+              "section": "Blinit",
+              "name": "Blinit kylmäsavulohella",
+              "priceMinor": 1090,
+              "portion": "1 blini",
+              "publishEligible": false
+            },
+            {
+              "section": "Blinit",
+              "name": "Blinit kylmäsavulohella",
+              "priceMinor": 1690,
+              "portion": "2 blinis",
+              "publishEligible": false
+            },
+            {
+              "section": "Blinit",
+              "name": "Blinit mädillä",
+              "priceMinor": 1190,
+              "portion": "1 blini",
+              "publishEligible": false
+            },
+            {
+              "section": "Blinit",
+              "name": "Blinit mädillä",
+              "priceMinor": 1750,
+              "portion": "2 blinis",
+              "publishEligible": false
+            },
+            {
+              "section": "Blinit",
+              "name": "Blinit kylmäsavuporonpaistilla & metsäsienisalaatilla",
+              "priceMinor": 1190,
+              "portion": "1 blini",
+              "publishEligible": false
+            },
+            {
+              "section": "Blinit",
+              "name": "Blinit kylmäsavuporonpaistilla & metsäsienisalaatilla",
+              "priceMinor": 1790,
+              "portion": "2 blinis",
+              "publishEligible": false
+            },
+            {
+              "section": "Lisätäytteet blineille",
+              "name": "Kylmäsavulohi",
+              "priceMinor": 400,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisätäytteet blineille",
+              "name": "Metsäsienisalaatti",
+              "priceMinor": 450,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisätäytteet blineille",
+              "name": "Kylmäsavuporo",
+              "priceMinor": 490,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisätäytteet blineille",
+              "name": "Mäti",
+              "priceMinor": 550,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisätäytteet blineille",
+              "name": "Rapumajoneesi",
+              "priceMinor": 500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisätäytteet blineille",
+              "name": "Hunaja",
+              "priceMinor": 200,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisätäytteet blineille",
+              "name": "Lisäblini",
+              "priceMinor": 400,
+              "publishEligible": false
+            },
+            {
+              "section": "Cellan klassikot",
+              "name": "Oopperaleipä",
+              "priceMinor": 1450,
+              "publishEligible": false
+            },
+            {
+              "section": "Cellan klassikot",
+              "name": "Metsästäjänleipä & metsäsienikastike",
+              "priceMinor": 1490,
+              "publishEligible": false
+            },
+            {
+              "section": "Cellan klassikot",
+              "name": "Lihapullat & perunamuusi",
+              "priceMinor": 1990,
+              "publishEligible": false
+            },
+            {
+              "section": "Cellan klassikot",
+              "name": "Vorschmack & perunamuusi",
+              "priceMinor": 2250,
+              "publishEligible": false
+            },
+            {
+              "section": "Cellan klassikot",
+              "name": "Lammasmurekepihvi",
+              "priceMinor": 2050,
+              "publishEligible": false
+            },
+            {
+              "section": "Cellan klassikot",
+              "name": "Maksapihvit",
+              "priceMinor": 2150,
+              "publishEligible": false
+            },
+            {
+              "section": "Cellan klassikot",
+              "name": "Poronkäristys",
+              "priceMinor": 2690,
+              "publishEligible": false
+            },
+            {
+              "section": "Lisukevaihtoehdot",
+              "name": "Puolukka",
+              "priceMinor": 250,
+              "note": "Supplement",
+              "publishEligible": false
+            },
+            {
+              "section": "Lisukevaihtoehdot",
+              "name": "Lisäkastike",
+              "priceMinor": 250,
+              "note": "Supplement",
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Metsästäjänleike & metsäsienikastike",
+              "priceMinor": 2090,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Wieninleike",
+              "priceMinor": 2190,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Pannupihvi vanhan mestarin tapaan",
+              "priceMinor": 1990,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Haudutettua häränrintaa",
+              "priceMinor": 2050,
+              "publishEligible": false
+            },
+            {
+              "section": "Liharuokia",
+              "name": "Flemingin Portviini Härkää",
+              "priceMinor": 2450,
+              "publishEligible": false
+            },
+            {
+              "section": "Kalaruokia",
+              "name": "Paistettua lohta metsäsienikastikkeella",
+              "priceMinor": 2350,
+              "publishEligible": false
+            },
+            {
+              "section": "Kasvisruoka",
+              "name": "Borssikeitto",
+              "priceMinor": 1750,
+              "note": "Vegetarian; vegan on request",
+              "publishEligible": false
+            },
+            {
+              "section": "Kasvisruoka",
+              "name": "Kasvismureke sienituorejuustotäytteellä",
+              "priceMinor": 1790,
+              "publishEligible": false
+            },
+            {
+              "section": "Kasvisruoka",
+              "name": "Blinit metsäsienisalaatilla",
+              "priceMinor": 1050,
+              "portion": "1 blini",
+              "note": "Portion interpretation from general blini section",
+              "publishEligible": false
+            },
+            {
+              "section": "Kasvisruoka",
+              "name": "Blinit metsäsienisalaatilla",
+              "priceMinor": 1550,
+              "portion": "2 blinis",
+              "note": "Portion interpretation from general blini section",
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Sorbetti",
+              "priceMinor": 590,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Cellan oma jäätelö",
+              "priceMinor": 790,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Vaniljajäätelöä",
+              "priceMinor": 490,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Lämmin Omenatorttu",
+              "priceMinor": 890,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruoat",
+              "name": "Suklaamousse",
+              "priceMinor": 990,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "children",
+          "source": "https://www.ravintolacella.fi/menu/",
+          "scope": "under 12 years",
+          "items": [
+            {
+              "section": "Lasten ruokalista",
+              "name": "Nuuskamuikkusen Lohikeitto",
+              "priceMinor": 790,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten ruokalista",
+              "name": "Tilli-Tontun Lohi",
+              "priceMinor": 850,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten ruokalista",
+              "name": "Nallen Lihapullat",
+              "priceMinor": 900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten ruokalista",
+              "name": "Kokki-Smurffin Wieninleike",
+              "priceMinor": 950,
+              "publishEligible": false
+            },
+            {
+              "section": "Lasten ruokalista",
+              "name": "Vaniljasuklaajäätelöä",
+              "priceMinor": 490,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Lohisalaatti",
+          "priceMinorOptions": [
+            990,
+            1490
+          ]
+        },
+        {
+          "name": "Talon lohikeitto",
+          "priceMinorOptions": [
+            1150,
+            1690
+          ]
+        },
+        {
+          "name": "Borssikeitto",
+          "priceMinorOptions": [
+            1190,
+            1750
+          ]
+        }
+      ],
+      "notes": [
+        "Unlabeled double prices in starters section held; independently listed vegetarian borscht price retained. Explicit general blini portion rule used for vegetarian blini variants; reconfirm before import. No price inferred for daily dishes or included side options. Confirm canonical address.",
+        "Address candidate from existing contact-page probe; fresh exact address proof required before staging."
+      ],
+      "address": "Fleminginkatu 15, 00500 Helsinki, Finland",
+      "addressSource": "https://www.ravintolacella.fi/contact/"
+    },
+    {
+      "restaurantSlugCandidate": "kanalen-wilders-plads-kobenhavn",
+      "name": "Restaurant Kanalen",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Wilders Plads 2, 1403 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch-and-dinner",
+          "source": "https://restaurant-kanalen.dk/en/menu-en/",
+          "items": [
+            {
+              "section": "Snack",
+              "name": "Poached oysters",
+              "priceMinor": 9000,
+              "portion": "2 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Snack",
+              "name": "Toast bikini",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snack",
+              "name": "Foie gras on toast",
+              "priceMinor": 10000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snack",
+              "name": "Paté de campagne",
+              "priceMinor": 11500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snack",
+              "name": "Fried artichokes",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Snack",
+              "name": "Papadums with truffle",
+              "priceMinor": 6000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snack",
+              "name": "Crushed cucumbers",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Snack",
+              "name": "Steak tartare",
+              "priceMinor": 10000,
+              "publishEligible": false
+            },
+            {
+              "section": "Bread",
+              "name": "Flatbread with Dukkah",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Bread",
+              "name": "Coal bread",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Caviar",
+              "name": "Baerii caviar",
+              "priceMinor": 50000,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Caviar",
+              "name": "Baerii caviar",
+              "priceMinor": 77500,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Caviar",
+              "name": "Baerii caviar",
+              "priceMinor": 160000,
+              "portion": "125 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Caviar",
+              "name": "Additional Baerii caviar",
+              "priceMinor": 6500,
+              "portion": "5 g",
+              "note": "Supplement per serving, repeated in two sections counted once",
+              "publishEligible": false
+            },
+            {
+              "section": "Fish and shellfish",
+              "name": "Dill gravad lax",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish and shellfish",
+              "name": "Salted Pétoncle scallops",
+              "priceMinor": 10000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish and shellfish",
+              "name": "Lobster ravioli",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish and shellfish",
+              "name": "Ceviche of ling",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish and shellfish",
+              "name": "Potato waffle with stone crab salad",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Greens",
+              "name": "Fermented pointed cabbage",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Greens",
+              "name": "Pumpkin risotto",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Greens",
+              "name": "Warm potato salad",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Grill",
+              "name": "Grilled venison",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Grill",
+              "name": "Pan-fried halibut",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Grill",
+              "name": "Wild duck breast",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Grill",
+              "name": "Iberico pork",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese",
+              "name": "Cheeses",
+              "priceMinor": 5000,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Affogato",
+              "priceMinor": 8000,
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Ice cream or sorbet",
+              "priceMinor": 5000,
+              "portion": "1 scoop",
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Caramelized pancake",
+              "priceMinor": 8500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Riz à l’amande",
+              "priceMinor": 8500,
+              "publishEligible": false
+            },
+            {
+              "section": "Dessert",
+              "name": "Banoffee",
+              "priceMinor": 8500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "All food prices agree between directly opened lunch and dinner sections. Shared scope instead of counting same prices twice. Additional caviar repeated in two sections; one supplement entry. Small dishes, not full main-course portions; separate event menus not reviewed."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "bistro-bestick-bryggargatan-stockholm",
+      "name": "Bistro Bestick City",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Bryggargatan 8, 111 21 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://bistrobestick.se/a-la-carte",
+          "items": [
+            {
+              "section": "Tilltugg",
+              "name": "Nocellara oliver",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Maraconamandlar",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Prosciutto",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Sotad lax",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Bistrons kantarelltoast",
+              "priceMinor": 18000,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Råskuren tonfisk",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Tartar på oxe",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Eldad röding",
+              "priceMinor": 36500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Torskrygg",
+              "priceMinor": 36500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Hängmörad ryggbiff",
+              "priceMinor": 36500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Lammrostbiff",
+              "priceMinor": 35500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kryddstekt Iberico-kotlett",
+              "priceMinor": 33500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Bistrons handrullade köttbullar",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Råstekt broccoli",
+              "priceMinor": 27500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Variation på hallon",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Choklad-romkaka",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée med parmesan och tryffel",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Bistrons chokladtryffel",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Menyer",
+              "name": "3-rätters",
+              "priceMinor": 62000,
+              "note": "Per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Menyer",
+              "name": "5-rätters",
+              "priceMinor": 89500,
+              "note": "Per person",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "weekday-lunch",
+          "source": "https://bistrobestick.se/lunch/",
+          "sourceDeclaredWeek": 49,
+          "validFrom": "2026-11-30",
+          "validUntil": "2026-12-04",
+          "items": [
+            {
+              "section": "Lunch v. 49",
+              "name": "Torsk",
+              "priceMinor": 23500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 49",
+              "name": "Lammrostbiff",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch v. 49",
+              "name": "Biff Stroganoff",
+              "priceMinor": 20500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "lunch-classics",
+          "source": "https://bistrobestick.se/lunch/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Råskuren tonfisk",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Tartar på oxe",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Handrullade köttbullar",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Ryggbiff",
+              "priceMinor": 36000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Fisk- och skaldjursgryta",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Lenrimmad lax",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Råstekt broccoli",
+              "priceMinor": 27500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Caesarsallad",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Choklad-romkaka",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "En kula glass eller sorbet",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 5500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "City location only, not Gamla Stan. Current opened pages differ from earlier search snapshots; current raspberry dessert and week-49 lunch used. Classic lunch prices retained separately where service scope differs. Set-menu prices per person; wine pairings excluded."
+      ]
+    }
+  ]
+}

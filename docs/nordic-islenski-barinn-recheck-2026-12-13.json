@@ -1,0 +1,577 @@
+{
+  "status": "manual-web-text-recheck-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "restaurantSlug": "islenski-barinn-ingolfsstraeti-reykjavik",
+  "source": "https://islenskibarinn.is/",
+  "service": "a-la-carte",
+  "currency": "ISK",
+  "candidatePath": "docs/nordic-source-revision-candidates-2026-12-10-islenski.json",
+  "candidateBlobSha": "040aaf6b175f3f957296b0b914c8a2d66cf443b7",
+  "evidenceHead": "be03f79f2c9647c9e651c2f48cb2797b430742e1",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "counts": {
+    "total": 48,
+    "matchingCandidate": 48,
+    "unchangedHistorical": 31,
+    "priceOnly": 15,
+    "identityReview": 2
+  },
+  "rows": [
+    {
+      "section": "Minni réttir",
+      "historicalName": "Flatkaka með hangikjöti",
+      "observedName": "Tartalettur með hangikjöti",
+      "portion": null,
+      "previousCandidatePriceMinor": 295000,
+      "webObservedPriceMinor": 295000,
+      "classification": "identity-or-title-review-required",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Minni réttir",
+      "historicalName": "Lundi",
+      "observedName": "Lundi",
+      "portion": null,
+      "previousCandidatePriceMinor": 345000,
+      "webObservedPriceMinor": 345000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Minni réttir",
+      "historicalName": "Skonsa með langreyði",
+      "observedName": "Skonsa með langreyði",
+      "portion": null,
+      "previousCandidatePriceMinor": 295000,
+      "webObservedPriceMinor": 295000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Minni réttir",
+      "historicalName": "Rúgbrauð með taðreyktum laxi",
+      "observedName": "Rúgbrauð með taðreyktum laxi",
+      "portion": null,
+      "previousCandidatePriceMinor": 295000,
+      "webObservedPriceMinor": 295000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Minni réttir",
+      "historicalName": "Súpuskál",
+      "observedName": "Súpuskál",
+      "portion": null,
+      "previousCandidatePriceMinor": 265000,
+      "webObservedPriceMinor": 265000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Minni réttir",
+      "historicalName": "Rjómalöguð sveppasúpa",
+      "observedName": "Rjómalöguð sveppasúpa",
+      "portion": null,
+      "previousCandidatePriceMinor": 285000,
+      "webObservedPriceMinor": 285000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Minni réttir",
+      "historicalName": "Sjávarréttasúpa",
+      "observedName": "Sjávarréttasúpa",
+      "portion": null,
+      "previousCandidatePriceMinor": 365000,
+      "webObservedPriceMinor": 365000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Minni réttir",
+      "historicalName": "Íslensk kjötsúpa",
+      "observedName": "Íslensk kjötsúpa",
+      "portion": null,
+      "previousCandidatePriceMinor": 355000,
+      "webObservedPriceMinor": 355000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Pylsur",
+      "historicalName": "Lambapylsa",
+      "observedName": "Lambapylsa",
+      "portion": null,
+      "previousCandidatePriceMinor": 255000,
+      "webObservedPriceMinor": 255000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Pylsur",
+      "historicalName": "Humarpylsa",
+      "observedName": "Humarpylsa",
+      "portion": null,
+      "previousCandidatePriceMinor": 315000,
+      "webObservedPriceMinor": 315000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Pylsur",
+      "historicalName": "Hreindýrapylsa",
+      "observedName": "Hreindýrapylsa",
+      "portion": null,
+      "previousCandidatePriceMinor": 295000,
+      "webObservedPriceMinor": 295000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Salöt",
+      "historicalName": "Kjúklingasalat",
+      "observedName": "Kjúklingasalat",
+      "portion": null,
+      "previousCandidatePriceMinor": 445000,
+      "webObservedPriceMinor": 445000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Salöt",
+      "historicalName": "Humar- og ostasalat",
+      "observedName": "Humar- og ostasalat",
+      "portion": null,
+      "previousCandidatePriceMinor": 495000,
+      "webObservedPriceMinor": 495000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Salöt",
+      "historicalName": "Laxasalat",
+      "observedName": "Laxasalat",
+      "portion": null,
+      "previousCandidatePriceMinor": 455000,
+      "webObservedPriceMinor": 455000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Borgarar",
+      "historicalName": "Íslandsborgari",
+      "observedName": "Íslandsborgari",
+      "portion": null,
+      "previousCandidatePriceMinor": 395000,
+      "webObservedPriceMinor": 395000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Borgarar",
+      "historicalName": "Lambaborgari",
+      "observedName": "Lambaborgari",
+      "portion": null,
+      "previousCandidatePriceMinor": 425000,
+      "webObservedPriceMinor": 425000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Borgarar",
+      "historicalName": "Sigguborgari",
+      "observedName": "Sigguborgari",
+      "portion": null,
+      "previousCandidatePriceMinor": 405000,
+      "webObservedPriceMinor": 405000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Borgarar",
+      "historicalName": "Kjúklingaborgari",
+      "observedName": "Kjúklingaborgari",
+      "portion": null,
+      "previousCandidatePriceMinor": 405000,
+      "webObservedPriceMinor": 405000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Borgarar",
+      "historicalName": "Hreindýraborgari",
+      "observedName": "Hreindýraborgari",
+      "portion": null,
+      "previousCandidatePriceMinor": 495000,
+      "webObservedPriceMinor": 495000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Borgarar",
+      "historicalName": "Veganborgari",
+      "observedName": "Veganborgari",
+      "portion": null,
+      "previousCandidatePriceMinor": 385000,
+      "webObservedPriceMinor": 385000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Borgarar",
+      "historicalName": "Haf og hagi",
+      "observedName": "Haf og hagi",
+      "portion": null,
+      "previousCandidatePriceMinor": 495000,
+      "webObservedPriceMinor": 495000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Aðalréttir",
+      "historicalName": "Fiskur dagsins",
+      "observedName": "Fiskur dagsins",
+      "portion": null,
+      "previousCandidatePriceMinor": 485000,
+      "webObservedPriceMinor": 485000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Aðalréttir",
+      "historicalName": "Fiskur og franskar",
+      "observedName": "Fiskur og franskar",
+      "portion": null,
+      "previousCandidatePriceMinor": 435000,
+      "webObservedPriceMinor": 435000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Aðalréttir",
+      "historicalName": "Gratineraður plokkfiskur",
+      "observedName": "Gratineraður plokkfiskur",
+      "portion": null,
+      "previousCandidatePriceMinor": 425000,
+      "webObservedPriceMinor": 425000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Aðalréttir",
+      "historicalName": "Grilluð langreyðarsteik",
+      "observedName": "Grilluð langreyðarsteik",
+      "portion": null,
+      "previousCandidatePriceMinor": 565000,
+      "webObservedPriceMinor": 565000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Aðalréttir",
+      "historicalName": "Hægeldaður lambaskanki",
+      "observedName": "Hægeldaður lambaskanki",
+      "portion": null,
+      "previousCandidatePriceMinor": 595000,
+      "webObservedPriceMinor": 595000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Aðalréttir",
+      "historicalName": "Sviðakjammi",
+      "observedName": "Sviðakjammi",
+      "portion": null,
+      "previousCandidatePriceMinor": 455000,
+      "webObservedPriceMinor": 455000,
+      "classification": "amount-changed",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Meðlæti og snarl",
+      "historicalName": "Gratineraðir laukhringir",
+      "observedName": "Gratineraðir laukhringir með eldpiparostasósu og Feyki osti",
+      "portion": null,
+      "previousCandidatePriceMinor": 165000,
+      "webObservedPriceMinor": 165000,
+      "classification": "identity-or-title-review-required",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Meðlæti og snarl",
+      "historicalName": "Poppað þorskroð",
+      "observedName": "Poppað þorskroð",
+      "portion": null,
+      "previousCandidatePriceMinor": 165000,
+      "webObservedPriceMinor": 165000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Meðlæti og snarl",
+      "historicalName": "BBQ kjúklingavængir",
+      "observedName": "BBQ kjúklingavængir",
+      "portion": "8 pcs",
+      "previousCandidatePriceMinor": 245000,
+      "webObservedPriceMinor": 245000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Meðlæti og snarl",
+      "historicalName": "Laukhringir",
+      "observedName": "Laukhringir",
+      "portion": null,
+      "previousCandidatePriceMinor": 135000,
+      "webObservedPriceMinor": 135000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Meðlæti og snarl",
+      "historicalName": "Brauðkarfa & smjör",
+      "observedName": "Brauðkarfa & smjör",
+      "portion": null,
+      "previousCandidatePriceMinor": 105000,
+      "webObservedPriceMinor": 105000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Meðlæti og snarl",
+      "historicalName": "Hliðarsalat",
+      "observedName": "Hliðarsalat",
+      "portion": null,
+      "previousCandidatePriceMinor": 135000,
+      "webObservedPriceMinor": 135000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Meðlæti og snarl",
+      "historicalName": "Vöfflufranskar",
+      "observedName": "Vöfflufranskar",
+      "portion": null,
+      "previousCandidatePriceMinor": 125000,
+      "webObservedPriceMinor": 125000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Meðlæti og snarl",
+      "historicalName": "Sætkartöflufranskar",
+      "observedName": "Sætkartöflufranskar",
+      "portion": null,
+      "previousCandidatePriceMinor": 145000,
+      "webObservedPriceMinor": 145000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Piparostasósa",
+      "observedName": "Piparostasósa",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Tartarsósa",
+      "observedName": "Tartarsósa",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Hvítlauksmæjónes",
+      "observedName": "Hvítlauksmæjónes",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Sterkt Gunnars mæjónes",
+      "observedName": "Sterkt Gunnars mæjónes",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Vegan mæjónes",
+      "observedName": "Vegan mæjónes",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Eldpiparostasósa",
+      "observedName": "Eldpiparostasósa",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Kokteilsósa",
+      "observedName": "Kokteilsósa",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Béarnaisesósa",
+      "observedName": "Béarnaisesósa",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Norðlensk sjoppusósa",
+      "observedName": "Norðlensk sjoppusósa",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Sauces",
+      "historicalName": "Gunnars majónes",
+      "observedName": "Gunnars majónes",
+      "portion": null,
+      "previousCandidatePriceMinor": 45000,
+      "webObservedPriceMinor": 45000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Lítið og sætt",
+      "historicalName": "Íslenskar pönnukökur",
+      "observedName": "Íslenskar pönnukökur",
+      "portion": null,
+      "previousCandidatePriceMinor": 255000,
+      "webObservedPriceMinor": 255000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Lítið og sætt",
+      "historicalName": "Þristamús",
+      "observedName": "Þristamús",
+      "portion": null,
+      "previousCandidatePriceMinor": 255000,
+      "webObservedPriceMinor": 255000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    },
+    {
+      "section": "Lítið og sætt",
+      "historicalName": "Skyr",
+      "observedName": "Skyr",
+      "portion": null,
+      "previousCandidatePriceMinor": 255000,
+      "webObservedPriceMinor": 255000,
+      "classification": "amount-matches",
+      "priceMatchesCandidate": true,
+      "publishEligible": false
+    }
+  ],
+  "additionalScopeHeld": [
+    {
+      "name": "Íslenskur jólaplatti",
+      "priceMinor": 695000,
+      "reason": "Seasonal platter outside existing 48-row scope; service/expiry not yet established"
+    },
+    {
+      "name": "Hákarl (6 bitar) & harðfiskur með smjöri",
+      "observedPriceMinor": [
+        265000,
+        225000
+      ],
+      "reason": "Two amounts under separate placements; neither assigned to an ordinary offer"
+    },
+    {
+      "name": "Íslenskur sælkeraplatti",
+      "priceMinor": 495000,
+      "reason": "Outside existing scope; relationship to seasonal and lower menu blocks unverified"
+    }
+  ],
+  "notes": [
+    "Official page inspected as web text on 13 December; candidate amount comparisons do not constitute raw-byte or reader proof.",
+    "Flatkaka to Tartalettur is a distinct dish form and remains an identity revision, not a price-only update. Onion-ring title expanded with sauce and cheese; separate identity review retained.",
+    "The displayed headings for seafood soup, fish of the day, cod skin and chicken wings include descriptive suffixes; retain existing scoped identity anchors and eight-piece condition.",
+    "Burger add-ons and beverage supplements excluded. Historical rows unchanged. No publication."
+  ]
+}

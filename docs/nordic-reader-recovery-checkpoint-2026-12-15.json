@@ -1,0 +1,341 @@
+{
+  "status": "exact-head-reader-checkpoint-not-production",
+  "reviewDate": "2026-12-15",
+  "head": "4b29e60548248f125c216ad1417fdee92730f144",
+  "runId": 49226801165,
+  "jobId": 151441043080,
+  "workflowConclusion": "failure",
+  "publication": "none",
+  "activationAllowed": false,
+  "legacy": {
+    "expected": 208,
+    "readerVerified": 208
+  },
+  "expanded": {
+    "expected": 2559,
+    "aggregate": 1918,
+    "isolated": 324
+  },
+  "readerVerified": 2450,
+  "unresolved": 317,
+  "previousReaderVerified": 2144,
+  "changes": [
+    {
+      "restaurantSlug": "knut-regeringsgatan-stockholm",
+      "previous": 0,
+      "current": 21
+    },
+    {
+      "restaurantSlug": "zinnkeller-meritullinkatu-helsinki",
+      "previous": 0,
+      "current": 40
+    },
+    {
+      "restaurantSlug": "nokka-kanavaranta-helsinki",
+      "previous": 0,
+      "current": 21
+    },
+    {
+      "restaurantSlug": "lappi-annankatu-helsinki",
+      "previous": 0,
+      "current": 19
+    },
+    {
+      "restaurantSlug": "elite-etelainen-hesperiankatu-helsinki",
+      "previous": 0,
+      "current": 31
+    },
+    {
+      "restaurantSlug": "laut-nordic-house-reykjavik",
+      "previous": 0,
+      "current": 29
+    },
+    {
+      "restaurantSlug": "vita-store-kongensgade-kobenhavn",
+      "previous": 0,
+      "current": 29
+    },
+    {
+      "restaurantSlug": "fjallkonan-hafnarstraeti-reykjavik",
+      "previous": 0,
+      "current": 39
+    },
+    {
+      "restaurantSlug": "saeta-svinid-hafnarstraeti-reykjavik",
+      "previous": 0,
+      "current": 45
+    },
+    {
+      "restaurantSlug": "sea-horse-kapteeninkatu-helsinki",
+      "previous": 0,
+      "current": 32
+    }
+  ],
+  "revisionReaderCompatible": 189,
+  "revisionReaderVerifiedAdded": 0,
+  "readerPriorityQueue": [
+    {
+      "wave": 9,
+      "restaurantSlug": "fiskmarkadurinn-adalstraeti-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 52,
+      "services": [
+        "dinner"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"dinner\", \"sourceUrl\": \"https://www.fiskmarkadurinn.is/menu\", \"offers\": 52, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 6,
+      "restaurantSlug": "sturehof-stureplan-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 51,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://sturehof.com/meny/\", \"offers\": 51, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 10,
+      "restaurantSlug": "islenski-barinn-ingolfsstraeti-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 48,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://islenskibarinn.is/\", \"offers\": 48, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 8,
+      "restaurantSlug": "kopar-geirsgata-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 27,
+      "services": [
+        "a-la-carte-and-set-menus"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte-and-set-menus\", \"sourceUrl\": \"https://koparrestaurant.is/en/menus\", \"offers\": 27, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 12,
+      "restaurantSlug": "bistro-bestick-bryggargatan-stockholm",
+      "readerVerifiedOffers": 12,
+      "unresolvedReaderOffers": 24,
+      "services": [
+        "a-la-carte",
+        "lunch-classics",
+        "weekday-lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "a-la-carte",
+          "sourceUrl": "https://bistrobestick.se/a-la-carte",
+          "offers": 21,
+          "reason": "Missing or ambiguous successful source proof"
+        },
+        {
+          "service": "weekday-lunch",
+          "sourceUrl": "https://bistrobestick.se/lunch/",
+          "offers": 3,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 7,
+      "restaurantSlug": "messinn-laekjargata-reykjavik",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 22,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://dineout-sites-messinn.cdn.prismic.io/dineout-sites-messinn/abqrcbbci2UF6MEp_messinnMENUen.pdf\", \"offers\": 22, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 5,
+      "restaurantSlug": "borgmastarn-stora-nygatan-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 20,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://www.borgmastarn.se/\", \"offers\": 20, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 24,
+      "restaurantSlug": "hommage-stockholm",
+      "readerVerifiedOffers": 0,
+      "unresolvedReaderOffers": 20,
+      "services": [
+        "a-la-carte"
+      ],
+      "reason": "No independently verified complete service: [{\"service\": \"a-la-carte\", \"sourceUrl\": \"https://hommage.se/meny/\", \"offers\": 20, \"reason\": \"Missing or ambiguous successful source proof\"}]"
+    },
+    {
+      "wave": 8,
+      "restaurantSlug": "hantverket-sturegatan-stockholm",
+      "readerVerifiedOffers": 17,
+      "unresolvedReaderOffers": 16,
+      "services": [
+        "dinner",
+        "lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "lunch",
+          "sourceUrl": "https://restauranghantverket.se/lunch/",
+          "offers": 16,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 10,
+      "restaurantSlug": "montergade-kobenhavn",
+      "readerVerifiedOffers": 29,
+      "unresolvedReaderOffers": 10,
+      "services": [
+        "lunch",
+        "dinner"
+      ],
+      "omittedServices": [
+        {
+          "service": "dinner",
+          "sourceUrl": "https://montergade.dk/en/aftenkort",
+          "offers": 10,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 10,
+      "restaurantSlug": "grodan-grev-ture-stockholm",
+      "readerVerifiedOffers": 53,
+      "unresolvedReaderOffers": 8,
+      "services": [
+        "a-la-carte",
+        "lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "lunch",
+          "sourceUrl": "https://www.grodan.se/grevture/menyer",
+          "offers": 8,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 18,
+      "restaurantSlug": "luzette-centralplan-stockholm",
+      "readerVerifiedOffers": 39,
+      "unresolvedReaderOffers": 8,
+      "services": [
+        "lunch-and-dinner",
+        "lunch",
+        "dinner",
+        "breakfast",
+        "weekly-lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "weekly-lunch",
+          "sourceUrl": "https://luzette.se/meny/",
+          "offers": 8,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 9,
+      "restaurantSlug": "knut-regeringsgatan-stockholm",
+      "readerVerifiedOffers": 21,
+      "unresolvedReaderOffers": 6,
+      "services": [
+        "a-la-carte",
+        "brunch",
+        "lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "lunch",
+          "sourceUrl": "https://restaurangknut.se/regeringsgatan-meny/",
+          "offers": 6,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 4,
+      "restaurantSlug": "nyhavns-faergekro-kobenhavn",
+      "readerVerifiedOffers": 33,
+      "unresolvedReaderOffers": 2,
+      "services": [
+        "lunch",
+        "lunch-buffet",
+        "dinner",
+        "christmas-lunch-package",
+        "christmas-weekend",
+        "theatre"
+      ],
+      "omittedServices": [
+        {
+          "service": "christmas-weekend",
+          "sourceUrl": "https://tholstrup.dk/nyhavns-faergekro/",
+          "offers": 2,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 16,
+      "restaurantSlug": "riche-birger-jarlsgatan-stockholm",
+      "readerVerifiedOffers": 101,
+      "unresolvedReaderOffers": 2,
+      "services": [
+        "a-la-carte",
+        "weekday-lunch-special",
+        "weekend-brunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "weekday-lunch-special",
+          "sourceUrl": "https://riche.se/meny/",
+          "offers": 2,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    },
+    {
+      "wave": 13,
+      "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+      "readerVerifiedOffers": 19,
+      "unresolvedReaderOffers": 1,
+      "services": [
+        "lunch",
+        "sunday-set-menu",
+        "weekly-lunch",
+        "dated-lunch"
+      ],
+      "omittedServices": [
+        {
+          "service": "dated-lunch",
+          "sourceUrl": "https://konstnarsbaren.se/lunch/",
+          "offers": 1,
+          "reason": "Missing or ambiguous successful source proof"
+        }
+      ]
+    }
+  ],
+  "manualFollowup": {
+    "restaurantSlug": "fjallkonan-hafnarstraeti-reykjavik",
+    "date": "2026-12-15",
+    "baselineBlob": "8ed5c826a6f83a5ec3335c276d1c5c673c5c8252",
+    "dinnerSource": "https://fjallkona.is/matsedill/",
+    "dinnerReviewedMatches": 39,
+    "changedAmounts": 0,
+    "lunchSource": "https://fjallkona.is/hadegissedill/",
+    "lunchStatus": "access-verification-page; no current lunch corroboration",
+    "readerVerifiedAdded": 0,
+    "activationAllowed": false
+  },
+  "decision": "Latest completed run captured December 14; manual follow-up December 15 is not a fresh joint lunch/dinner proof. Preserve historical observations and holds."
+}

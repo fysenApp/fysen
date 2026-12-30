@@ -1,0 +1,3 @@
+# Wave 6 first import subset
+
+55 Grillmarkaðurinn and 22 Kuu observations rechecked against directly retrieved official HTML menus; prices unchanged. Source titles mapped to review labels; portion and service restrictions preserved. Reusable policy-driven staging and reader verification added for single-source menus. New code has not passed CI; if the source layout differs, fail closed. Kuu Christmas lunch is separate. Kronborg 45 held pending seasonal scope, Sturehof 50 held because daily December 1 menu has been replaced (December 3 page shows changed tartare price and different dishes). No archive publication or deployment.

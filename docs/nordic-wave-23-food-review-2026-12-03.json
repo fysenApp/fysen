@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "carelia-mannerheimintie-helsinki",
+      "name": "Carelia",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Mannerheimintie 56, 00260 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://ravintolacarelia.fi/en/a-la-carte/",
+          "sourceFreshness": "retrieved December 3; crawl yesterday",
+          "items": [
+            {
+              "section": "Salads & toasts",
+              "name": "Vendace roe & brioche",
+              "priceMinor": 1800,
+              "portion": "20 g roe",
+              "publishEligible": false
+            },
+            {
+              "section": "In season",
+              "name": "Mussels Marinière",
+              "priceMinor": 1800,
+              "portion": "400 g",
+              "publishEligible": false
+            },
+            {
+              "section": "In season",
+              "name": "Mussels Marinière",
+              "priceMinor": 2900,
+              "portion": "600 g",
+              "publishEligible": false
+            },
+            {
+              "section": "In season",
+              "name": "Mussels Roquefort",
+              "priceMinor": 1800,
+              "portion": "400 g",
+              "publishEligible": false
+            },
+            {
+              "section": "In season",
+              "name": "Mussels Roquefort",
+              "priceMinor": 2900,
+              "portion": "600 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Beetroot & cold-smoked pike",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Pumpkin soup & truffle",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Escargots & garlic butter",
+              "priceMinor": 1300,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Steak tartar",
+              "priceMinor": 1400,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Charcuterie",
+              "priceMinor": 2200,
+              "portion": "for two",
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Pumpkin soup & truffle",
+              "priceMinor": 2100,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Celeriac confit & bean cassoulet",
+              "priceMinor": 2200,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Arctic char & crab sauce",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Steak tartar",
+              "priceMinor": 2500,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Mains",
+              "name": "Braised pork cheek",
+              "priceMinor": 2900,
+              "publishEligible": false
+            },
+            {
+              "section": "On the grill",
+              "name": "Burger maison",
+              "priceMinor": 2400,
+              "portion": "160 g patty",
+              "publishEligible": false
+            },
+            {
+              "section": "On the grill",
+              "name": "Carelia entrecôte",
+              "priceMinor": 3900,
+              "portion": "250 g",
+              "publishEligible": false
+            },
+            {
+              "section": "On the grill",
+              "name": "Chateaubriand",
+              "priceMinor": 3900,
+              "portion": "120 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Sorbet & ice cream",
+              "name": "Scoop of the day",
+              "priceMinor": 600,
+              "publishEligible": false
+            },
+            {
+              "section": "Sorbet & ice cream",
+              "name": "Vanilla ice cream & caramel sauce",
+              "priceMinor": 800,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Tarte Tatin",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Panna cotta & currants",
+              "priceMinor": 1200,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Chocolate & cherries",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheeses",
+              "name": "Piece of cheese",
+              "priceMinor": 600,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheeses",
+              "name": "Assortment of cheese",
+              "priceMinor": 1400,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas-group-menu",
+          "source": "https://ravintolacarelia.fi/en/a-la-carte/",
+          "scope": "Groups over six guests; exact date range of group menu not stated",
+          "items": [
+            {
+              "section": "Menu Noël",
+              "name": "Menu Noël",
+              "priceMinor": 5600,
+              "portion": "3 courses",
+              "publishEligible": false
+            },
+            {
+              "section": "Menu Noël",
+              "name": "Menu Noël",
+              "priceMinor": 6200,
+              "portion": "4 courses",
+              "publishEligible": false
+            },
+            {
+              "section": "Menu Noël",
+              "name": "Menu Noël",
+              "priceMinor": 6900,
+              "portion": "5 courses",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Endive & Roquefort salad",
+          "priceMinorOptions": [
+            1400,
+            2100
+          ],
+          "reason": "Unlabeled dual prices"
+        }
+      ],
+      "notes": [
+        "Newer direct menu differs from older search snapshot. Christmas lunch 30 November–23 December separate; no lunch prices inferred. Group package not ordinary individual dish. Holiday closure and exact service applicability to be checked before import."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "emo-kasarmikatu-helsinki",
+      "name": "Ravintola Emo",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Kasarmikatu 44, 00130 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://emo-ravintola.fi/en/menu/",
+          "sourceFreshness": "retrieved December 3; crawl yesterday; page timestamp November 20",
+          "items": [
+            {
+              "section": "Lunch menu",
+              "name": "Lunch menu",
+              "priceMinor": 3900,
+              "portion": "3 courses",
+              "publishEligible": false
+            },
+            {
+              "section": "To start",
+              "name": "Toast Skagen",
+              "priceMinor": 2000,
+              "publishEligible": false
+            },
+            {
+              "section": "To start",
+              "name": "Finnish beef tartar",
+              "priceMinor": 2000,
+              "publishEligible": false
+            },
+            {
+              "section": "To continue",
+              "name": "Braised beef cheek",
+              "priceMinor": 2700,
+              "publishEligible": false
+            },
+            {
+              "section": "To continue",
+              "name": "Red perch",
+              "priceMinor": 2800,
+              "publishEligible": false
+            },
+            {
+              "section": "After",
+              "name": "Vanilla pannacotta",
+              "priceMinor": 1200,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://emo-ravintola.fi/en/menu/",
+          "items": [
+            {
+              "section": "Chef's menu",
+              "name": "Chef's menu",
+              "priceMinor": 5900,
+              "portion": "4 courses",
+              "publishEligible": false
+            },
+            {
+              "section": "To start with",
+              "name": "Toast Skagen",
+              "priceMinor": 1900,
+              "publishEligible": false
+            },
+            {
+              "section": "To start with",
+              "name": "Finnish beef tartar",
+              "priceMinor": 2000,
+              "publishEligible": false
+            },
+            {
+              "section": "To start with",
+              "name": "Roasted scallop",
+              "priceMinor": 2300,
+              "publishEligible": false
+            },
+            {
+              "section": "To start with",
+              "name": "Salted rainbow trout",
+              "priceMinor": 1700,
+              "publishEligible": false
+            },
+            {
+              "section": "To continue",
+              "name": "Grilled trout",
+              "priceMinor": 2800,
+              "publishEligible": false
+            },
+            {
+              "section": "To continue",
+              "name": "Braised beef cheek",
+              "priceMinor": 2700,
+              "publishEligible": false
+            },
+            {
+              "section": "To continue",
+              "name": "Braised pike perch",
+              "priceMinor": 3400,
+              "publishEligible": false
+            },
+            {
+              "section": "To continue",
+              "name": "Beans in truffle cream",
+              "priceMinor": 2400,
+              "publishEligible": false
+            },
+            {
+              "section": "To continue",
+              "name": "Roasted duck breast",
+              "priceMinor": 3800,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Side salad",
+              "priceMinor": 600,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "House bread & brown butter",
+              "priceMinor": 300,
+              "portion": "per slice",
+              "publishEligible": false
+            },
+            {
+              "section": "And after",
+              "name": "Caramélia mousse",
+              "priceMinor": 1400,
+              "publishEligible": false
+            },
+            {
+              "section": "And after",
+              "name": "White chocolate namelaka",
+              "priceMinor": 1200,
+              "publishEligible": false
+            },
+            {
+              "section": "And after",
+              "name": "Nordic cheeses",
+              "priceMinor": 800,
+              "portion": "1 piece",
+              "publishEligible": false
+            },
+            {
+              "section": "And after",
+              "name": "Nordic cheeses",
+              "priceMinor": 1800,
+              "portion": "3 pieces",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Current directly retrieved menu replaces older summer menu snapshot. Lunch and dinner separately scoped, including different Skagen price and garnish. Christmas lunch Dec 1–22 linked separately; verify ordinary lunch applicability before import. Exclude drinks and water charges."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "vita-store-kongensgade-kobenhavn",
+      "name": "Restaurant Vita",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Store Kongensgade 25, 1264 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://restaurantvita.dk/frokost/",
+          "sourceFreshness": "retrieved December 3; crawl today",
+          "localService": "11:30–16:30",
+          "items": [
+            {
+              "section": "Lunch dishes",
+              "name": "Vitas luksus platte",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch dishes",
+              "name": "Vitas traditionelle burger",
+              "priceMinor": 18900,
+              "portion": "200 g patty",
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch dishes",
+              "name": "Skaldyrshotdog",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lunch dishes",
+              "name": "Fish and chips",
+              "priceMinor": 15900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Smørrebrødsfad",
+              "priceMinor": 54900,
+              "portion": "6 pieces",
+              "note": "Combined offer",
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Karrysild",
+              "priceMinor": 9900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Æg og rejer",
+              "priceMinor": 9900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Fiskefilet",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Kartoffelmad",
+              "priceMinor": 8900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Hønsesalat",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Frikadeller",
+              "priceMinor": 9900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Roastbeef",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Avocadomad",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Flæskesteg",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Smørrebrød",
+              "name": "Andeleverpaté",
+              "priceMinor": 10900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lune & lette hovedretter",
+              "name": "Stjerneskud",
+              "priceMinor": 17900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lune & lette hovedretter",
+              "name": "Pariserbøf",
+              "priceMinor": 17900,
+              "portion": "200 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Lune & lette hovedretter",
+              "name": "Tartar",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Lune & lette hovedretter",
+              "name": "Caesar salat",
+              "priceMinor": 16900,
+              "publishEligible": false
+            },
+            {
+              "section": "Lune & lette hovedretter",
+              "name": "Rigatoni Vodka Pasta",
+              "priceMinor": 17900,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikere",
+              "name": "Wienerschnitzel",
+              "priceMinor": 23800,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikere",
+              "name": "Stegt flæsk",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Klassikere",
+              "name": "Gammeldags andesteg",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sandwich",
+              "name": "Flæskestegssandwich",
+              "priceMinor": 18900,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Citron fromage",
+              "priceMinor": 9000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gammeldags æblekage",
+              "priceMinor": 9000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Friteret camembert",
+              "priceMinor": 9000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gateau Marcel",
+              "priceMinor": 9000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Ris a la mande",
+              "priceMinor": 9900,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "heldSources": [
+        {
+          "source": "https://restaurantvita.dk/aften/",
+          "reason": "Direct request returned verification challenge."
+        }
+      ],
+      "notes": [
+        "Direct Danish page supersedes older English and Danish search snapshots. No older mussel offer or dinner prices imported. No drinks or holiday prices inferred from social feed."
+      ]
+    }
+  ],
+  "heldSources": [
+    {
+      "name": "Höfnin",
+      "city": "Reykjavík",
+      "source": "https://hofnin.is/en/",
+      "reason": "Current homepage has no readable prices; indexed price PDFs from 2020 or earlier. No prices used."
+    },
+    {
+      "name": "Restaurang Tradition",
+      "city": "Stockholm",
+      "source": "https://www.restaurangtradition.se/menu/",
+      "reason": "Current dated individual menu not confirmed; older indexed PDF not used."
+    },
+    {
+      "name": "Vinkkeli",
+      "city": "Helsinki",
+      "source": "https://vinkkeli.fi/en/menu/",
+      "reason": "Direct page unavailable."
+    }
+  ]
+}

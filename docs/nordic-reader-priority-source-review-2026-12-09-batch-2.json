@@ -1,0 +1,1431 @@
+{
+  "status": "manual-web-text-comparison-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "reviewed": 145,
+  "matchingAmounts": 142,
+  "groups": [
+    {
+      "slug": "sturehof-stureplan-stockholm",
+      "service": "a-la-carte",
+      "source": "https://sturehof.com/meny/",
+      "baselinePath": "docs/nordic-wave-6-sturehof-review-2026-12-07.json",
+      "baselineBlobSha": "c02c9f2430fc5ef0ecbc7ec995b30d83c09706cd",
+      "currency": "SEK",
+      "reviewed": 51,
+      "matched": 48,
+      "rows": [
+        {
+          "section": "Förrätter",
+          "name": "Friterad terrin på grishuvud",
+          "priceMinor": 13500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 13500,
+          "observedPriceMinor": null,
+          "status": "not-listed-in-observed-menu"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Friterade havskräftstjärtar",
+          "priceMinor": 24500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 24500,
+          "observedPriceMinor": 24500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Gulbetor och ricotta",
+          "priceMinor": 15500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15500,
+          "observedPriceMinor": 15500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Oxfilétartar",
+          "priceMinor": 37500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 37500,
+          "observedPriceMinor": 37500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Sturehofs assietter",
+          "priceMinor": 21500,
+          "portion": "3",
+          "publishEligible": false,
+          "reviewedPriceMinor": 21500,
+          "observedPriceMinor": 21500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Sturehofs assietter",
+          "priceMinor": 27500,
+          "portion": "5",
+          "publishEligible": false,
+          "reviewedPriceMinor": 27500,
+          "observedPriceMinor": 27500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Havskräftsoppa",
+          "priceMinor": 29500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 29500,
+          "observedPriceMinor": 29500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Dalarömacka",
+          "priceMinor": 28500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 28500,
+          "observedPriceMinor": 28500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Toast Skagen",
+          "priceMinor": 37500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 37500,
+          "observedPriceMinor": 37500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Kalix löjrom",
+          "priceMinor": 39500,
+          "portion": "30 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 39500,
+          "observedPriceMinor": 39500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Kalix löjrom",
+          "priceMinor": 105000,
+          "portion": "100 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 105000,
+          "observedPriceMinor": 105000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Baerii störrom",
+          "priceMinor": 79500,
+          "portion": "30 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 79500,
+          "observedPriceMinor": 79500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Oscietra caviar",
+          "priceMinor": 99500,
+          "portion": "30 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 99500,
+          "observedPriceMinor": 99500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Oscietra caviar",
+          "priceMinor": 365000,
+          "portion": "125 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Beluga caviar",
+          "priceMinor": 270000,
+          "portion": "30 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 270000,
+          "observedPriceMinor": 270000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Skaldjursplateau",
+          "priceMinor": 129500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 129500,
+          "observedPriceMinor": 129500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Hummer Kanada",
+          "priceMinor": 45000,
+          "portion": "1/2",
+          "publishEligible": false,
+          "reviewedPriceMinor": 45000,
+          "observedPriceMinor": 45000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Hummer Kanada",
+          "priceMinor": 75000,
+          "portion": "1/1",
+          "publishEligible": false,
+          "reviewedPriceMinor": 75000,
+          "observedPriceMinor": 75000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Krabba Norge",
+          "priceMinor": 17500,
+          "portion": "1/2",
+          "publishEligible": false,
+          "reviewedPriceMinor": 17500,
+          "observedPriceMinor": 17500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Krabba Norge",
+          "priceMinor": 29500,
+          "portion": "1/1",
+          "publishEligible": false,
+          "reviewedPriceMinor": 29500,
+          "observedPriceMinor": 29500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Snökrabba",
+          "priceMinor": 27500,
+          "portion": "one piece",
+          "publishEligible": false,
+          "reviewedPriceMinor": 27500,
+          "observedPriceMinor": null,
+          "status": "not-listed-in-observed-menu"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Färska räkor",
+          "priceMinor": 32500,
+          "portion": "one handful",
+          "publishEligible": false,
+          "reviewedPriceMinor": 32500,
+          "observedPriceMinor": 32500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Le Gris Nr 3",
+          "priceMinor": 5500,
+          "portion": "per piece",
+          "publishEligible": false,
+          "reviewedPriceMinor": 5500,
+          "observedPriceMinor": 5500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Friandise Nr 4",
+          "priceMinor": 6000,
+          "portion": "per piece",
+          "publishEligible": false,
+          "reviewedPriceMinor": 6000,
+          "observedPriceMinor": 6000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Speciale Nr 3",
+          "priceMinor": 6500,
+          "portion": "per piece",
+          "publishEligible": false,
+          "reviewedPriceMinor": 6500,
+          "observedPriceMinor": 6500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron l'Ultime Nr 2",
+          "priceMinor": 7500,
+          "portion": "per piece",
+          "publishEligible": false,
+          "reviewedPriceMinor": 7500,
+          "observedPriceMinor": 7500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Fine de Claire Nr 4",
+          "priceMinor": 22000,
+          "portion": "6 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 22000,
+          "observedPriceMinor": 22000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Fine de Claire Nr 4",
+          "priceMinor": 39500,
+          "portion": "12 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 39500,
+          "observedPriceMinor": 39500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostron Fine de Claire Nr 4",
+          "priceMinor": 75000,
+          "portion": "24 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 75000,
+          "observedPriceMinor": 75000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjur",
+          "name": "Ostronplateau special",
+          "priceMinor": 39000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 39000,
+          "observedPriceMinor": 39000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Plat du jour",
+          "name": "Fiskgryta",
+          "priceMinor": 26500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 26500,
+          "observedPriceMinor": null,
+          "status": "not-listed-in-observed-menu"
+        },
+        {
+          "section": "Plat du jour",
+          "name": "Räksallad",
+          "priceMinor": 35500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 35500,
+          "observedPriceMinor": 35500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Vegetariskt",
+          "name": "Pasta cavatelli",
+          "priceMinor": 28500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 28500,
+          "observedPriceMinor": 28500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Halstrad röding",
+          "priceMinor": 42500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 42500,
+          "observedPriceMinor": 42500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Sjötunga Walewska",
+          "priceMinor": 120000,
+          "note": "Total for two",
+          "publishEligible": false,
+          "reviewedPriceMinor": 120000,
+          "observedPriceMinor": 120000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Halstrad gös",
+          "priceMinor": 49500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 49500,
+          "observedPriceMinor": 49500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Fiskgratäng",
+          "priceMinor": 38500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 38500,
+          "observedPriceMinor": 38500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Pocherad torsk",
+          "priceMinor": 57500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 57500,
+          "observedPriceMinor": 57500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Gravad regnbågslax",
+          "priceMinor": 37500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 37500,
+          "observedPriceMinor": 37500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Kryddstekt oxkind",
+          "priceMinor": 39500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 39500,
+          "observedPriceMinor": 39500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Grillad entrecôte",
+          "priceMinor": 69500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 69500,
+          "observedPriceMinor": 69500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Råbiff",
+          "priceMinor": 33500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 33500,
+          "observedPriceMinor": 33500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Prinsesstårta",
+          "priceMinor": 17500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 17500,
+          "observedPriceMinor": 17500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Baba au rhum",
+          "priceMinor": 15500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15500,
+          "observedPriceMinor": 15500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Crema Catalana",
+          "priceMinor": 15500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15500,
+          "observedPriceMinor": 15500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Crème brûlée",
+          "priceMinor": 13000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 13000,
+          "observedPriceMinor": 13000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Vaniljglass med punsch",
+          "priceMinor": 11500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 11500,
+          "observedPriceMinor": 11500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Vaniljglass med baerii caviar",
+          "priceMinor": 28500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 28500,
+          "observedPriceMinor": 28500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Citronsorbet",
+          "priceMinor": 6500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 6500,
+          "observedPriceMinor": 6500,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Plopp pralin",
+          "priceMinor": 6000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 6000,
+          "observedPriceMinor": 6000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Chokladtryffel",
+          "priceMinor": 6500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 6500,
+          "observedPriceMinor": 6500,
+          "status": "amount-matches"
+        }
+      ],
+      "observedMenuDate": "2026-12-08",
+      "newCandidate": {
+        "name": "Blodpudding",
+        "section": "Plat du jour",
+        "priceMinor": 26500,
+        "publishEligible": false
+      },
+      "notes": "Daily menu date differs from current day; no same-day proof. Three prior offers absent; no permanent deletion."
+    },
+    {
+      "slug": "krua-thai-skolavordustigur-reykjavik",
+      "service": "a-la-carte",
+      "source": "https://kruathai.is/en/menu",
+      "baselinePath": "docs/nordic-wave-13-food-review-2026-12-03.json",
+      "baselineBlobSha": "68266c2fa5ba20fc31fc3b8d791a5fd980caf5fb",
+      "currency": "ISK",
+      "reviewed": 49,
+      "matched": 49,
+      "rows": [
+        {
+          "section": "Numbered food menu",
+          "name": "1 Kaw Pad",
+          "priceMinor": 350000,
+          "variant": "chicken, shrimp or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 350000,
+          "observedPriceMinor": 350000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "1 Kaw Pad",
+          "priceMinor": 390000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 390000,
+          "observedPriceMinor": 390000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "2 Pad Thai",
+          "priceMinor": 360000,
+          "variant": "chicken",
+          "publishEligible": false,
+          "reviewedPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "2 Pad Thai",
+          "priceMinor": 390000,
+          "variant": "shrimp",
+          "publishEligible": false,
+          "reviewedPriceMinor": 390000,
+          "observedPriceMinor": 390000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "3 Kuayda Pad",
+          "priceMinor": 350000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 350000,
+          "observedPriceMinor": 350000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "3 Kuayda Pad",
+          "priceMinor": 390000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 390000,
+          "observedPriceMinor": 390000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "4 Keang pad deang",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "4 Keang pad deang",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "5 Keang keao wan",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "5 Keang keao wan",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "6 Panang",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "6 Panang",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "7 Yellow curry",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "7 Yellow curry",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "8 Massamann",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "8 Massamann",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "17 Meat in oyster sauce and ginger",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "17 Meat in oyster sauce and ginger",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "20 Meat in oyster sauce",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "20 Meat in oyster sauce",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "21 Pad Grapow",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "21 Pad Grapow",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "23 Meat in cashew nut",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "23 Meat in cashew nut",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "30 Panang Thai style",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "30 Panang Thai style",
+          "priceMinor": 405000,
+          "variant": "beef or lamb",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "9 Tom ka gai",
+          "priceMinor": 360000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "10 Tom yam gung",
+          "priceMinor": 370000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 370000,
+          "observedPriceMinor": 370000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "11 Tom yam gai",
+          "priceMinor": 360000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "12 Tom yam talay",
+          "priceMinor": 375000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "13 Spring rolls",
+          "priceMinor": 285000,
+          "variant": "chicken or vegetables",
+          "publishEligible": false,
+          "reviewedPriceMinor": 285000,
+          "observedPriceMinor": 285000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "13a Gyoza",
+          "priceMinor": 285000,
+          "variant": "shrimp, chicken or vegetable",
+          "publishEligible": false,
+          "reviewedPriceMinor": 285000,
+          "observedPriceMinor": 285000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "15 Deep fried shrimps",
+          "priceMinor": 315000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 315000,
+          "observedPriceMinor": 315000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "16 Sweet & sour sauce",
+          "priceMinor": 365000,
+          "variant": "chicken or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 365000,
+          "observedPriceMinor": 365000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "24 Deep fried fish",
+          "priceMinor": 345000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 345000,
+          "observedPriceMinor": 345000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "24B Deep fried chicken or pork",
+          "priceMinor": 345000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 345000,
+          "observedPriceMinor": 345000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "25 Health dish",
+          "priceMinor": 345000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 345000,
+          "observedPriceMinor": 345000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "26 Satay special",
+          "priceMinor": 359000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 359000,
+          "observedPriceMinor": 359000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "27 Fried egg noodles",
+          "priceMinor": 360000,
+          "variant": "chicken and vegetables",
+          "publishEligible": false,
+          "reviewedPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "28 Fried egg noodles",
+          "priceMinor": 360000,
+          "variant": "vegetables and tofu",
+          "publishEligible": false,
+          "reviewedPriceMinor": 360000,
+          "observedPriceMinor": 360000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "31 Chu chii",
+          "priceMinor": 375000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "32 Pla lad prik kaeng",
+          "priceMinor": 375000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 375000,
+          "observedPriceMinor": 375000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "36 Nam tok",
+          "priceMinor": 405000,
+          "variant": "beef or pork",
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "37 Yam nua",
+          "priceMinor": 405000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 405000,
+          "observedPriceMinor": 405000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "39 Noodle soup",
+          "priceMinor": 340000,
+          "variant": "beef, pork or chicken",
+          "publishEligible": false,
+          "reviewedPriceMinor": 340000,
+          "observedPriceMinor": 340000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "41 Som tam thai",
+          "priceMinor": 299000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "43 Chicken Thai Style",
+          "priceMinor": 380000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 380000,
+          "observedPriceMinor": 380000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "44 Kraprao + egg",
+          "priceMinor": 380000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 380000,
+          "observedPriceMinor": 380000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Numbered food menu",
+          "name": "45 Healthy Rice",
+          "priceMinor": 380000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 380000,
+          "observedPriceMinor": 380000,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "24B 3450 ISK; 42 has malformed price '380 0' and remains excluded; shared menu branch applicability unresolved. Children excluded from this batch."
+    },
+    {
+      "slug": "saeta-svinid-hafnarstraeti-reykjavik",
+      "service": "dinner",
+      "source": "https://saetasvinid.is/en/food/kvold/",
+      "baselinePath": "docs/nordic-wave-5-food-review-2026-12-01.json",
+      "baselineBlobSha": "553849124de831dacdc19abfc00a8ff612c6be6f",
+      "currency": "ISK",
+      "reviewed": 45,
+      "matched": 45,
+      "rows": [
+        {
+          "section": "Snacks",
+          "name": "Bread basket",
+          "priceMinor": 149000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 149000,
+          "observedPriceMinor": 149000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Snacks",
+          "name": "Caramel popcorn",
+          "priceMinor": 189000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Snacks",
+          "name": "Avocado fries",
+          "priceMinor": 299000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Snacks",
+          "name": "Hot smoked pollock dip",
+          "priceMinor": 299000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Snacks",
+          "name": "Mixed spicy nuts",
+          "priceMinor": 189000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Snacks",
+          "name": "Waffle fries",
+          "priceMinor": 179000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 179000,
+          "observedPriceMinor": 179000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Snacks",
+          "name": "Caviar fries",
+          "priceMinor": 399000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 399000,
+          "observedPriceMinor": 399000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Snacks",
+          "name": "Olives",
+          "priceMinor": 189000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 189000,
+          "observedPriceMinor": 189000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Snacks",
+          "name": "Bang bang broccoli",
+          "priceMinor": 299000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Snacks",
+          "name": "Pig candy",
+          "priceMinor": 299000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 299000,
+          "observedPriceMinor": 299000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Cod tacos",
+          "priceMinor": 449000,
+          "portion": "2 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Seared scallops",
+          "priceMinor": 439000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 439000,
+          "observedPriceMinor": 439000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Buffalo chicken wings",
+          "priceMinor": 419000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 419000,
+          "observedPriceMinor": 419000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Beef carpaccio",
+          "priceMinor": 439000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 439000,
+          "observedPriceMinor": 439000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Captain Gummi's seafood soup",
+          "priceMinor": 449000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Arctic char flatbread",
+          "priceMinor": 449000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 449000,
+          "observedPriceMinor": 449000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Tiger shrimps",
+          "priceMinor": 439000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 439000,
+          "observedPriceMinor": 439000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Horse tartare",
+          "priceMinor": 439000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 439000,
+          "observedPriceMinor": 439000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Canadian lobster",
+          "priceMinor": 399000,
+          "portion": "1 pc",
+          "publishEligible": false,
+          "reviewedPriceMinor": 399000,
+          "observedPriceMinor": 399000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Canadian lobster",
+          "priceMinor": 699000,
+          "portion": "2 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 699000,
+          "observedPriceMinor": 699000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Canadian lobster",
+          "priceMinor": 999000,
+          "portion": "3 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 999000,
+          "observedPriceMinor": 999000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Small courses",
+          "name": "Wagyu rib eye",
+          "priceMinor": 899000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 899000,
+          "observedPriceMinor": 899000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Jackfruit burrito",
+          "priceMinor": 549000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 549000,
+          "observedPriceMinor": 549000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Grilled salmon",
+          "priceMinor": 749000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 749000,
+          "observedPriceMinor": 749000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Ling",
+          "priceMinor": 729000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 729000,
+          "observedPriceMinor": 729000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Iberico pork cheeks",
+          "priceMinor": 769000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 769000,
+          "observedPriceMinor": 769000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Sæta svínið burger",
+          "priceMinor": 499000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Vegan BBQ burger",
+          "priceMinor": 499000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 499000,
+          "observedPriceMinor": 499000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Chicken Caesar salad",
+          "priceMinor": 589000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 589000,
+          "observedPriceMinor": 589000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Baby back ribs",
+          "priceMinor": 799000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 799000,
+          "observedPriceMinor": 799000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Lamb shoulder",
+          "priceMinor": 1189000,
+          "portion": "800–900 g",
+          "note": "May be shared by two",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1189000,
+          "observedPriceMinor": 1189000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Lamb rump steak",
+          "priceMinor": 899000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 899000,
+          "observedPriceMinor": 899000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Rib eye",
+          "priceMinor": 1189000,
+          "portion": "approx. 400 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1189000,
+          "observedPriceMinor": 1189000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Beef tenderloin",
+          "priceMinor": 989000,
+          "portion": "200 g",
+          "publishEligible": false,
+          "reviewedPriceMinor": 989000,
+          "observedPriceMinor": 989000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Surf & turf",
+          "priceMinor": 1389000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1389000,
+          "observedPriceMinor": 1389000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main courses",
+          "name": "Tomahawk",
+          "priceMinor": 1590000,
+          "portion": "approx. 1.2 kg",
+          "publishEligible": false,
+          "reviewedPriceMinor": 1590000,
+          "observedPriceMinor": 1590000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Sticky toffee pudding",
+          "priceMinor": 289000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 289000,
+          "observedPriceMinor": 289000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Crowberry cheesecake",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Devil's food cake",
+          "priceMinor": 359000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 359000,
+          "observedPriceMinor": 359000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Kleinur",
+          "priceMinor": 319000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 319000,
+          "observedPriceMinor": 319000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Þristur brownie",
+          "priceMinor": 379000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 379000,
+          "observedPriceMinor": 379000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Vegan strawberry lemon cheesecake",
+          "priceMinor": 339000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 339000,
+          "observedPriceMinor": 339000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Cream puff",
+          "priceMinor": 149000,
+          "portion": "raspberry",
+          "publishEligible": false,
+          "reviewedPriceMinor": 149000,
+          "observedPriceMinor": 149000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Cream puff",
+          "priceMinor": 149000,
+          "portion": "Nóa Kropp",
+          "publishEligible": false,
+          "reviewedPriceMinor": 149000,
+          "observedPriceMinor": 149000,
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Cream puff",
+          "priceMinor": 149000,
+          "portion": "caramel",
+          "publishEligible": false,
+          "reviewedPriceMinor": 149000,
+          "observedPriceMinor": 149000,
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Cod tacos 2 pcs explicitly confirmed; all reviewed portions and sharing condition match. Excluded burger add-ons unchanged."
+    }
+  ],
+  "notes": [
+    "Manual public web text transcription compared against reviewed source rows. No raw HTTP digest or successful reader proof. No production changes."
+  ]
+}

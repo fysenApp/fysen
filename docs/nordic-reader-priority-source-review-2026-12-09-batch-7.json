@@ -1,0 +1,1164 @@
+{
+  "status": "manual-web-text-comparison-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewDate": "2026-12-09",
+  "reviewed": 100,
+  "matchingAmountsAndIdentities": 97,
+  "groups": [
+    {
+      "slug": "bistro-bestick-bryggargatan-stockholm",
+      "service": "a-la-carte",
+      "source": "https://bistrobestick.se/a-la-carte",
+      "baselinePath": "docs/nordic-wave-12-bestick-review-2026-12-07.json",
+      "baselineBlobSha": "bf323d6c3ea47faa15eff77d83c9878d5a15f1ee",
+      "currency": "SEK",
+      "reviewed": 21,
+      "matched": 20,
+      "rows": [
+        {
+          "section": "Tilltugg",
+          "name": "Nocellara oliver",
+          "priceMinor": 6500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 6500,
+          "observedPriceMinor": 6500,
+          "observedName": "Nocellara oliver",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Tilltugg",
+          "name": "Maraconamandlar",
+          "priceMinor": 6500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 6500,
+          "observedPriceMinor": 6500,
+          "observedName": "Maraconamandlar",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Tilltugg",
+          "name": "Prosciutto",
+          "priceMinor": 13500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 13500,
+          "observedPriceMinor": 13500,
+          "observedName": "Prosciutto",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Sotad lax",
+          "priceMinor": 17500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 17500,
+          "observedPriceMinor": 17500,
+          "observedName": "Sotad lax",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Bistrons kantarelltoast",
+          "priceMinor": 18000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18000,
+          "observedPriceMinor": 18000,
+          "observedName": "Bistrons svamptoast",
+          "status": "identity-or-title-changed"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Råskuren tonfisk",
+          "priceMinor": 18500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18500,
+          "observedPriceMinor": 18500,
+          "observedName": "Råskuren tonfisk",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Förrätter",
+          "name": "Tartar på oxe",
+          "priceMinor": 16500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16500,
+          "observedPriceMinor": 16500,
+          "observedName": "Tartar på oxe",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Eldad röding",
+          "priceMinor": 36500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 36500,
+          "observedPriceMinor": 36500,
+          "observedName": "Eldad röding",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Torskrygg",
+          "priceMinor": 36500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 36500,
+          "observedPriceMinor": 36500,
+          "observedName": "Torskrygg",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Hängmörad ryggbiff",
+          "priceMinor": 36500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 36500,
+          "observedPriceMinor": 36500,
+          "observedName": "Hängmörad ryggbiff",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Lammrostbiff",
+          "priceMinor": 35500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 35500,
+          "observedPriceMinor": 35500,
+          "observedName": "Lammrostbiff",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Kryddstekt Iberico-kotlett",
+          "priceMinor": 33500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 33500,
+          "observedPriceMinor": 33500,
+          "observedName": "Kryddstekt Iberico-kotlett",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Bistrons handrullade köttbullar",
+          "priceMinor": 31500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 31500,
+          "observedPriceMinor": 31500,
+          "observedName": "Bistrons handrullade köttbullar",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Varmrätter",
+          "name": "Råstekt broccoli",
+          "priceMinor": 27500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 27500,
+          "observedPriceMinor": 27500,
+          "observedName": "Råstekt broccoli",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Variation på hallon",
+          "priceMinor": 16000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16000,
+          "observedPriceMinor": 16000,
+          "observedName": "Variation på hallon",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Choklad-romkaka",
+          "priceMinor": 16500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16500,
+          "observedPriceMinor": 16500,
+          "observedName": "Choklad-romkaka",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Crème brûlée",
+          "priceMinor": 12500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 12500,
+          "observedPriceMinor": 12500,
+          "observedName": "Crème brûlée",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Crème brûlée med parmesan och tryffel",
+          "priceMinor": 15500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15500,
+          "observedPriceMinor": 15500,
+          "observedName": "Crème brûlée med parmesan och tryffel",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserter",
+          "name": "Bistrons chokladtryffel",
+          "priceMinor": 5500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 5500,
+          "observedPriceMinor": 5500,
+          "observedName": "Bistrons chokladtryffel",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menyer",
+          "name": "3-rätters",
+          "priceMinor": 62000,
+          "note": "Per person",
+          "publishEligible": false,
+          "reviewedPriceMinor": 62000,
+          "observedPriceMinor": 62000,
+          "observedName": "3-rätters",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menyer",
+          "name": "5-rätters",
+          "priceMinor": 89500,
+          "note": "Per person",
+          "publishEligible": false,
+          "reviewedPriceMinor": 89500,
+          "observedPriceMinor": 89500,
+          "observedName": "5-rätters",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Official menu today; kantarelltoast now labelled svamptoast. Do not infer same ingredient identity. Both crème brûlée variants and per-person set menus retained."
+    },
+    {
+      "slug": "hommage-stockholm",
+      "service": "a-la-carte",
+      "source": "https://hommage.se/meny/",
+      "baselinePath": "docs/nordic-wave-24-food-review-2026-12-03.json",
+      "baselineBlobSha": "8ed5c826a6f83a5ec3335c276d1c5c673c5c8252",
+      "currency": "SEK",
+      "reviewed": 20,
+      "matched": 19,
+      "rows": [
+        {
+          "section": "Hors d'oeuvres",
+          "name": "Manzanillaoliver",
+          "priceMinor": 6500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 6500,
+          "observedPriceMinor": 6500,
+          "observedName": "Manzanillaoliver",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Hors d'oeuvres",
+          "name": "Tre sorters charcuterier",
+          "priceMinor": 7500,
+          "portion": "per person",
+          "publishEligible": false,
+          "reviewedPriceMinor": 7500,
+          "observedPriceMinor": 7500,
+          "observedName": "Tre sorters charcuterier",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Hors d'oeuvres",
+          "name": "Ostron Fine de Claire",
+          "priceMinor": 4000,
+          "portion": "1 pc",
+          "publishEligible": false,
+          "reviewedPriceMinor": 4000,
+          "observedPriceMinor": 4000,
+          "observedName": "Ostron Fine de Claire",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Hors d'oeuvres",
+          "name": "Ostron Fine de Claire",
+          "priceMinor": 10500,
+          "portion": "3 pcs",
+          "publishEligible": false,
+          "reviewedPriceMinor": 10500,
+          "observedPriceMinor": 10500,
+          "observedName": "Ostron Fine de Claire",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Hors d'oeuvres",
+          "name": "Gratinerade ostron",
+          "priceMinor": 5000,
+          "portion": "per piece",
+          "publishEligible": false,
+          "reviewedPriceMinor": 5000,
+          "observedPriceMinor": 5000,
+          "observedName": "Gratinerade ostron",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Entrées",
+          "name": "Tartare",
+          "priceMinor": 16500,
+          "portion": "starter",
+          "publishEligible": false,
+          "reviewedPriceMinor": 16500,
+          "observedPriceMinor": 16500,
+          "observedName": "Tartare",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Entrées",
+          "name": "Brandade",
+          "priceMinor": 20500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 20500,
+          "observedPriceMinor": 20500,
+          "observedName": "Brandade",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Entrées",
+          "name": "Bisque",
+          "priceMinor": 19500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "observedName": "Bisque",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Entrées",
+          "name": "Oeuf",
+          "priceMinor": 18000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 18000,
+          "observedPriceMinor": 18000,
+          "observedName": "Oeuf",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Entrées",
+          "name": "Rillettes",
+          "priceMinor": 14500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 14500,
+          "observedPriceMinor": 14500,
+          "observedName": "Rillettes",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Entrées",
+          "name": "Fromage de la maison",
+          "priceMinor": 13500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 13500,
+          "observedPriceMinor": 13500,
+          "observedName": "Fromage de la maison",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Plats Principaux",
+          "name": "Légumes",
+          "priceMinor": 29500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 29500,
+          "observedPriceMinor": 29500,
+          "observedName": "Tartiflette",
+          "status": "identity-or-title-changed"
+        },
+        {
+          "section": "Les Plats Principaux",
+          "name": "Tartare",
+          "priceMinor": 29500,
+          "portion": "main",
+          "publishEligible": false,
+          "reviewedPriceMinor": 29500,
+          "observedPriceMinor": 29500,
+          "observedName": "Tartare",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Plats Principaux",
+          "name": "Bavette",
+          "priceMinor": 35000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 35000,
+          "observedPriceMinor": 35000,
+          "observedName": "Bavette",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Plats Principaux",
+          "name": "Entrecôte",
+          "priceMinor": 45500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 45500,
+          "observedPriceMinor": 45500,
+          "observedName": "Entrecôte",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Plats Principaux",
+          "name": "Tête-à-tête",
+          "priceMinor": 35000,
+          "portion": "per person",
+          "publishEligible": false,
+          "reviewedPriceMinor": 35000,
+          "observedPriceMinor": 35000,
+          "observedName": "Tête-à-tête",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Desserts",
+          "name": "Crème brûlée",
+          "priceMinor": 12500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 12500,
+          "observedPriceMinor": 12500,
+          "observedName": "Crème brûlée",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Desserts",
+          "name": "Frangipane",
+          "priceMinor": 12000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 12000,
+          "observedPriceMinor": 12000,
+          "observedName": "Frangipane",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Desserts",
+          "name": "Meringue suisse",
+          "priceMinor": 12500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 12500,
+          "observedPriceMinor": 12500,
+          "observedName": "Meringue suisse",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Les Desserts",
+          "name": "Ost",
+          "priceMinor": 7000,
+          "portion": "1 piece",
+          "publishEligible": false,
+          "reviewedPriceMinor": 7000,
+          "observedPriceMinor": 7000,
+          "observedName": "Ost",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Official menu today; Légumes replaced by Tartiflette. Menu footer closure 24 Dec–4 Jan; prior contact-page discrepancy unresolved."
+    },
+    {
+      "slug": "bistro-ego-korkeavuorenkatu-helsinki",
+      "service": "a-la-carte",
+      "source": "https://ego-ravintola.fi/menu/",
+      "baselinePath": "docs/nordic-wave-22-food-review-2026-12-03.json",
+      "baselineBlobSha": "0d89a07bab5e705cb2df1f570bd284f6e621800a",
+      "currency": "EUR",
+      "reviewed": 14,
+      "matched": 14,
+      "rows": [
+        {
+          "section": "Entrées",
+          "name": "Céleri",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "observedName": "Céleri",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Entrées",
+          "name": "Crudo",
+          "priceMinor": 2200,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2200,
+          "observedPriceMinor": 2200,
+          "observedName": "Crudo",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Entrées",
+          "name": "Tataki",
+          "priceMinor": 1800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1800,
+          "observedPriceMinor": 1800,
+          "observedName": "Tataki",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Plats",
+          "name": "Tofu",
+          "priceMinor": 2600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2600,
+          "observedPriceMinor": 2600,
+          "observedName": "Tofu",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Plats",
+          "name": "Ris de Veau",
+          "priceMinor": 3200,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3200,
+          "observedPriceMinor": 3200,
+          "observedName": "Ris de Veau",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Plats",
+          "name": "Cabillaud",
+          "priceMinor": 3600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3600,
+          "observedPriceMinor": 3600,
+          "observedName": "Cabillaud",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Pomme",
+          "priceMinor": 1500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1500,
+          "observedPriceMinor": 1500,
+          "observedName": "Pomme",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Yuzu",
+          "priceMinor": 1600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1600,
+          "observedPriceMinor": 1600,
+          "observedName": "Yuzu",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Desserts",
+          "name": "Fromages Francais",
+          "priceMinor": 1100,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1100,
+          "observedPriceMinor": 1100,
+          "observedName": "Fromages Francais",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menu du Chef individual dishes",
+          "name": "Foie",
+          "priceMinor": 1500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1500,
+          "observedPriceMinor": 1500,
+          "observedName": "Foie",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menu du Chef individual dishes",
+          "name": "Thon",
+          "priceMinor": 1800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1800,
+          "observedPriceMinor": 1800,
+          "observedName": "Thon",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menu du Chef individual dishes",
+          "name": "Soubise",
+          "priceMinor": 2100,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2100,
+          "observedPriceMinor": 2100,
+          "observedName": "Soubise",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menu du Chef individual dishes",
+          "name": "Joue de veau",
+          "priceMinor": 2800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2800,
+          "observedPriceMinor": 2800,
+          "observedName": "Joue de veau",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menu du Chef individual dishes",
+          "name": "Ganache",
+          "priceMinor": 1400,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1400,
+          "observedPriceMinor": 1400,
+          "observedName": "Ganache",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Official menu updated Dec 5; Monday–Saturday 17–24, Christmas lunch 7–22 Dec 11:30–15. Chef dishes separately priced."
+    },
+    {
+      "slug": "bistro-ego-korkeavuorenkatu-helsinki",
+      "service": "dinner-set-menu",
+      "source": "https://ego-ravintola.fi/menu/",
+      "baselinePath": "docs/nordic-wave-22-food-review-2026-12-03.json",
+      "baselineBlobSha": "0d89a07bab5e705cb2df1f570bd284f6e621800a",
+      "currency": "EUR",
+      "reviewed": 3,
+      "matched": 3,
+      "rows": [
+        {
+          "section": "Menu du Chef",
+          "name": "Menu du Chef",
+          "priceMinor": 4900,
+          "portion": "3 courses",
+          "publishEligible": false,
+          "reviewedPriceMinor": 4900,
+          "observedPriceMinor": 4900,
+          "observedName": "Menu du Chef",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menu du Chef",
+          "name": "Menu du Chef",
+          "priceMinor": 5900,
+          "portion": "4 courses",
+          "publishEligible": false,
+          "reviewedPriceMinor": 5900,
+          "observedPriceMinor": 5900,
+          "observedName": "Menu du Chef",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menu du Chef",
+          "name": "Menu du Chef",
+          "priceMinor": 6900,
+          "portion": "5 courses",
+          "publishEligible": false,
+          "reviewedPriceMinor": 6900,
+          "observedPriceMinor": 6900,
+          "observedName": "Menu du Chef",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Three, four and five course prices explicitly listed. Ordinary service holiday calendar still unverified."
+    },
+    {
+      "slug": "manala-dagmarinkatu-helsinki",
+      "service": "a-la-carte",
+      "source": "https://www.manala.fi/menu/main-courses/",
+      "baselinePath": "docs/nordic-wave-14-food-review-2026-12-03.json",
+      "baselineBlobSha": "e4f5004ec03042e1656863cabf75d4112da68973",
+      "currency": "EUR",
+      "reviewed": 13,
+      "matched": 13,
+      "rows": [
+        {
+          "section": "Main Courses",
+          "name": "Pumpkin gnocchi",
+          "priceMinor": 2400,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2400,
+          "observedPriceMinor": 2400,
+          "observedName": "Pumpkin gnocchi",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Pan fried fish",
+          "priceMinor": 3100,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3100,
+          "observedPriceMinor": 3100,
+          "observedName": "Pan fried fish",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Chicken & bacon terrine",
+          "priceMinor": 2800,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2800,
+          "observedPriceMinor": 2800,
+          "observedName": "Chicken & bacon terrine",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Flank steak",
+          "priceMinor": 3600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3600,
+          "observedPriceMinor": 3600,
+          "observedName": "Flank steak",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Traditional pan fried liver",
+          "priceMinor": 2900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2900,
+          "observedPriceMinor": 2900,
+          "observedName": "Traditional pan fried liver",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Sautéed reindeer",
+          "priceMinor": 2950,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2950,
+          "observedPriceMinor": 2950,
+          "observedName": "Sautéed reindeer",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Vegan burger",
+          "priceMinor": 2150,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2150,
+          "observedPriceMinor": 2150,
+          "observedName": "Vegan burger",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Manala’s burger",
+          "priceMinor": 2150,
+          "note": "Beef or chicken",
+          "publishEligible": false,
+          "reviewedPriceMinor": 2150,
+          "observedPriceMinor": 2150,
+          "observedName": "Manala’s burger",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Girl Dinner",
+          "priceMinor": 1900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1900,
+          "observedPriceMinor": 1900,
+          "observedName": "Girl Dinner",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Salmon soup à la Manala",
+          "priceMinor": 2000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2000,
+          "observedPriceMinor": 2000,
+          "observedName": "Salmon soup à la Manala",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Snails",
+          "priceMinor": 2250,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2250,
+          "observedPriceMinor": 2250,
+          "observedName": "Snails",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Caesar salad à la Manala",
+          "priceMinor": 1950,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1950,
+          "observedPriceMinor": 1950,
+          "observedName": "Caesar salad à la Manala",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Main Courses",
+          "name": "Ranch salad",
+          "priceMinor": 2000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2000,
+          "observedPriceMinor": 2000,
+          "observedName": "Ranch salad",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "English main courses, weekday from 14:00 and weekends all day. Supplements excluded, burger beef or chicken."
+    },
+    {
+      "slug": "kajsas-fisk-hotorgshallen-stockholm",
+      "service": "a-la-carte",
+      "source": "https://kajsasfisk.se/meny/",
+      "baselinePath": "docs/nordic-wave-15-food-review-2026-12-03.json",
+      "baselineBlobSha": "d7d0e8ee36e05feca24e715fb9f7050d45d7b746",
+      "currency": "SEK",
+      "reviewed": 13,
+      "matched": 13,
+      "rows": [
+        {
+          "section": "Meny",
+          "name": "Kajsas Fisksoppa",
+          "priceMinor": 15000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15000,
+          "observedPriceMinor": 15000,
+          "observedName": "Kajsas Fisksoppa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Stekt Strömming",
+          "priceMinor": 13500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 13500,
+          "observedPriceMinor": 13500,
+          "observedName": "Stekt Strömming",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Spättafiléer",
+          "priceMinor": 16500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16500,
+          "observedPriceMinor": 16500,
+          "observedName": "Spättafiléer",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Rimmad Lax",
+          "priceMinor": 17000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 17000,
+          "observedPriceMinor": 17000,
+          "observedName": "Rimmad Lax",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Fish n Chips",
+          "priceMinor": 16000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16000,
+          "observedPriceMinor": 16000,
+          "observedName": "Fish n Chips",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Laxfjäril",
+          "priceMinor": 17000,
+          "note": "Fried or boiled",
+          "publishEligible": false,
+          "reviewedPriceMinor": 17000,
+          "observedPriceMinor": 17000,
+          "observedName": "Laxfjäril",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "LaxQueneller",
+          "priceMinor": 16500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16500,
+          "observedPriceMinor": 16500,
+          "observedName": "LaxQueneller",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Skagen Toast",
+          "priceMinor": 20000,
+          "portion": "1/1",
+          "publishEligible": false,
+          "reviewedPriceMinor": 20000,
+          "observedPriceMinor": 20000,
+          "observedName": "Skagen Toast",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Skagen Toast",
+          "priceMinor": 14500,
+          "portion": "1/2",
+          "publishEligible": false,
+          "reviewedPriceMinor": 14500,
+          "observedPriceMinor": 14500,
+          "observedName": "Skagen Toast",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Västerbottenpaj",
+          "priceMinor": 15500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 15500,
+          "observedPriceMinor": 15500,
+          "observedName": "Västerbottenpaj",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Rökt laxtoast",
+          "priceMinor": 14000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 14000,
+          "observedPriceMinor": 14000,
+          "observedName": "Rökt laxtoast",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Meny",
+          "name": "Bläckfiskringar",
+          "priceMinor": 16000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 16000,
+          "observedPriceMinor": 16000,
+          "observedName": "Bläckfiskringar",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Skaldjursmeny",
+          "name": "Ostron",
+          "priceMinor": 4200,
+          "portion": "per piece",
+          "note": "Minimum three",
+          "publishEligible": false,
+          "reviewedPriceMinor": 4200,
+          "observedPriceMinor": 4200,
+          "observedName": "Ostron",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Whole and half Skagen toast distinct, oysters per piece min three. Alcohol-combination offers excluded; exact branch applicability held."
+    },
+    {
+      "slug": "nokka-kanavaranta-helsinki",
+      "service": "a-la-carte",
+      "source": "https://nokkahelsinki.fi/menu-nokka/",
+      "baselinePath": "docs/nordic-wave-15-food-review-2026-12-03.json",
+      "baselineBlobSha": "d7d0e8ee36e05feca24e715fb9f7050d45d7b746",
+      "currency": "EUR",
+      "reviewed": 11,
+      "matched": 11,
+      "rows": [
+        {
+          "section": "Alkuruokia",
+          "name": "ITÄMERI – Katajamarinoitua silakkaa",
+          "priceMinor": 2500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2500,
+          "observedPriceMinor": 2500,
+          "observedName": "ITÄMERI – Katajamarinoitua silakkaa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruokia",
+          "name": "SVARFVARS – Paahdettua selleriä",
+          "priceMinor": 2200,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2200,
+          "observedPriceMinor": 2200,
+          "observedName": "SVARFVARS – Paahdettua selleriä",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruokia",
+          "name": "RÄNTSELMÄNSELKÄ – Porotataki",
+          "priceMinor": 2600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2600,
+          "observedPriceMinor": 2600,
+          "observedName": "RÄNTSELMÄNSELKÄ – Porotataki",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruokia",
+          "name": "BÅTSFJORD – Kuningasrapua",
+          "priceMinor": 3200,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3200,
+          "observedPriceMinor": 3200,
+          "observedName": "BÅTSFJORD – Kuningasrapua",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Alkuruokia",
+          "name": "MALMGÅRD – Metsäsieniemmer",
+          "priceMinor": 2200,
+          "publishEligible": false,
+          "reviewedPriceMinor": 2200,
+          "observedPriceMinor": 2200,
+          "observedName": "MALMGÅRD – Metsäsieniemmer",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruokia",
+          "name": "NARUSKA – Paistettua poroa",
+          "priceMinor": 4600,
+          "publishEligible": false,
+          "reviewedPriceMinor": 4600,
+          "observedPriceMinor": 4600,
+          "observedName": "NARUSKA – Paistettua poroa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruokia",
+          "name": "SUOMENLAHTI – Paistettua villikalaa",
+          "priceMinor": 3900,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3900,
+          "observedPriceMinor": 3900,
+          "observedName": "SUOMENLAHTI – Paistettua villikalaa",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Pääruokia",
+          "name": "LIETO – Friteerattua kvinoatempeä",
+          "priceMinor": 3200,
+          "publishEligible": false,
+          "reviewedPriceMinor": 3200,
+          "observedPriceMinor": 3200,
+          "observedName": "LIETO – Friteerattua kvinoatempeä",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruokia",
+          "name": "RAATTAMA – Hilla-valkosuklaamoussea",
+          "priceMinor": 1500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1500,
+          "observedPriceMinor": 1500,
+          "observedName": "RAATTAMA – Hilla-valkosuklaamoussea",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruokia",
+          "name": "MURTOLA – Hamppufinancier",
+          "priceMinor": 1500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1500,
+          "observedPriceMinor": 1500,
+          "observedName": "MURTOLA – Hamppufinancier",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Jälkiruokia",
+          "name": "HAKANIEMI – Kotimaisia juustoja",
+          "priceMinor": 1500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 1500,
+          "observedPriceMinor": 1500,
+          "observedName": "HAKANIEMI – Kotimaisia juustoja",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Explicit à la carte section separate from Menu Green: MURTOLA Hamppufinancier EUR 15. Do not require package-section Hampunsiemenfinancier title for ordinary offer."
+    },
+    {
+      "slug": "sea-horse-kapteeninkatu-helsinki",
+      "service": "set-menu",
+      "source": "https://www.seahorse.fi/menu/",
+      "baselinePath": "docs/nordic-wave-7-seahorse-review-2026-12-07.json",
+      "baselineBlobSha": "2d045b5ae8aec885a9487b2715f9ce55ed16af65",
+      "currency": "EUR",
+      "reviewed": 2,
+      "matched": 2,
+      "rows": [
+        {
+          "section": "Menu Sea Horse",
+          "name": "Menu Sea Horse",
+          "priceMinor": 5500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 5500,
+          "observedPriceMinor": 5500,
+          "observedName": "Menu Sea Horse",
+          "status": "amount-matches"
+        },
+        {
+          "section": "Menu Sea Horse",
+          "name": "Menu Sea Horse",
+          "priceMinor": 5000,
+          "portion": "vegetarian starter and main",
+          "publishEligible": false,
+          "reviewedPriceMinor": 5000,
+          "observedPriceMinor": 5000,
+          "observedName": "Menu Sea Horse",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "EUR 50 if vegetarian starter and main, vegan on request; ordinary service during Christmas lunch not established."
+    },
+    {
+      "slug": "riche-birger-jarlsgatan-stockholm",
+      "service": "weekday-lunch-special",
+      "source": "https://riche.se/meny/",
+      "baselinePath": "docs/nordic-wave-16-riche-review-2026-12-07.json",
+      "baselineBlobSha": "b6e2d69f0f8ef245c23b815296b04f9c2bc23b28",
+      "currency": "SEK",
+      "reviewed": 2,
+      "matched": 1,
+      "rows": [
+        {
+          "section": "Plat du jour",
+          "name": "Pannbiff",
+          "priceMinor": 25000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 25000,
+          "observedPriceMinor": 25000,
+          "observedName": "Knaperstekt fläsksida",
+          "status": "identity-or-title-changed"
+        },
+        {
+          "section": "Plat du jour",
+          "name": "Roslagslåda",
+          "priceMinor": 31500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 31500,
+          "observedPriceMinor": 31500,
+          "observedName": "Roslagslåda",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Monday–Friday 11:30–14:00, Pannbiff not present; pork belly now 250 SEK. Roslagslåda 315 SEK. No daily date printed."
+    },
+    {
+      "slug": "nyhavns-faergekro-kobenhavn",
+      "service": "lunch-buffet",
+      "source": "https://tholstrup.dk/nyhavns-faergekro/",
+      "baselinePath": "docs/nordic-wave-4-food-review-2026-12-01.json",
+      "baselineBlobSha": "f22bfecad28b042583c7542109af18507c7d00cd",
+      "currency": "DKK",
+      "reviewed": 1,
+      "matched": 1,
+      "rows": [
+        {
+          "section": "Sildebordet",
+          "name": "Sildebord",
+          "priceMinor": 19500,
+          "note": "Per person; do not price individual varieties",
+          "publishEligible": false,
+          "reviewedPriceMinor": 19500,
+          "observedPriceMinor": 19500,
+          "observedName": "Sildebord",
+          "status": "amount-matches"
+        }
+      ],
+      "notes": "Ordinary Sildebordet section explicitly 195 DKK/person and twelve herring specialties. Separate Christmas weekend section same price; ordinary schedule held pending calendar reconciliation."
+    }
+  ],
+  "notes": [
+    "Official web source text reviewed in this turn, mapped manually to exact baseline rows. Observed replacement dishes are not confirmed as equivalent and are not staged. No raw HTTP digest or successful reader run asserted. No canonical edits."
+  ]
+}

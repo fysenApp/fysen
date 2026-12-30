@@ -1,0 +1,12 @@
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {describe,it,expect} from "vitest";
+import {revisedSwedishRows,type SwedishRevision} from "./nordic-bestick-riche-revision.js";
+const report=JSON.parse(readFileSync(new URL("../../../docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json",import.meta.url),"utf8")) as SwedishRevision;
+const load=(path:string,service:string)=>{const raw=readFileSync(new URL("../../../"+path,import.meta.url));const rows=(JSON.parse(raw.toString("utf8")) as {restaurants:{menus:{service:string;items:Parameters<typeof revisedSwedishRows>[2]}[]}[]}).restaurants[0]!.menus.find(m=>m.service===service)!.items;return {rows,sha:createHash("sha1").update("blob "+raw.length+"\0").update(raw).digest("hex")};};
+const b=load("docs/nordic-wave-12-bestick-review-2026-12-07.json","a-la-carte"),r=load("docs/nordic-wave-16-riche-review-2026-12-07.json","weekday-lunch-special"),day="2026-12-10T12:00:00Z";
+describe("Exact held Swedish menu replacements",()=>{
+ it("retains twenty Bestick matches and one replacement without activation",()=>expect(revisedSwedishRows(report,"bestick",b.rows,b.sha,day).summary).toMatchObject({candidateOffers:21,matchingHistoricalOffers:20,activationAllowed:false,readerVerifiedAdded:0}));
+ it("retains one Riche match and one replacement on its observation day only",()=>{expect(revisedSwedishRows(report,"riche",r.rows,r.sha,day).summary).toMatchObject({candidateOffers:2,matchingHistoricalOffers:1,activationAllowed:false});expect(()=>revisedSwedishRows(report,"riche",r.rows,r.sha,"2026-12-10T23:00:00Z")).toThrow();});
+ it("rejects changed baseline, price, identity, classification, duplication and activation",()=>{for(const mutate of [(x:SwedishRevision)=>{x.activationAllowed=true;},(x:SwedishRevision)=>{x.groups[0]!.baselineBlobSha="wrong";},(x:SwedishRevision)=>{x.groups[0]!.rows[0]!.observedPriceMinor++;},(x:SwedishRevision)=>{x.groups[0]!.rows[0]!.publishEligible=true as unknown as false;},(x:SwedishRevision)=>{x.groups[0]!.rows[1]=x.groups[0]!.rows[0]!;},(x:SwedishRevision)=>{x.groups[0]!.rows.find(v=>v.name==="Bistrons kantarelltoast")!.observedName="Other";},(x:SwedishRevision)=>{x.groups[0]!.rows.find(v=>v.name==="Bistrons kantarelltoast")!.status="amount-matches";},(x:SwedishRevision)=>{x.groups[0]!.currency="ISK";}]){const copy=structuredClone(report);mutate(copy);expect(()=>revisedSwedishRows(copy,"bestick",b.rows,b.sha,day)).toThrow();}});
+});

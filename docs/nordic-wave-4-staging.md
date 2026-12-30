@@ -1,0 +1,3 @@
+# Wave 4 first subset
+
+Kolme Kruunua: 39 reviewed rows rechecked on the five linked first-party HTML pages, 7 mains, 15 starters/salads/soups, 6 classics, 5 breads and 6 desserts. All prices matched the pinned December 1 file. Separate starter and bread Toast Skagen offers retained. New read-only source probe and archive staging workflow; CI not yet run. Other 101 rows (Matarkjallarinn 39, Nyhavns Færgekro 35, Tennstopet 27) remain under review. No release authorization, no production writes. The candidate must pass fresh live verification, archive duplicate checks and reader checks; holiday service still needs confirmation before release.

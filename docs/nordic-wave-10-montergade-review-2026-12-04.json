@@ -1,0 +1,275 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "supersedes": "docs/nordic-wave-10-food-review-2026-12-01.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "montergade-kobenhavn",
+      "name": "Restaurant Møntergade",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Møntergade 19, 1116 København K, Denmark",
+      "menus": [
+        {
+          "service": "lunch",
+          "source": "https://montergade.dk/en/frokostkort",
+          "localService": "11:30–15:00",
+          "items": [
+            {
+              "section": "Set menus",
+              "name": "Small lunch menu",
+              "priceMinor": 37500,
+              "portion": "3 courses",
+              "note": "Per person",
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "Grand Christmas Menu",
+              "priceMinor": 69500,
+              "portion": "7 courses",
+              "note": "Per person; whole table; order before 15:00; expiry not stated",
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Curry herring",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Mustard herring",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Lemon pepper herring",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Christmas herring",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Red pickled herring",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Warm fried herring",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Herring",
+              "name": "Three kinds of herring",
+              "priceMinor": 25500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish & greens",
+              "name": "Egg & shrimps",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish & greens",
+              "name": "Fried plaice with remoulade",
+              "priceMinor": 19000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish & greens",
+              "name": "Fried plaice with shrimps",
+              "priceMinor": 20000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish & greens",
+              "name": "Cured salmon",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish & greens",
+              "name": "Shrimps on toast",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish & greens",
+              "name": "Spicy shrimp salad on toast",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Fish & greens",
+              "name": "Cold smoked salmon",
+              "priceMinor": 23000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meat & Poultry",
+              "name": "Chicken salad on toast",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Meat & Poultry",
+              "name": "Roastbeef",
+              "priceMinor": 18000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meat & Poultry",
+              "name": "Classic beef tartare",
+              "priceMinor": 19000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meat & Poultry",
+              "name": "Salted beef tartare",
+              "priceMinor": 20000,
+              "publishEligible": false
+            },
+            {
+              "section": "Warm dishes",
+              "name": "Duck rillettes",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Warm dishes",
+              "name": "Pork roast",
+              "priceMinor": 19000,
+              "publishEligible": false
+            },
+            {
+              "section": "Warm dishes",
+              "name": "Pariserbøf",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Sweets",
+              "name": "Gammel nok",
+              "priceMinor": 9500,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Sweets",
+              "name": "Skovland Maestro",
+              "priceMinor": 9000,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Sweets",
+              "name": "Fried Camembert",
+              "priceMinor": 11000,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Sweets",
+              "name": "Kransekage",
+              "priceMinor": 5000,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Sweets",
+              "name": "Chocolate & biscuit cake",
+              "priceMinor": 8500,
+              "publishEligible": false
+            },
+            {
+              "section": "Cheese & Sweets",
+              "name": "Risalamande",
+              "priceMinor": 9500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "dinner",
+          "source": "https://montergade.dk/en/aftenkort",
+          "localService": "Monday–Saturday 18:00–21:00",
+          "items": [
+            {
+              "section": "Starters",
+              "name": "Langoustine & pork cheeks",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Wael Tartare",
+              "priceMinor": 21500,
+              "note": "Source spelling; reconcile exact identity",
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Halibut",
+              "priceMinor": 22500,
+              "publishEligible": false,
+              "note": "2026-12-04 official menu replaces scallops at same price; supersedes Dec 1 observation"
+            },
+            {
+              "section": "Main Courses",
+              "name": "Lemon sole Walewska",
+              "priceMinor": 46500,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Venison fillet",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Tournedos Rossini",
+              "priceMinor": 48500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Cheese trolley",
+              "priceMinor": 4500,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Møntergade Dream Cake",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "French Toast",
+              "priceMinor": 12500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Risalamande",
+              "priceMinor": 9500,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Unpriced daily fish excluded. Fixed lunch packages recorded as packages, not individual courses. Seasonal expiry unconfirmed. No alcohol listings.",
+        "2026-12-04 version: Halibut replaces Scallops at 225 DKK. Historical December 1 review remains unchanged."
+      ]
+    }
+  ]
+}

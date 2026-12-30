@@ -1,0 +1,63 @@
+{
+  "status": "indexed-official-page-comparison-not-live-runner-proof",
+  "reviewDate": "2026-12-15",
+  "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+  "source": "https://konstnarsbaren.se/lunch/",
+  "currency": "SEK",
+  "baselinePath": "docs/nordic-wave-13-kb-review-2026-12-08.json",
+  "baselineBlobSha": "bb107cd0a0b3685c13a2af48057e5e23e689211a",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "sourceFreshness": "Web index crawled yesterday; page displays Monday 14 December daily special, not Tuesday 15 December. Not same bytes as CI.",
+  "weekly": {
+    "reviewed": 4,
+    "matches": 4,
+    "changes": 0,
+    "exactValidity": null,
+    "items": [
+      {
+        "section": "Veckans",
+        "name": "Oklassisk Wallenbergare",
+        "priceMinor": 32500,
+        "publishEligible": false,
+        "observedPriceMinor": 32500
+      },
+      {
+        "section": "Veckans",
+        "name": "Räksallad",
+        "priceMinor": 32500,
+        "publishEligible": false,
+        "observedPriceMinor": 32500
+      },
+      {
+        "section": "Veckans",
+        "name": "Lax",
+        "priceMinor": 33500,
+        "publishEligible": false,
+        "observedPriceMinor": 33500
+      },
+      {
+        "section": "Veckans",
+        "name": "Råbiff special",
+        "priceMinor": 32500,
+        "publishEligible": false,
+        "observedPriceMinor": 32500
+      }
+    ]
+  },
+  "datedObservation": {
+    "date": "2026-12-14",
+    "name": "KB´s viltköttbullar",
+    "priceMinor": 22500,
+    "archiveTreatment": "expired historical observation only",
+    "publishEligible": false
+  },
+  "machineFailure": {
+    "run": 49495937461,
+    "job": 152373839717,
+    "service": "weekly-lunch",
+    "error": "Missing or ambiguous heading: Räksallad"
+  },
+  "decision": "Keep all four weekly rows held pending fresh runner evidence. Do not weaken title identity, infer current week validity, or add reader credit."
+}

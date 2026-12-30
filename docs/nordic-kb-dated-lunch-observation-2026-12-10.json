@@ -1,0 +1,55 @@
+{
+  "status": "historical-dated-source-observation-not-reader-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+  "currency": "SEK",
+  "source": "https://konstnarsbaren.se/lunch/",
+  "service": "dated-lunch",
+  "reviewDate": "2026-12-10",
+  "baselinePath": "docs/nordic-wave-13-kb-review-2026-12-08.json",
+  "baselineBlobSha": "bb107cd0a0b3685c13a2af48057e5e23e689211a",
+  "baselineObservation": {
+    "date": "2026-12-08",
+    "name": "Kolja",
+    "priceMinor": 22500
+  },
+  "visibleHistoricalObservations": [
+    {
+      "date": "2026-11-23",
+      "heading": "Måndag den 23 november",
+      "name": "Rostad kycklingklubbfilé",
+      "priceMinor": 22500
+    },
+    {
+      "date": "2026-12-01",
+      "heading": "Tisdag 1 december",
+      "name": "Fish cake",
+      "priceMinor": 22500
+    },
+    {
+      "date": "2026-12-02",
+      "heading": "Onsdag 2 december",
+      "name": "Kålpudding",
+      "priceMinor": 22500
+    },
+    {
+      "date": "2026-12-03",
+      "heading": "Torsdag 3 december",
+      "name": "Fisk & skaldjursgryta",
+      "priceMinor": 22500
+    },
+    {
+      "date": "2026-12-08",
+      "heading": "Tisdag 8 december",
+      "name": "Kolja",
+      "priceMinor": 22500
+    }
+  ],
+  "notes": [
+    "Official page reviewed on 10 December; web text crawl was two days earlier, not a same-byte worker capture. Page shows historical dated specials through December 8; no December 10 special in that observation.",
+    "The source headings omit year; the year 2026 is anchored by the baseline date and the source weekday matches. Never treat an older visible special as today's availability. The weekly and permanent services retain their separate controls.",
+    "Current-day source and availability remain unverified. All historical offers remain excluded from new reader totals and activation."
+  ]
+}

@@ -1,0 +1,42 @@
+import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
+import {load} from "cheerio";
+import {HttpMenuClient} from "./http-client.js";
+import {unresolvedPricePairs} from "./nordic-held-source-diagnostics.js";
+import {extractHtmlVisibleText} from "./html-extractor.js";
+const slug="lisa-elmqvist-nybrogatan-stockholm";
+const source="https://www.lisaelmqvist.se/files/restaurang/matochvinmeny.pdf";
+const landing="https://www.lisaelmqvist.se/restaurang/restaurangmeny";
+const reviewedHash="279617e56de3e75a4fa3a66bf911d06fd569b3e4a66fa8a12cca3d4a033b5f54";
+const hold="digest-reviewed-pdf-service-availability-unverified";
+type Row={section:string;name:string;priceMinor:number;portion?:string;note?:string;page:number;publishEligible:false};
+type Review={status:string;sourceEvidence:{rawSha256:string;pageCount:number;visualPages:number[]};restaurants:{restaurantSlugCandidate:string;currency:string;city:string;menus:{service:string;source:string;sourcePage:string;items:Row[]}[]}[]};
+function need(ok:unknown,message:string):asserts ok{if(!ok)throw new Error(message);}
+async function main(){
+ const review=JSON.parse(readFileSync(new URL("../../../docs/nordic-wave-7-lisa-review-2026-12-08.json",import.meta.url),"utf8")) as Review;
+ const r=review.restaurants[0],m=r?.menus.find(m=>m.service==="a-la-carte");
+ need(review.status==="manual-source-review-only-not-production"&&review.sourceEvidence.rawSha256===reviewedHash&&review.sourceEvidence.pageCount===18&&review.sourceEvidence.visualPages.join(",")==="2,3,4,5,6"&&review.restaurants.length===1&&r?.restaurantSlugCandidate===slug&&r.currency==="SEK"&&m?.source===source&&m.sourcePage===landing&&m.items.length===77,"Invalid reviewed Lisa snapshot");
+ need(m.items.every(r=>r.publishEligible===false&&Number.isSafeInteger(r.priceMinor)&&r.priceMinor>0&&r.page>=2&&r.page<=6&&!r.note?.includes("Portion label not stated")),"Invalid food identity or price");
+ need([2,3,4,5,6].map(p=>m.items.filter(r=>r.page===p).length).join(",")==="18,20,19,12,8","Reviewed page count changed");
+ const unresolved=r.menus.filter(menu=>menu.service==="unresolved");
+ need(unresolved.length===1&&unresolved[0]!.source===source&&unresolved[0]!.sourcePage===landing,"Invalid held Lisa scope");
+ const heldRows=unresolved[0]!.items;
+ need(heldRows.every(row=>row.note==="Portion label not stated; hold"&&row.page>=2&&row.page<=6),"Invalid held Lisa page or reason");
+ const pairs=unresolvedPricePairs(heldRows,["Matjessill","Lisas hummersoppa","Gravad lax","Kanadensisk hummer","Husets tryfflar"]);
+ need(!m.items.some(row=>heldRows.some(held=>held.name===row.name&&held.section===row.section)),"Held Lisa dish overlaps approved scope");
+ const client=new HttpMenuClient();
+ const get=(url:string)=>client.fetchSource({url,userAgent:"FysenMenuBot/0.1",etag:null,lastModified:null},{maxResponseBytes:15*1024*1024});
+ const page=await get(landing);
+ need(page.kind==="content","Official menu page unavailable");
+ const $=load(page.body);
+ const text=extractHtmlVisibleText(page.body).normalize("NFKC").replace(/\s+/gu," ").toLowerCase();
+ need(text.includes("nybrogatan 31")&&text.includes("114 46 stockholm"),"Restaurant address changed");
+ const links=new Set($("a[href]").toArray().flatMap(e=>{const href=$(e).attr("href");if(!href)return [];try{return [new URL(href,landing).href];}catch{return [];}}));
+ need(links.has(source),"Reviewed PDF no longer linked by official page");
+ const pdf=await get(source);
+ need(pdf.kind==="content","PDF unavailable");
+ need(pdf.rawSha256===reviewedHash&&createHash("sha256").update(pdf.bodyBytes).digest("hex")===reviewedHash,"PDF version changed; new visual review required");
+ const items=m.items.map(r=>({...r,activationBlocked:hold,priceScope:r.section==="Side orders"?"supplement":r.note==="Total"?"total-for-two":r.portion?"portion-specific":"individual",...(r.section==="Skaldjur"?{seasonalAvailability:"subject-to-availability-and-season"}:{}),...(r.note==="Not Mondays"?{serviceDays:[2,3,4,5,6,7]}:{}),...(r.note==="Monday–Friday 11:00–17:00"?{localService:{days:[1,2,3,4,5],start:"11:00",end:"17:00",timezone:"Europe/Stockholm"}}:{}),...(r.note==="From 17:00"?{localService:{start:"17:00",timezone:"Europe/Stockholm"}}:{})}));
+ console.log(JSON.stringify({status:"reviewed-subset-not-published",publication:"none",restaurants:[{restaurantSlug:slug,city:r.city,currency:r.currency,service:m.service,sourceUrl:source,observedAt:pdf.fetchedAt,rawSha256:pdf.rawSha256,identityProof:{url:landing,rawSha256:page.rawSha256,observedAt:page.fetchedAt},visualReviewDigest:reviewedHash,items}],held:[{restaurantSlug:slug,count:heldRows.length,sourceUrl:source,reason:"Explicit portion meaning missing in reviewed PDF",visualReviewDigest:reviewedHash,activationAllowed:false,pairs}],errors:[]},null,2));
+}
+void main().catch((error:unknown)=>{console.error(error instanceof Error?error.message:String(error));process.exitCode=1;});

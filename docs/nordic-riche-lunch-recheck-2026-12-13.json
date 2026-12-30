@@ -1,0 +1,118 @@
+{
+  "status": "undated-weekday-lunch-web-recheck-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "restaurantSlug": "riche-birger-jarlsgatan-stockholm",
+  "currency": "SEK",
+  "address": "Birger Jarlsgatan 4, 114 34 Stockholm, Sweden",
+  "source": "https://riche.se/meny/",
+  "sourceRetrieval": "official Swedish web text crawled today",
+  "baselinePath": "docs/nordic-wave-16-riche-review-2026-12-07.json",
+  "baselineBlobSha": "b6e2d69f0f8ef245c23b815296b04f9c2bc23b28",
+  "candidatePath": "docs/nordic-source-revision-candidates-2026-12-10-bestick-riche.json",
+  "candidateBlobSha": "4356d75f5a1cbbc263e0cec5cfc261e5422547ff",
+  "evidenceHead": "886dd14e9a76e9441537ddc21a07bcb8d95cadeb",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "service": "weekday-lunch-special",
+  "localService": {
+    "weekdays": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "start": "11:30",
+    "end": "14:00",
+    "timezone": "Europe/Stockholm"
+  },
+  "sourceDeclaredWeek": null,
+  "validFrom": null,
+  "validUntil": null,
+  "items": [
+    {
+      "section": "Plat du jour",
+      "name": "Steak frites",
+      "priceMinor": 27500,
+      "sourceDescription": "Choronsås, grönsallad, rödvinssky och pommes frites",
+      "classification": "new-dish-identity",
+      "publishEligible": false
+    },
+    {
+      "section": "Plat du jour",
+      "name": "Roslagslåda",
+      "priceMinor": 31500,
+      "sourceDescription": "Strömming, anjovis, potatis och löjrom",
+      "classification": "historical-title-and-amount-match",
+      "publishEligible": false
+    }
+  ],
+  "historicalObservations": [
+    {
+      "reviewDate": "2026-12-07",
+      "items": [
+        {
+          "section": "Plat du jour",
+          "name": "Pannbiff",
+          "priceMinor": 25000,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour",
+          "name": "Roslagslåda",
+          "priceMinor": 31500,
+          "publishEligible": false
+        }
+      ]
+    },
+    {
+      "reviewDate": "2026-12-10",
+      "items": [
+        {
+          "section": "Plat du jour",
+          "name": "Pannbiff",
+          "priceMinor": 25000,
+          "publishEligible": false,
+          "reviewedPriceMinor": 25000,
+          "observedName": "Viltwallenbergare på kronhjort",
+          "observedPriceMinor": 26000,
+          "status": "identity-or-title-review-required"
+        },
+        {
+          "section": "Plat du jour",
+          "name": "Roslagslåda",
+          "priceMinor": 31500,
+          "publishEligible": false,
+          "reviewedPriceMinor": 31500,
+          "observedName": "Roslagslåda",
+          "observedPriceMinor": 31500,
+          "status": "amount-matches"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "current": 2,
+    "unchangedHistoricalTitleAndPrice": 1,
+    "newIdentity": 1,
+    "otherHistoricalOffersPreserved": 101
+  },
+  "otherServices": [
+    {
+      "service": "a-la-carte",
+      "offers": 63,
+      "action": "unchanged-not-newly-counted"
+    },
+    {
+      "service": "weekend-brunch",
+      "offers": 38,
+      "action": "unchanged-not-newly-counted"
+    }
+  ],
+  "notes": [
+    "Direct official menu text lists Steak frites 275 SEK and Roslagslåda 315 SEK under the weekday Plat du jour heading. The three observed main dish versions are distinct identities, not inflation measurements for a single dish.",
+    "No source-declared date or week. The review date is Sunday, outside stated weekday lunch hours. Do not infer availability on Monday 14 December or reuse as a permanent price.",
+    "Manual web text is not a same-byte worker result or archive reader verification. Historical records and ordinary/brunch services unchanged."
+  ]
+}

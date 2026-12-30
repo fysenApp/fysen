@@ -1,0 +1,140 @@
+{
+  "status": "manual-source-review-not-production",
+  "observationDate": "2026-12-08",
+  "publication": "none",
+  "activationAllowed": false,
+  "reviewedHeldOffers": 14,
+  "restaurants": [
+    {
+      "slug": "lisa-elmqvist-nybrogatan-stockholm",
+      "heldOffers": 10,
+      "currency": "SEK",
+      "landing": "https://www.lisaelmqvist.se/restaurang/restaurangmeny",
+      "source": "https://www.lisaelmqvist.se/files/restaurang/matochvinmeny.pdf",
+      "identity": {
+        "address": "Nybrogatan 31, Stockholm",
+        "firstPartyLandingLinksExactPdf": true
+      },
+      "observations": [
+        {
+          "dish": "Matjessill",
+          "page": 2,
+          "textAmounts": [
+            175,
+            255
+          ],
+          "renderedAmounts": [
+            175,
+            255
+          ],
+          "variantLabels": null
+        },
+        {
+          "dish": "Lisas hummersoppa",
+          "page": 2,
+          "textAmounts": [
+            225,
+            365
+          ],
+          "renderedAmounts": null,
+          "renderedObservation": "Not present on the rendered page; different dish appears in the starter section."
+        },
+        {
+          "dish": "Gravad lax",
+          "page": 3,
+          "textAmounts": [
+            195,
+            345
+          ],
+          "renderedAmounts": [
+            195,
+            345
+          ],
+          "variantLabels": null
+        },
+        {
+          "dish": "Kanadensisk hummer",
+          "page": 4,
+          "textAmounts": [
+            365,
+            595
+          ],
+          "renderedAmounts": [
+            365,
+            595
+          ],
+          "variantLabels": null
+        },
+        {
+          "dish": "Husets tryfflar",
+          "page": 6,
+          "textAmounts": [
+            48,
+            85
+          ],
+          "renderedAmounts": [
+            40,
+            75
+          ],
+          "variantLabels": null
+        }
+      ],
+      "crossCheck": {
+        "dish": "Silltallrik",
+        "page": 2,
+        "textAmounts": [
+          165,
+          245
+        ],
+        "renderedAmounts": [
+          145,
+          225
+        ],
+        "reason": "Independent discrepancy corroborates different PDF representations."
+      },
+      "hold": [
+        "unlabeled-price-pairs",
+        "pdf-text-render-disagreement",
+        "fresh-byte-identical-pdf-proof-required"
+      ],
+      "decision": "Do not infer portions from order or price magnitude. Web retrieval representations of the same URL disagree; this does not establish which PDF version the restaurant currently serves. Re-fetch one exact byte stream and hash it before extracting both text and images."
+    },
+    {
+      "slug": "borgmastarn-stora-nygatan-stockholm",
+      "heldOffers": 4,
+      "currency": "SEK",
+      "source": "https://www.borgmastarn.se/borgmastarn-meny?brand=1",
+      "identity": {
+        "address": "Stora Nygatan 35, Stockholm"
+      },
+      "observations": [
+        {
+          "dish": "Toast Skagen",
+          "section": "Förrätt / Starter",
+          "amounts": [
+            185,
+            275
+          ],
+          "variantLabels": null
+        },
+        {
+          "dish": "Chevre Chaud",
+          "section": "Förrätt / Starter",
+          "amounts": [
+            165,
+            235
+          ],
+          "variantLabels": null
+        }
+      ],
+      "hold": [
+        "unlabeled-price-pairs"
+      ],
+      "decision": "Both pairs remain visible in the official a la carte section. Do not infer small/large or starter/main variants without explicit evidence."
+    }
+  ],
+  "notes": [
+    "Manual observations only; no raw source SHA-256, live reader staging, calendar proof or activation authorization.",
+    "No canonical price or menu changes. Held offer counts are unchanged."
+  ]
+}

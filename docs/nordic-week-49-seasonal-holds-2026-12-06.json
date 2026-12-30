@@ -1,0 +1,260 @@
+{
+  "status": "manual-seasonal-diagnostic-not-production",
+  "reviewDate": "2026-12-06",
+  "publication": "none",
+  "activationAllowed": false,
+  "ordinaryArchiveOffers": 0,
+  "coverageIncrement": 0,
+  "totalHistoricalObservations": 18,
+  "groups": [
+    {
+      "wave": 12,
+      "restaurantSlug": "bistro-bestick-bryggargatan-stockholm",
+      "service": "weekday-lunch",
+      "reviewFile": "docs/nordic-wave-12-food-review-2026-12-03.json",
+      "source": "https://bistrobestick.se/lunch/",
+      "hold": "expired-2026-12-04",
+      "rows": [
+        {
+          "section": "Lunch v. 49",
+          "name": "Torsk",
+          "priceMinor": 23500,
+          "publishEligible": false
+        },
+        {
+          "section": "Lunch v. 49",
+          "name": "Lammrostbiff",
+          "priceMinor": 24500,
+          "publishEligible": false
+        },
+        {
+          "section": "Lunch v. 49",
+          "name": "Biff Stroganoff",
+          "priceMinor": 20500,
+          "publishEligible": false
+        }
+      ],
+      "sourceScope": {
+        "service": "weekday-lunch",
+        "source": "https://bistrobestick.se/lunch/",
+        "sourceDeclaredWeek": 49,
+        "validFrom": "2026-11-30",
+        "validUntil": "2026-12-04"
+      }
+    },
+    {
+      "wave": 13,
+      "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+      "service": "weekly-lunch",
+      "reviewFile": "docs/nordic-wave-13-food-review-2026-12-03.json",
+      "source": "https://konstnarsbaren.se/lunch/",
+      "hold": "superseded-weekly-block",
+      "rows": [
+        {
+          "section": "Veckans",
+          "name": "Oklassisk Wallenbergare",
+          "priceMinor": 29500,
+          "publishEligible": false
+        },
+        {
+          "section": "Veckans",
+          "name": "Burratasallad",
+          "priceMinor": 29500,
+          "publishEligible": false
+        },
+        {
+          "section": "Veckans",
+          "name": "Lax",
+          "priceMinor": 29500,
+          "publishEligible": false
+        },
+        {
+          "section": "Veckans",
+          "name": "KB’s blodpudding",
+          "priceMinor": 32500,
+          "publishEligible": false
+        }
+      ],
+      "sourceScope": {
+        "service": "weekly-lunch",
+        "source": "https://konstnarsbaren.se/lunch/",
+        "scope": "Weekly block; exact validity not stated, recheck before use"
+      },
+      "latestPageObservation": {
+        "observedDate": "2026-12-06",
+        "announcedDate": "7 December",
+        "rows": [
+          [
+            "Oklassisk Wallenbergare",
+            29500
+          ],
+          [
+            "Räksallad",
+            32500
+          ],
+          [
+            "Lax",
+            33500
+          ],
+          [
+            "Råbiff special",
+            32500
+          ]
+        ],
+        "validUntil": "unconfirmed"
+      }
+    },
+    {
+      "wave": 13,
+      "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+      "service": "dated-lunch",
+      "reviewFile": "docs/nordic-wave-13-food-review-2026-12-03.json",
+      "source": "https://konstnarsbaren.se/lunch/",
+      "hold": "expired-2026-12-03",
+      "rows": [
+        {
+          "section": "Dagens rätt",
+          "name": "Fisk & skaldjursgryta",
+          "priceMinor": 22500,
+          "publishEligible": false
+        }
+      ],
+      "sourceScope": {
+        "service": "dated-lunch",
+        "source": "https://konstnarsbaren.se/lunch/",
+        "validFrom": "2026-12-03",
+        "validUntil": "2026-12-03"
+      }
+    },
+    {
+      "wave": 18,
+      "restaurantSlug": "luzette-centralplan-stockholm",
+      "service": "weekly-lunch",
+      "reviewFile": "docs/nordic-wave-18-food-review-2026-12-03.json",
+      "source": "https://luzette.se/meny/",
+      "hold": "week-49-ends-2026-12-06",
+      "rows": [
+        {
+          "section": "Veckans rätt",
+          "name": "Soupe à l’oignon",
+          "priceMinor": 18500,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour v. 49",
+          "name": "Vildsvinsragu",
+          "priceMinor": 23500,
+          "portion": "Monday",
+          "publishEligible": false,
+          "validFrom": "2026-11-30",
+          "validUntil": "2026-11-30"
+        },
+        {
+          "section": "Plat du jour v. 49",
+          "name": "Coq au vin",
+          "priceMinor": 23500,
+          "portion": "Tuesday",
+          "publishEligible": false,
+          "validFrom": "2026-12-01",
+          "validUntil": "2026-12-01"
+        },
+        {
+          "section": "Plat du jour v. 49",
+          "name": "Dagens fångst",
+          "priceMinor": 23500,
+          "portion": "Wednesday",
+          "publishEligible": false,
+          "validFrom": "2026-12-02",
+          "validUntil": "2026-12-02"
+        },
+        {
+          "section": "Plat du jour v. 49",
+          "name": "Rôtigrillad porchetta",
+          "priceMinor": 23500,
+          "portion": "Thursday",
+          "publishEligible": false,
+          "validFrom": "2026-12-03",
+          "validUntil": "2026-12-03"
+        },
+        {
+          "section": "Plat du jour v. 49",
+          "name": "Grillad pluma",
+          "priceMinor": 25500,
+          "portion": "Friday",
+          "publishEligible": false,
+          "validFrom": "2026-12-04",
+          "validUntil": "2026-12-04"
+        },
+        {
+          "section": "Plat du jour v. 49",
+          "name": "Halv rôtigrillad kyckling",
+          "priceMinor": 27500,
+          "portion": "Saturday",
+          "publishEligible": false,
+          "validFrom": "2026-12-05",
+          "validUntil": "2026-12-05"
+        },
+        {
+          "section": "Plat du jour v. 49",
+          "name": "Croque monsieur",
+          "priceMinor": 22500,
+          "portion": "Sunday",
+          "publishEligible": false,
+          "validFrom": "2026-12-06",
+          "validUntil": "2026-12-06"
+        }
+      ],
+      "sourceScope": {
+        "service": "weekly-lunch",
+        "source": "https://luzette.se/meny/",
+        "sourceDeclaredWeek": 49,
+        "validFrom": "2026-11-30",
+        "validUntil": "2026-12-06"
+      },
+      "latestPageObservation": {
+        "observedDate": "2026-12-06",
+        "week": 49,
+        "sourcePricesMatch": 8,
+        "activation": "not allowed; dated week ending today"
+      }
+    },
+    {
+      "wave": 21,
+      "restaurantSlug": "hermans-stockholm",
+      "service": "christmas-buffet",
+      "reviewFile": "docs/nordic-wave-21-food-review-2026-12-03.json",
+      "source": "https://hermans.se/julbordsbuffe/",
+      "hold": "conflicting-advertised-minimum-and-unconfirmed-year",
+      "rows": [
+        {
+          "section": "Julbord",
+          "name": "Julbord – fredag lunch",
+          "priceMinor": 55000,
+          "note": "December 18 lunch only",
+          "publishEligible": false
+        },
+        {
+          "section": "Julbord",
+          "name": "Julbord – övriga tider",
+          "priceMinor": 69500,
+          "note": "Other sittings during Dec 18–20",
+          "publishEligible": false
+        }
+      ],
+      "sourceScope": {
+        "service": "christmas-buffet",
+        "source": "https://hermans.se/julbordsbuffe/",
+        "validFrom": "2026-12-18",
+        "validUntil": "2026-12-20"
+      },
+      "latestPageObservation": {
+        "observedDate": "2026-12-06",
+        "advertisedMinimumMinor": 54500,
+        "fridayLunchMinor": 55000,
+        "otherTimesMinor": 69500,
+        "statedDates": "18–20 December",
+        "explicitYear": false
+      }
+    }
+  ]
+}

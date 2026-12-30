@@ -1,0 +1,128 @@
+{
+  "status": "expired-weekly-menu-web-recheck-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "restaurantSlug": "grodan-grev-ture-stockholm",
+  "currency": "SEK",
+  "address": "Grev Turegatan 16, Stockholm, Sweden",
+  "baselinePath": "docs/nordic-wave-10-grodan-review-2026-12-07.json",
+  "baselineBlobSha": "42f6e29a2242969991b354f26c06168c04dba5d1",
+  "evidenceHead": "1deebaec8c74989cd1073d35138d98bc1100a294",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "sources": [
+    {
+      "url": "https://www.grodan.se/grevture/menyer",
+      "observedHeading": "Lunch v. 50"
+    },
+    {
+      "url": "https://www.grodan.se/grevture",
+      "observedHeading": "Lunch v. 50"
+    }
+  ],
+  "historicalWeek": {
+    "week": 50,
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-11",
+    "localService": {
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "start": "11:00",
+      "end": "14:00",
+      "timezone": "Europe/Stockholm"
+    },
+    "items": [
+      {
+        "section": "Lunch v. 50",
+        "name": "Kryddbakad kycklingfilé",
+        "priceMinor": 19500,
+        "portion": "Monday",
+        "note": "Daily lunch",
+        "publishEligible": false,
+        "webObservedPriceMinor": 19500,
+        "archiveTreatment": "retain-historical"
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Urbenad fläskkotlett",
+        "priceMinor": 19500,
+        "portion": "Tuesday",
+        "publishEligible": false,
+        "webObservedPriceMinor": 19500,
+        "archiveTreatment": "retain-historical"
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Friterad sej",
+        "priceMinor": 19500,
+        "portion": "Wednesday",
+        "publishEligible": false,
+        "webObservedPriceMinor": 19500,
+        "archiveTreatment": "retain-historical"
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Kalvjärpar",
+        "priceMinor": 19500,
+        "portion": "Thursday",
+        "publishEligible": false,
+        "webObservedPriceMinor": 19500,
+        "archiveTreatment": "retain-historical"
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Boeuf Bourguignon",
+        "priceMinor": 22500,
+        "portion": "Friday",
+        "publishEligible": false,
+        "webObservedPriceMinor": 22500,
+        "archiveTreatment": "retain-historical"
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Gnocchi",
+        "priceMinor": 22500,
+        "publishEligible": false,
+        "webObservedPriceMinor": 22500,
+        "archiveTreatment": "retain-historical"
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Ångad kolja",
+        "priceMinor": 26500,
+        "publishEligible": false,
+        "webObservedPriceMinor": 26500,
+        "archiveTreatment": "retain-historical"
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Räksallad",
+        "priceMinor": 29500,
+        "publishEligible": false,
+        "webObservedPriceMinor": 29500,
+        "archiveTreatment": "retain-historical"
+      }
+    ]
+  },
+  "nextWeek": {
+    "week": 51,
+    "expectedWeekdaysFrom": "2026-12-14",
+    "expectedWeekdaysThrough": "2026-12-18",
+    "sourceDeclaredWeek": null,
+    "items": [],
+    "holdReason": "Both inspected official pages still declare week 50; no week 51 menu found. Expected calendar dates are not evidence of availability."
+  },
+  "counts": {
+    "expiredHistoricalMatches": 8,
+    "newWeekConfirmed": 0
+  },
+  "notes": [
+    "Manual text retrieval of official restaurant homepage and menu page on 13 December; both display week 50 with matching price tiers. No fresh raw-byte or reader proof.",
+    "Do not extend old validity, infer menu recurrence, or modify the already reviewed 53 ordinary offers. Recheck on a fresh source capture for week 51."
+  ]
+}

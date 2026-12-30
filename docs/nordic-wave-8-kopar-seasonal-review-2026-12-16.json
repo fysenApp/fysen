@@ -1,0 +1,203 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "supersedes": "docs/nordic-wave-8-food-review-2026-12-01.json",
+  "revisionSource": "docs/nordic-kopar-seasonal-revision-2026-12-10.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "kopar-geirsgata-reykjavik",
+      "name": "Kopar",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "address": "Geirsgata 3, 101 Reykjavík, Iceland",
+      "menus": [
+        {
+          "service": "a-la-carte-and-set-menus",
+          "source": "https://koparrestaurant.is/en/menus",
+          "items": [
+            {
+              "section": "Set menus",
+              "name": "Christmas adventure menu",
+              "priceMinor": 1399000,
+              "publishEligible": false,
+              "portion": "6 courses",
+              "note": "Per person; whole table and at least one hour before kitchen closing"
+            },
+            {
+              "section": "Set menus",
+              "name": "Vegan Christmas adventure menu",
+              "priceMinor": 1239000,
+              "publishEligible": false,
+              "portion": "6 courses",
+              "note": "Per person; whole table and at least one hour before kitchen closing"
+            },
+            {
+              "section": "Set menus",
+              "name": "Seafood adventure",
+              "priceMinor": 1079000,
+              "publishEligible": false,
+              "portion": "3 courses",
+              "note": "Per person"
+            },
+            {
+              "section": "Starters",
+              "name": "Rock crab soup",
+              "priceMinor": 389000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Beef roll",
+              "priceMinor": 389000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Cured arctic char",
+              "priceMinor": 379000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Tuna Tataki",
+              "priceMinor": 419000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Christmas salad",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Butternut pumpkin soup",
+              "priceMinor": 359000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Spring roll",
+              "priceMinor": 349000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Crab cakes",
+              "priceMinor": 419000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Lobster wontons",
+              "priceMinor": 389000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Smoked goose",
+              "priceMinor": 379000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Deep fried Camembert",
+              "priceMinor": 339000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Waffle fries",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Starters",
+              "name": "Japanese Milkbun",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Catch of the day",
+              "priceMinor": 599000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Lightly salted cod",
+              "priceMinor": 679000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Shellfish risotto",
+              "priceMinor": 719000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Black garlic beef tenderloin",
+              "priceMinor": 929000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Smoked rack of lamb",
+              "priceMinor": 899000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Duck breast",
+              "priceMinor": 719000,
+              "publishEligible": false
+            },
+            {
+              "section": "Main Courses",
+              "name": "Beetroot Wellington",
+              "priceMinor": 599000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Skyr mousse",
+              "priceMinor": 329000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Avocado chocolate mousse",
+              "priceMinor": 319000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "White chocolate brownie",
+              "priceMinor": 369000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Chef’s ice cream selection",
+              "priceMinor": 329000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserts",
+              "name": "Dessert delight",
+              "priceMinor": 659000,
+              "publishEligible": false,
+              "note": "Serves 2–3; total listed price"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "English page directly fetched today; Icelandic search snapshot differs in seasonal dishes and some prices. Do not merge the versions. Verify current Christmas service and canonical source before promotion.",
+        "Whole ISK prices use fixed archive scale 100; comma and period thousands separators normalized only for this source. Beverage-inclusive package excluded.",
+        "2026-12-16: seasonal candidate with 28 rows replaces the 27-row ordinary review for staging only. 13 unchanged, 14 old identities absent, 15 seasonal identities added. Source comparison passed in run 49818735896; exact-head proof and seasonal availability hold remain mandatory. The historical review is unchanged."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "status": "conflicting-weekly-menu-versions-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "restaurantSlug": "luzette-centralplan-stockholm",
+  "currency": "SEK",
+  "address": "Centralplan 25, 111 20 Stockholm, Sweden",
+  "baselinePath": "docs/nordic-wave-18-luzette-review-2026-12-07.json",
+  "baselineBlobSha": "22103532b22a92daf6d55b486c7de81565f696a0",
+  "evidenceHead": "3c22e33e347314a17181012412ffa97689775f29",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "observations": [
+    {
+      "url": "https://luzette.se/meny/",
+      "retrieval": "web text crawled today",
+      "sourceDeclaredWeek": 50,
+      "rows": [
+        {
+          "section": "Veckans rätt",
+          "weekday": null,
+          "historicalName": "Salade Savoyarde",
+          "historicalPriceMinor": 22500,
+          "historicalValidFrom": "2026-12-07",
+          "historicalValidUntil": "2026-12-13",
+          "observedName": "Soupe à l’oignon",
+          "observedPriceMinor": 22500,
+          "classification": "new-dish-identity",
+          "validFrom": null,
+          "validUntil": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "weekday": "Monday",
+          "historicalName": "Pasta maison",
+          "historicalPriceMinor": 23500,
+          "historicalValidFrom": "2026-12-07",
+          "historicalValidUntil": "2026-12-07",
+          "observedName": "Confitkokt anklår",
+          "observedPriceMinor": 23500,
+          "classification": "new-dish-identity",
+          "validFrom": null,
+          "validUntil": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "weekday": "Tuesday",
+          "historicalName": "Gösqueneller",
+          "historicalPriceMinor": 23500,
+          "historicalValidFrom": "2026-12-08",
+          "historicalValidUntil": "2026-12-08",
+          "observedName": "Bouillabaisse",
+          "observedPriceMinor": 23500,
+          "classification": "new-dish-identity",
+          "validFrom": null,
+          "validUntil": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "weekday": "Wednesday",
+          "historicalName": "Dagens fångst",
+          "historicalPriceMinor": 23500,
+          "historicalValidFrom": "2026-12-09",
+          "historicalValidUntil": "2026-12-09",
+          "observedName": "Bouillabaisse",
+          "observedPriceMinor": 23500,
+          "classification": "new-dish-identity",
+          "validFrom": null,
+          "validUntil": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "weekday": "Thursday",
+          "historicalName": "Steak haché",
+          "historicalPriceMinor": 23500,
+          "historicalValidFrom": "2026-12-10",
+          "historicalValidUntil": "2026-12-10",
+          "observedName": "Havets wallenbergare",
+          "observedPriceMinor": 23500,
+          "classification": "new-dish-identity",
+          "validFrom": null,
+          "validUntil": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "weekday": "Friday",
+          "historicalName": "Grillad pluma",
+          "historicalPriceMinor": 25500,
+          "historicalValidFrom": "2026-12-11",
+          "historicalValidUntil": "2026-12-11",
+          "observedName": "Grillad pluma",
+          "observedPriceMinor": 25500,
+          "classification": "unchanged-title-and-amount",
+          "validFrom": null,
+          "validUntil": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "weekday": "Saturday",
+          "historicalName": "Halv rôtigrillad kyckling",
+          "historicalPriceMinor": 27500,
+          "historicalValidFrom": "2026-12-12",
+          "historicalValidUntil": "2026-12-12",
+          "observedName": "Halv rôtigrillad kyckling",
+          "observedPriceMinor": 27500,
+          "classification": "unchanged-title-and-amount",
+          "validFrom": null,
+          "validUntil": null,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "weekday": "Sunday",
+          "historicalName": "Croque monsieur",
+          "historicalPriceMinor": 22500,
+          "historicalValidFrom": "2026-12-13",
+          "historicalValidUntil": "2026-12-13",
+          "observedName": "Croque monsieur",
+          "observedPriceMinor": 22500,
+          "classification": "unchanged-title-and-amount",
+          "validFrom": null,
+          "validUntil": null,
+          "publishEligible": false
+        }
+      ]
+    },
+    {
+      "url": "https://luzette.se/boka-bord/",
+      "retrieval": "web text crawled two days ago",
+      "sourceDeclaredWeek": 50,
+      "matchingHistoricalOffers": 8,
+      "rows": [
+        {
+          "section": "Veckans rätt",
+          "name": "Salade Savoyarde",
+          "priceMinor": 22500,
+          "publishEligible": false
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Pasta maison",
+          "priceMinor": 23500,
+          "portion": "Monday",
+          "publishEligible": false,
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-07"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Gösqueneller",
+          "priceMinor": 23500,
+          "portion": "Tuesday",
+          "publishEligible": false,
+          "validFrom": "2026-12-08",
+          "validUntil": "2026-12-08"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Dagens fångst",
+          "priceMinor": 23500,
+          "portion": "Wednesday",
+          "publishEligible": false,
+          "validFrom": "2026-12-09",
+          "validUntil": "2026-12-09"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Steak haché",
+          "priceMinor": 23500,
+          "portion": "Thursday",
+          "publishEligible": false,
+          "validFrom": "2026-12-10",
+          "validUntil": "2026-12-10"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Grillad pluma",
+          "priceMinor": 25500,
+          "portion": "Friday",
+          "publishEligible": false,
+          "validFrom": "2026-12-11",
+          "validUntil": "2026-12-11"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Halv rôtigrillad kyckling",
+          "priceMinor": 27500,
+          "portion": "Saturday",
+          "publishEligible": false,
+          "validFrom": "2026-12-12",
+          "validUntil": "2026-12-12"
+        },
+        {
+          "section": "Plat du jour v. 50",
+          "name": "Croque monsieur",
+          "priceMinor": 22500,
+          "portion": "Sunday",
+          "publishEligible": false,
+          "validFrom": "2026-12-13",
+          "validUntil": "2026-12-13"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "historicalOffers": 8,
+    "observedOffersPerVersion": 8,
+    "priceMatches": 8,
+    "identityRevisions": 5,
+    "unchangedIdentities": 3,
+    "week51Confirmed": 0
+  },
+  "nextWeek": {
+    "expectedFrom": "2026-12-14",
+    "expectedThrough": "2026-12-20",
+    "sourceDeclaredWeek": null,
+    "activationAllowed": false
+  },
+  "notes": [
+    "Main Swedish menu displays changed weekly special and Monday through Thursday titles under unchanged week 50 heading. Booking page crawl contains old week 50 titles. This may reflect differing crawl times; no simultaneous raw-byte evidence.",
+    "No inferred validity for revised rows. Keep historic daily dates on historical records only. Tuesday and Wednesday bouillabaisse are separate weekday-scoped offers, not duplicate identities.",
+    "No change to other 39 historical menu offers. No production writes or reader increment. Recheck official menu for explicit week 51 heading and worker digest before dated staging."
+  ]
+}

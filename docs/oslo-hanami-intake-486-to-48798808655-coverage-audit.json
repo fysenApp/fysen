@@ -1,0 +1,351 @@
+{
+  "status": "diagnostic-only-not-menu-completeness-proof",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "sourceRun": 48798808655,
+  "sourceJob": 150030979843,
+  "sourceHead": "8c5b52a51c31986b49c5606eae92660974b9c206",
+  "restaurantSlug": "hanami-tjuvholmen-oslo",
+  "source": "https://hanami.no/meny/",
+  "observedAt": "2026-12-11T14:08:47.111Z",
+  "rawSha256": "607cbdd38cd7d4e8724c6e04bae4459c15679f6911925ff3d1a74e8ee5ef6ecd",
+  "menuFingerprint": "c3da680f5fe839fe8409c60f1abf527348fd9a199e6b91841f85ff3b130ec726",
+  "priceBearingLines": 88,
+  "canonicalOffers": 41,
+  "arithmeticDifference": 47,
+  "sections": [
+    {
+      "heading": "zensai",
+      "inline": 0,
+      "standalone": 4,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "izakaya style - japanske småretter",
+      "inline": 0,
+      "standalone": 13,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "supper",
+      "inline": 0,
+      "standalone": 1,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "spesialiteter",
+      "inline": 0,
+      "standalone": 6,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "robatagrill",
+      "inline": 0,
+      "standalone": 3,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "ceviche",
+      "inline": 0,
+      "standalone": 4,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "salater",
+      "inline": 0,
+      "standalone": 3,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "ekstra",
+      "inline": 0,
+      "standalone": 2,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "barnemeny",
+      "inline": 0,
+      "standalone": 1,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "fra sushibaren",
+      "inline": 0,
+      "standalone": 10,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "hanamis spesialnigiri",
+      "inline": 0,
+      "standalone": 5,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "fra sushibaren",
+      "inline": 0,
+      "standalone": 0,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "hanamis spesialsashimi",
+      "inline": 0,
+      "standalone": 9,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "gunkan maki - 2 biter",
+      "inline": 0,
+      "standalone": 4,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "hoso maki - 6 biter",
+      "inline": 0,
+      "standalone": 3,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "maki - 6 biter",
+      "inline": 0,
+      "standalone": 14,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "tempuramaki - 6 biter",
+      "inline": 0,
+      "standalone": 1,
+      "perPiece": 0,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    },
+    {
+      "heading": "dessert",
+      "inline": 0,
+      "standalone": 4,
+      "perPiece": 1,
+      "multiPrice": 0,
+      "allergenSuffix": 0
+    }
+  ],
+  "observedDishVariants": [
+    {
+      "name": "Oscietra kaviar, 30 g",
+      "priceMinor": 129900
+    },
+    {
+      "name": "Oscietra kaviar, 10 g",
+      "priceMinor": 48900
+    },
+    {
+      "name": "Oscietra kaviar, 2 g",
+      "priceMinor": 11500
+    },
+    {
+      "name": "Edamame med havsalt",
+      "priceMinor": 13500
+    },
+    {
+      "name": "Edamame glasert med chili og hvitløk",
+      "priceMinor": 13900
+    },
+    {
+      "name": "Grillet kamskjell - spør din servitør om allergener",
+      "priceMinor": 38500
+    },
+    {
+      "name": "Black cod",
+      "priceMinor": 53900
+    },
+    {
+      "name": "Hickoryrøkt lammecarré",
+      "priceMinor": 76900
+    },
+    {
+      "name": "Wagyu steak",
+      "priceMinor": 74900
+    },
+    {
+      "name": "Spicy indrefilet av okse",
+      "priceMinor": 44900
+    },
+    {
+      "name": "Ceviche",
+      "priceMinor": 20900
+    },
+    {
+      "name": "Avokado og blandet karse med soya- og limedressing",
+      "priceMinor": 17900
+    },
+    {
+      "name": "Spinatsalat med trøffelolje, parmesan og tørr miso",
+      "priceMinor": 17900
+    },
+    {
+      "name": "Hanamis signatursalat med honning- og kokosdressing",
+      "priceMinor": 17900
+    },
+    {
+      "name": "Mini Hanami",
+      "priceMinor": 20500
+    },
+    {
+      "name": "Ris",
+      "priceMinor": 5900
+    },
+    {
+      "name": "Akami: Tunfisk",
+      "priceMinor": 16900
+    },
+    {
+      "name": "Chutoro: Halvfet tunfisk",
+      "priceMinor": 17900
+    },
+    {
+      "name": "Otoro: Fet tunfisk",
+      "priceMinor": 20500
+    },
+    {
+      "name": "Suzuki: Havabbor",
+      "priceMinor": 14900
+    },
+    {
+      "name": "Hamachi: Yellowtail",
+      "priceMinor": 16900
+    },
+    {
+      "name": "Hotate: Kamskjell",
+      "priceMinor": 13900
+    },
+    {
+      "name": "Hirame: Kveite",
+      "priceMinor": 13900
+    },
+    {
+      "name": "Kani: Kongekrabbe",
+      "priceMinor": 32900
+    },
+    {
+      "name": "Laksetartar servert på sprø ris",
+      "priceMinor": 12500
+    },
+    {
+      "name": "Laks med Løyrom og spicy ponzu",
+      "priceMinor": 23900
+    },
+    {
+      "name": "Tunfisk i trøffelsoyasaus",
+      "priceMinor": 26900
+    },
+    {
+      "name": "Ikura: Lakserogn",
+      "priceMinor": 14900
+    },
+    {
+      "name": "Negi-toro: Fet tunfisk og vårløk",
+      "priceMinor": 19500
+    },
+    {
+      "name": "Kappa maki – agurk",
+      "priceMinor": 10900
+    },
+    {
+      "name": "Waninashi – avokado og sesam",
+      "priceMinor": 10900
+    },
+    {
+      "name": "Unagi med kimchi og teriyaki",
+      "priceMinor": 18900
+    },
+    {
+      "name": "Grillede spicy kamskjell og ponzumajones",
+      "priceMinor": 18900
+    },
+    {
+      "name": "Kveite med salsa",
+      "priceMinor": 18900
+    },
+    {
+      "name": "Ebi og avokado med spicy shisosmør",
+      "priceMinor": 18900
+    },
+    {
+      "name": "Crispy lakseskinn med kimchi-majones",
+      "priceMinor": 18900
+    },
+    {
+      "name": "Vegansk maki med shiitakesopp",
+      "priceMinor": 16900
+    },
+    {
+      "name": "Vegansk maki med avokadotartar, granateple og sprø enokisopp",
+      "priceMinor": 16900
+    },
+    {
+      "name": "Manjari chili fondant med mangokompott, kokos og sitrongress iskrem",
+      "priceMinor": 18900
+    },
+    {
+      "name": "Tempuramaki – 6 biter",
+      "priceMinor": 18900
+    },
+    {
+      "name": "Ostekake med pasjonsfruktsorbet",
+      "priceMinor": 18900
+    }
+  ],
+  "quality": {
+    "accepted": true,
+    "itemCount": 41,
+    "minimumExpectedItems": 41,
+    "missingRequiredDishes": [],
+    "forbiddenDishesPresent": []
+  },
+  "checks": {
+    "sectionPriceCountMatches": true,
+    "variantCountMatches": true,
+    "uniqueNamePricePairs": true,
+    "menuBoundaryFound": true,
+    "minimumOnly": true,
+    "runtimeCanonicalMatch": true
+  },
+  "interpretation": [
+    "The quality gate accepted the 41-item minimum, not full coverage.",
+    "Price-bearing lines and canonical offer variants are not equivalent units. The arithmetic difference is not a proven missing-offer count.",
+    "Shared nigiri/sashimi units, portion variants, supplements and per-piece dessert require source-to-offer mapping before coverage can be certified.",
+    "No source HTML row mapping was available in this log; do not infer prices, offer identities or new verification from the section counts.",
+    "DIGG's five HTTP 404s remain a separate source-channel issue."
+  ]
+}

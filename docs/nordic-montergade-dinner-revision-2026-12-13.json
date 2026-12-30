@@ -1,0 +1,164 @@
+{
+  "status": "manual-dinner-revision-candidate-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "evidenceCommit": "63b8770e5c78e0ea2b676ea2af4c2eed7c238299",
+  "restaurantSlug": "montergade-kobenhavn",
+  "address": "Møntergade 19, 1116 København K, Denmark",
+  "currency": "DKK",
+  "source": "https://montergade.dk/en/aftenkort",
+  "service": "dinner",
+  "localService": "Monday–Saturday 18:00–21:00",
+  "observationMethod": "official public web text; no raw worker bytes or confirmed availability",
+  "baselinePath": "docs/nordic-wave-10-montergade-review-2026-12-04.json",
+  "baselineBlobSha": "c8db7dcf7af52d52da40e9d8b88aca931429df49",
+  "previousWorkerDiagnostic": {
+    "run": 49035584451,
+    "job": 150829537294,
+    "observedAt": "2026-12-12T22:42:55.443Z",
+    "rawSha256": "ac33f6c6a3b1f9ab32fdf5ad683c54b38a7385782fa13cbbabebc4e52159a054",
+    "matchingHistoricalOffers": 8,
+    "observedCurrentRows": 10,
+    "notSameBytesAsWebObservation": true
+  },
+  "historicalOffers": 10,
+  "currentCandidates": 10,
+  "matchingHistoricalOffers": 8,
+  "identityChanges": 2,
+  "priceOnlyChanges": 0,
+  "rows": [
+    {
+      "section": "Starters",
+      "name": "Langoustine & pork cheeks",
+      "sourceTitle": "Langoustine & Pork Cheeks",
+      "portion": null,
+      "priceMinor": 22500,
+      "historicalName": "Langoustine & pork cheeks",
+      "historicalPriceMinor": 22500,
+      "classification": "matching-title-and-amount",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    },
+    {
+      "section": "Starters",
+      "name": "Wael Tartare",
+      "sourceTitle": "Wael Tartare",
+      "portion": null,
+      "priceMinor": 21500,
+      "historicalName": "Wael Tartare",
+      "historicalPriceMinor": 21500,
+      "classification": "matching-title-and-amount",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    },
+    {
+      "section": "Starters",
+      "name": "Halibut",
+      "sourceTitle": "Halibut",
+      "portion": null,
+      "priceMinor": 22500,
+      "historicalName": "Halibut",
+      "historicalPriceMinor": 22500,
+      "classification": "matching-title-and-amount",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    },
+    {
+      "section": "Main Courses",
+      "name": "Lemon sole Walewska",
+      "sourceTitle": "Lemon sole á la Madame Walewska",
+      "portion": null,
+      "priceMinor": 46500,
+      "historicalName": "Lemon sole Walewska",
+      "historicalPriceMinor": 46500,
+      "classification": "matching-title-and-amount",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    },
+    {
+      "section": "Main Courses",
+      "name": "Pan-fried Pigeon",
+      "sourceTitle": "Pan-fried Pigeon",
+      "portion": null,
+      "priceMinor": 39500,
+      "historicalName": "Venison fillet",
+      "historicalPriceMinor": 39500,
+      "classification": "identity-change",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    },
+    {
+      "section": "Main Courses",
+      "name": "Tournedos Rossini",
+      "sourceTitle": "Tournedos Rossini",
+      "portion": null,
+      "priceMinor": 48500,
+      "historicalName": "Tournedos Rossini",
+      "historicalPriceMinor": 48500,
+      "classification": "matching-title-and-amount",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "name": "Cheese trolley",
+      "sourceTitle": "Cheese trolley price per piece",
+      "portion": "per piece",
+      "priceMinor": 4500,
+      "historicalName": "Cheese trolley",
+      "historicalPriceMinor": 4500,
+      "classification": "matching-title-and-amount",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "name": "Møntergade Dream Cake",
+      "sourceTitle": "Møntergade Dream Cake",
+      "portion": null,
+      "priceMinor": 12500,
+      "historicalName": "Møntergade Dream Cake",
+      "historicalPriceMinor": 12500,
+      "classification": "matching-title-and-amount",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "name": "Quince trifle",
+      "sourceTitle": "Quince trifle",
+      "portion": null,
+      "priceMinor": 12500,
+      "historicalName": "French Toast",
+      "historicalPriceMinor": 12500,
+      "classification": "identity-change",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    },
+    {
+      "section": "Desserts",
+      "name": "Risalamande",
+      "sourceTitle": "Ris á la mande",
+      "portion": null,
+      "priceMinor": 9500,
+      "historicalName": "Risalamande",
+      "historicalPriceMinor": 9500,
+      "classification": "matching-title-and-amount",
+      "reviewDecision": "pending",
+      "publishEligible": false
+    }
+  ],
+  "excluded": [
+    {
+      "name": "Fish of the day",
+      "reason": "No numeric price displayed"
+    }
+  ],
+  "notes": [
+    "Separate identity revision, not an alias or price-only update. Historical venison and French Toast retained.",
+    "Cheese trolley per piece remains distinct; lunch 29 rows and all historical notes remain unchanged.",
+    "Source spelling Wael Tartare retained. Web observation and earlier worker diagnostic do not establish fresh candidate digest or service availability."
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "hommage-stockholm",
+  "sources": [
+    "https://hommage.se/meny/",
+    "https://hommage.se/"
+  ],
+  "currency": "SEK",
+  "address": "Krukmakargatan 22, Stockholm",
+  "closureNotice": "24 December through 4 January",
+  "baseline": "docs/nordic-wave-24-food-review-2026-12-03.json",
+  "scope": "Current public menu observation; no source worker proof or revision activation",
+  "candidateChanges": [
+    {
+      "name": "Manzanillaoliver",
+      "priceMinor": 6500,
+      "classification": "same title and amount, currency stated at menu level; not yet historical reader proof"
+    },
+    {
+      "name": "Charcuterier",
+      "priceMinor": 7500,
+      "portion": "per person",
+      "classification": "changed label"
+    },
+    {
+      "name": "Rökt laxrillette",
+      "priceMinor": 4500,
+      "portion": "per piece",
+      "classification": "additional"
+    },
+    {
+      "name": "Anklevermousse, vinteräpplen",
+      "priceMinor": 5500,
+      "portion": "per piece",
+      "classification": "additional"
+    },
+    {
+      "name": "Petit tartare",
+      "priceMinor": 16500,
+      "classification": "changed starter label"
+    },
+    {
+      "name": "Blinier",
+      "priceMinor": 18500,
+      "portion": "per person",
+      "classification": "new starter; Brandade no longer listed"
+    },
+    {
+      "name": "Tartiflette",
+      "priceMinor": 29500,
+      "classification": "replaces Légumes"
+    },
+    {
+      "name": "Kvällens urval av glass eller sorbet",
+      "priceMinor": 5500,
+      "classification": "additional dessert"
+    }
+  ],
+  "held": [
+    {
+      "label": "Entrecôte - Tète á téte",
+      "amountsMinor": [
+        45500,
+        35500
+      ],
+      "secondPortion": "per person",
+      "reason": "Combined label; do not infer independent offer mapping"
+    },
+    {
+      "name": "Canard",
+      "reason": "Unpriced board special"
+    },
+    {
+      "name": "Poisson",
+      "reason": "Unpriced board special"
+    },
+    {
+      "name": "Coupe Colonel",
+      "priceMinor": 11500,
+      "reason": "Ingredients and alcohol inclusion unconfirmed"
+    },
+    {
+      "name": "KTC",
+      "priceMinor": 16000,
+      "reason": "Alcohol-inclusive offer outside food scope"
+    }
+  ],
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

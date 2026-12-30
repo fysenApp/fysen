@@ -1,0 +1,704 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "supersedes": "docs/nordic-wave-16-riche-review-2026-12-04.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "riche-birger-jarlsgatan-stockholm",
+      "name": "Riche",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Birger Jarlsgatan 4, 114 34 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://riche.se/meny/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Fransk löksoppa",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Pata Negra Iberico de Bellote Grand reserva",
+              "priceMinor": 29500,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen med löjrom",
+              "priceMinor": 23500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen med löjrom",
+              "priceMinor": 31500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kalixlöjrom",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Matjessill",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Pelle Janzon",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Liten charkuteritallrik",
+              "priceMinor": 20500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Steak tartare",
+              "priceMinor": 21500,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Råbiff Rossini",
+              "priceMinor": 29500,
+              "portion": "starter",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Anklever au torchon",
+              "priceMinor": 32500,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 3500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 18000,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 35500,
+              "portion": "12 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Kokt hummer",
+              "priceMinor": 39500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Kokt hummer",
+              "priceMinor": 78500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Parmesan- och vitlöksgratinerad hummer",
+              "priceMinor": 43500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Parmesan- och vitlöksgratinerad hummer",
+              "priceMinor": 82500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Beluga Caviar",
+              "priceMinor": 250000,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Caviar d’Aquitaine PGI",
+              "priceMinor": 59500,
+              "portion": "15 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Caviar d’Aquitaine PGI",
+              "priceMinor": 97500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Caviar d’Aquitaine PGI",
+              "priceMinor": 159500,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Baerii Caviar Vintage",
+              "priceMinor": 105500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Baerii Caviar Vintage",
+              "priceMinor": 172500,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Sardeller L’Escala",
+              "priceMinor": 11500,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Valenciamandlar",
+              "priceMinor": 7000,
+              "publishEligible": false
+            },
+            {
+              "section": "Tilltugg",
+              "name": "Spanska gröna Gordaloliver",
+              "priceMinor": 8000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad",
+              "name": "Räksallad",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sallad",
+              "name": "Sallad med Riche-rökt lax",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vegan & vegetarian",
+              "name": "Stekt Spätzle",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Sotad piggvar på bit",
+              "priceMinor": 69500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Gräddstekt marulk",
+              "priceMinor": 44500,
+              "publishEligible": false
+            },
+            {
+              "section": "Fisk",
+              "name": "Bakad rödingfilé",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Stekt ankbröst",
+              "priceMinor": 38500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Grillad svensk entrecôte",
+              "priceMinor": 66500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Hängmörad svensk T-benstek",
+              "priceMinor": 164500,
+              "portion": "700 g",
+              "note": "Total for two",
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Côte de bœuf",
+              "priceMinor": 195000,
+              "portion": "800 g",
+              "note": "Total for two",
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Oxfilé tournedos",
+              "priceMinor": 64500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Steak tartare",
+              "priceMinor": 31500,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Råbiff Rossini",
+              "priceMinor": 42500,
+              "portion": "main",
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Biff Rydberg",
+              "priceMinor": 54500,
+              "publishEligible": false
+            },
+            {
+              "section": "Kött",
+              "name": "Köttbullar",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Tomat- och löksallad",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Grönsallad",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Mixsallad",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Sauterade brytbönor",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Pommes frites",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Majonnäs",
+              "priceMinor": 3500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Aioli",
+              "priceMinor": 4500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Béarnaise",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Rödvinssås",
+              "priceMinor": 7500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sides",
+              "name": "Pepparsås",
+              "priceMinor": 5500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Cookie and ice cream",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gino",
+              "priceMinor": 15500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gino",
+              "priceMinor": 19500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 6000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Baskisk saffranscheesecake",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Riche Gala",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Varma hjortron",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Glasskula / Sorbet",
+              "priceMinor": 4500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Osttallrik",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Dammsugare",
+              "priceMinor": 6500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "weekday-lunch-special",
+          "source": "https://riche.se/meny/",
+          "items": [
+            {
+              "section": "Plat du jour",
+              "name": "Pannbiff",
+              "priceMinor": 25000,
+              "publishEligible": false
+            },
+            {
+              "section": "Plat du jour",
+              "name": "Roslagslåda",
+              "priceMinor": 31500,
+              "publishEligible": false
+            }
+          ],
+          "localService": "Monday–Friday 11:30–14:00"
+        },
+        {
+          "service": "weekend-brunch",
+          "source": "https://riche.se/meny/",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 3500,
+              "portion": "1 pc",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 18000,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Ostron Marennes-Oléron no3",
+              "priceMinor": 35500,
+              "portion": "12 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kalixlöjrom",
+              "priceMinor": 34500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen med löjrom",
+              "priceMinor": 23500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen med löjrom",
+              "priceMinor": 31500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Ägg Royale",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Ägg Benedict",
+              "priceMinor": 21000,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Ägg Florentine",
+              "priceMinor": 19500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Omelett",
+              "priceMinor": 18500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Omelett med parmesan och rökt skinka",
+              "priceMinor": 21500,
+              "publishEligible": false
+            },
+            {
+              "section": "Ägg",
+              "name": "Omelett med lax och spenat",
+              "priceMinor": 22000,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Ostburgare",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kokt hummer",
+              "priceMinor": 39500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kokt hummer",
+              "priceMinor": 78500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Räksmörgås",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Steak tartare",
+              "priceMinor": 30500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Grillad svensk entrecôte",
+              "priceMinor": 66500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Köttbullar",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Grillad Knäredskyckling",
+              "priceMinor": 31000,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Sallader",
+              "name": "Räksallad",
+              "priceMinor": 31500,
+              "publishEligible": false
+            },
+            {
+              "section": "Sallader",
+              "name": "Sallad med Riche-rökt lax",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gino",
+              "priceMinor": 15500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Gino",
+              "priceMinor": 19500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Cookie and ice cream",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "French toast",
+              "priceMinor": 14500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 6000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Dammsugare",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Chicken melt",
+              "priceMinor": 22500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Parmesan- och vitlöksgratinerad hummer",
+              "priceMinor": 43500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Parmesan- och vitlöksgratinerad hummer",
+              "priceMinor": 82500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Beluga Caviar",
+              "priceMinor": 250000,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Caviar d’Aquitaine PGI",
+              "priceMinor": 59500,
+              "portion": "15 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Caviar d’Aquitaine PGI",
+              "priceMinor": 97500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Caviar d’Aquitaine PGI",
+              "priceMinor": 159500,
+              "portion": "50 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Baerii Caviar Vintage",
+              "priceMinor": 105500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Kaviar",
+              "name": "Sturia Baerii Caviar Vintage",
+              "priceMinor": 172500,
+              "portion": "50 g",
+              "publishEligible": false
+            }
+          ],
+          "localService": "Saturday–Sunday until 16:00"
+        }
+      ],
+      "notes": [
+        "Current Swedish HTML. Duplicate numeric tokens counted once. Brunch separately scoped, including steak tartare price. No beverages.",
+        "December 4 review revision derived from the existing versioned probe specification and manual review in PR #1554. Not a fresh source observation. The daily lunch and brunch scope must be reverified; previous review remains unchanged.",
+        "Official menu observed 2026-12-07: weekday lunch panel now lists Pannbiff 250 SEK and Roslagslåda 315 SEK; previous Fläskschnitzel and Grillat tonfiskspett observations retained in docs/nordic-wave-16-riche-review-2026-12-04.json. No explicit day/date printed for these dishes. Daily offer availability must be rechecked; preserve the activation hold. Ordinary and brunch names, portions and amounts reviewed against the current rendered source; no changes to their 101 rows. Raw worker fetch and reader verification remain required."
+      ]
+    }
+  ],
+  "reviewDate": "2026-12-07"
+}

@@ -1,0 +1,338 @@
+{
+  "status": "manual-weekly-web-recheck-not-reader-proof",
+  "reviewDate": "2026-12-13",
+  "restaurantSlug": "knut-regeringsgatan-stockholm",
+  "currency": "SEK",
+  "address": "Regeringsgatan 77, Stockholm, Sweden",
+  "baselinePath": "docs/nordic-wave-9-knut-review-2026-12-07.json",
+  "baselineBlobSha": "d4abf976b9db271b70fa650db2d36b69e261051e",
+  "evidenceHead": "97db2af7c483921a218404f109e4b59d61d394ae",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0,
+  "sourceObservations": [
+    {
+      "url": "https://restaurangknut.se/regeringsgatan-meny/",
+      "scope": "Regeringsgatan menu",
+      "crawl": "today",
+      "week": 51,
+      "matchingCurrentRows": 6
+    },
+    {
+      "url": "https://restaurangknut.se/regeringsgatan/",
+      "scope": "Regeringsgatan home",
+      "crawl": "today",
+      "week": 51,
+      "matchingCurrentRows": 6
+    },
+    {
+      "url": "https://restaurangknut.se/lunch-stockholm/",
+      "scope": "first of two weekly sections, corroborated against branch-specific pages",
+      "crawl": "yesterday",
+      "week": 51,
+      "matchingCurrentRows": 6
+    }
+  ],
+  "currentWeek": {
+    "sourceDeclaredWeek": 51,
+    "calendarFrom": "2026-12-14",
+    "calendarThrough": "2026-12-20",
+    "timezone": "Europe/Stockholm",
+    "serviceDaysVerified": false,
+    "items": [
+      {
+        "section": "Lunch v. 51",
+        "name": "Fläskytterfile",
+        "priceMinor": 16900,
+        "comparison": {
+          "historicalTitle": "Högrevsgryta",
+          "amountMatches": true,
+          "classification": "new-dish-identity"
+        },
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 51",
+        "name": "Fisk- & skaldjursgryta",
+        "priceMinor": 16900,
+        "comparison": {
+          "historicalTitle": "Rimmad sej",
+          "amountMatches": true,
+          "classification": "new-dish-identity"
+        },
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 51",
+        "name": "Karamelliserad lök- & Västerbottensostpaj",
+        "priceMinor": 16900,
+        "comparison": {
+          "historicalTitle": "Falafel",
+          "amountMatches": true,
+          "classification": "new-dish-identity"
+        },
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 51",
+        "name": "Tunnbrödspizza",
+        "priceMinor": 23500,
+        "comparison": {
+          "historicalTitle": "Tunnbrödspizza",
+          "amountMatches": true,
+          "classification": "same-generic-title-topping-equivalence-unverified"
+        },
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 51",
+        "name": "Norrlandstallrik - Perfekt att dela på som en förrätt",
+        "priceMinor": 22000,
+        "comparison": {
+          "historicalTitle": "Norrlandstallrik",
+          "amountMatches": true,
+          "classification": "expanded-title"
+        },
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 51",
+        "name": "Hjortköttbullar",
+        "priceMinor": 26000,
+        "comparison": {
+          "historicalTitle": "Hjortköttbullar",
+          "amountMatches": true,
+          "classification": "same-title"
+        },
+        "publishEligible": false
+      }
+    ]
+  },
+  "historicalWeek": {
+    "week": 50,
+    "validFrom": "2026-12-07",
+    "validUntil": "2026-12-13",
+    "items": [
+      {
+        "section": "Lunch v. 50",
+        "name": "Högrevsgryta",
+        "priceMinor": 16900,
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Rimmad sej",
+        "priceMinor": 16900,
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Falafel",
+        "priceMinor": 16900,
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Tunnbrödspizza",
+        "priceMinor": 23500,
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Norrlandstallrik",
+        "priceMinor": 22000,
+        "publishEligible": false
+      },
+      {
+        "section": "Lunch v. 50",
+        "name": "Hjortköttbullar",
+        "priceMinor": 26000,
+        "publishEligible": false
+      }
+    ],
+    "archiveTreatment": "retain-historical"
+  },
+  "ordinaryMenuRecheck": {
+    "matchingPrices": 20,
+    "rows": [
+      {
+        "section": "Förrätter",
+        "name": "Sotad kronhjortscarpaccio",
+        "priceMinor": 19500,
+        "publishEligible": false,
+        "observedPriceMinor": 19500
+      },
+      {
+        "section": "Förrätter",
+        "name": "Langos med blåbärsgravad regnbåge",
+        "priceMinor": 20500,
+        "publishEligible": false,
+        "observedPriceMinor": 20500
+      },
+      {
+        "section": "Förrätter",
+        "name": "Norrlandstallrik",
+        "priceMinor": 22000,
+        "publishEligible": false,
+        "observedPriceMinor": 22000
+      },
+      {
+        "section": "Förrätter",
+        "name": "Karl Johan-svampsoppa",
+        "priceMinor": 16500,
+        "publishEligible": false,
+        "observedPriceMinor": 16500
+      },
+      {
+        "section": "Varmrätter",
+        "name": "Älgwallenbergare",
+        "priceMinor": 28500,
+        "publishEligible": false,
+        "observedPriceMinor": 28500
+      },
+      {
+        "section": "Varmrätter",
+        "name": "Lättrökt rödingfilé",
+        "priceMinor": 34500,
+        "publishEligible": false,
+        "observedPriceMinor": 34500
+      },
+      {
+        "section": "Varmrätter",
+        "name": "Kryddgrillat renkalvinnanlår",
+        "priceMinor": 38500,
+        "publishEligible": false,
+        "observedPriceMinor": 38500
+      },
+      {
+        "section": "Varmrätter",
+        "name": "Hjortskav",
+        "priceMinor": 27000,
+        "publishEligible": false,
+        "observedPriceMinor": 27000
+      },
+      {
+        "section": "Varmrätter",
+        "name": "Pumpagnocchi",
+        "priceMinor": 26500,
+        "publishEligible": false,
+        "observedPriceMinor": 26500
+      },
+      {
+        "section": "Tunnbrödspizzor",
+        "name": "Hälge",
+        "priceMinor": 26500,
+        "publishEligible": false,
+        "observedPriceMinor": 26500
+      },
+      {
+        "section": "Tunnbrödspizzor",
+        "name": "Kalixälven",
+        "priceMinor": 27000,
+        "publishEligible": false,
+        "observedPriceMinor": 27000
+      },
+      {
+        "section": "Tunnbrödspizzor",
+        "name": "Tryffelsvinet",
+        "priceMinor": 24000,
+        "publishEligible": false,
+        "observedPriceMinor": 24000
+      },
+      {
+        "section": "Tunnbrödspizzor",
+        "name": "Palten",
+        "priceMinor": 24000,
+        "publishEligible": false,
+        "observedPriceMinor": 24000
+      },
+      {
+        "section": "Tunnbrödspizzor",
+        "name": "Tunnbrödstacos – Vedträet",
+        "priceMinor": 25500,
+        "note": "Three tacos, one combined price",
+        "publishEligible": false,
+        "observedPriceMinor": 25500
+      },
+      {
+        "section": "Desserter",
+        "name": "Choklad- och nougatganache",
+        "priceMinor": 13500,
+        "publishEligible": false,
+        "observedPriceMinor": 13500
+      },
+      {
+        "section": "Desserter",
+        "name": "Mandel- och apelsinkaka",
+        "priceMinor": 14500,
+        "publishEligible": false,
+        "observedPriceMinor": 14500
+      },
+      {
+        "section": "Desserter",
+        "name": "Hjortron",
+        "priceMinor": 15000,
+        "publishEligible": false,
+        "observedPriceMinor": 15000
+      },
+      {
+        "section": "Desserter",
+        "name": "Lingonsorbet",
+        "priceMinor": 7500,
+        "publishEligible": false,
+        "observedPriceMinor": 7500
+      },
+      {
+        "section": "Desserter",
+        "name": "Tryfflar",
+        "priceMinor": 7500,
+        "publishEligible": false,
+        "observedPriceMinor": 7500
+      },
+      {
+        "section": "Desserter",
+        "name": "Norrländska ostar",
+        "priceMinor": 15000,
+        "publishEligible": false,
+        "observedPriceMinor": 15000
+      }
+    ],
+    "titleNote": "Karl Johan-svampsoppa displayed as Skummad Karl Johan-svampsoppa; preserve historical title; do not infer identical preparation."
+  },
+  "brunch": {
+    "priceMinor": 36500,
+    "scope": "per person including coffee or tea",
+    "publishEligible": false
+  },
+  "separateSeasonalOffer": {
+    "service": "new-years-eve-dinner",
+    "name": "Nyårssupé 2026",
+    "source": "https://restaurangknut.se/regeringsgatan/",
+    "date": "2026-12-31",
+    "priceMinor": 93500,
+    "portion": "per person",
+    "courses": [
+      "Amuse-Bouche",
+      "Förrätt",
+      "Huvudrätt",
+      "Vilorätt",
+      "Dessert"
+    ],
+    "dateBasis": "New Year dinner 2026; date inferred from occasion",
+    "serviceTime": null,
+    "publishEligible": false
+  },
+  "counts": {
+    "weeklyCurrent": 6,
+    "weeklyPriceMatches": 6,
+    "newTitles": 3,
+    "ordinaryPriceMatches": 20,
+    "brunchPriceMatches": 1,
+    "separateSeasonalOffers": 1
+  },
+  "notes": [
+    "Both branch-specific official pages match the first weekly block on the shared lunch page; the second block belongs to a different branch and is excluded. The shared page's explicit weekday 11–14 hours occur in the second block, not the Regeringsgatan block; do not assign them to Regeringsgatan.",
+    "ISO week dates establish calendar bounds only. No future activation or claim of daily availability. The old generic pizza title cannot prove identical toppings.",
+    "Manual web-text review, not fresh worker hash or reader proof. Historical baseline and production remain unchanged."
+  ]
+}

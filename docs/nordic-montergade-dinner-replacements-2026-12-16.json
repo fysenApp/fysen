@@ -1,0 +1,36 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "source": "https://montergade.dk/en/aftenkort",
+  "reviewDate": "2026-12-16",
+  "historicalReview": "docs/nordic-wave-10-montergade-review-2026-12-04.json",
+  "historicalOffers": 10,
+  "matchingHistoricalOffers": 8,
+  "replacements": [
+    {
+      "section": "Main Courses",
+      "previous": "Venison fillet",
+      "observed": "Pan-fried Pigeon",
+      "priceMinor": 39500,
+      "currency": "DKK"
+    },
+    {
+      "section": "Desserts",
+      "previous": "French Toast",
+      "observed": "Quince trifle",
+      "priceMinor": 12500,
+      "currency": "DKK"
+    }
+  ],
+  "previousRun": {
+    "id": 49814271018,
+    "job": 153479247140,
+    "head": "74fc5474f7ae3d41ccbe092af8b2cbba94c7bc02",
+    "reason": "Unexpected dinner table row",
+    "observedAt": "2026-12-16T14:05:04.465Z",
+    "rawSha256": "f3a7e81c21ebf491fa843a18bd16e90c9382ec27097c371d3bdd3f55698d6c20"
+  },
+  "parserChange": "Ignore only empty td arrays, consistent with ordinary parser; reject every nonempty malformed row. Exact failing cell shape was not available in summary, so this is a bounded candidate repair, not proven resolution.",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

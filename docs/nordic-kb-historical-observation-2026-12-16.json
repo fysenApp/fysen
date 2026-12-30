@@ -1,0 +1,15 @@
+{
+  "status": "manual-historical-source-observation-not-reader-proof",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "konstnarsbaren-smalandsgatan-stockholm",
+  "source": "https://konstnarsbaren.se/lunch/",
+  "currency": "SEK",
+  "sourceDeclaredHeading": "Tisdag 15 december",
+  "sourceDeclaredYear": "not printed in heading",
+  "name": "Havets Wallenbergare",
+  "priceMinor": 22500,
+  "decision": "Historical context only. The latest dated heading visible in the public source predates review day; no special for 16 December confirmed. Do not substitute for the prior dated review or confer current availability.",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

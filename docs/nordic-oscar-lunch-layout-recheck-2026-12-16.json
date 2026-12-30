@@ -1,0 +1,33 @@
+{
+  "status": "manual-source-layout-review-not-reader-proof",
+  "reviewDate": "2026-12-16",
+  "restaurantSlug": "cafe-oscar-bredgade-kobenhavn",
+  "sources": [
+    {
+      "requested": "https://www.cafeoscar.dk/frokost",
+      "observedRedirect": "https://www.cafeoscar.dk/frokost-koebenhavn/",
+      "menuHeading": "Frokostmenu",
+      "boundary": "Smørrebrød til frokost",
+      "observedUnits": [
+        115,
+        219,
+        585
+      ],
+      "sharedPriceSyntax": "115 / 219 kr."
+    },
+    {
+      "requested": "https://www.cafeoscar.dk/aften-menu",
+      "observedRedirect": "https://www.cafeoscar.dk/aftensmad-koebenhavn/",
+      "menuHeading": "Aftenmenu"
+    }
+  ],
+  "scope": {
+    "shared": 36,
+    "lunch": 4,
+    "dinner": 5
+  },
+  "decision": "Both official paths redirected to redesigned menus during direct review. Preserve 45 reviewed rows and strict independently verified shared scope. Current worker proof still required.",
+  "publication": "none",
+  "activationAllowed": false,
+  "readerVerifiedAdded": 0
+}

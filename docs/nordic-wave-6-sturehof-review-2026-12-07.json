@@ -1,0 +1,360 @@
+{
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-07",
+  "supersedes": "docs/nordic-wave-6-food-review-2026-12-01.json",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "sturehof-stureplan-stockholm",
+      "name": "Sturehof",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Stureplan 2, 114 35 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://sturehof.com/meny/",
+          "sourceDeclaredMenuDate": "2026-12-07",
+          "scope": "daily menu snapshot only",
+          "items": [
+            {
+              "section": "Förrätter",
+              "name": "Friterad terrin på grishuvud",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Friterade havskräftstjärtar",
+              "priceMinor": 24500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Gulbetor och ricotta",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Oxfilétartar",
+              "priceMinor": 37500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Sturehofs assietter",
+              "priceMinor": 21500,
+              "portion": "3",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Sturehofs assietter",
+              "priceMinor": 27500,
+              "portion": "5",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Havskräftsoppa",
+              "priceMinor": 29500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Dalarömacka",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Toast Skagen",
+              "priceMinor": 37500,
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kalix löjrom",
+              "priceMinor": 39500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Kalix löjrom",
+              "priceMinor": 105000,
+              "portion": "100 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Baerii störrom",
+              "priceMinor": 79500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Oscietra caviar",
+              "priceMinor": 99500,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Oscietra caviar",
+              "priceMinor": 365000,
+              "portion": "125 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Förrätter",
+              "name": "Beluga caviar",
+              "priceMinor": 270000,
+              "portion": "30 g",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Skaldjursplateau",
+              "priceMinor": 129500,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Hummer Kanada",
+              "priceMinor": 45000,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Hummer Kanada",
+              "priceMinor": 75000,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Krabba Norge",
+              "priceMinor": 17500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Krabba Norge",
+              "priceMinor": 29500,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Snökrabba",
+              "priceMinor": 27500,
+              "portion": "one piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Färska räkor",
+              "priceMinor": 32500,
+              "portion": "one handful",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Le Gris Nr 3",
+              "priceMinor": 5500,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Friandise Nr 4",
+              "priceMinor": 6000,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Speciale Nr 3",
+              "priceMinor": 6500,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron l'Ultime Nr 2",
+              "priceMinor": 7500,
+              "portion": "per piece",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Fine de Claire Nr 4",
+              "priceMinor": 22000,
+              "portion": "6 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Fine de Claire Nr 4",
+              "priceMinor": 39500,
+              "portion": "12 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostron Fine de Claire Nr 4",
+              "priceMinor": 75000,
+              "portion": "24 pcs",
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjur",
+              "name": "Ostronplateau special",
+              "priceMinor": 39000,
+              "publishEligible": false
+            },
+            {
+              "section": "Plat du jour",
+              "name": "Fiskgryta",
+              "priceMinor": 26500,
+              "publishEligible": false
+            },
+            {
+              "section": "Plat du jour",
+              "name": "Räksallad",
+              "priceMinor": 35500,
+              "publishEligible": false
+            },
+            {
+              "section": "Vegetariskt",
+              "name": "Pasta cavatelli",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Halstrad röding",
+              "priceMinor": 42500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Sjötunga Walewska",
+              "priceMinor": 120000,
+              "note": "Total for two",
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Halstrad gös",
+              "priceMinor": 49500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Fiskgratäng",
+              "priceMinor": 38500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Pocherad torsk",
+              "priceMinor": 57500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Gravad regnbågslax",
+              "priceMinor": 37500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Kryddstekt oxkind",
+              "priceMinor": 39500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Grillad entrecôte",
+              "priceMinor": 69500,
+              "publishEligible": false
+            },
+            {
+              "section": "Varmrätter",
+              "name": "Råbiff",
+              "priceMinor": 33500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Prinsesstårta",
+              "priceMinor": 17500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Baba au rhum",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crema Catalana",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Crème brûlée",
+              "priceMinor": 13000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Vaniljglass med punsch",
+              "priceMinor": 11500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Vaniljglass med baerii caviar",
+              "priceMinor": 28500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Citronsorbet",
+              "priceMinor": 6500,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Plopp pralin",
+              "priceMinor": 6000,
+              "publishEligible": false
+            },
+            {
+              "section": "Desserter",
+              "name": "Chokladtryffel",
+              "priceMinor": 6500,
+              "publishEligible": false
+            }
+          ],
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-07"
+        }
+      ],
+      "notes": [
+        "Operator updates menu daily; refresh before promotion. Preserve portion prices, per-piece shellfish and sharing conditions.",
+        "Excluded optional caviar/fries add-ons, ambiguous cheese prices and recommendation-panel cake price (format not established). Recommendations repeat existing dishes; beverages excluded.",
+        "2026-12-07: official Swedish menu explicitly dated 7/12, address Stureplan 2. 45 prior rows unchanged, Oxfilétartar changed to 375 SEK, four prior identities not listed, five new dish identities. Optional 715 SEK caviar and 45 SEK fries excluded; ambiguous cheese price and repeated recommendation cake excluded. Daily menu snapshot, not a durable availability claim; no activation. Fresh same-date worker source proof required before historical archive staging."
+      ]
+    }
+  ]
+}

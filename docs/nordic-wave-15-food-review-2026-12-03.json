@@ -1,0 +1,424 @@
+{
+  "version": 1,
+  "status": "manual-source-review-only-not-production",
+  "reviewDate": "2026-12-03",
+  "restaurants": [
+    {
+      "restaurantSlugCandidate": "reykjavik-rost-old-harbour-reykjavik",
+      "name": "Reykjavík Röst",
+      "city": "Reykjavík",
+      "countryCode": "IS",
+      "currency": "ISK",
+      "locationSource": "https://reykjavikrost.is/location/",
+      "menus": [
+        {
+          "service": "cafe-food",
+          "source": "https://reykjavikrost.is/food/",
+          "sourceFreshness": "crawled yesterday",
+          "items": [
+            {
+              "section": "Sourdough Sandwiches",
+              "name": "Surf & Turf",
+              "priceMinor": 429000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sourdough Sandwiches",
+              "name": "Icelandic Smoked Salmon",
+              "priceMinor": 419000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sourdough Sandwiches",
+              "name": "Serrano",
+              "priceMinor": 379000,
+              "publishEligible": false
+            },
+            {
+              "section": "Sourdough Sandwiches",
+              "name": "Grilled Ham & Cheese",
+              "priceMinor": 229000,
+              "publishEligible": false
+            },
+            {
+              "section": "Our Specials",
+              "name": "Icelandic Skyr",
+              "priceMinor": 199000,
+              "publishEligible": false
+            },
+            {
+              "section": "Our Specials",
+              "name": "Icelandic Pancake",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Soup",
+              "name": "Soup of the day",
+              "priceMinor": 339000,
+              "note": "Daily soup; ask staff",
+              "publishEligible": false
+            },
+            {
+              "section": "Baked Goods",
+              "name": "Cake of the day",
+              "priceMinor": 189000,
+              "publishEligible": false
+            },
+            {
+              "section": "Baked Goods",
+              "name": "Muffin",
+              "priceMinor": 89000,
+              "publishEligible": false
+            },
+            {
+              "section": "Baked Goods",
+              "name": "Icelandic Rhubarb Cake (Hjónabandasæla)",
+              "priceMinor": 129000,
+              "publishEligible": false
+            },
+            {
+              "section": "Baked Goods",
+              "name": "Pastry",
+              "priceMinor": 89000,
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Official location page confirms Old Harbour; exact street address and canonical identity still require verification. Soup-and-beer package excluded. Source labels daily cake and soup; do not infer a specific flavor.",
+        "2026-12-04: first-party location page names Old Harbour and embeds its map; street-level listings disagree on Geirsgata 5/5c. Location page says 08–18; homepage says 10–18. Preserve hold on exact canonical address and service; do not infer opening hours."
+      ],
+      "identityReview": {
+        "status": "hold",
+        "candidateStreet": "Geirsgata 5, 101 Reykjavík",
+        "officialLocationSource": "https://reykjavikrost.is/location/",
+        "secondarySources": [
+          "https://visitorsguide.is/reykjavik-rost",
+          "https://guidetoiceland.is/travel-iceland/drive/reykjavik-rost"
+        ],
+        "reasons": [
+          "unit-address-reconciliation",
+          "conflicting-official-hours"
+        ]
+      }
+    },
+    {
+      "restaurantSlugCandidate": "nokka-kanavaranta-helsinki",
+      "name": "Ravintola Nokka",
+      "city": "Helsinki",
+      "countryCode": "FI",
+      "currency": "EUR",
+      "address": "Kanavaranta 7 F, 00160 Helsinki, Finland",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://nokkahelsinki.fi/menu-nokka/",
+          "sourceFreshness": "crawled two days ago",
+          "items": [
+            {
+              "section": "Alkuruokia",
+              "name": "ITÄMERI – Katajamarinoitua silakkaa",
+              "priceMinor": 2500,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "SVARFVARS – Paahdettua selleriä",
+              "priceMinor": 2200,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "RÄNTSELMÄNSELKÄ – Porotataki",
+              "priceMinor": 2600,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "BÅTSFJORD – Kuningasrapua",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Alkuruokia",
+              "name": "MALMGÅRD – Metsäsieniemmer",
+              "priceMinor": 2200,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruokia",
+              "name": "NARUSKA – Paistettua poroa",
+              "priceMinor": 4600,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruokia",
+              "name": "SUOMENLAHTI – Paistettua villikalaa",
+              "priceMinor": 3900,
+              "publishEligible": false
+            },
+            {
+              "section": "Pääruokia",
+              "name": "LIETO – Friteerattua kvinoatempeä",
+              "priceMinor": 3200,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "RAATTAMA – Hilla-valkosuklaamoussea",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "MURTOLA – Hamppufinancier",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Jälkiruokia",
+              "name": "HAKANIEMI – Kotimaisia juustoja",
+              "priceMinor": 1500,
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "set-menu",
+          "source": "https://nokkahelsinki.fi/menu-nokka/",
+          "items": [
+            {
+              "section": "Set menus",
+              "name": "Menu Nokka",
+              "priceMinor": 9400,
+              "portion": "4 courses",
+              "publishEligible": false
+            },
+            {
+              "section": "Set menus",
+              "name": "Menu Green",
+              "priceMinor": 7400,
+              "portion": "4 courses",
+              "publishEligible": false
+            }
+          ]
+        },
+        {
+          "service": "christmas-lunch",
+          "source": "https://nokkahelsinki.fi/erikoismenu/",
+          "sourceFreshness": "crawled yesterday",
+          "validFrom": "2026-12-01",
+          "validUntil": "2026-12-18",
+          "localService": "11:30–15:00",
+          "items": [
+            {
+              "section": "Joululounas",
+              "name": "Nokan joululautanen",
+              "priceMinor": 2500,
+              "publishEligible": false
+            },
+            {
+              "section": "Joululounas",
+              "name": "Paistettua Sallan villiporoa",
+              "priceMinor": 3900,
+              "publishEligible": false
+            },
+            {
+              "section": "Joululounas",
+              "name": "Paistettua villikalaa",
+              "priceMinor": 3900,
+              "publishEligible": false
+            },
+            {
+              "section": "Joululounas",
+              "name": "Friteerattua kvinoatempeä",
+              "priceMinor": 3400,
+              "publishEligible": false
+            },
+            {
+              "section": "Joululounas",
+              "name": "Tyrniglaseerattua valkosuklaa- ja hillamoussea",
+              "priceMinor": 1500,
+              "publishEligible": false
+            },
+            {
+              "section": "Joululounas",
+              "name": "Menu",
+              "priceMinor": 6900,
+              "note": "Complete lunch menu, not a single dish",
+              "publishEligible": false
+            },
+            {
+              "section": "Lisää herkkuja",
+              "name": "Metsäsieniä ja emmervehnää",
+              "priceMinor": 1600,
+              "note": "Supplement",
+              "publishEligible": false
+            },
+            {
+              "section": "Lisää herkkuja",
+              "name": "Kotimaisia juustoja",
+              "priceMinor": 1000,
+              "note": "Supplement",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "held": [
+        {
+          "name": "Taste of Nokka",
+          "priceMinorFrom": 13900,
+          "reason": "Starting price; requires explicit range semantics, not an exact price."
+        }
+      ],
+      "notes": [
+        "Use directly opened recent menu version rather than older search cache. Titles shortened to factual identifiers. No price inferred for Chef’s Choice. Package courses not separately priced unless explicit à la carte price exists. Drinks excluded."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "frk-barners-kaelder-helgolandsgade-kobenhavn",
+      "name": "Frk. Barners Kælder",
+      "city": "København",
+      "countryCode": "DK",
+      "currency": "DKK",
+      "address": "Helgolandsgade 8A, 1653 København, Denmark",
+      "menus": [
+        {
+          "service": "christmas-preorder",
+          "source": "https://www.frkbarners.dk/bookjulefrokost",
+          "sourceFreshness": "crawled today",
+          "validFrom": "2026-11-13",
+          "validUntil": "2026-12-22",
+          "items": [
+            {
+              "section": "Julefrokost",
+              "name": "Frk. Barners julefrokost",
+              "priceMinor": 59900,
+              "note": "Per person, excluding drinks; advance reservation with deposit; not available Friday evening or Saturday lunch/dinner without drinks package",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "heldSources": [
+        {
+          "source": "https://www.frkbarners.dk/s/Frk-Barners-menukort-nov-2026_DK_web_frokost.pdf",
+          "reason": "Linked official PDF inaccessible, not reviewed."
+        },
+        {
+          "source": "https://www.frkbarners.dk/s/Frk-Barners-menukort-nov-2026_DK_web_aften.pdf",
+          "reason": "Linked official PDF inaccessible, not reviewed."
+        }
+      ],
+      "notes": [
+        "Official HTML holiday menu only; do not infer individual course prices. Friday evening and Saturday require the excluded drink-inclusive package. This is not a complete ordinary menu."
+      ]
+    },
+    {
+      "restaurantSlugCandidate": "kajsas-fisk-hotorgshallen-stockholm",
+      "name": "Kajsas Fisk Hötorgshallen",
+      "city": "Stockholm",
+      "countryCode": "SE",
+      "currency": "SEK",
+      "address": "Hötorgshallen 3, 111 57 Stockholm, Sweden",
+      "menus": [
+        {
+          "service": "a-la-carte",
+          "source": "https://kajsasfisk.se/meny/",
+          "sourceFreshness": "crawled today",
+          "items": [
+            {
+              "section": "Meny",
+              "name": "Kajsas Fisksoppa",
+              "priceMinor": 15000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Stekt Strömming",
+              "priceMinor": 13500,
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Spättafiléer",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Rimmad Lax",
+              "priceMinor": 17000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Fish n Chips",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Laxfjäril",
+              "priceMinor": 17000,
+              "note": "Fried or boiled",
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "LaxQueneller",
+              "priceMinor": 16500,
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Skagen Toast",
+              "priceMinor": 20000,
+              "portion": "1/1",
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Skagen Toast",
+              "priceMinor": 14500,
+              "portion": "1/2",
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Västerbottenpaj",
+              "priceMinor": 15500,
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Rökt laxtoast",
+              "priceMinor": 14000,
+              "publishEligible": false
+            },
+            {
+              "section": "Meny",
+              "name": "Bläckfiskringar",
+              "priceMinor": 16000,
+              "publishEligible": false
+            },
+            {
+              "section": "Skaldjursmeny",
+              "name": "Ostron",
+              "priceMinor": 4200,
+              "portion": "per piece",
+              "note": "Minimum three",
+              "publishEligible": false
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "Current official page differs from two-month-old official search cache and third-party menus; use current official prices. Alcohol-inclusive meal offers excluded. Confirm Hötorgshallen applicability as page lists two halls. Oyster price per piece, minimum three."
+      ]
+    }
+  ]
+}

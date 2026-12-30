@@ -1,0 +1,47 @@
+{
+  "status": "staging-policy-not-release",
+  "restaurants": {
+    "grillmarkadurinn-laekjargata-reykjavik": {
+      "count": 55,
+      "serviceLabel": "Middagsmeny fra kl. 17.30"
+    },
+    "kuu-toolonkatu-helsinki": {
+      "count": 22,
+      "serviceLabel": "À la carte"
+    }
+  },
+  "sectionLabels": {
+    "Snacks": "Småretter",
+    "Small plates": "Småretter",
+    "Starters": "Forretter",
+    "Grillmarkaðurinn plates": "Hovedretter",
+    "The charcoal grill": "Grillretter",
+    "Steaks": "Biff",
+    "Selected steaks": "Utvalgte biffer",
+    "Large steaks": "Store biffer og delingsretter",
+    "Sides": "Tilbehør",
+    "Sauces": "Sauser",
+    "Desserts": "Desserter",
+    "Mains": "Hovedretter",
+    "House menus": "Sammensatt meny"
+  },
+  "portionLabels": {
+    "2 pcs": "2 stk.",
+    "220 g": "220 g",
+    "270 g": "270 g",
+    "250 g": "250 g",
+    "1000 g": "1000 g",
+    "4 courses": "Fireretters meny",
+    "5 courses": "Femretters meny"
+  },
+  "noteLabels": {
+    "Rare only; record factual menu observation, no availability claim": "Kun lite stekt; sjekk tilgjengelighet",
+    "Rare only; factual menu observation": "Kun lite stekt; sjekk tilgjengelighet",
+    "Limited availability; medium rare only; no sides": "Begrenset tilgjengelighet, kun medium rare, uten tilbehør",
+    "Total for four sharing; no sides": "Samlet pris for fire, uten tilbehør",
+    "Total for two sharing; no sides": "Samlet pris for to, uten tilbehør",
+    "Total for three to four sharing; no sides": "Samlet pris for tre til fire, uten tilbehør",
+    "Daily catch": "Dagens fangst",
+    "Vegan alternative available": "Vegansk alternativ tilgjengelig"
+  }
+}
